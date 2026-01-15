@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+class BikeModel
+{
+    public ?int $id;
+    public string $brand;
+    public string $model;
+    public ?int $year;
+    public ?string $frame_size;
+    public ?int $stack_mm;
+    public ?int $reach_mm;
+    public ?float $head_tube_angle;
+    public ?float $seat_tube_angle;
+    public ?int $chainstay_length_mm;
+    public ?int $wheelbase_mm;
+    public ?int $front_center_mm;
+    public ?int $bb_drop_mm;
+    public ?float $trail_mm;
+    public ?int $fork_offset_mm;
+    public ?string $image_url;
+    public ?string $created_at;
+}
