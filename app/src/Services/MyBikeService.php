@@ -25,13 +25,14 @@ class MyBikeService implements IMyBikeService
         return $this->myBikeRepository->findById($id);
     }
 
-    public function create(int $userId, ?int $bikeId, ?string $nickname, ?string $notes): MyBikeModel
+    public function create(int $userId, ?int $bikeId, ?string $nickname, ?string $notes, ?string $imageUrl = null): MyBikeModel
     {
         $myBike = new MyBikeModel();
         $myBike->user_id = $userId;
         $myBike->bike_id = $bikeId;
         $myBike->nickname = $nickname;
         $myBike->notes = $notes;
+        $myBike->image_url = $imageUrl;
         $this->myBikeRepository->create($myBike);
         
         // Get the created bike with ID
@@ -39,7 +40,7 @@ class MyBikeService implements IMyBikeService
         return end($created);
     }
 
-    public function update(int $id, ?int $bikeId, ?string $nickname, ?string $notes): void
+    public function update(int $id, ?int $bikeId, ?string $nickname, ?string $notes, ?string $imageUrl = null): void
     {
         $myBike = $this->myBikeRepository->findById($id);
         if (!$myBike) {
@@ -49,6 +50,10 @@ class MyBikeService implements IMyBikeService
         $myBike->bike_id = $bikeId;
         $myBike->nickname = $nickname;
         $myBike->notes = $notes;
+        // Only update image_url if provided
+        if ($imageUrl !== null) {
+            $myBike->image_url = $imageUrl;
+        }
         $this->myBikeRepository->update($myBike);
     }
 

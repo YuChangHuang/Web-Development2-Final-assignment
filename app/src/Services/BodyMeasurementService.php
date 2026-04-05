@@ -20,7 +20,7 @@ class BodyMeasurementService implements IBodyMeasurementService
         return $this->bodyMeasurementRepository->findByUserId($userId);
     }
 
-    public function createOrUpdate(int $userId, float $heightCm, float $inseamCm, float $armSpanCm, float $shoulderWidthCm): BodyMeasurementModel
+    public function createOrUpdate(int $userId, float $heightCm, float $inseamCm, float $armSpanCm, float $shoulderWidthCm, ?float $weightKg = null): BodyMeasurementModel
     {
         $existing = $this->bodyMeasurementRepository->findByUserId($userId);
         
@@ -29,6 +29,7 @@ class BodyMeasurementService implements IBodyMeasurementService
             $existing->inseam_cm = $inseamCm;
             $existing->arm_span_cm = $armSpanCm;
             $existing->shoulder_width_cm = $shoulderWidthCm;
+            $existing->weight_kg = $weightKg;
             $this->bodyMeasurementRepository->update($existing);
             return $existing;
         } else {
@@ -38,6 +39,7 @@ class BodyMeasurementService implements IBodyMeasurementService
             $measurement->inseam_cm = $inseamCm;
             $measurement->arm_span_cm = $armSpanCm;
             $measurement->shoulder_width_cm = $shoulderWidthCm;
+            $measurement->weight_kg = $weightKg;
             $this->bodyMeasurementRepository->create($measurement);
             return $this->bodyMeasurementRepository->findByUserId($userId);
         }

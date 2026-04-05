@@ -35,6 +35,7 @@ class BodyMeasurementController extends BaseController
             $inseamCm = (float)($_POST['inseam_cm'] ?? 0);
             $armSpanCm = (float)($_POST['arm_span_cm'] ?? 0);
             $shoulderWidthCm = (float)($_POST['shoulder_width_cm'] ?? 0);
+            $weightKg = !empty($_POST['weight_kg']) ? (float)$_POST['weight_kg'] : null;
 
             if ($heightCm <= 0 || $inseamCm <= 0 || $armSpanCm <= 0 || $shoulderWidthCm <= 0) {
                 Session::flash('error', 'All measurements must be greater than 0');
@@ -42,8 +43,14 @@ class BodyMeasurementController extends BaseController
                 return;
             }
 
+            if ($weightKg !== null && $weightKg <= 0) {
+                Session::flash('error', 'Weight must be greater than 0 if provided');
+                require __DIR__ . '/../Views/body_measurements/form.php';
+                return;
+            }
+
             $userId = Session::getUserId();
-            $this->bodyMeasurementService->createOrUpdate($userId, $heightCm, $inseamCm, $armSpanCm, $shoulderWidthCm);
+            $this->bodyMeasurementService->createOrUpdate($userId, $heightCm, $inseamCm, $armSpanCm, $shoulderWidthCm, $weightKg);
             Session::flash('success', 'Body measurements saved successfully');
             header('Location: /body-measurements');
             exit;

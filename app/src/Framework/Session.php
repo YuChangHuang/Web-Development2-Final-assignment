@@ -41,7 +41,6 @@ class Session
         session_destroy();
     }
 
-    // Flash messages
     public static function flash(string $key, $value): void
     {
         self::start();
@@ -56,7 +55,6 @@ class Session
         return $value;
     }
 
-    // CSRF token
     public static function generateCsrfToken(): string
     {
         self::start();
@@ -72,7 +70,6 @@ class Session
         return isset($_SESSION['_csrf_token']) && hash_equals($_SESSION['_csrf_token'], $token);
     }
 
-    // Auth helpers
     public static function setUser(int $userId, string $username): void
     {
         self::set('user_id', $userId);

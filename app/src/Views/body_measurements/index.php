@@ -26,6 +26,12 @@ require __DIR__ . '/../partials/header.php';
                     <th>Shoulder Width</th>
                     <td><?php echo htmlspecialchars(number_format($measurement->shoulder_width_cm, 1), ENT_QUOTES, 'UTF-8'); ?> cm</td>
                 </tr>
+                <?php if (isset($measurement->weight_kg) && $measurement->weight_kg): ?>
+                <tr>
+                    <th>Weight</th>
+                    <td><?php echo htmlspecialchars(number_format($measurement->weight_kg, 1), ENT_QUOTES, 'UTF-8'); ?> kg</td>
+                </tr>
+                <?php endif; ?>
             </table>
             <a href="/body-measurements/create" class="btn btn-primary">Update Measurements</a>
             <form method="POST" action="/body-measurements/delete" class="d-inline">

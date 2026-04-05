@@ -15,13 +15,20 @@ require __DIR__ . '/../partials/header.php';
         <?php foreach ($myBikes as $myBike): ?>
             <div class="col-md-6 mb-4">
                 <div class="card bike-card fade-in">
-                    <?php if ($myBike->bike && $myBike->bike->image_url): ?>
+                    <?php if (isset($myBike->image_url) && $myBike->image_url): ?>
+                        <!-- User uploaded image has priority -->
+                        <img src="<?php echo htmlspecialchars($myBike->image_url, ENT_QUOTES, 'UTF-8'); ?>" 
+                             alt="<?php echo htmlspecialchars($myBike->nickname ?: ($myBike->bike ? $myBike->bike->brand . ' ' . $myBike->bike->model : 'Bike'), ENT_QUOTES, 'UTF-8'); ?>" 
+                             class="bike-image">
+                    <?php elseif ($myBike->bike && isset($myBike->bike->image_url) && $myBike->bike->image_url): ?>
+                        <!-- Fallback to bike's default image -->
                         <img src="<?php echo htmlspecialchars($myBike->bike->image_url, ENT_QUOTES, 'UTF-8'); ?>" 
                              alt="<?php echo htmlspecialchars($myBike->bike->brand . ' ' . $myBike->bike->model, ENT_QUOTES, 'UTF-8'); ?>" 
                              class="bike-image">
                     <?php else: ?>
-                        <div class="bike-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white;">
-                            <span style="font-size: 2rem; opacity: 0.5;">No Image</span>
+                        <!-- No image placeholder -->
+                        <div class="bike-image" style="background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #666;">
+                            <span style="font-size: 1rem;">No Image</span>
                         </div>
                     <?php endif; ?>
                     <div class="card-body">

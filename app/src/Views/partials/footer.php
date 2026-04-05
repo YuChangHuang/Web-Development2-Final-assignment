@@ -1,23 +1,24 @@
+        </main>
     </div>
-    <footer class="bg-dark text-light mt-5">
+    <footer class="mt-5">
         <div class="container">
             <div class="row py-4">
                 <div class="col-md-4 mb-4">
-                    <h5><strong>Ride Lab</strong></h5>
+                    <h5>Ride Lab</h5>
                     <p>Your comprehensive bike fitting and comparison tool. Find your perfect ride today.</p>
                 </div>
                 <div class="col-md-4 mb-4">
                     <h5>Quick Links</h5>
                     <ul class="list-unstyled">
-                        <li><a href="/" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="/" class="text-decoration-none">Home</a></li>
                         <?php if (\App\Framework\Session::isAuthenticated()): ?>
-                            <li><a href="/body-measurements" class="text-light text-decoration-none">Body Measurements</a></li>
-                            <li><a href="/my-bikes" class="text-light text-decoration-none">My Bikes</a></li>
-                            <li><a href="/compare" class="text-light text-decoration-none">Compare Bikes</a></li>
-                            <li><a href="/ranking" class="text-light text-decoration-none">Bike Rankings</a></li>
+                            <li><a href="/body-measurements" class="text-decoration-none">Body Measurements</a></li>
+                            <li><a href="/my-bikes" class="text-decoration-none">My Bikes</a></li>
+                            <li><a href="/compare" class="text-decoration-none">Compare Bikes</a></li>
+                            <li><a href="/ranking" class="text-decoration-none">Bike Rankings</a></li>
                         <?php else: ?>
-                            <li><a href="/login" class="text-light text-decoration-none">Login</a></li>
-                            <li><a href="/register" class="text-light text-decoration-none">Register</a></li>
+                            <li><a href="/login" class="text-decoration-none">Login</a></li>
+                            <li><a href="/register" class="text-decoration-none">Register</a></li>
                         <?php endif; ?>
                     </ul>
                 </div>

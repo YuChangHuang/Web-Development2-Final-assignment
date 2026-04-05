@@ -1,9 +1,5 @@
--- Ride Lab Database Schema
-
 CREATE DATABASE IF NOT EXISTS ride_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ride_lab;
-
--- Users table
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -12,7 +8,6 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Body measurements table
 CREATE TABLE IF NOT EXISTS body_measurements (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -20,12 +15,12 @@ CREATE TABLE IF NOT EXISTS body_measurements (
     inseam_cm DECIMAL(5,2) NOT NULL,
     arm_span_cm DECIMAL(5,2) NOT NULL,
     shoulder_width_cm DECIMAL(5,2) NOT NULL,
+    weight_kg DECIMAL(5,2),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Bikes table (reference bikes)
 CREATE TABLE IF NOT EXISTS bikes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     brand VARCHAR(100) NOT NULL,
@@ -46,13 +41,13 @@ CREATE TABLE IF NOT EXISTS bikes (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- My bikes table (user's bikes)
 CREATE TABLE IF NOT EXISTS my_bikes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     bike_id INT,
     nickname VARCHAR(100),
     notes TEXT,
+    image_url VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
