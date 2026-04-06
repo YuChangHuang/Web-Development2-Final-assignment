@@ -20,6 +20,8 @@ composer.phar
 .env.*
 !.env.example
 !/app/.env.example
+# Optional copy of project .env for PHP when container env is stale (see EnvBootstrap)
+app/.env
 
 # Logs and caches
 *.log

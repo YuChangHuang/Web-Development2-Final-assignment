@@ -41,7 +41,7 @@ class BodyMeasurementService implements IBodyMeasurementService
             $measurement->shoulder_width_cm = $shoulderWidthCm;
             $measurement->weight_kg = $weightKg;
             $this->bodyMeasurementRepository->create($measurement);
-            return $this->bodyMeasurementRepository->findByUserId($userId);
+            return $this->bodyMeasurementRepository->findByUserId($userId) ?? $measurement;
         }
     }
 

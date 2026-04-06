@@ -12,6 +12,15 @@ services:
         build:
             context: .
             dockerfile: PHP.Dockerfile
+        environment:
+            # Override via project root `.env` (Stripe keys, APP_PUBLIC_URL, etc.)
+            APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost}
+            JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+            CORS_ORIGIN: ${CORS_ORIGIN:-*}
+            STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+            STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+            STRIPE_PREMIUM_PRICE_ID: ${STRIPE_PREMIUM_PRICE_ID:-}
+            STRIPE_PREMIUM_AMOUNT_CENTS: ${STRIPE_PREMIUM_AMOUNT_CENTS:-}
         volumes:
             - ./app:/app
         depends_on:
@@ -30,7 +39,7 @@ services:
     phpmyadmin:
         image: phpmyadmin:latest
         ports:
-            - 8080:80
+            - 8081:80
         environment:
             - PMA_HOST=mysql
             - PMA_PORT=3306

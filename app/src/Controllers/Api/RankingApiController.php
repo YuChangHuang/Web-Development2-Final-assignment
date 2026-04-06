@@ -2,74 +2,64 @@
 
 namespace App\Controllers\Api;
 
-use App\Controllers\BaseController;
-use App\Services\IBikeService;
 use App\Services\BikeService;
-use App\Services\IBodyMeasurementService;
 use App\Services\BodyMeasurementService;
-use App\Framework\Session;
+use App\Services\FitAnalysisService;
+use App\Services\PremiumHelper;
 
-class RankingApiController extends BaseController
+class RankingApiController extends ApiController
 {
-    private IBikeService $bikeService;
-    private IBodyMeasurementService $bodyMeasurementService;
+    private BikeService $bikeService;
+    private BodyMeasurementService $bodyMeasurementService;
+    private FitAnalysisService $fitAnalysis;
 
     public function __construct()
     {
+        parent::__construct();
         $this->bikeService = new BikeService();
         $this->bodyMeasurementService = new BodyMeasurementService();
+        $this->fitAnalysis = new FitAnalysisService();
     }
 
-    public function ranking($vars = [])
+    public function ranking($vars = []): void
     {
-        $userId = Session::getUserId();
-        if (!$userId) {
-            $this->jsonResponse(['error' => 'Authentication required'], 401);
+        $user = $this->requireAuthUser();
+        $measurement = $this->bodyMeasurementService->getByUserId((int) $user->id);
+        if ($measurement === null) {
+            $this->jsonError('Body measurements not found. Please add your measurements first.', 404);
         }
 
-        $measurement = $this->bodyMeasurementService->getByUserId($userId);
-        if (!$measurement) {
-            $this->jsonResponse(['error' => 'Body measurements not found. Please add your measurements first.'], 404);
-        }
-
+        $premium = PremiumHelper::isPremium($user);
         $bikes = $this->bikeService->getAll();
         $rankings = [];
 
         foreach ($bikes as $bike) {
-            $fitScore = $this->calculateFitScore($bike, $measurement);
-            $rankings[] = [
+            $fitScore = $this->fitAnalysis->calculateFitScore($bike, $measurement);
+            $row = [
                 'id' => $bike->id,
                 'brand' => $bike->brand,
                 'model' => $bike->model,
+                'category' => $bike->category ?? 'road',
                 'year' => $bike->year,
                 'frame_size' => $bike->frame_size,
                 'fit_score' => round($fitScore, 2),
             ];
+            if ($premium) {
+                $row['advanced'] = $this->fitAnalysis->advancedFitDetail($bike, $measurement);
+            }
+            $rankings[] = $row;
         }
 
-        // Sort by fit score descending
-        usort($rankings, function($a, $b) {
+        usort($rankings, static function ($a, $b) {
             return $b['fit_score'] <=> $a['fit_score'];
         });
 
-        $this->jsonResponse($rankings);
-    }
-
-    private function calculateFitScore($bike, $measurement): float
-    {
-        if (!$bike->stack_mm || !$bike->reach_mm) {
-            return 0;
-        }
-
-        // Calculate ideal stack and reach based on body measurements
-        $idealStack = $measurement->height_cm * 3.4; // Rough estimate
-        $idealReach = $measurement->arm_span_cm * 2.2; // Rough estimate
-
-        $stackDiff = abs($bike->stack_mm - $idealStack);
-        $reachDiff = abs($bike->reach_mm - $idealReach);
-
-        // Calculate fit score (lower difference = higher score)
-        $score = 100 - (($stackDiff + $reachDiff) / 20);
-        return max(0, min(100, $score));
+        $this->jsonResponse([
+            'data' => $rankings,
+            'meta' => [
+                'premium' => $premium,
+                'advanced_columns' => $premium,
+            ],
+        ]);
     }
 }

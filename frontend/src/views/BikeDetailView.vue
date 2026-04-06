@@ -1,0 +1,226 @@
+<template>
+  <div>
+    <p v-if="loading" class="text-secondary">Loading…</p>
+    <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
+    <article v-else-if="bike">
+      <div class="row g-4">
+        <div class="col-md-6 min-w-0">
+          <div class="ratio ratio-4x3 bg-white border overflow-hidden">
+            <div v-if="bike.image_url" class="detail-thumb-frame">
+              <img :src="bike.image_url" :alt="title" class="detail-hero-img" />
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <p class="small text-uppercase text-secondary mb-1">{{ bike.category }}</p>
+          <h1 class="h2">{{ bike.brand }} {{ bike.model }}</h1>
+          <div class="text-secondary mt-1 bike-size-row">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span>Year {{ bike.year ?? '—' }}</span>
+              <template v-if="hasMultipleSizes">
+                <span aria-hidden="true">·</span>
+                <span class="small text-uppercase">Frame size</span>
+              </template>
+              <template v-else>
+                <span aria-hidden="true">·</span>
+                <span>Size {{ bike.frame_size ?? '—' }}</span>
+              </template>
+            </div>
+            <div
+              v-if="hasMultipleSizes"
+              class="d-flex flex-wrap gap-1 mt-2 bike-size-buttons"
+              role="group"
+              aria-label="Frame size"
+            >
+              <button
+                v-for="opt in sizeOptions"
+                :key="opt.id"
+                type="button"
+                class="btn btn-sm bike-size-btn"
+                :class="isSizeActive(opt.id) ? 'bike-size-btn--selected' : ''"
+                :aria-pressed="isSizeActive(opt.id)"
+                @click="selectSize(opt.id)"
+              >
+                {{ opt.frame_size ?? '—' }}
+              </button>
+            </div>
+            <p v-if="hasMultipleSizes" class="small text-secondary mt-2 mb-0">
+              Tap a size to update geometry below.
+            </p>
+          </div>
+          <div class="row g-2 mt-3">
+            <div v-for="row in specs" :key="row.label" class="col-6">
+              <div class="border p-2 h-100">
+                <div class="small text-secondary">{{ row.label }}</div>
+                <div class="fw-medium">{{ row.value }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</template>
+
+<script setup>
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import api from '@/api/client'
+
+const route = useRoute()
+const router = useRouter()
+const bike = ref(null)
+const variants = ref([])
+const sizeOptions = ref([])
+const loading = ref(true)
+const error = ref('')
+/** Avoid full-page "Loading…" when switching size in-place (router.replace). */
+const skipLoadingOnce = ref(false)
+
+const hasMultipleSizes = computed(() => sizeOptions.value.length > 1)
+
+function isSizeActive(optId) {
+  return String(bike.value?.id) === String(optId)
+}
+
+const title = computed(() => (bike.value ? `${bike.value.brand} ${bike.value.model}` : ''))
+
+const specs = computed(() => {
+  if (!bike.value) return []
+  const b = bike.value
+  return [
+    { label: 'Stack (mm)', value: b.stack_mm ?? '—' },
+    { label: 'Reach (mm)', value: b.reach_mm ?? '—' },
+    { label: 'Head angle (°)', value: b.head_tube_angle ?? '—' },
+    { label: 'Seat angle (°)', value: b.seat_tube_angle ?? '—' },
+    { label: 'Chainstay (mm)', value: b.chainstay_length_mm ?? '—' },
+    { label: 'Wheelbase (mm)', value: b.wheelbase_mm ?? '—' },
+    { label: 'Front centre (mm)', value: b.front_center_mm ?? '—' },
+    { label: 'BB drop (mm)', value: b.bb_drop_mm ?? '—' },
+    { label: 'Trail (mm)', value: b.trail_mm ?? '—' },
+    { label: 'Fork offset (mm)', value: b.fork_offset_mm ?? '—' },
+  ]
+})
+
+function normalizeSizeOptions(raw) {
+  if (!Array.isArray(raw)) return []
+  const byId = new Map()
+  for (const o of raw) {
+    if (o == null || o.id == null) continue
+    const id = Number(o.id)
+    if (!Number.isFinite(id)) continue
+    byId.set(id, { id, frame_size: o.frame_size ?? null })
+  }
+  return [...byId.values()].sort((a, b) => a.id - b.id)
+}
+
+async function fetchVariantsFromCatalog(brand, model) {
+  if (!brand || !model) return []
+  try {
+    const { data } = await api.get('/api/bikes', {
+      params: {
+        brand,
+        model,
+        per_page: 50,
+        page: 1,
+        sort: 'id',
+        order: 'ASC',
+      },
+    })
+    return Array.isArray(data.data) ? data.data : []
+  } catch {
+    return []
+  }
+}
+
+function applyBikePayload(data) {
+  const { variants: vApi, size_options: _so, ...rest } = data
+  bike.value = rest
+  let list = Array.isArray(vApi) && vApi.length ? [...vApi] : []
+  return list
+}
+
+async function loadBike() {
+  if (!skipLoadingOnce.value) {
+    loading.value = true
+  } else {
+    skipLoadingOnce.value = false
+  }
+  error.value = ''
+  try {
+    const { data } = await api.get(`/api/bikes/${route.params.id}`)
+    let list = applyBikePayload(data)
+    if (list.length <= 1 && bike.value?.brand && bike.value?.model) {
+      const rows = await fetchVariantsFromCatalog(bike.value.brand, bike.value.model)
+      if (rows.length > list.length) {
+        list = rows
+      }
+    }
+    variants.value = list
+    sizeOptions.value = normalizeSizeOptions(list.map((v) => ({ id: v.id, frame_size: v.frame_size })))
+  } catch (e) {
+    bike.value = null
+    variants.value = []
+    sizeOptions.value = []
+    error.value = e.response?.data?.error || 'Not found'
+  } finally {
+    loading.value = false
+  }
+}
+
+function selectSize(id) {
+  const nid = Number(id)
+  if (!Number.isFinite(nid) || nid === Number(bike.value?.id)) return
+  const v = variants.value.find((x) => Number(x.id) === nid)
+  if (v) {
+    bike.value = { ...v }
+    skipLoadingOnce.value = true
+    router.replace({ path: `/bikes/${nid}` })
+    return
+  }
+  router.push({ path: `/bikes/${nid}` })
+}
+
+watch(() => route.params.id, loadBike, { immediate: true })
+</script>
+
+<style scoped>
+.detail-thumb-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+}
+.detail-hero-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.bike-size-row {
+  position: relative;
+  z-index: 2;
+}
+/* Global main.css sets .btn { background: transparent } — override so selected size is clearly black */
+.bike-size-btn {
+  min-width: 2.75rem;
+}
+.bike-size-btn--selected {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+}
+.bike-size-btn--selected:hover {
+  background: #1a1a1a !important;
+  color: #fff !important;
+  border-color: #1a1a1a !important;
+}
+</style>

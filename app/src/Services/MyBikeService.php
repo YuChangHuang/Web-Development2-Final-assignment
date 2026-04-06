@@ -20,6 +20,11 @@ class MyBikeService implements IMyBikeService
         return $this->myBikeRepository->findByUserId($userId);
     }
 
+    public function countByUserId(int $userId): int
+    {
+        return $this->myBikeRepository->countByUserId($userId);
+    }
+
     public function findById(int $id): ?MyBikeModel
     {
         return $this->myBikeRepository->findById($id);
@@ -33,11 +38,19 @@ class MyBikeService implements IMyBikeService
         $myBike->nickname = $nickname;
         $myBike->notes = $notes;
         $myBike->image_url = $imageUrl;
-        $this->myBikeRepository->create($myBike);
-        
-        // Get the created bike with ID
-        $created = $this->myBikeRepository->findByUserId($userId);
-        return end($created);
+        return $this->createFromModel($myBike);
+    }
+
+    public function createFromModel(MyBikeModel $m): MyBikeModel
+    {
+        $newId = $this->myBikeRepository->create($m);
+        $created = $this->myBikeRepository->findById($newId);
+        return $created ?? $m;
+    }
+
+    public function save(MyBikeModel $m): void
+    {
+        $this->myBikeRepository->update($m);
     }
 
     public function update(int $id, ?int $bikeId, ?string $nickname, ?string $notes, ?string $imageUrl = null): void
@@ -46,14 +59,11 @@ class MyBikeService implements IMyBikeService
         if (!$myBike) {
             return;
         }
-        
+
         $myBike->bike_id = $bikeId;
         $myBike->nickname = $nickname;
         $myBike->notes = $notes;
-        // Only update image_url if provided
-        if ($imageUrl !== null) {
-            $myBike->image_url = $imageUrl;
-        }
+        $myBike->image_url = $imageUrl;
         $this->myBikeRepository->update($myBike);
     }
 

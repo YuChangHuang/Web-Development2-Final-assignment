@@ -9,7 +9,7 @@ class UserRepository extends Repository implements IUserRepository
 {
     public function findByUsername(string $username): ?UserModel
     {
-        $sql = 'SELECT id, username, email, password_hash, created_at FROM users WHERE username = :username';
+        $sql = 'SELECT id, username, email, password_hash, role, premium_until, created_at FROM users WHERE username = :username';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':username', $username);
         $stmt->execute();
@@ -19,7 +19,7 @@ class UserRepository extends Repository implements IUserRepository
 
     public function findByEmail(string $email): ?UserModel
     {
-        $sql = 'SELECT id, username, email, password_hash, created_at FROM users WHERE email = :email';
+        $sql = 'SELECT id, username, email, password_hash, role, premium_until, created_at FROM users WHERE email = :email';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':email', $email);
         $stmt->execute();
@@ -29,7 +29,7 @@ class UserRepository extends Repository implements IUserRepository
 
     public function findById(int $id): ?UserModel
     {
-        $sql = 'SELECT id, username, email, password_hash, created_at FROM users WHERE id = :id';
+        $sql = 'SELECT id, username, email, password_hash, role, premium_until, created_at FROM users WHERE id = :id';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
         $stmt->execute();
@@ -39,11 +39,22 @@ class UserRepository extends Repository implements IUserRepository
 
     public function create(UserModel $user): void
     {
-        $sql = 'INSERT INTO users (username, email, password_hash) VALUES (:username, :email, :password_hash)';
+        $sql = 'INSERT INTO users (username, email, password_hash, role, premium_until) VALUES (:username, :email, :password_hash, :role, :premium_until)';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':username', $user->username);
         $stmt->bindValue(':email', $user->email);
         $stmt->bindValue(':password_hash', $user->password_hash);
+        $stmt->bindValue(':role', $user->role ?? 'user');
+        $stmt->bindValue(':premium_until', $user->premium_until, $user->premium_until === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
+        $stmt->execute();
+    }
+
+    public function updatePremiumUntil(int $userId, ?string $premiumUntilIso): void
+    {
+        $sql = 'UPDATE users SET premium_until = :premium_until WHERE id = :id';
+        $stmt = $this->getConnection()->prepare($sql);
+        $stmt->bindValue(':id', $userId, \PDO::PARAM_INT);
+        $stmt->bindValue(':premium_until', $premiumUntilIso);
         $stmt->execute();
     }
 }

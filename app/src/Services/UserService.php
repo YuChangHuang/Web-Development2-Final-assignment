@@ -28,7 +28,9 @@ class UserService implements IUserService
         $user->username = $username;
         $user->email = $email;
         $user->password_hash = password_hash($password, PASSWORD_DEFAULT);
-        
+        $user->role = 'user';
+        $user->premium_until = null;
+
         $this->userRepository->create($user);
         return $this->userRepository->findByUsername($username);
     }

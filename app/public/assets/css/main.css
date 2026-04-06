@@ -66,17 +66,19 @@ body {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-/* Main Content */
+/* Main Content — avoid flex:1 on .container (breaks Bootstrap grids / Vue layout) */
 .container {
-    flex: 1;
     background: transparent;
-    margin: 2rem auto;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
     padding: 0 2rem;
     max-width: 1200px;
     width: 100%;
 }
 
-/* Cards */
+/* Cards — use .h-100 where equal-height cards are needed */
 .card {
     border: 1px solid var(--border-color);
     border-radius: 0;
@@ -84,7 +86,6 @@ body {
     background: #ffffff;
     transition: none;
     overflow: hidden;
-    height: 100%;
 }
 
 .card:hover {
@@ -366,4 +367,19 @@ footer hr {
     border-radius: 0;
     font-weight: 400;
     font-size: 0.85rem;
+}
+
+.alert-info {
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    color: var(--text-dark);
+}
+
+pre.json-out {
+    font-size: 0.8rem;
+    background: #f5f5f5;
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0;
 }

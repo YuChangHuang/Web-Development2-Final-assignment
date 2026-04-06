@@ -9,8 +9,22 @@ class MyBikeModel
     public ?int $bike_id;
     public ?string $nickname;
     public ?string $notes;
+    /** User-entered geometry (optional; falls back to linked catalogue bike in API). */
+    public ?int $stack_mm;
+    public ?int $reach_mm;
+    public ?float $head_tube_angle;
+    public ?float $seat_tube_angle;
+    public ?string $purchased_on;
+    public ?string $last_service_on;
+    public ?float $weight_kg;
+    public ?string $groupset;
+    public ?string $wheelset;
+    public ?string $tires;
+    public ?float $crank_length_mm;
+    public ?int $stem_length_mm;
+    public ?int $handlebar_width_mm;
     public ?string $image_url;
     public ?string $created_at;
     public ?string $updated_at;
-    public ?BikeModel $bike = null; // Enriched bike data from bike_id
+    public ?BikeModel $bike = null;
 }

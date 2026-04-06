@@ -2,102 +2,68 @@
 
 namespace App\Controllers\Api;
 
-use App\Controllers\BaseController;
-use App\Services\IBikeService;
-use App\Services\BikeService;
-use App\Services\IBodyMeasurementService;
+use App\Framework\JsonInput;
 use App\Services\BodyMeasurementService;
-use App\Framework\Session;
+use App\Services\PremiumHelper;
+use App\Services\TyrePressureCalculator;
 
-class TyrePressureApiController extends BaseController
+class TyrePressureApiController extends ApiController
 {
-    private IBikeService $bikeService;
-    private IBodyMeasurementService $bodyMeasurementService;
+    private BodyMeasurementService $bodyMeasurementService;
+    private TyrePressureCalculator $calculator;
 
     public function __construct()
     {
-        $this->bikeService = new BikeService();
+        parent::__construct();
         $this->bodyMeasurementService = new BodyMeasurementService();
+        $this->calculator = new TyrePressureCalculator();
     }
 
-    public function calculate($vars = [])
+    public function calculate($vars = []): void
     {
-        $userId = Session::getUserId();
-        if (!$userId) {
-            $this->jsonResponse(['error' => 'Authentication required'], 401);
+        $user = $this->optionalUser();
+        $body = $_SERVER['REQUEST_METHOD'] === 'POST' ? JsonInput::parseBody() : $_GET;
+
+        $tyreWidth = isset($body['tyre_width']) ? (float) $body['tyre_width'] : 25.0;
+        $terrain = isset($body['terrain']) ? (string) $body['terrain'] : 'road';
+        $tyreBrand = isset($body['tyre_brand']) ? (string) $body['tyre_brand'] : '';
+
+        if ($tyreWidth < 18 || $tyreWidth > 60) {
+            $this->jsonError('tyre_width must be between 18 and 60 mm', 400);
         }
 
-        $measurement = $this->bodyMeasurementService->getByUserId($userId);
-        if (!$measurement) {
-            $this->jsonResponse(['error' => 'Body measurements not found'], 404);
-        }
+        $premium = $user !== null && PremiumHelper::isPremium($user);
 
-        $bikeId = (int)($_GET['bike_id'] ?? 0);
-        $tyreWidth = (float)($_GET['tyre_width'] ?? 25);
-        $terrain = $_GET['terrain'] ?? 'road';
-        $tyreBrand = $_GET['tyre_brand'] ?? '';
-
-        if ($bikeId) {
-            $bike = $this->bikeService->findById($bikeId);
-            if (!$bike) {
-                $this->jsonResponse(['error' => 'Bike not found'], 404);
+        if ($user !== null) {
+            $measurement = $this->bodyMeasurementService->getByUserId((int) $user->id);
+            if ($measurement === null) {
+                $this->jsonError('Add body measurements first, or call this endpoint as a guest with rider_weight_kg', 404);
             }
+            $result = $this->calculator->calculate($measurement, $tyreWidth, $terrain, $tyreBrand);
+            $result['mode'] = 'profile';
+            if ($premium) {
+                $result['detailed_recommendations'] = $this->calculator->premiumTips(
+                    (float) $result['front_pressure_psi'],
+                    $terrain
+                );
+            } else {
+                $result['detailed_recommendations'] = [];
+                $result['premium_locked'] = true;
+                $result['upgrade_hint'] = 'Premium adds terrain-specific pressure tips and coaching notes.';
+            }
+            $this->jsonResponse($result);
+            return;
         }
 
-        $riderWeight = null;
-        $isEstimated = false;
-        if (isset($measurement->weight_kg) && $measurement->weight_kg > 0) {
-            $riderWeight = $measurement->weight_kg;
-            $isEstimated = false;
-        } else {
-            $riderWeight = $this->estimateWeight($measurement);
-            $isEstimated = true;
+        $weight = isset($body['rider_weight_kg']) ? (float) $body['rider_weight_kg'] : 0.0;
+        if ($weight <= 0 || $weight > 200) {
+            $this->jsonError('For guest mode, rider_weight_kg is required (1–200)', 400);
         }
 
-        $basePressure = 80;
-        $weightFactor = ($riderWeight - 70) * 0.5;
-        $widthFactor = ($tyreWidth - 25) * 2;
-        
-        $terrainFactors = [
-            'road' => 0,
-            'gravel' => -10,
-            'mountain' => -20,
-        ];
-        $terrainAdjustment = $terrainFactors[$terrain] ?? 0;
-
-        $brandAdjustments = [
-            'Continental' => 2,
-            'Schwalbe' => -1,
-            'Vittoria' => 0,
-            'Michelin' => 1,
-            'Pirelli' => 1,
-            'Maxxis' => -2,
-            'Hutchinson' => 0,
-            'Bontrager' => 0,
-            'Specialized' => -1,
-            'Goodyear' => 0,
-        ];
-        $brandAdjustment = $brandAdjustments[$tyreBrand] ?? 0;
-
-        $frontPressure = max(40, min(120, $basePressure + $weightFactor - $widthFactor + $terrainAdjustment + $brandAdjustment));
-        $rearPressure = $frontPressure + 5;
-
-        $this->jsonResponse([
-            'rider_weight_kg' => round($riderWeight, 1),
-            'rider_weight_estimated' => $isEstimated,
-            'tyre_width_mm' => $tyreWidth,
-            'tyre_brand' => $tyreBrand ?: 'Standard',
-            'terrain' => $terrain,
-            'front_pressure_psi' => round($frontPressure, 1),
-            'rear_pressure_psi' => round($rearPressure, 1),
-            'front_pressure_bar' => round($frontPressure * 0.0689476, 2),
-            'rear_pressure_bar' => round($rearPressure * 0.0689476, 2),
-        ]);
-    }
-
-    private function estimateWeight($measurement): float
-    {
-        $heightM = $measurement->height_cm / 100;
-        return $heightM * $heightM * 22;
+        $result = $this->calculator->calculateForGuestWeight($weight, $tyreWidth, $terrain, $tyreBrand);
+        $result['mode'] = 'guest';
+        $result['detailed_recommendations'] = [];
+        $result['hint'] = 'Log in with saved body measurements for more accurate pressure without typing weight each time.';
+        $this->jsonResponse($result);
     }
 }

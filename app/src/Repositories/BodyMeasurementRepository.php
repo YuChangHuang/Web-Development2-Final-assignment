@@ -18,7 +18,18 @@ class BodyMeasurementRepository extends Repository implements IBodyMeasurementRe
         return $result ?: null;
     }
 
-    public function create(BodyMeasurementModel $measurement): void
+    public function findById(int $id): ?BodyMeasurementModel
+    {
+        $sql = 'SELECT id, user_id, height_cm, inseam_cm, arm_span_cm, shoulder_width_cm, weight_kg, created_at, updated_at 
+                FROM body_measurements WHERE id = :id';
+        $stmt = $this->getConnection()->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->execute();
+        $result = $stmt->fetchObject(BodyMeasurementModel::class);
+        return $result ?: null;
+    }
+
+    public function create(BodyMeasurementModel $measurement): int
     {
         $sql = 'INSERT INTO body_measurements (user_id, height_cm, inseam_cm, arm_span_cm, shoulder_width_cm, weight_kg) 
                 VALUES (:user_id, :height_cm, :inseam_cm, :arm_span_cm, :shoulder_width_cm, :weight_kg)';
@@ -28,8 +39,9 @@ class BodyMeasurementRepository extends Repository implements IBodyMeasurementRe
         $stmt->bindValue(':inseam_cm', $measurement->inseam_cm);
         $stmt->bindValue(':arm_span_cm', $measurement->arm_span_cm);
         $stmt->bindValue(':shoulder_width_cm', $measurement->shoulder_width_cm);
-        $stmt->bindValue(':weight_kg', $measurement->weight_kg);
+        $stmt->bindValue(':weight_kg', $measurement->weight_kg, $measurement->weight_kg === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
         $stmt->execute();
+        return (int) $this->getConnection()->lastInsertId();
     }
 
     public function update(BodyMeasurementModel $measurement): void
@@ -42,7 +54,7 @@ class BodyMeasurementRepository extends Repository implements IBodyMeasurementRe
         $stmt->bindValue(':inseam_cm', $measurement->inseam_cm);
         $stmt->bindValue(':arm_span_cm', $measurement->arm_span_cm);
         $stmt->bindValue(':shoulder_width_cm', $measurement->shoulder_width_cm);
-        $stmt->bindValue(':weight_kg', $measurement->weight_kg);
+        $stmt->bindValue(':weight_kg', $measurement->weight_kg, $measurement->weight_kg === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
         $stmt->execute();
     }
 

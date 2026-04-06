@@ -2,55 +2,68 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+\App\Framework\EnvBootstrap::load();
+
+use App\Framework\Cors;
 use FastRoute\RouteCollector;
 use function FastRoute\simpleDispatcher;
-use App\Framework\Session;
 
-Session::start();
+Cors::handlePreflight();
 
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
-    $r->addRoute('GET', '/', ['App\Controllers\HomeController', 'home']);
-    
-    $r->addRoute('GET', '/login', ['App\Controllers\AuthController', 'login']);
-    $r->addRoute('POST', '/login', ['App\Controllers\AuthController', 'login']);
-    $r->addRoute('GET', '/register', ['App\Controllers\AuthController', 'register']);
-    $r->addRoute('POST', '/register', ['App\Controllers\AuthController', 'register']);
-    $r->addRoute('GET', '/logout', ['App\Controllers\AuthController', 'logout']);
-    
-    $r->addRoute('GET', '/body-measurements', ['App\Controllers\BodyMeasurementController', 'index']);
-    $r->addRoute('GET', '/body-measurements/create', ['App\Controllers\BodyMeasurementController', 'create']);
-    $r->addRoute('POST', '/body-measurements/create', ['App\Controllers\BodyMeasurementController', 'create']);
-    $r->addRoute('POST', '/body-measurements/delete', ['App\Controllers\BodyMeasurementController', 'delete']);
-    
-    $r->addRoute('GET', '/my-bikes', ['App\Controllers\MyBikeController', 'index']);
-    $r->addRoute('GET', '/my-bikes/create', ['App\Controllers\MyBikeController', 'create']);
-    $r->addRoute('POST', '/my-bikes/create', ['App\Controllers\MyBikeController', 'create']);
-    $r->addRoute('GET', '/my-bikes/{id}/update', ['App\Controllers\MyBikeController', 'update']);
-    $r->addRoute('POST', '/my-bikes/{id}/update', ['App\Controllers\MyBikeController', 'update']);
-    $r->addRoute('POST', '/my-bikes/{id}/delete', ['App\Controllers\MyBikeController', 'delete']);
-    
-    $r->addRoute('GET', '/compare', ['App\Controllers\CompareController', 'index']);
-    $r->addRoute('GET', '/ranking', ['App\Controllers\RankingController', 'index']);
-    $r->addRoute('GET', '/tyre-pressure', ['App\Controllers\TyrePressureController', 'index']);
-    
-    $r->addRoute('GET', '/api/bikes', ['App\Controllers\Api\BikeApiController', 'getAll']);
+    $r->addRoute('POST', '/api/auth/register', ['App\Controllers\Api\AuthApiController', 'register']);
+    $r->addRoute('POST', '/api/auth/login', ['App\Controllers\Api\AuthApiController', 'login']);
+    $r->addRoute('GET', '/api/auth/me', ['App\Controllers\Api\AuthApiController', 'me']);
+    $r->addRoute('POST', '/api/auth/logout', ['App\Controllers\Api\AuthApiController', 'logout']);
+
+    $r->addRoute('GET', '/api/bikes', ['App\Controllers\Api\BikesApiController', 'index']);
+    $r->addRoute('GET', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'show']);
+    $r->addRoute('POST', '/api/bikes', ['App\Controllers\Api\BikesApiController', 'store']);
+    $r->addRoute('PUT', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'update']);
+    $r->addRoute('DELETE', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'destroy']);
+
+    $r->addRoute('GET', '/api/body-measurements/me', ['App\Controllers\Api\BodyMeasurementsApiController', 'me']);
+    $r->addRoute('POST', '/api/body-measurements', ['App\Controllers\Api\BodyMeasurementsApiController', 'store']);
+    $r->addRoute('PUT', '/api/body-measurements/me', ['App\Controllers\Api\BodyMeasurementsApiController', 'updateMe']);
+    $r->addRoute('PUT', '/api/body-measurements/{id}', ['App\Controllers\Api\BodyMeasurementsApiController', 'updateById']);
+    $r->addRoute('DELETE', '/api/body-measurements/me', ['App\Controllers\Api\BodyMeasurementsApiController', 'deleteMe']);
+    $r->addRoute('DELETE', '/api/body-measurements/{id}', ['App\Controllers\Api\BodyMeasurementsApiController', 'destroy']);
+
+    $r->addRoute('GET', '/api/my-bikes', ['App\Controllers\Api\MyBikesApiController', 'index']);
+    $r->addRoute('GET', '/api/my-bikes/{id}', ['App\Controllers\Api\MyBikesApiController', 'show']);
+    $r->addRoute('POST', '/api/my-bikes', ['App\Controllers\Api\MyBikesApiController', 'store']);
+    $r->addRoute('POST', '/api/my-bikes/{id}/image', ['App\Controllers\Api\MyBikesApiController', 'uploadImage']);
+    $r->addRoute('PUT', '/api/my-bikes/{id}', ['App\Controllers\Api\MyBikesApiController', 'update']);
+    $r->addRoute('DELETE', '/api/my-bikes/{id}', ['App\Controllers\Api\MyBikesApiController', 'destroy']);
+
     $r->addRoute('GET', '/api/compare', ['App\Controllers\Api\CompareApiController', 'compare']);
     $r->addRoute('GET', '/api/ranking', ['App\Controllers\Api\RankingApiController', 'ranking']);
-    $r->addRoute('GET', '/api/tyre-pressure', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);
+
+    $r->addRoute('GET', '/api/tyre-pressure/calculate', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);
+    $r->addRoute('POST', '/api/tyre-pressure/calculate', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);
+
+    $r->addRoute('POST', '/api/premium/checkout-session', ['App\Controllers\Api\PremiumApiController', 'checkoutSession']);
+    $r->addRoute('GET', '/api/premium/status', ['App\Controllers\Api\PremiumApiController', 'status']);
+    $r->addRoute('POST', '/api/premium/verify-session', ['App\Controllers\Api\PremiumApiController', 'verifySession']);
 });
 
 $httpMethod = $_SERVER['REQUEST_METHOD'];
-$uri = strtok($_SERVER['REQUEST_URI'], '?');
+$uri = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
+
 $routeInfo = $dispatcher->dispatch($httpMethod, $uri);
 
 switch ($routeInfo[0]) {
     case FastRoute\Dispatcher::NOT_FOUND:
         http_response_code(404);
-        echo 'Not Found';
+        header('Content-Type: application/json');
+        Cors::sendHeaders();
+        echo json_encode(['error' => 'Not Found']);
         break;
     case FastRoute\Dispatcher::METHOD_NOT_ALLOWED:
         http_response_code(405);
-        echo 'Method Not Allowed';
+        header('Content-Type: application/json');
+        Cors::sendHeaders();
+        echo json_encode(['error' => 'Method Not Allowed']);
         break;
     case FastRoute\Dispatcher::FOUND:
         $class = $routeInfo[1][0];

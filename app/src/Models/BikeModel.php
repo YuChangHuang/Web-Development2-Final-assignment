@@ -7,6 +7,7 @@ class BikeModel
     public ?int $id;
     public string $brand;
     public string $model;
+    public string $category = 'road';
     public ?int $year;
     public ?string $frame_size;
     public ?int $stack_mm;

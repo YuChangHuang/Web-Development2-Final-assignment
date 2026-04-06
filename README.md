@@ -1,74 +1,75 @@
-# Ride Lab
-A bike fitting and comparison web application.
+# Ride Lab (Web Development 2)
 
-Demo Account:
-Username: demo_user
-Password: password
+Road cycling catalogue, geometry comparison, tyre pressure estimates, personal setups, and Stripe test payments — **Vue 3 SPA** + **PHP JSON API**.
 
-# Features
+## Quick start
 
-# Body Measurements
-Store and manage body measurements (height, inseam, arm span, shoulder width, weight)
-Used for personalized bike fit recommendations
+### Backend (Docker)
 
-# My Bikes
-Manage personal bike collection
-Link bikes from reference database
-Add custom nicknames, notes, and images
+```bash
+docker compose up -d --build
+```
 
-# Bike Comparison
-Compare two bikes side-by-side
-View geometry differences (stack, reach, angles, wheelbase, etc.)
-Fit analysis based on user measurements
+- App (nginx + PHP + built SPA): http://localhost  
+- phpMyAdmin: http://localhost:8080  
+- MySQL: `localhost:3307` (user `root`, password `secret123`, database `ride_lab`)
 
-# Bike Rankings
-Personalized bike rankings based on body measurements
-Fit score calculation for each bike
-Sorted by best fit score
+First run loads `app/database/schema.sql` and `app/database/seed.sql`.
 
-# Tyre Pressure Calculator
-Calculate optimal tyre pressure based on:
-Rider weight
-Tyre width
-Terrain type (road, gravel, mountain)
-Tyre brand
-Returns front and rear pressure in PSI and bar
+### Backend environment
 
-# WCAG Accessibility Compliance
-# Semantic HTML
-Proper use of heading hierarchy (h1-h6)
-Semantic elements (nav, main, article)
-Descriptive alt text for all images
+Copy `.env.example` to your shell or add variables to `docker-compose.yml` under `php.environment`. Important:
 
-# Form Accessibility
-All form inputs have associated labels
-Proper label-for attribute relationships
-Required field indicators
-Clear error messages
+| Variable | Purpose |
+|----------|---------|
+| `JWT_SECRET` | Signing key for JWT (change in production) |
+| `APP_PUBLIC_URL` | Public URL of the SPA (no trailing slash), used in Stripe success/cancel URLs |
+| `STRIPE_SECRET_KEY` | Stripe **test** secret key |
+| `STRIPE_PUBLISHABLE_KEY` | Stripe **test** publishable key (exposed to frontend via `/api/premium/status`) |
+| `STRIPE_PREMIUM_PRICE_ID` | Optional Price ID; if empty, Checkout uses inline `price_data` (test mode) |
 
-# Keyboard Navigation
-All interactive elements are keyboard accessible
-Logical tab order
-Focus indicators visible
+### Frontend (development with Vite proxy)
 
-# GDPR Compliance
-# Data Collection
-Only necessary data is collected (username, email for registration)
-Body measurements are optional and user-controlled
-Clear purpose for data collection
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-# Data Security
-Passwords are hashed using PHP password_hash() with secure defaults
-All database queries use PDO prepared statements to prevent SQL injection
-XSS protection using htmlspecialchars() on all output
-CSRF tokens on all forms to prevent cross-site request forgery
-Secure session management
+Vite proxies `/api` to `VITE_DEV_PROXY_TARGET` (default `http://127.0.0.1:80`). Set `APP_PUBLIC_URL=http://localhost:5173` when testing Stripe Checkout from the dev server so redirects return to Vite.
 
-# User Rights
-Users can update their body measurements
-Users can delete their measurements
-Users can manage their bike collection (create, update, delete)
-Clear logout functionality that destroys session data
+### Frontend (production build into `app/public`)
 
+```bash
+cd frontend
+npm install
+npm run build
+```
 
+This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx serves the SPA and forwards `/api/*` to PHP.
 
+## Demo accounts (from seed)
+
+| Username | Password | Role |
+|----------|----------|------|
+| `demo_user` | `password` | user |
+| `admin` | `password` | admin |
+
+## API overview (JSON only)
+
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` (logout is client-side token discard; endpoint confirms)
+- `GET /api/bikes` (search, brand, category, sort, pagination), `GET/POST/PUT/DELETE /api/bikes/{id}` (admin for mutations)
+- Body measurements: `GET /api/body-measurements/me`, `POST /api/body-measurements`, `PUT`/`DELETE` on `/me` or `/{id}`
+- My bikes: `GET/POST/PUT/DELETE /api/my-bikes` (free: max 3 setups, premium: max 10)
+- `GET /api/compare?ids=1,2,3`
+- `GET /api/ranking` (auth + measurements)
+- `GET|POST /api/tyre-pressure/calculate`
+- Premium: `POST /api/premium/checkout-session`, `GET /api/premium/status`, `POST /api/premium/verify-session` (server-side Stripe session verification)
+
+## Upgrading an existing WD1 database
+
+Run `app/database/migration_wd2_from_wd1.sql` once (adjust if columns already exist).
+
+## AI disclosure (submission)
+
+This project was developed with assistance from an AI coding assistant (ChatGPT/GPT) for scaffolding, refactoring, and documentation. All work was reviewed; the author understands the code and can explain design decisions, security choices (JWT, Stripe verification, role checks), and how to run and test the application.
