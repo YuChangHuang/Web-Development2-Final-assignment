@@ -11,7 +11,7 @@ docker compose up -d --build
 ```
 
 - App (nginx + PHP + built SPA): http://localhost  
-- phpMyAdmin: http://localhost:8080  
+- phpMyAdmin: http://localhost:8081  
 - MySQL: `localhost:3307` (user `root`, password `secret123`, database `ride_lab`)
 
 First run loads `app/database/schema.sql` and `app/database/seed.sql`.

@@ -1,1 +1,0 @@
-function t(m){if(!m)return"";const a=m.stack_mm!=null&&m.reach_mm!=null?`Stack ${m.stack_mm} mm / Reach ${m.reach_mm} mm`:m.stack_mm!=null?`Stack ${m.stack_mm} mm`:m.reach_mm!=null?`Reach ${m.reach_mm} mm`:"",c=a?` · ${a}`:"";return`${m.brand} ${m.model}${c}`}export{t as c};
