@@ -32,7 +32,7 @@
       <li v-for="r in rows" :key="r.id" class="list-group-item">
         <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
           <span class="me-2">
-            <router-link :to="'/bikes/' + r.id" class="text-decoration-none">{{ r.brand }} {{ r.model }}</router-link>
+            <router-link :to="bikePath(r)" class="text-decoration-none">{{ r.brand }} {{ r.model }}</router-link>
             <span class="small text-secondary ms-1">size {{ r.frame_size ?? 'N/A' }}</span>
           </span>
           <span class="d-inline-flex align-items-center gap-2 flex-shrink-0">
@@ -78,6 +78,7 @@
 </template>
 
 <script setup>
+import { bikePath } from '@/utils/seo'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'

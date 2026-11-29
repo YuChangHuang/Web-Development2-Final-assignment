@@ -12,7 +12,7 @@
         <h1 class="h2 mb-2">{{ item.nickname || 'Untitled setup' }}</h1>
         <p v-if="item.bike" class="small text-secondary mb-3">
           Catalogue baseline:
-          <router-link :to="'/bikes/' + item.bike.id" class="text-decoration-none">
+          <router-link :to="bikePath(item.bike)" class="text-decoration-none">
             {{ item.bike.brand }} {{ item.bike.model }}
           </router-link>
         </p>
@@ -99,6 +99,7 @@
 </template>
 
 <script setup>
+import { bikePath } from '@/utils/seo'
 import { reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'

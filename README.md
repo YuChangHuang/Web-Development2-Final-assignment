@@ -105,6 +105,14 @@ replace the placeholder `product_url` values in `bike_offers` with real product 
 `frontend/src/siteInfo.js` and list your programs on the affiliate disclosure page. Existing databases: run
 `app/database/update_add_affiliate_links.sql` once.
 
+## Search engines
+
+Bike pages have readable URLs (`/bikes/12-cannondale-supersix-evo-54`; only the number is used), and every page sets
+its own title, description, canonical link and robots tag (`frontend/src/utils/seo.js`, route `meta` in the router).
+All sizes of a model point to the model's first size as canonical. `/robots.txt` and `/sitemap.xml` are built by
+`App\Controllers\SeoController` from the live catalogue, using `APP_PUBLIC_URL`, so set that to the real domain.
+After launch, add the site in Google Search Console and submit the sitemap.
+
 ## Updating an existing database
 
 New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once

@@ -46,7 +46,7 @@
               <p class="small text-uppercase text-secondary mb-1">{{ b.category }}</p>
               <h2 class="h5 card-title">{{ b.brand }} {{ b.model }}</h2>
               <p class="card-text small text-secondary">{{ catalogIntroLine(b.category) }}</p>
-              <router-link :to="'/bikes/' + b.id" class="catalog-detail-link mt-auto small fw-medium">View details →</router-link>
+              <router-link :to="bikePath(b)" class="catalog-detail-link mt-auto small fw-medium">View details →</router-link>
             </div>
           </div>
         </div>
@@ -76,6 +76,7 @@
 </template>
 
 <script setup>
+import { bikePath } from '@/utils/seo'
 import { onMounted, ref } from 'vue'
 import api from '@/api/client'
 import { useCatalogStore } from '@/stores/catalog'
