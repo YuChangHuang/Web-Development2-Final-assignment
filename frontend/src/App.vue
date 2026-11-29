@@ -111,12 +111,21 @@
           <div class="col-md-4 mb-4">
             <h5>About</h5>
             <p>Ride Lab helps cyclists find the perfect bike fit based on body measurements and geometry comparisons.</p>
+            <ul class="list-unstyled">
+              <li><router-link to="/about" class="text-decoration-none">About Ride Lab</router-link></li>
+              <li><router-link to="/affiliate-disclosure" class="text-decoration-none">Affiliate disclosure</router-link></li>
+              <li><router-link to="/privacy" class="text-decoration-none">Privacy policy</router-link></li>
+              <li><router-link to="/terms" class="text-decoration-none">Terms of use</router-link></li>
+            </ul>
           </div>
         </div>
         <hr />
         <div class="row pb-3">
           <div class="col-12 text-center">
             <p class="mb-0">&copy; {{ year }} Ride Lab. All rights reserved.</p>
+            <p class="small mb-0 mt-1">
+              Some shop links are affiliate links: we may earn a commission at no extra cost to you.
+            </p>
           </div>
         </div>
       </div>

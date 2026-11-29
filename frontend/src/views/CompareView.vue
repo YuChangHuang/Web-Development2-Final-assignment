@@ -60,6 +60,7 @@
               <p class="small text-secondary text-uppercase mb-1">{{ bike.category }}</p>
               <h2 class="h5 card-title">{{ bike.brand }} {{ bike.model }}</h2>
               <p class="small text-secondary mb-1">Size {{ bike.frame_size ?? 'N/A' }}</p>
+              <ShopLinks v-if="bike.offers?.length" :offers="bike.offers" class="mb-2" />
               <router-link :to="'/bikes/' + bike.id" class="small">View details →</router-link>
             </div>
           </div>
@@ -164,6 +165,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import api from '@/api/client'
+import ShopLinks from '@/components/ShopLinks.vue'
 
 const SPEC_KEYS = [
   { key: 'stack_mm', label: 'Stack (mm)' },

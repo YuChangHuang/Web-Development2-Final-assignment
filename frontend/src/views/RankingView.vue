@@ -14,9 +14,13 @@
     <ol v-else class="list-group list-group-numbered">
       <li v-for="r in rows" :key="r.id" class="list-group-item">
         <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
-          <span class="me-2">{{ r.brand }} {{ r.model }}</span>
+          <span class="me-2">
+            <router-link :to="'/bikes/' + r.id" class="text-decoration-none">{{ r.brand }} {{ r.model }}</router-link>
+            <span class="small text-secondary ms-1">size {{ r.frame_size ?? 'N/A' }}</span>
+          </span>
           <span class="ranking-badge flex-shrink-0">{{ formatScore(r.fit_score) }}</span>
         </div>
+        <ShopLinks v-if="r.offers?.length" :offers="r.offers" compact class="mt-2" />
 
         <details v-if="r.advanced" class="mt-2 pt-2 border-top small ranking-premium-detail">
           <summary class="text-secondary user-select-none">Premium detail — stack / reach vs your ideal</summary>
@@ -37,6 +41,11 @@
       </li>
     </ol>
 
+    <p v-if="!loading && !error && rows.some((r) => r.offers?.length)" class="small text-secondary mt-3 mb-0">
+      Green buttons are shop links. We may earn a commission if you buy through them, at no extra cost to you. Rankings
+      are never affected. <router-link to="/affiliate-disclosure">How this works</router-link>.
+    </p>
+
     <p
       v-if="!loading && !error && metaPremium && rows.length && !rows.some((r) => r.advanced)"
       class="small text-warning mt-3 mb-0"
@@ -50,6 +59,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import api from '@/api/client'
+import ShopLinks from '@/components/ShopLinks.vue'
 
 const rows = ref([])
 const metaPremium = ref(false)

@@ -390,3 +390,11 @@ pre.json-out {
     overflow-x: auto;
     margin: 0;
 }
+
+/* About / Privacy / Terms / Affiliate disclosure */
+.legal-page {
+  max-width: 46rem;
+}
+.legal-page h2 {
+  font-weight: 600;
+}

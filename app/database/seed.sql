@@ -132,6 +132,55 @@ INSERT INTO bikes (brand, model, category, year, frame_size, stack_mm, reach_mm,
 ('Trek', 'Fuel EX', 'mtb', 2026, 'XXL', 665, 530, 64.5, 76.4, 452, 1330, 880, 35, 128.7, 44, '/images/illustrations/mtb.svg', '29', 'https://bikeinsights.com/bikes/60261661f6ff9a00171a197f-trek-bikes-fuel?version=2026&build=ex', '145 mm rear / 150 mm fork. Effective seat tube angle.');
 -- BIKES:END
 
+-- Shop links behind the "Check price" buttons.
+-- GUESS: placeholder URLs, check each one before launch. Brand links go to the brand's home page
+-- because product URLs change every model year; Bike-Discount links use its site search and some
+-- brands (for example Trek and Specialized) may not be stocked there. Replace them with real
+-- product pages once you join the programs. Prices are empty on purpose, so the button says
+-- "Check price" until you add a price.
+-- OFFERS:BEGIN
+INSERT INTO bike_offers (brand, model, retailer_key, retailer_name, product_url, sort_order) VALUES
+('BMC', 'Teammachine SLR01', 'bmc', 'BMC', 'https://www.bmc-switzerland.com/', 1),
+('BMC', 'Teammachine SLR01', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=BMC+Teammachine+SLR01', 2),
+('Bianchi', 'Oltre RC', 'bianchi', 'Bianchi', 'https://www.bianchi.com/', 1),
+('Bianchi', 'Oltre RC', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Bianchi+Oltre+RC', 2),
+('Cannondale', 'SuperSix EVO', 'cannondale', 'Cannondale', 'https://www.cannondale.com/', 1),
+('Cannondale', 'SuperSix EVO', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Cannondale+SuperSix+EVO', 2),
+('Cannondale', 'Topstone Carbon', 'cannondale', 'Cannondale', 'https://www.cannondale.com/', 1),
+('Cannondale', 'Topstone Carbon', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Cannondale+Topstone+Carbon', 2),
+('Canyon', 'Aeroad CF SLX', 'canyon', 'Canyon', 'https://www.canyon.com/', 1),
+('Canyon', 'Grizl CF SL', 'canyon', 'Canyon', 'https://www.canyon.com/', 1),
+('Cervelo', 'R5', 'cervelo', 'Cervelo', 'https://www.cervelo.com/', 1),
+('Cervelo', 'R5', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Cervelo+R5', 2),
+('Colnago', 'V4Rs', 'colnago', 'Colnago', 'https://www.colnago.com/', 1),
+('Colnago', 'V4Rs', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Colnago+V4Rs', 2),
+('Giant', 'TCR Advanced Pro', 'giant', 'Giant', 'https://www.giant-bicycles.com/', 1),
+('Giant', 'TCR Advanced Pro', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Giant+TCR+Advanced+Pro', 2),
+('Orbea', 'Orca OMX', 'orbea', 'Orbea', 'https://www.orbea.com/', 1),
+('Orbea', 'Orca OMX', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Orbea+Orca+OMX', 2),
+('Pinarello', 'Dogma F', 'pinarello', 'Pinarello', 'https://pinarello.com/', 1),
+('Pinarello', 'Dogma F', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Pinarello+Dogma+F', 2),
+('Santa Cruz', 'Hightower', 'santa-cruz', 'Santa Cruz', 'https://www.santacruzbicycles.com/', 1),
+('Santa Cruz', 'Hightower', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Santa+Cruz+Hightower', 2),
+('Scott', 'Addict RC', 'scott', 'Scott', 'https://www.scott-sports.com/', 1),
+('Scott', 'Addict RC', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Scott+Addict+RC', 2),
+('Scott', 'Spark RC', 'scott', 'Scott', 'https://www.scott-sports.com/', 1),
+('Scott', 'Spark RC', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Scott+Spark+RC', 2),
+('Specialized', 'Diverge Comp Carbon', 'specialized', 'Specialized', 'https://www.specialized.com/', 1),
+('Specialized', 'Diverge Comp Carbon', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Specialized+Diverge+Comp+Carbon', 2),
+('Specialized', 'Stumpjumper 15', 'specialized', 'Specialized', 'https://www.specialized.com/', 1),
+('Specialized', 'Stumpjumper 15', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Specialized+Stumpjumper+15', 2),
+('Specialized', 'Tarmac SL8', 'specialized', 'Specialized', 'https://www.specialized.com/', 1),
+('Specialized', 'Tarmac SL8', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Specialized+Tarmac+SL8', 2),
+('Trek', 'Checkpoint Gen 3', 'trek', 'Trek', 'https://www.trekbikes.com/', 1),
+('Trek', 'Checkpoint Gen 3', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Trek+Checkpoint+Gen+3', 2),
+('Trek', 'Domane SL Gen 4', 'trek', 'Trek', 'https://www.trekbikes.com/', 1),
+('Trek', 'Domane SL Gen 4', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Trek+Domane+SL+Gen+4', 2),
+('Trek', 'Fuel EX', 'trek', 'Trek', 'https://www.trekbikes.com/', 1),
+('Trek', 'Fuel EX', 'bike-discount', 'Bike-Discount', 'https://www.bike-discount.de/en/search?sSearch=Trek+Fuel+EX', 2)
+ON DUPLICATE KEY UPDATE id = id;
+-- OFFERS:END
+
 -- No seeded body_measurements: users should see an empty form until they save.
 
 -- demo_user: Trek Domane 56 and Cannondale SuperSix EVO 56

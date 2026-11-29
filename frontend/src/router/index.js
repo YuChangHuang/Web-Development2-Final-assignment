@@ -8,6 +8,14 @@ const routes = [
   { path: '/bikes/:id', name: 'bike-detail', component: () => import('@/views/BikeDetailView.vue') },
   { path: '/compare', name: 'compare', component: () => import('@/views/CompareView.vue') },
   { path: '/tyre-pressure', name: 'tyre-pressure', component: () => import('@/views/TyrePressureView.vue') },
+  { path: '/about', name: 'about', component: () => import('@/views/pages/AboutView.vue') },
+  {
+    path: '/affiliate-disclosure',
+    name: 'affiliate-disclosure',
+    component: () => import('@/views/pages/AffiliateDisclosureView.vue'),
+  },
+  { path: '/privacy', name: 'privacy', component: () => import('@/views/pages/PrivacyView.vue') },
+  { path: '/terms', name: 'terms', component: () => import('@/views/pages/TermsView.vue') },
   { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
   { path: '/register', name: 'register', component: () => import('@/views/RegisterView.vue') },
   {

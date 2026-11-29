@@ -4,6 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Framework\JsonInput;
 use App\Models\BikeModel;
+use App\Services\AffiliateService;
 use App\Services\BikeService;
 
 class BikesApiController extends ApiController
@@ -58,6 +59,7 @@ class BikesApiController extends ApiController
             return ['id' => (int) $b->id, 'frame_size' => $b->frame_size];
         }, $siblings);
         $payload['variants'] = array_map(static fn ($b) => BikeResource::toArray($b), $siblings);
+        $payload['offers'] = (new AffiliateService())->offersForModel($bike->brand, $bike->model, (int) $bike->id, 'detail');
         $this->jsonResponse($payload);
     }
 

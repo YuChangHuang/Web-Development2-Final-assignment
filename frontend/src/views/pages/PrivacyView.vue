@@ -1,0 +1,89 @@
+<template>
+  <article class="legal-page">
+    <!-- GUESS: a plain-language starting point for a small site in the EU, not legal advice.
+         Have it checked before you rely on it, and update it when you add analytics, ads or newsletters. -->
+    <h1 class="h2 mb-1">Privacy policy</h1>
+    <p class="text-secondary small">Last updated: {{ SITE.legalLastUpdated }}</p>
+
+    <p>
+      This policy explains what personal data {{ SITE.name }} collects, why, and what your rights are. {{ SITE.name }} is
+      run from {{ SITE.country }} and follows the EU General Data Protection Regulation (GDPR). You can reach us at
+      <a :href="'mailto:' + SITE.contactEmail">{{ SITE.contactEmail }}</a>.
+    </p>
+
+    <h2 class="h5 mt-4">What we collect</h2>
+    <ul>
+      <li>
+        <strong>Account details:</strong> your username, email address and a scrambled (hashed) version of your password.
+        We never store the password itself.
+      </li>
+      <li>
+        <strong>Body measurements:</strong> height, inseam, arm span, shoulder width and, if you enter it, weight.
+      </li>
+      <li>
+        <strong>Your bikes:</strong> the setups, notes, dates and photos you add under My bikes.
+      </li>
+      <li>
+        <strong>Premium payments:</strong> if you buy Premium, we store the Stripe checkout reference, the amount, the
+        currency, the payment status and your Premium end date. Card details go straight to Stripe and never reach us.
+      </li>
+      <li>
+        <strong>Shop link clicks:</strong> when you click a Check price button we record which link, which bike, on which
+        page, and when. We do not record who you are, your IP address or your browser for this.
+      </li>
+    </ul>
+
+    <h2 class="h5 mt-4">Why we use it</h2>
+    <ul>
+      <li>
+        To run your account and show you fit scores, comparisons, rankings and your saved bikes. The legal basis is our
+        agreement with you when you sign up.
+      </li>
+      <li>To process Premium payments and keep the records the law requires. The legal basis is our agreement with you and our legal duties.</li>
+      <li>
+        To count shop link clicks, so we can see which bikes people are interested in and check the commissions we are
+        paid. The legal basis is our legitimate interest in running the site.
+      </li>
+    </ul>
+    <p>We do not sell your data, and we never share your body measurements with shops.</p>
+
+    <h2 class="h5 mt-4">Cookies and local storage</h2>
+    <p>
+      {{ SITE.name }} does not set tracking or advertising cookies. When you log in, your browser keeps a login token in
+      local storage so you stay signed in. It is strictly necessary for the service you asked for, so it does not need
+      consent. It is removed when you log out.
+    </p>
+    <p>
+      When you click through to a shop, that shop and its affiliate network (for example AWIN) may set their own cookies to
+      record that you came from {{ SITE.name }}. When you pay for Premium you are sent to Stripe's checkout page, where
+      Stripe may use cookies for security and fraud prevention. Those are covered by the shop's or Stripe's own privacy
+      policy.
+    </p>
+
+    <h2 class="h5 mt-4">Who else handles your data</h2>
+    <ul>
+      <li><strong>Stripe</strong> processes Premium payments.</li>
+      <li><strong>Our hosting provider</strong> (Hetzner, in the EU) stores the website and database.</li>
+    </ul>
+
+    <h2 class="h5 mt-4">How long we keep it</h2>
+    <p>
+      We keep your account data until you ask us to delete your account. Payment records are kept for as long as tax law
+      requires (in {{ SITE.country }}, usually 7 years). Click records are kept for up to 24 months.
+    </p>
+
+    <h2 class="h5 mt-4">Your rights</h2>
+    <p>
+      You can ask to see, correct, export or delete your data, or object to how we use it, by emailing us. You can delete
+      your measurements and bikes yourself at any time. If you are unhappy with how we handle your data, you can complain
+      to your national data protection authority (in the Netherlands, the {{ SITE.dataProtectionAuthority }}).
+    </p>
+
+    <h2 class="h5 mt-4">Changes</h2>
+    <p>If we change this policy we will update the date at the top of this page.</p>
+  </article>
+</template>
+
+<script setup>
+import { SITE } from '@/siteInfo'
+</script>

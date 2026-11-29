@@ -2,6 +2,7 @@
 
 namespace App\Controllers\Api;
 
+use App\Services\AffiliateService;
 use App\Services\BikeService;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
@@ -31,6 +32,8 @@ class RankingApiController extends ApiController
 
         $premium = PremiumHelper::isPremium($user);
         $bikes = $this->bikeService->getAll();
+        $affiliate = new AffiliateService();
+        $offers = $affiliate->allOffersByModel();
         $rankings = [];
 
         foreach ($bikes as $bike) {
@@ -43,6 +46,7 @@ class RankingApiController extends ApiController
                 'year' => $bike->year,
                 'frame_size' => $bike->frame_size,
                 'fit_score' => round($fitScore, 2),
+                'offers' => $affiliate->pick($offers, $bike->brand, $bike->model, (int) $bike->id, 'ranking'),
             ];
             if ($premium) {
                 $row['advanced'] = $this->fitAnalysis->advancedFitDetail($bike, $measurement);

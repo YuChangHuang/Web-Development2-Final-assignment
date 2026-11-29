@@ -45,6 +45,9 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/api/premium/checkout-session', ['App\Controllers\Api\PremiumApiController', 'checkoutSession']);
     $r->addRoute('GET', '/api/premium/status', ['App\Controllers\Api\PremiumApiController', 'status']);
     $r->addRoute('POST', '/api/premium/verify-session', ['App\Controllers\Api\PremiumApiController', 'verifySession']);
+
+    // Affiliate "Check price" redirect (a normal link, not JSON)
+    $r->addRoute('GET', '/go/{id:\d+}', ['App\Controllers\OutboundController', 'go']);
 });
 
 $httpMethod = $_SERVER['REQUEST_METHOD'];

@@ -2,6 +2,7 @@
 
 namespace App\Controllers\Api;
 
+use App\Services\AffiliateService;
 use App\Services\BikeService;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
@@ -45,6 +46,7 @@ class CompareApiController extends ApiController
         $measurement = $user ? $this->bodyMeasurementService->getByUserId((int) $user->id) : null;
         $premium = $user !== null && PremiumHelper::isPremium($user);
 
+        $affiliate = new AffiliateService();
         $bikePayload = [];
         foreach ($bikes as $b) {
             $bikePayload[] = [
@@ -63,6 +65,7 @@ class CompareApiController extends ApiController
                 'image_url' => $b->image_url,
                 'source_url' => $b->source_url,
                 'data_note' => $b->data_note,
+                'offers' => $affiliate->offersForModel($b->brand, $b->model, (int) $b->id, 'compare'),
             ];
         }
 

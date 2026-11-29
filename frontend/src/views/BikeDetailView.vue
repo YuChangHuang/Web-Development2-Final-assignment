@@ -56,6 +56,10 @@
               </div>
             </div>
           </div>
+          <div v-if="offers.length" class="mt-4">
+            <h2 class="h6 mb-2">Where to buy</h2>
+            <ShopLinks :offers="offers" />
+          </div>
           <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
           <p class="small text-secondary mt-2 mb-0">
             N/A means the manufacturer does not publish this value.
@@ -74,11 +78,14 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
+import ShopLinks from '@/components/ShopLinks.vue'
 
 const route = useRoute()
 const router = useRouter()
 const bike = ref(null)
 const variants = ref([])
+/** Shop links are per brand + model, so they stay the same when the size changes. */
+const offers = ref([])
 const sizeOptions = ref([])
 const loading = ref(true)
 const error = ref('')
@@ -160,8 +167,9 @@ async function fetchVariantsFromCatalog(brand, model) {
 }
 
 function applyBikePayload(data) {
-  const { variants: vApi, size_options: _so, ...rest } = data
+  const { variants: vApi, size_options: _so, offers: offersApi, ...rest } = data
   bike.value = rest
+  offers.value = Array.isArray(offersApi) ? offersApi : []
   let list = Array.isArray(vApi) && vApi.length ? [...vApi] : []
   return list
 }

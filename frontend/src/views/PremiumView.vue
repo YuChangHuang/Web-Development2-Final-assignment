@@ -40,7 +40,7 @@
               <h2 class="h4 fw-semibold mb-1">Premium</h2>
               <p class="display-5 fw-light mb-1">{{ priceDisplay }}</p>
               <p class="small premium-muted mb-0">
-                One-time payment · 1 year access. Secure checkout with Stripe (use test cards in demo environments).
+                One-time payment · 1 year access · does not renew. Secure checkout with Stripe.
               </p>
             </header>
             <p class="small premium-muted mb-3">Everything in Free, plus:</p>
@@ -69,10 +69,17 @@
             <div v-else class="mt-auto">
               <div v-if="cancelled" class="alert alert-warning border-0 rounded-0 small mb-3 py-2">Checkout was cancelled.</div>
               <div v-if="error" class="alert alert-danger border-0 rounded-0 small mb-3 py-2">{{ error }}</div>
+              <div class="form-check small mb-3 text-start">
+                <input id="premium-agree" v-model="agreed" class="form-check-input" type="checkbox" />
+                <label class="form-check-label premium-muted" for="premium-agree">
+                  I agree to the <router-link to="/terms" class="link-light">terms</router-link> and ask for Premium to
+                  start straight away. I understand that I then lose my 14-day right of withdrawal.
+                </label>
+              </div>
               <button
                 type="button"
                 class="btn w-100 py-3 fw-semibold premium-btn premium-btn-upgrade premium-cta"
-                :disabled="loading"
+                :disabled="loading || !agreed"
                 @click="startCheckout"
               >
                 {{ loading ? 'Opening checkout…' : 'Upgrade to Premium' }}
@@ -98,17 +105,15 @@
 </template>
 
 <script setup>
-import { loadStripe } from '@stripe/stripe-js'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 
 /**
- * Stripe-hosted Checkout: server creates a Session, browser must open session.url
- * (or use stripe.redirectToCheckout({ sessionId })). See:
+ * Stripe-hosted Checkout: the server creates a Session and the browser opens session.url.
+ * (stripe.redirectToCheckout is deprecated, and opening the URL means Stripe.js is not loaded on our site.)
  * https://docs.stripe.com/checkout/quickstart
- * https://docs.stripe.com/js/checkout/redirect_to_checkout
  */
 
 const auth = useAuthStore()
@@ -119,6 +124,8 @@ const error = ref('')
 const status = ref(null)
 const cancelled = ref(false)
 const paySuccess = ref(false)
+/** EU rule for digital content: the buyer asks for immediate start and accepts losing the 14-day withdrawal right. */
+const agreed = ref(false)
 
 /** Matches backend Config / Stripe inline price (default €4.99). */
 const priceDisplay = computed(() => {
@@ -180,16 +187,8 @@ onMounted(async () => {
   }
 })
 
-async function publishableKey() {
-  if (status.value?.stripe_publishable_key) {
-    return status.value.stripe_publishable_key
-  }
-  const { data } = await api.get('/api/premium/status')
-  status.value = data
-  return data?.stripe_publishable_key || ''
-}
-
 async function startCheckout() {
+  if (!agreed.value) return
   loading.value = true
   error.value = ''
   try {
@@ -203,33 +202,12 @@ async function startCheckout() {
       return
     }
     const url = typeof data.url === 'string' ? data.url : ''
-    const sessionId = typeof data.session_id === 'string' ? data.session_id : ''
-    if (!url && !sessionId) {
-      error.value = 'Server did not return url or session_id. Rebuild the PHP image (display_errors must not break JSON).'
+    // Only ever leave the site for Stripe's own checkout page.
+    if (!/^https:\/\/checkout\.stripe\.com\//.test(url)) {
+      error.value = 'Could not open Stripe Checkout. Please try again later.'
       return
     }
-
-    const pk = await publishableKey()
-    if (pk && sessionId) {
-      const stripe = await loadStripe(pk)
-      if (stripe) {
-        const result = await stripe.redirectToCheckout({ sessionId })
-        if (result?.error) {
-          if (url) {
-            window.location.assign(url)
-            return
-          }
-          error.value = result.error.message || 'Could not open Stripe Checkout'
-        }
-        return
-      }
-    }
-
-    if (url) {
-      window.location.assign(url)
-      return
-    }
-    error.value = 'Missing Stripe publishable key. Set STRIPE_PUBLISHABLE_KEY on the server.'
+    window.location.assign(url)
   } catch (e) {
     const msg = String(e?.message || '')
     const timedOut = e?.code === 'ECONNABORTED' || /timeout/i.test(msg)

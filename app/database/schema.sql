@@ -86,3 +86,36 @@ CREATE TABLE IF NOT EXISTS stripe_payments (
     UNIQUE KEY uniq_stripe_session (stripe_checkout_session_id),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Where a bike model can be bought. One model can have several shops; offers apply to every
+-- frame size of that brand + model, so they survive a catalogue rebuild.
+-- product_url is the plain shop URL. Affiliate tracking is added at click time from
+-- App\Config::AFFILIATE_RETAILERS, so affiliate IDs can change without touching the data.
+CREATE TABLE IF NOT EXISTS bike_offers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    brand VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    retailer_key VARCHAR(50) NOT NULL,
+    retailer_name VARCHAR(100) NOT NULL,
+    product_url VARCHAR(1000) NOT NULL,
+    price DECIMAL(10,2) NULL,
+    currency CHAR(3) NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_offer (brand, model, retailer_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- One row per "Check price" click, so you can see which bikes and pages earn.
+-- No IP address, user agent or user id is stored.
+CREATE TABLE IF NOT EXISTS affiliate_clicks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    offer_id INT NOT NULL,
+    bike_id INT NULL,
+    source_page VARCHAR(30) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (offer_id) REFERENCES bike_offers(id) ON DELETE CASCADE,
+    INDEX idx_affiliate_clicks_offer (offer_id),
+    INDEX idx_affiliate_clicks_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
