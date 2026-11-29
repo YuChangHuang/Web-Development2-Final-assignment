@@ -2,7 +2,7 @@
   <div>
     <h1 class="h2 mb-2">Bike catalogue</h1>
     <p class="text-secondary small mb-4">
-      Browse our road lineup. Use search or category to narrow the list — results update as you type.
+      Road, gravel and mountain bikes with real manufacturer geometry for every frame size. Use search or category to narrow the list — results update as you type.
     </p>
 
     <div class="row g-2 align-items-end mb-4">
@@ -24,7 +24,8 @@
           <option value="race">Race</option>
           <option value="aero">Aero</option>
           <option value="endurance">Endurance</option>
-          <option value="road">Road</option>
+          <option value="gravel">Gravel</option>
+          <option value="mtb">Mountain bike</option>
         </select>
       </div>
     </div>
@@ -94,6 +95,8 @@ function catalogIntroLine(category) {
     aero: 'Sleek aero profile built to cut drag and hold speed.',
     endurance: 'Stable, comfortable geometry for long days in the saddle.',
     road: 'Versatile road platform for training and everyday miles.',
+    gravel: 'Wide tyre clearance and relaxed handling for mixed surfaces.',
+    mtb: 'Full-suspension trail geometry for climbing and descending off-road.',
   }
   return lines[c] ?? lines.road
 }

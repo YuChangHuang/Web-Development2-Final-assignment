@@ -33,17 +33,17 @@ class FitAnalysisService
      */
     public function simpleTwoBikeFit(BikeModel $bike1, BikeModel $bike2, BodyMeasurementModel $measurement): array
     {
-        $stackReach1 = ($bike1->stack_mm ?? 0) + ($bike1->reach_mm ?? 0);
-        $stackReach2 = ($bike2->stack_mm ?? 0) + ($bike2->reach_mm ?? 0);
-
         $idealStackReach = $measurement->height_cm * 10;
 
-        $fit1 = abs($stackReach1 - $idealStackReach);
-        $fit2 = abs($stackReach2 - $idealStackReach);
+        // A bike without published stack or reach cannot be scored: it gets 0 and never wins.
+        $fit1 = ($bike1->stack_mm && $bike1->reach_mm)
+            ? abs($bike1->stack_mm + $bike1->reach_mm - $idealStackReach) : INF;
+        $fit2 = ($bike2->stack_mm && $bike2->reach_mm)
+            ? abs($bike2->stack_mm + $bike2->reach_mm - $idealStackReach) : INF;
 
         return [
-            'bike1_fit_score' => round(max(0, 100 - ($fit1 / 10)), 1),
-            'bike2_fit_score' => round(max(0, 100 - ($fit2 / 10)), 1),
+            'bike1_fit_score' => is_finite($fit1) ? round(max(0, 100 - ($fit1 / 10)), 1) : 0.0,
+            'bike2_fit_score' => is_finite($fit2) ? round(max(0, 100 - ($fit2 / 10)), 1) : 0.0,
             'better_fit' => $fit1 < $fit2 ? 'bike1' : 'bike2',
         ];
     }

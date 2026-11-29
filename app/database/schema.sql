@@ -41,7 +41,12 @@ CREATE TABLE IF NOT EXISTS bikes (
     trail_mm DECIMAL(5,1),
     fork_offset_mm INT,
     image_url VARCHAR(500),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    wheel_size VARCHAR(20) NULL,
+    source_url VARCHAR(500) NULL,   -- page the geometry numbers were copied from
+    data_note VARCHAR(500) NULL,    -- values that are missing or not yet verified
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_bikes_model (brand, model),
+    INDEX idx_bikes_category (category)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS my_bikes (

@@ -52,6 +52,8 @@ class CompareApiController extends ApiController
                 'brand' => $b->brand,
                 'model' => $b->model,
                 'category' => $b->category ?? 'road',
+                'year' => $b->year,
+                'frame_size' => $b->frame_size,
                 'stack_mm' => $b->stack_mm,
                 'reach_mm' => $b->reach_mm,
                 'head_tube_angle' => $b->head_tube_angle,
@@ -59,6 +61,8 @@ class CompareApiController extends ApiController
                 'chainstay_length_mm' => $b->chainstay_length_mm,
                 'wheelbase_mm' => $b->wheelbase_mm,
                 'image_url' => $b->image_url,
+                'source_url' => $b->source_url,
+                'data_note' => $b->data_note,
             ];
         }
 
@@ -66,11 +70,12 @@ class CompareApiController extends ApiController
         if (count($bikes) === 2) {
             $a = $bikes[0];
             $b = $bikes[1];
+            // null when either bike has no published value, so the page shows N/A instead of a fake number
             $diff = [
-                'stack_mm' => (int) (($a->stack_mm ?? 0) - ($b->stack_mm ?? 0)),
-                'reach_mm' => (int) (($a->reach_mm ?? 0) - ($b->reach_mm ?? 0)),
-                'head_tube_angle' => round(($a->head_tube_angle ?? 0) - ($b->head_tube_angle ?? 0), 1),
-                'seat_tube_angle' => round(($a->seat_tube_angle ?? 0) - ($b->seat_tube_angle ?? 0), 1),
+                'stack_mm' => self::difference($a->stack_mm, $b->stack_mm, 0),
+                'reach_mm' => self::difference($a->reach_mm, $b->reach_mm, 0),
+                'head_tube_angle' => self::difference($a->head_tube_angle, $b->head_tube_angle, 1),
+                'seat_tube_angle' => self::difference($a->seat_tube_angle, $b->seat_tube_angle, 1),
             ];
         }
 
@@ -110,5 +115,14 @@ class CompareApiController extends ApiController
         }
 
         $this->jsonResponse($out);
+    }
+
+    private static function difference(int|float|null $a, int|float|null $b, int $decimals): int|float|null
+    {
+        if ($a === null || $b === null) {
+            return null;
+        }
+        $d = round((float) $a - (float) $b, $decimals);
+        return $decimals === 0 ? (int) $d : $d;
     }
 }

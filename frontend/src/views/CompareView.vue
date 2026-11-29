@@ -7,9 +7,17 @@
     </p>
 
     <div class="d-flex flex-wrap gap-2 mb-3">
-      <span v-for="b in selected" :key="b.id" class="badge bg-dark text-white p-2 fw-normal">
+      <span v-for="b in selected" :key="b.key" class="badge bg-dark text-white p-2 fw-normal d-inline-flex align-items-center gap-2">
         {{ b.brand }} {{ b.model }}
-        <button type="button" class="btn btn-sm btn-link text-white p-0 ms-1 text-decoration-none" @click="remove(b.id)">
+        <select
+          v-if="b.sizes.length > 1"
+          v-model.number="b.id"
+          class="form-select form-select-sm compare-size-select"
+          :aria-label="'Frame size for ' + b.brand + ' ' + b.model"
+        >
+          <option v-for="s in b.sizes" :key="s.id" :value="s.id">Size {{ s.frame_size ?? 'N/A' }}</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-link text-white p-0 text-decoration-none" @click="remove(b.key)">
           ×
         </button>
       </span>
@@ -24,12 +32,12 @@
             :key="b.id"
             type="button"
             class="list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-2 text-start"
-            :class="{ 'compare-catalog-picked': isPicked(b.id) }"
-            :aria-pressed="isPicked(b.id)"
+            :class="{ 'compare-catalog-picked': isPicked(b) }"
+            :aria-pressed="isPicked(b)"
             @click="togglePick(b)"
           >
             <span>{{ b.brand }} {{ b.model }}</span>
-            <span v-if="isPicked(b.id)" class="flex-shrink-0 small fw-semibold" aria-hidden="true">✓</span>
+            <span v-if="isPicked(b)" class="flex-shrink-0 small fw-semibold" aria-hidden="true">✓</span>
           </button>
         </div>
       </div>
@@ -51,6 +59,7 @@
             <div class="card-body">
               <p class="small text-secondary text-uppercase mb-1">{{ bike.category }}</p>
               <h2 class="h5 card-title">{{ bike.brand }} {{ bike.model }}</h2>
+              <p class="small text-secondary mb-1">Size {{ bike.frame_size ?? 'N/A' }}</p>
               <router-link :to="'/bikes/' + bike.id" class="small">View details →</router-link>
             </div>
           </div>
@@ -81,10 +90,10 @@
         class="alert alert-secondary small mb-4"
       >
         <strong class="d-block mb-1">Difference (first bike − second)</strong>
-        <span class="me-3">Δ Stack: {{ formatDiff(result.differences.stack_mm, 'mm') }} mm</span>
-        <span class="me-3">Δ Reach: {{ formatDiff(result.differences.reach_mm, 'mm') }} mm</span>
-        <span class="me-3">Δ Head: {{ formatDiff(result.differences.head_tube_angle, 'deg') }}°</span>
-        <span>Δ Seat: {{ formatDiff(result.differences.seat_tube_angle, 'deg') }}°</span>
+        <span class="me-3">Δ Stack: {{ formatDiff(result.differences.stack_mm, 'mm') }}</span>
+        <span class="me-3">Δ Reach: {{ formatDiff(result.differences.reach_mm, 'mm') }}</span>
+        <span class="me-3">Δ Head: {{ formatDiff(result.differences.head_tube_angle, 'deg') }}</span>
+        <span>Δ Seat: {{ formatDiff(result.differences.seat_tube_angle, 'deg') }}</span>
       </div>
 
       <div v-if="result.fit_hint && !result.fit_analysis" class="alert alert-info small mb-0">{{ result.fit_hint }}</div>
@@ -185,22 +194,46 @@ onMounted(async () => {
   catalogue.value = data.data
 })
 
-function isPicked(id) {
-  return selected.value.some((x) => x.id === id)
+const modelKey = (b) => `${b.brand}|${b.model}`
+
+function isPicked(b) {
+  return selected.value.some((x) => x.key === modelKey(b))
 }
 
+/** Picking a model starts with its first size; the frame size can then be changed in the chip. */
 function togglePick(b) {
-  const i = selected.value.findIndex((x) => x.id === b.id)
-  if (i >= 0) selected.value.splice(i, 1)
-  else if (selected.value.length < 3) selected.value.push(b)
+  const key = modelKey(b)
+  const i = selected.value.findIndex((x) => x.key === key)
+  if (i >= 0) {
+    selected.value.splice(i, 1)
+    return
+  }
+  if (selected.value.length >= 3) return
+  selected.value.push({ key, brand: b.brand, model: b.model, id: b.id, sizes: [] })
+  loadSizes(key)
 }
 
-function remove(id) {
-  selected.value = selected.value.filter((x) => x.id !== id)
+async function loadSizes(key) {
+  const item = selected.value.find((x) => x.key === key)
+  if (!item) return
+  try {
+    const { data } = await api.get('/api/bikes', {
+      params: { brand: item.brand, model: item.model, per_page: 50, sort: 'id', order: 'ASC' },
+    })
+    const rows = Array.isArray(data.data) ? data.data : []
+    const live = selected.value.find((x) => x.key === key)
+    if (live) live.sizes = rows.map((r) => ({ id: r.id, frame_size: r.frame_size }))
+  } catch {
+    /* size picker is optional; compare still works with the first size */
+  }
+}
+
+function remove(key) {
+  selected.value = selected.value.filter((x) => x.key !== key)
 }
 
 function formatSpec(v, key) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return 'N/A'
   const n = Number(v)
   if (!Number.isFinite(n)) return String(v)
   if (key === 'head_tube_angle' || key === 'seat_tube_angle') return n.toFixed(1)
@@ -212,18 +245,18 @@ function formatSpec(v, key) {
 
 /** kind: mm = integer mm; deg = one decimal for angle deltas */
 function formatDiff(v, kind) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return 'N/A'
   let n = Number(v)
-  if (!Number.isFinite(n)) return '—'
+  if (!Number.isFinite(n)) return 'N/A'
   if (kind === 'mm') {
     n = Math.round(n)
-    if (n === 0) return '0'
-    return n > 0 ? `+${n}` : String(n)
+    if (n === 0) return '0 mm'
+    return (n > 0 ? `+${n}` : String(n)) + ' mm'
   }
   n = Math.round(n * 10) / 10
-  if (n === 0 || Object.is(n, -0)) return '0'
+  if (n === 0 || Object.is(n, -0)) return '0°'
   const s = n.toFixed(1)
-  return n > 0 ? `+${s}` : s
+  return (n > 0 ? `+${s}` : s) + '°'
 }
 
 function formatScore(v) {
@@ -259,6 +292,12 @@ async function runCompare() {
 </script>
 
 <style scoped>
+.compare-size-select {
+  width: auto;
+  min-width: 6.5rem;
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+}
 .compare-catalog-list {
   max-height: min(50vh, 22rem);
 }

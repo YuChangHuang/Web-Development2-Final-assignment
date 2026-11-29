@@ -27,6 +27,9 @@ class BikeResource
             'trail_mm' => $bike->trail_mm,
             'fork_offset_mm' => $bike->fork_offset_mm,
             'image_url' => $bike->image_url,
+            'wheel_size' => $bike->wheel_size,
+            'source_url' => $bike->source_url,
+            'data_note' => $bike->data_note,
             'created_at' => $bike->created_at,
         ];
     }

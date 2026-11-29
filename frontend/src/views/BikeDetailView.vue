@@ -16,7 +16,7 @@
           <h1 class="h2">{{ bike.brand }} {{ bike.model }}</h1>
           <div class="text-secondary mt-1 bike-size-row">
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <span>Year {{ bike.year ?? '—' }}</span>
+              <span>Year {{ bike.year ?? 'N/A' }}</span>
               <template v-if="hasMultipleSizes">
                 <span aria-hidden="true">·</span>
                 <span class="small text-uppercase">Frame size</span>
@@ -56,6 +56,14 @@
               </div>
             </div>
           </div>
+          <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
+          <p class="small text-secondary mt-2 mb-0">
+            N/A means the manufacturer does not publish this value.
+            <template v-if="safeSourceUrl">
+              Geometry source:
+              <a :href="safeSourceUrl" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a>
+            </template>
+          </p>
         </div>
       </div>
     </article>
@@ -85,21 +93,39 @@ function isSizeActive(optId) {
 
 const title = computed(() => (bike.value ? `${bike.value.brand} ${bike.value.model}` : ''))
 
+const NA = 'N/A'
+
 const specs = computed(() => {
   if (!bike.value) return []
   const b = bike.value
-  return [
-    { label: 'Stack (mm)', value: b.stack_mm ?? '—' },
-    { label: 'Reach (mm)', value: b.reach_mm ?? '—' },
-    { label: 'Head angle (°)', value: b.head_tube_angle ?? '—' },
-    { label: 'Seat angle (°)', value: b.seat_tube_angle ?? '—' },
-    { label: 'Chainstay (mm)', value: b.chainstay_length_mm ?? '—' },
-    { label: 'Wheelbase (mm)', value: b.wheelbase_mm ?? '—' },
-    { label: 'Front centre (mm)', value: b.front_center_mm ?? '—' },
-    { label: 'BB drop (mm)', value: b.bb_drop_mm ?? '—' },
-    { label: 'Trail (mm)', value: b.trail_mm ?? '—' },
-    { label: 'Fork offset (mm)', value: b.fork_offset_mm ?? '—' },
+  const rows = [
+    { label: 'Stack (mm)', value: b.stack_mm ?? NA },
+    { label: 'Reach (mm)', value: b.reach_mm ?? NA },
+    { label: 'Head angle (°)', value: b.head_tube_angle ?? NA },
+    { label: 'Seat angle (°)', value: b.seat_tube_angle ?? NA },
+    { label: 'Chainstay (mm)', value: b.chainstay_length_mm ?? NA },
+    { label: 'Wheelbase (mm)', value: b.wheelbase_mm ?? NA },
+    { label: 'Front centre (mm)', value: b.front_center_mm ?? NA },
+    { label: 'BB drop (mm)', value: b.bb_drop_mm ?? NA },
+    { label: 'Trail (mm)', value: b.trail_mm ?? NA },
+    { label: 'Fork offset (mm)', value: b.fork_offset_mm ?? NA },
   ]
+  if (b.wheel_size) rows.push({ label: 'Wheel size', value: b.wheel_size })
+  return rows
+})
+
+/** Only link to http(s) sources. */
+const safeSourceUrl = computed(() => {
+  const u = bike.value?.source_url
+  return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null
+})
+
+const sourceHost = computed(() => {
+  try {
+    return new URL(safeSourceUrl.value).hostname.replace(/^www\./, '')
+  } catch {
+    return 'link'
+  }
 })
 
 function normalizeSizeOptions(raw) {
