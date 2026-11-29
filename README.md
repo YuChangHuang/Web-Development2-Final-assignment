@@ -71,6 +71,7 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - `GET /api/compare?ids=1,2,3`
 - `GET /api/ranking?discipline=road|gravel|mtb` (saved measurements) or `POST /api/ranking` with measurements in the body (guests): best one or two sizes per model
 - `GET|POST /api/tyre-pressure/calculate` (no login): rider_weight_kg, tyre_width_mm, bike_type, surface, rim_internal_mm, tubeless, hookless, wet. Checks: `php app/tests/TyrePressureTest.php`
+- `GET /api/health` (no login): 200 `{"status":"ok"}` when PHP and the database work, 503 otherwise. For uptime monitoring.
 - Sizing report (what the site sells): `GET /api/premium/status` (prices, pass end date, unused reports),
   `POST /api/premium/checkout-session` with `{"product": "single"|"pass"}`, `POST /api/premium/verify-session` after the
   buyer returns, `POST /api/stripe/webhook` (Stripe, checked by signature), `GET|POST /api/reports`, `GET /api/reports/{id}`

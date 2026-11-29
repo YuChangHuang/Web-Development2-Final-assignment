@@ -165,17 +165,54 @@ The README lists which update scripts exist and the order to run them in ("Updat
 
 ## Backups
 
-Back up both the database and the uploaded photos. Run this daily (for example
-from `crontab -e`) and copy the files off the server:
+Three layers, cheapest first. Set up all three before taking real payments.
+
+**1. Nightly database and photo backup (`deploy/backup.sh`).** It dumps the database
+(`--single-transaction`, so the site keeps running), packs the uploaded photos, keeps 14 days
+and refuses to keep an empty dump. Turn it on:
 
 ```bash
-cd /root/ridelab
-docker compose -f docker-compose.prod.yml exec -T mysql \
-  sh -c 'mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" ride_lab' \
-  | gzip > /root/backup-db-$(date +%F).sql.gz
-docker compose -f docker-compose.prod.yml exec -T php \
-  tar -czf - -C /app/public uploads > /root/backup-uploads-$(date +%F).tar.gz
+chmod +x /root/ridelab/deploy/backup.sh
+/root/ridelab/deploy/backup.sh          # once by hand: check it prints "backup done"
+crontab -e                              # then add this line (03:15 every night):
+15 3 * * * /root/ridelab/deploy/backup.sh >> /var/log/ridelab-backup.log 2>&1
 ```
+
+**2. Off-site copy.** A backup on the same server is gone when the server is. A Hetzner
+Storage Box (BX11, about EUR 4 a month) is the simplest place:
+
+1. Order it in the Hetzner Console, turn on "SSH support" and note the user (`u123456`).
+2. On the server: `ssh-keygen -t ed25519 -N '' -f /root/.ssh/id_ed25519` (if you have no key yet),
+   then `cat /root/.ssh/id_ed25519.pub | ssh -p 23 u123456@u123456.your-storagebox.de install-ssh-key`.
+3. Add to `.env`: `BACKUP_RSYNC_TARGET=u123456@u123456.your-storagebox.de:ridelab`
+4. Run `deploy/backup.sh` once by hand and check the files arrive.
+
+**3. Server snapshots.** In the Hetzner Console, open the server → Backups → Enable (20% of
+the server price, 7 daily images). Take a manual Snapshot before every bigger update too
+(Snapshots → Create). Snapshots restore the whole server in minutes, but they are taken
+while the database runs, so restore data from layer 1 or 2 when in doubt.
+
+**Restore the database** from a backup file:
+
+```bash
+gunzip -c /root/backups/ridelab/db-2026-01-31-0315.sql.gz | \
+  docker compose -f docker-compose.prod.yml exec -T mysql sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" ride_lab'
+```
+
+Try a restore once on a test server, so you know it works before you need it.
+
+## Monitoring
+
+`https://YOUR_DOMAIN/api/health` answers `{"status":"ok"}` with status 200 when PHP and the
+database work, and 503 when not. Free monitoring with UptimeRobot:
+
+1. Sign up at uptimerobot.com, then Add New Monitor → HTTP(s).
+2. URL `https://YOUR_DOMAIN/api/health`, interval 5 minutes, alert by email (and the phone app).
+3. Add a second monitor for `https://YOUR_DOMAIN/` (the web server and certificate).
+4. Optional: a Keyword monitor on the health URL for `"ok"`.
+
+When an alert comes in, start with `docker compose -f docker-compose.prod.yml ps` and the logs
+(see Troubleshooting). Also check the backup log now and then: `tail /var/log/ridelab-backup.log`.
 
 ## Looking at the database
 

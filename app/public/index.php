@@ -11,6 +11,7 @@ use function FastRoute\simpleDispatcher;
 Cors::handlePreflight();
 
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
+    $r->addRoute('GET', '/api/health', ['App\Controllers\HealthController', 'check']);
     $r->addRoute('GET', '/robots.txt', ['App\Controllers\SeoController', 'robots']);
     $r->addRoute('GET', '/sitemap.xml', ['App\Controllers\SeoController', 'sitemap']);
     // Bike pages are rendered with their content for search engines; the Vue app takes over in the browser.
