@@ -67,6 +67,12 @@ class SeoController
         exit;
     }
 
+    private static function host(?string $url): ?string
+    {
+        $host = $url ? parse_url($url, PHP_URL_HOST) : null;
+        return is_string($host) && $host !== '' ? preg_replace('/^www\./', '', $host) : null;
+    }
+
     /** Same rules as slugify() in frontend/src/utils/seo.js. */
     public static function slug(string $text): string
     {
@@ -117,7 +123,8 @@ class SeoController
         }
         $body = '<main class="container py-4"><h1>' . $e($name) . ' geometry</h1>'
             . '<p>' . $e(ucfirst((string) $bike->category)) . ' bike' . ($bike->year ? ', ' . (int) $bike->year : '')
-            . '. Geometry from the manufacturer' . ($bike->checked_on ? ', checked on ' . $e($bike->checked_on) : '') . '.</p>'
+            . '. Geometry source: ' . $e(self::host($bike->source_url) ?? 'the manufacturer')
+            . ($bike->checked_on ? ', checked on ' . $e($bike->checked_on) : '') . '.</p>'
             . '<table><thead><tr><th>Size</th><th>Stack</th><th>Reach</th><th>Head angle</th><th>Seat angle</th>'
             . '<th>Chainstay</th><th>Wheelbase</th></tr></thead><tbody>' . $rows . '</tbody></table>'
             . '<p><a href="/ranking">Find the size that fits you</a> · <a href="/bikes">All bikes</a></p></main>';
