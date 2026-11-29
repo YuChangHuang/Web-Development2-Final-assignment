@@ -68,7 +68,7 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - My bikes: `GET/POST/PUT/DELETE /api/my-bikes` (free: max 3 setups, premium: max 10)
 - `GET /api/compare?ids=1,2,3`
 - `GET /api/ranking?discipline=road|gravel|mtb` (auth + measurements): best one or two sizes per model
-- `GET|POST /api/tyre-pressure/calculate`
+- `GET|POST /api/tyre-pressure/calculate` (no login): rider_weight_kg, tyre_width_mm, bike_type, surface, rim_internal_mm, tubeless, hookless, wet. Checks: `php app/tests/TyrePressureTest.php`
 - Premium: `POST /api/premium/checkout-session`, `GET /api/premium/status`, `POST /api/premium/verify-session` (server-side Stripe session verification)
 
 ## Bike catalogue
