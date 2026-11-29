@@ -87,34 +87,42 @@ class CompareApiController extends ApiController
             'differences' => $diff,
         ];
 
-        // Fit scores use the first two bikes when 2–3 bikes are compared (same table order as columns).
-        if ($measurement !== null && count($bikes) >= 2) {
-            $simple = $this->fitAnalysis->simpleTwoBikeFit($bikes[0], $bikes[1], $measurement);
-            $out['fit_analysis'] = [
-                'bike1_fit_score' => round($simple['bike1_fit_score'], 1),
-                'bike2_fit_score' => round($simple['bike2_fit_score'], 1),
-                'better_fit' => $simple['better_fit'],
-            ];
-            if (count($bikes) === 3) {
-                $out['fit_analysis']['three_bikes_note'] =
-                    'Fit scores compare the first two bikes in your selection (columns 1 & 2).';
-            }
-            if ($premium) {
-                $out['fit_analysis']['advanced'] = [
-                    'bike1' => $this->fitAnalysis->advancedFitDetail($bikes[0], $measurement),
-                    'bike2' => $this->fitAnalysis->advancedFitDetail($bikes[1], $measurement),
+        // Every compared bike is scored with the same method, the third one too.
+        if ($measurement !== null) {
+            $rider = FitAnalysisService::rider($measurement);
+            $fits = [];
+            foreach ($bikes as $b) {
+                $fit = $this->fitAnalysis->evaluate($b, $rider);
+                $row = [
+                    'bike_id' => $b->id,
+                    'fit_score' => $fit['score'],
+                    'verdict' => $fit['verdict'],
+                    'reasons' => $fit['reasons'],
                 ];
-            } else {
-                $out['fit_analysis']['advanced'] = null;
-                $out['fit_analysis']['advanced_locked'] = true;
-                $out['fit_analysis']['upgrade_hint'] = 'Premium unlocks detailed stack/reach deltas and setup notes.';
+                if ($premium) {
+                    $row['setup'] = RankingApiController::setup($fit);
+                }
+                $fits[] = $row;
             }
-        } elseif ($measurement === null && $user !== null) {
+            $scored = array_filter($fits, static fn ($f) => $f['fit_score'] !== null);
+            usort($scored, static fn ($x, $y) => FitAnalysisService::compareFits(
+                ['verdict' => $x['verdict'], 'score' => $x['fit_score']],
+                ['verdict' => $y['verdict'], 'score' => $y['fit_score']]
+            ));
+            $out['fit_analysis'] = [
+                'bikes' => $fits,
+                'best_fit_bike_id' => $scored === [] ? null : $scored[0]['bike_id'],
+                'premium' => $premium,
+            ];
+            if (!$premium) {
+                $out['fit_analysis']['upgrade_hint'] = 'The personal sizing report adds stem, spacer, saddle height and bar width for each bike.';
+            }
+        } elseif ($user !== null) {
             $out['fit_analysis'] = null;
-            $out['fit_hint'] = 'Add body measurements to see a basic fit comparison.';
-        } elseif ($user === null) {
+            $out['fit_hint'] = 'Add body measurements to see how each bike fits you.';
+        } else {
             $out['fit_analysis'] = null;
-            $out['fit_hint'] = 'Log in and add body measurements to see fit scoring.';
+            $out['fit_hint'] = 'Log in and add body measurements to see how each bike fits you.';
         }
 
         $this->jsonResponse($out);

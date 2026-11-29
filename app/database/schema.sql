@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS body_measurements (
     arm_span_cm DECIMAL(5,2) NOT NULL,
     shoulder_width_cm DECIMAL(5,2) NOT NULL,
     weight_kg DECIMAL(5,2),
+    riding_style ENUM('race','sport','comfort') NOT NULL DEFAULT 'sport',
+    flexibility ENUM('low','medium','high') NOT NULL DEFAULT 'medium',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE

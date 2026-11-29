@@ -6,6 +6,7 @@ use App\Framework\JsonInput;
 use App\Models\BodyMeasurementModel;
 use App\Repositories\BodyMeasurementRepository;
 use App\Services\BodyMeasurementService;
+use App\Services\FitAnalysisService;
 
 class BodyMeasurementsApiController extends ApiController
 {
@@ -49,6 +50,8 @@ class BodyMeasurementsApiController extends ApiController
         $m->arm_span_cm = $parsed['arm_span_cm'];
         $m->shoulder_width_cm = $parsed['shoulder_width_cm'];
         $m->weight_kg = $parsed['weight_kg'];
+        $m->riding_style = $parsed['riding_style'] ?? 'sport';
+        $m->flexibility = $parsed['flexibility'] ?? 'medium';
 
         $id = $this->repo->create($m);
         $created = $this->repo->findById($id);
@@ -126,7 +129,7 @@ class BodyMeasurementsApiController extends ApiController
 
     /**
      * @param array<string, mixed> $body
-     * @return array<string, float|null>|null
+     * @return array<string, float|string|null>|null
      */
     private function parseCreate(array $body): ?array
     {
@@ -141,12 +144,30 @@ class BodyMeasurementsApiController extends ApiController
             'arm_span_cm' => (float) $body['arm_span_cm'],
             'shoulder_width_cm' => (float) $body['shoulder_width_cm'],
             'weight_kg' => isset($body['weight_kg']) && $body['weight_kg'] !== '' ? (float) $body['weight_kg'] : null,
-        ];
+        ] + self::parseChoices($body);
+    }
+
+    /**
+     * Riding style and flexibility; unknown values are ignored so the defaults apply.
+     *
+     * @param array<string, mixed> $body
+     * @return array<string, string>
+     */
+    private static function parseChoices(array $body): array
+    {
+        $out = [];
+        if (in_array($body['riding_style'] ?? null, FitAnalysisService::STYLES, true)) {
+            $out['riding_style'] = $body['riding_style'];
+        }
+        if (in_array($body['flexibility'] ?? null, FitAnalysisService::FLEXIBILITY, true)) {
+            $out['flexibility'] = $body['flexibility'];
+        }
+        return $out;
     }
 
     /**
      * @param array<string, mixed> $body
-     * @return array<string, float|null>|null
+     * @return array<string, float|string|null>|null
      */
     private function parsePatch(array $body): ?array
     {
@@ -159,11 +180,12 @@ class BodyMeasurementsApiController extends ApiController
         if (array_key_exists('weight_kg', $body)) {
             $out['weight_kg'] = $body['weight_kg'] === null || $body['weight_kg'] === '' ? null : (float) $body['weight_kg'];
         }
+        $out += self::parseChoices($body);
         return $out === [] ? null : $out;
     }
 
     /**
-     * @param array<string, float|null> $parsed
+     * @param array<string, float|string|null> $parsed
      */
     private function applyPatch(BodyMeasurementModel $m, array $parsed): void
     {
@@ -174,6 +196,11 @@ class BodyMeasurementsApiController extends ApiController
         }
         if (array_key_exists('weight_kg', $parsed)) {
             $m->weight_kg = $parsed['weight_kg'];
+        }
+        foreach (['riding_style', 'flexibility'] as $k) {
+            if (isset($parsed[$k])) {
+                $m->$k = (string) $parsed[$k];
+            }
         }
     }
 
@@ -187,6 +214,8 @@ class BodyMeasurementsApiController extends ApiController
             'arm_span_cm' => (float) $m->arm_span_cm,
             'shoulder_width_cm' => (float) $m->shoulder_width_cm,
             'weight_kg' => $m->weight_kg !== null ? (float) $m->weight_kg : null,
+            'riding_style' => $m->riding_style,
+            'flexibility' => $m->flexibility,
             'created_at' => $m->created_at,
             'updated_at' => $m->updated_at,
         ];

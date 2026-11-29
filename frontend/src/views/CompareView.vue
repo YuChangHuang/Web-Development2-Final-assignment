@@ -2,8 +2,8 @@
   <div>
     <h1 class="h2 mb-3">Compare bikes</h1>
     <p class="text-secondary mb-4">
-      Pick 2–3 bikes from the catalogue. Log in with body measurements for basic fit scores; premium adds detailed stack
-      and reach notes. After you save measurements on Body measurements, click <strong>Compare</strong> again here.
+      Pick 2–3 bikes from the catalogue. Log in with body measurements to see how each one fits you; the sizing report
+      adds the stem, spacers and saddle height. After you save measurements on Body measurements, click <strong>Compare</strong> again here.
     </p>
 
     <div class="d-flex flex-wrap gap-2 mb-3">
@@ -101,60 +101,34 @@
 
       <div v-if="result.fit_analysis" class="card mt-3">
         <div class="card-body">
-          <h3 class="h6">Fit comparison</h3>
-          <p v-if="result.fit_analysis.three_bikes_note" class="small text-secondary mb-2">
-            {{ result.fit_analysis.three_bikes_note }}
-          </p>
-          <p class="small mb-2">
-            <strong>{{ labelBike(1) }}</strong> score:
-            <span class="ranking-badge">{{ formatScore(result.fit_analysis.bike1_fit_score) }}</span>
-            &nbsp;·&nbsp;
-            <strong>{{ labelBike(2) }}</strong> score:
-            <span class="ranking-badge">{{ formatScore(result.fit_analysis.bike2_fit_score) }}</span>
-          </p>
-          <p v-if="result.fit_analysis.better_fit" class="small mb-2">
-            Better match for your measurements:
-            <strong>{{ betterFitLabel }}</strong>
-          </p>
-          <template v-if="result.fit_analysis.advanced">
-            <p class="small text-secondary mb-2">Premium detail — stack / reach vs your ideal</p>
-            <div class="row small g-3">
-              <div class="col-md-6 border p-3 bg-light">
-                <p class="fw-medium mb-2">{{ labelBike(1) }}</p>
-                <dl class="row mb-0 small">
-                  <dt class="col-7">Ideal stack (mm)</dt>
-                  <dd class="col-5 mb-1">{{ formatNum(result.fit_analysis.advanced.bike1.ideal_stack_mm, 1) }}</dd>
-                  <dt class="col-7">Ideal reach (mm)</dt>
-                  <dd class="col-5 mb-1">{{ formatNum(result.fit_analysis.advanced.bike1.ideal_reach_mm, 1) }}</dd>
-                  <dt class="col-7">Stack delta</dt>
-                  <dd class="col-5 mb-1">{{ formatNum(result.fit_analysis.advanced.bike1.stack_delta_mm, 1) }}</dd>
-                  <dt class="col-7">Reach delta</dt>
-                  <dd class="col-5 mb-0">{{ formatNum(result.fit_analysis.advanced.bike1.reach_delta_mm, 1) }}</dd>
-                </dl>
-                <ul v-if="result.fit_analysis.advanced.bike1.notes?.length" class="mb-0 mt-2 ps-3">
-                  <li v-for="(note, i) in result.fit_analysis.advanced.bike1.notes" :key="'n1' + i">{{ note }}</li>
+          <h3 class="h6">How each bike fits you</h3>
+          <div class="row small g-3">
+            <div v-for="f in result.fit_analysis.bikes" :key="f.bike_id" class="col-md-4">
+              <div class="border p-3 h-100" :class="{ 'compare-best-fit': f.bike_id === result.fit_analysis.best_fit_bike_id }">
+                <p class="fw-medium mb-2">{{ bikeLabel(f.bike_id) }}</p>
+                <p class="mb-2 d-flex align-items-center gap-2 flex-wrap">
+                  <FitVerdict :verdict="f.verdict" />
+                  <span v-if="f.fit_score !== null" class="ranking-badge">{{ formatScore(f.fit_score) }}</span>
+                  <span v-if="f.bike_id === result.fit_analysis.best_fit_bike_id" class="small fw-semibold">Best fit</span>
+                </p>
+                <ul v-if="f.reasons?.length" class="mb-0 ps-3 text-secondary">
+                  <li v-for="(reason, i) in f.reasons" :key="i">{{ reason }}</li>
                 </ul>
-              </div>
-              <div class="col-md-6 border p-3 bg-light">
-                <p class="fw-medium mb-2">{{ labelBike(2) }}</p>
-                <dl class="row mb-0 small">
-                  <dt class="col-7">Ideal stack (mm)</dt>
-                  <dd class="col-5 mb-1">{{ formatNum(result.fit_analysis.advanced.bike2.ideal_stack_mm, 1) }}</dd>
-                  <dt class="col-7">Ideal reach (mm)</dt>
-                  <dd class="col-5 mb-1">{{ formatNum(result.fit_analysis.advanced.bike2.ideal_reach_mm, 1) }}</dd>
-                  <dt class="col-7">Stack delta</dt>
-                  <dd class="col-5 mb-1">{{ formatNum(result.fit_analysis.advanced.bike2.stack_delta_mm, 1) }}</dd>
-                  <dt class="col-7">Reach delta</dt>
-                  <dd class="col-5 mb-0">{{ formatNum(result.fit_analysis.advanced.bike2.reach_delta_mm, 1) }}</dd>
+                <dl v-if="f.setup" class="row mb-0 mt-2 pt-2 border-top">
+                  <dt class="col-7">Stem</dt>
+                  <dd class="col-5 mb-1">{{ f.setup.stem_mm }} mm</dd>
+                  <dt class="col-7">Spacers</dt>
+                  <dd class="col-5 mb-1">{{ f.setup.spacers_mm }} mm</dd>
+                  <dt class="col-7">Saddle height</dt>
+                  <dd class="col-5 mb-1">{{ f.setup.saddle_height_mm }} mm</dd>
+                  <dt class="col-7">Bar width</dt>
+                  <dd class="col-5 mb-0">{{ f.setup.bar_width_mm }} mm</dd>
                 </dl>
-                <ul v-if="result.fit_analysis.advanced.bike2.notes?.length" class="mb-0 mt-2 ps-3">
-                  <li v-for="(note, i) in result.fit_analysis.advanced.bike2.notes" :key="'n2' + i">{{ note }}</li>
-                </ul>
               </div>
             </div>
-          </template>
-          <p v-else-if="result.fit_analysis.advanced_locked" class="small text-secondary mb-0">
-            {{ result.fit_analysis.upgrade_hint }}
+          </div>
+          <p v-if="result.fit_analysis.upgrade_hint" class="small text-secondary mb-0 mt-3">
+            {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">See the report</router-link>
           </p>
         </div>
       </div>
@@ -166,6 +140,7 @@
 import { computed, onMounted, ref } from 'vue'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
+import FitVerdict from '@/components/FitVerdict.vue'
 
 const SPEC_KEYS = [
   { key: 'stack_mm', label: 'Stack (mm)' },
@@ -183,13 +158,10 @@ const err = ref('')
 
 const specRows = computed(() => SPEC_KEYS)
 
-const betterFitLabel = computed(() => {
-  const bf = result.value?.fit_analysis?.better_fit
-  if (!bf || !result.value?.bikes?.length) return ''
-  const idx = bf === 'bike1' ? 0 : 1
-  const b = result.value.bikes[idx]
-  return b ? `${b.brand} ${b.model}` : bf
-})
+function bikeLabel(id) {
+  const b = result.value?.bikes?.find((x) => x.id === id)
+  return b ? `${b.brand} ${b.model} (size ${b.frame_size ?? 'N/A'})` : ''
+}
 
 onMounted(async () => {
   const { data } = await api.get('/api/bikes', { params: { per_page: 24, unique_model: 1 } })
@@ -265,19 +237,7 @@ function formatScore(v) {
   if (v === null || v === undefined) return '—'
   const n = Number(v)
   if (!Number.isFinite(n)) return '—'
-  return (Math.round(n * 10) / 10).toFixed(1)
-}
-
-function formatNum(v, decimals) {
-  if (v === null || v === undefined) return '—'
-  const n = Number(v)
-  if (!Number.isFinite(n)) return '—'
-  return decimals === 0 ? String(Math.round(n)) : n.toFixed(decimals)
-}
-
-function labelBike(n) {
-  const b = result.value?.bikes?.[n - 1]
-  return b ? `${b.brand} ${b.model}` : `Bike ${n}`
+  return String(Math.round(n))
 }
 
 async function runCompare() {
@@ -294,6 +254,10 @@ async function runCompare() {
 </script>
 
 <style scoped>
+.compare-best-fit {
+  border-color: var(--text-dark) !important;
+  border-width: 2px !important;
+}
 .compare-size-select {
   width: auto;
   min-width: 6.5rem;

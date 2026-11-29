@@ -6,99 +6,321 @@ use App\Models\BikeModel;
 use App\Models\BodyMeasurementModel;
 
 /**
- * Shared fit scoring for compare and ranking (reuses WD1 formulas).
+ * Bike fit by contact points, the way fitters and sizing tools work:
+ *
+ * 1. From the rider's body, work out where the saddle and the handlebar should be,
+ *    relative to the bottom bracket (BB): saddle height from inseam (LeMond: 0.883 x inseam),
+ *    then a target saddle-to-bar distance and drop from torso + arm length, riding style
+ *    and flexibility.
+ * 2. For each frame size, find the stem length and spacer stack that put the bar closest to
+ *    that target, within normal ranges. A size that needs a normal stem and spacers fits;
+ *    one that needs an extreme stem, or cannot reach the target at all, does not.
+ *
+ * The same method drives the ranking, compare and bike pages, for every category, so
+ * scores can be compared. Constants were tuned so that, for average body proportions, the suggested size matches the
+ * brands' own size advice (tests/reference_sizes.php, run by tests/FitAnalysisTest.php).
+ * This is an estimate, not a professional bike fit.
  */
 class FitAnalysisService
 {
-    public function calculateFitScore(BikeModel $bike, BodyMeasurementModel $measurement): float
+    public const STYLES = ['race', 'sport', 'comfort'];
+    public const FLEXIBILITY = ['low', 'medium', 'high'];
+
+    public const VERDICT_RECOMMENDED = 'recommended';
+    public const VERDICT_ADJUST = 'adjust';
+    public const VERDICT_NOT_RECOMMENDED = 'not_recommended';
+    public const VERDICT_UNKNOWN = 'unknown';
+
+    /** Road-style bikes share one rider target; mountain bikes use their own. */
+    private const DISCIPLINE = [
+        'race' => 'road', 'aero' => 'road', 'endurance' => 'road', 'road' => 'road',
+        'gravel' => 'gravel', 'mtb' => 'mtb',
+    ];
+
+    /**
+     * Per discipline:
+     * sta        effective seat angle used to place the saddle (deg)
+     * hta        head angle when the source does not publish one (deg)
+     * reachK     saddle-to-bar horizontal distance as a share of torso + arm length
+     * drop       saddle-to-bar drop as a share of saddle height, per riding style
+     * stem       [min, max] stem length that counts as normal (mm)
+     * stemLimit  [min, max] stem lengths that exist at all (mm)
+     * spacers    [min, max] normal spacer stack under the stem (mm)
+     * spacerLimit[min, max] possible spacer stack (mm)
+     * stemAngle  stem angle relative to the steerer's perpendicular (deg, negative = down)
+     * capStack   headset cap + half the stem clamp height (mm)
+     * barRise    height of the bar clamp above the grip line (riser bars, mm)
+     */
+    private const SETUP = [
+        'road' => [
+            'sta' => 73.5, 'hta' => 72.5, 'reachK' => 0.425,
+            'drop' => ['race' => 0.12, 'sport' => 0.095, 'comfort' => 0.065],
+            'stem' => [90, 120], 'stemLimit' => [70, 140],
+            'spacers' => [5, 35], 'spacerLimit' => [0, 45],
+            'stemAngle' => -6.0, 'capStack' => 35, 'barRise' => 0,
+        ],
+        'gravel' => [
+            'sta' => 73.5, 'hta' => 71.0, 'reachK' => 0.413,
+            'drop' => ['race' => 0.075, 'sport' => 0.05, 'comfort' => 0.025],
+            'stem' => [70, 110], 'stemLimit' => [60, 130],
+            'spacers' => [5, 35], 'spacerLimit' => [0, 45],
+            'stemAngle' => -6.0, 'capStack' => 35, 'barRise' => 0,
+        ],
+        'mtb' => [
+            'sta' => 76.5, 'hta' => 65.0, 'reachK' => 0.409,
+            'drop' => ['race' => 0.03, 'sport' => 0.0, 'comfort' => -0.03],
+            'stem' => [35, 60], 'stemLimit' => [30, 80],
+            'spacers' => [0, 25], 'spacerLimit' => [0, 35],
+            'stemAngle' => 0.0, 'capStack' => 35, 'barRise' => 20,
+        ],
+    ];
+
+    /** Flexibility shifts the drop (share of saddle height) and the reach. */
+    private const FLEX = [
+        'low' => ['drop' => -0.03, 'reach' => 0.98],
+        'medium' => ['drop' => 0.0, 'reach' => 1.0],
+        'high' => ['drop' => 0.02, 'reach' => 1.01],
+    ];
+
+    /** Riding style also shortens the reach for a more upright position. */
+    private const STYLE_REACH = ['race' => 1.02, 'sport' => 1.0, 'comfort' => 0.96];
+
+    /**
+     * Rider data used by the method. Accepts a saved profile or a plain array
+     * (for visitors who are not logged in).
+     *
+     * @param BodyMeasurementModel|array<string, mixed> $m
+     * @return array{height_cm: float, inseam_cm: float, arm_span_cm: float, shoulder_width_cm: float, riding_style: string, flexibility: string}
+     */
+    public static function rider(BodyMeasurementModel|array $m): array
     {
+        $get = static fn (string $k) => is_array($m) ? ($m[$k] ?? null) : ($m->$k ?? null);
+        $height = (float) $get('height_cm');
+        $style = (string) ($get('riding_style') ?? 'sport');
+        $flex = (string) ($get('flexibility') ?? 'medium');
+        $arm = $get('arm_span_cm');
+        $shoulder = $get('shoulder_width_cm');
+        return [
+            'height_cm' => $height,
+            'inseam_cm' => (float) $get('inseam_cm'),
+            // Arm span is close to height for most people; use that when it is missing.
+            'arm_span_cm' => $arm !== null && (float) $arm > 0 ? (float) $arm : $height,
+            'shoulder_width_cm' => $shoulder !== null && (float) $shoulder > 0 ? (float) $shoulder : round($height * 0.23, 1),
+            'riding_style' => in_array($style, self::STYLES, true) ? $style : 'sport',
+            'flexibility' => in_array($flex, self::FLEXIBILITY, true) ? $flex : 'medium',
+        ];
+    }
+
+    public static function discipline(?string $category): string
+    {
+        return self::DISCIPLINE[strtolower((string) $category)] ?? 'road';
+    }
+
+    /**
+     * Where the saddle and bar should be for this rider on this kind of bike.
+     *
+     * @param array<string, mixed> $rider from rider()
+     * @return array<string, float>
+     */
+    public function target(array $rider, string $discipline): array
+    {
+        $s = self::SETUP[$discipline] ?? self::SETUP['road'];
+        $flex = self::FLEX[$rider['flexibility']];
+
+        $saddleHeight = 0.883 * $rider['inseam_cm'] * 10; // BB centre to saddle top, mm
+        $sta = deg2rad($s['sta']);
+        $saddleX = -$saddleHeight * cos($sta);
+        $saddleY = $saddleHeight * sin($sta);
+
+        $torso = max(0.0, $rider['height_cm'] - $rider['inseam_cm']);
+        $arm = max(0.0, ($rider['arm_span_cm'] - $rider['shoulder_width_cm']) / 2);
+        $horizontal = ($torso + $arm) * 10 * $s['reachK'] * self::STYLE_REACH[$rider['riding_style']] * $flex['reach'];
+        $drop = $saddleHeight * max(-0.06, $s['drop'][$rider['riding_style']] + $flex['drop']);
+
+        return [
+            'saddle_height_mm' => round($saddleHeight),
+            'saddle_x_mm' => $saddleX,
+            'saddle_y_mm' => $saddleY,
+            'bar_x_mm' => $saddleX + $horizontal,
+            'bar_y_mm' => $saddleY - $drop,
+            'saddle_to_bar_mm' => round($horizontal),
+            'drop_mm' => round($drop),
+        ];
+    }
+
+    /**
+     * Fit of one frame size for one rider.
+     *
+     * @param array<string, mixed> $rider from rider()
+     * @return array<string, mixed> score 0-100, verdict, stem/spacers needed, reasons
+     */
+    public function evaluate(BikeModel $bike, array $rider): array
+    {
+        $discipline = self::discipline($bike->category ?? 'road');
+        $s = self::SETUP[$discipline];
+
         if (!$bike->stack_mm || !$bike->reach_mm) {
-            return 0;
+            return [
+                'score' => null,
+                'verdict' => self::VERDICT_UNKNOWN,
+                'discipline' => $discipline,
+                'reasons' => ['The brand does not publish stack and reach for this size, so it cannot be scored.'],
+            ];
         }
 
-        $idealStack = $measurement->height_cm * 3.4;
-        $idealReach = $measurement->arm_span_cm * 2.2;
+        $t = $this->target($rider, $discipline);
+        $hta = deg2rad((float) ($bike->head_tube_angle ?: $s['hta']));
+        // Up the steerer: back and up. Stem direction: perpendicular to the steerer plus stem angle.
+        $steerX = -cos($hta);
+        $steerY = sin($hta);
+        $stemDir = (M_PI / 2 - $hta) + deg2rad($s['stemAngle']);
+        $stemX = cos($stemDir);
+        $stemY = sin($stemDir);
 
-        $stackDiff = abs($bike->stack_mm - $idealStack);
-        $reachDiff = abs($bike->reach_mm - $idealReach);
+        $best = null;
+        for ($stem = $s['stemLimit'][0]; $stem <= $s['stemLimit'][1]; $stem += 10) {
+            for ($sp = $s['spacerLimit'][0]; $sp <= $s['spacerLimit'][1]; $sp += 5) {
+                $up = $sp + $s['capStack'];
+                $x = $bike->reach_mm + $up * $steerX + $stem * $stemX;
+                $y = $bike->stack_mm + $up * $steerY + $stem * $stemY + $s['barRise'];
+                $dx = $x - $t['bar_x_mm'];
+                $dy = $y - $t['bar_y_mm'];
+                // Being a little high is easier to live with than being stretched out.
+                $miss = sqrt($dx * $dx + ($dy > 0 ? 0.7 * $dy : $dy) ** 2);
+                // Prefer the size that needs the most ordinary setup, as brands' size charts do.
+                $penalty = self::outside($stem, $s['stem']) * 0.6 + self::outside($sp, $s['spacers']) * 0.5
+                    + 0.2 * (abs($stem - array_sum($s['stem']) / 2) + abs($sp - array_sum($s['spacers']) / 2));
+                $cost = $miss + $penalty;
+                if ($best === null || $cost < $best['cost']) {
+                    $best = compact('stem', 'sp', 'miss', 'penalty', 'cost', 'dx', 'dy');
+                }
+            }
+        }
 
-        $score = 100 - (($stackDiff + $reachDiff) / 20);
-        return max(0, min(100, $score));
-    }
-
-    /**
-     * WD1 compare heuristic: stack+reach sum vs height-based estimate.
-     *
-     * @return array{bike1_fit_score: float, bike2_fit_score: float, better_fit: string}
-     */
-    public function simpleTwoBikeFit(BikeModel $bike1, BikeModel $bike2, BodyMeasurementModel $measurement): array
-    {
-        $idealStackReach = $measurement->height_cm * 10;
-
-        // A bike without published stack or reach cannot be scored: it gets 0 and never wins.
-        $fit1 = ($bike1->stack_mm && $bike1->reach_mm)
-            ? abs($bike1->stack_mm + $bike1->reach_mm - $idealStackReach) : INF;
-        $fit2 = ($bike2->stack_mm && $bike2->reach_mm)
-            ? abs($bike2->stack_mm + $bike2->reach_mm - $idealStackReach) : INF;
+        $score = max(0.0, min(100.0, 100 - $best['cost'] * 1.5));
+        $normal = self::outside($best['stem'], $s['stem']) == 0 && self::outside($best['sp'], $s['spacers']) == 0;
+        if ($best['miss'] <= 12 && $normal) {
+            $verdict = self::VERDICT_RECOMMENDED;
+        } elseif ($best['miss'] <= 25) {
+            $verdict = self::VERDICT_ADJUST;
+        } else {
+            $verdict = self::VERDICT_NOT_RECOMMENDED;
+        }
 
         return [
-            'bike1_fit_score' => is_finite($fit1) ? round(max(0, 100 - ($fit1 / 10)), 1) : 0.0,
-            'bike2_fit_score' => is_finite($fit2) ? round(max(0, 100 - ($fit2 / 10)), 1) : 0.0,
-            'better_fit' => $fit1 < $fit2 ? 'bike1' : 'bike2',
+            'score' => round($score, 1),
+            'verdict' => $verdict,
+            'discipline' => $discipline,
+            'stem_mm' => $best['stem'],
+            'spacers_mm' => $best['sp'],
+            'saddle_height_mm' => $t['saddle_height_mm'],
+            'bar_width_mm' => self::barWidth($rider, $discipline),
+            'miss_mm' => round($best['miss']),
+            'reasons' => $this->reasons($best, $s, $verdict),
         ];
     }
 
     /**
-     * Premium: extra detail for UI (stack/reach deltas vs ideal).
+     * Rank a catalogue: score every size, then keep the best one or two sizes per model.
      *
-     * @return array<string, mixed>
+     * @param BikeModel[] $bikes
+     * @param array<string, mixed> $rider
+     * @return list<array{bike: BikeModel, fit: array<string, mixed>}> best first
      */
-    public function advancedFitDetail(BikeModel $bike, BodyMeasurementModel $measurement): array
+    public function rankModels(array $bikes, array $rider, int $sizesPerModel = 2): array
     {
-        $idealStack = round($measurement->height_cm * 3.4, 1);
-        $idealReach = round($measurement->arm_span_cm * 2.2, 1);
-        $stack = $bike->stack_mm ?? 0;
-        $reach = $bike->reach_mm ?? 0;
+        $byModel = [];
+        foreach ($bikes as $bike) {
+            $fit = $this->evaluate($bike, $rider);
+            if ($fit['score'] === null) {
+                continue;
+            }
+            $byModel[$bike->brand . '|' . $bike->model][] = ['bike' => $bike, 'fit' => $fit];
+        }
 
-        return [
-            'ideal_stack_mm' => $idealStack,
-            'ideal_reach_mm' => $idealReach,
-            'stack_delta_mm' => round($stack - $idealStack, 1),
-            'reach_delta_mm' => round($reach - $idealReach, 1),
-            'notes' => $this->buildSetupNotes($bike, $measurement, $idealStack, $idealReach),
-        ];
+        $out = [];
+        foreach ($byModel as $rows) {
+            usort($rows, static fn ($a, $b) => $b['fit']['score'] <=> $a['fit']['score']);
+            $out[] = $rows[0];
+            // A second size only when it is a real alternative.
+            if ($sizesPerModel > 1 && isset($rows[1]) && $rows[1]['fit']['verdict'] !== self::VERDICT_NOT_RECOMMENDED
+                && $rows[0]['fit']['score'] - $rows[1]['fit']['score'] <= 8) {
+                $out[] = $rows[1];
+            }
+        }
+        usort($out, static fn ($a, $b) => self::compareFits($a['fit'], $b['fit']));
+        return $out;
     }
 
-    private function buildSetupNotes(
-        BikeModel $bike,
-        BodyMeasurementModel $measurement,
-        float $idealStack,
-        float $idealReach
-    ): array {
-        $notes = [];
-        $stack = $bike->stack_mm ?? 0;
-        $reach = $bike->reach_mm ?? 0;
+    /**
+     * Sort order for fit results: verdict first (a good fit always lists above one that needs changes), then score.
+     */
+    public static function compareFits(array $a, array $b): int
+    {
+        $tier = [self::VERDICT_RECOMMENDED => 0, self::VERDICT_ADJUST => 1, self::VERDICT_NOT_RECOMMENDED => 2, self::VERDICT_UNKNOWN => 3];
+        return [$tier[$a['verdict']] ?? 3, -($a['score'] ?? -1)] <=> [$tier[$b['verdict']] ?? 3, -($b['score'] ?? -1)];
+    }
 
-        if ($stack < $idealStack - 5) {
-            $notes[] = 'Stack is lower than ideal: consider more spacers or a taller headset cover.';
-        } elseif ($stack > $idealStack + 5) {
-            $notes[] = 'Stack is higher than ideal: fewer spacers or a lower-stack stem may help.';
+    /** Best size of one model for this rider, or null when no size can be scored. */
+    public function bestSize(array $sizes, array $rider): ?array
+    {
+        $ranked = $this->rankModels($sizes, $rider, 1);
+        return $ranked[0] ?? null;
+    }
+
+    private static function outside(float $v, array $range): float
+    {
+        if ($v < $range[0]) {
+            return $range[0] - $v;
         }
-
-        if ($reach < $idealReach - 5) {
-            $notes[] = 'Reach is short: a longer stem (10–20 mm) is a common fix.';
-        } elseif ($reach > $idealReach + 5) {
-            $notes[] = 'Reach is long: a shorter stem or compact bar can reduce strain.';
+        if ($v > $range[1]) {
+            return $v - $range[1];
         }
+        return 0.0;
+    }
 
-        if (($measurement->inseam_cm ?? 0) > 0 && $stack > 0) {
-            $notes[] = 'Cross-check saddle height using inseam-based methods on the bike.';
+    private static function barWidth(array $rider, string $discipline): int
+    {
+        if ($discipline === 'mtb') {
+            return $rider['height_cm'] < 170 ? 760 : 780;
         }
+        // Road and gravel: bar width close to shoulder width, in the 2 cm steps bars come in.
+        $w = (int) (round($rider['shoulder_width_cm'] / 2) * 20);
+        return max(360, min(460, $discipline === 'gravel' ? $w + 20 : $w));
+    }
 
-        if ($notes === []) {
-            $notes[] = 'Geometry is close to the estimated ideal window for your measurements.';
+    /** @return list<string> */
+    private function reasons(array $best, array $s, string $verdict): array
+    {
+        $r = [];
+        if ($verdict === self::VERDICT_RECOMMENDED) {
+            $r[] = sprintf('Fits with a normal %d mm stem and %d mm of spacers.', $best['stem'], $best['sp']);
+        } else {
+            $r[] = sprintf('Closest setup: %d mm stem and %d mm of spacers.', $best['stem'], $best['sp']);
         }
-
-        return $notes;
+        if ($best['dx'] < -12) {
+            $r[] = 'Frame is short for you: even a long stem leaves the bars too close.';
+        } elseif ($best['dx'] > 12) {
+            $r[] = 'Frame is long for you: even a short stem leaves you stretched out.';
+        }
+        if ($best['dy'] < -12) {
+            $r[] = 'Front end is low for you: the bars end up lower than your target.';
+        } elseif ($best['dy'] > 12) {
+            $r[] = 'Front end is tall for you: the bars end up higher than your target.';
+        }
+        if ($verdict !== self::VERDICT_RECOMMENDED && count($r) === 1 && $best['miss'] > 12) {
+            $r[] = sprintf('Even then the bars end up about %d mm from your target position.', round($best['miss']));
+        }
+        if ($best['stem'] > $s['stem'][1]) {
+            $r[] = 'Needs a longer stem than usual, which makes steering slower.';
+        } elseif ($best['stem'] < $s['stem'][0]) {
+            $r[] = 'Needs a shorter stem than usual, which makes steering twitchy.';
+        }
+        if ($best['sp'] > $s['spacers'][1]) {
+            $r[] = 'Needs a tall stack of spacers under the stem.';
+        } elseif ($best['sp'] < $s['spacers'][0]) {
+            $r[] = 'Needs the stem slammed all the way down, with no room to go lower.';
+        }
+        return $r;
     }
 }

@@ -67,7 +67,7 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - Body measurements: `GET /api/body-measurements/me`, `POST /api/body-measurements`, `PUT`/`DELETE` on `/me` or `/{id}`
 - My bikes: `GET/POST/PUT/DELETE /api/my-bikes` (free: max 3 setups, premium: max 10)
 - `GET /api/compare?ids=1,2,3`
-- `GET /api/ranking` (auth + measurements)
+- `GET /api/ranking?discipline=road|gravel|mtb` (auth + measurements): best one or two sizes per model
 - `GET|POST /api/tyre-pressure/calculate`
 - Premium: `POST /api/premium/checkout-session`, `GET /api/premium/status`, `POST /api/premium/verify-session` (server-side Stripe session verification)
 
@@ -77,6 +77,15 @@ Geometry is real manufacturer data: 20 road, gravel and mountain bike models, 12
 was copied from. The source of truth is `app/database/data/bikes.csv` (rules and coverage in
 `app/database/data/README.md`). After editing it run `python3 app/database/tools/build_bikes_sql.py`, and load it into
 an existing database with `app/database/update_bike_catalogue.sql`.
+
+## How the fit check works
+
+`App\Services\FitAnalysisService` places the saddle from the inseam, then works out where the hands should be from
+torso and arm length, riding style (race, sport, comfort) and flexibility. For each frame size it searches stem lengths
+and spacer stacks to get the bars as close to that point as possible, and gives a verdict: good fit (normal stem and
+spacers), fits with changes, or poor fit. The constants were tuned against brands' own size advice in
+`app/tests/reference_sizes.php`. Run the checks with `php app/tests/FitAnalysisTest.php` (no database needed).
+Existing databases: run `app/database/update_add_riding_style.sql` once.
 
 ## Affiliate links (income)
 

@@ -6,13 +6,25 @@
 
       <form class="card" @submit.prevent="save">
         <div class="card-body">
-          <div v-for="f in fields" :key="f.key" class="row mb-3 align-items-center">
-            <label class="col-sm-5 col-form-label">{{ f.label }}</label>
+          <div v-for="f in fields" :key="f.key" class="row mb-3">
+            <label :for="'m-' + f.key" class="col-sm-5 col-form-label">{{ f.label }}</label>
             <div class="col-sm-7">
-              <input v-model.number="form[f.key]" type="number" step="0.1" class="form-control" />
+              <input :id="'m-' + f.key" v-model.number="form[f.key]" type="number" step="0.1" class="form-control" />
+              <div v-if="f.help" class="form-text">{{ f.help }}</div>
             </div>
           </div>
-          <div v-if="msg" class="alert alert-success py-2">{{ msg }}</div>
+          <div v-for="c in choices" :key="c.key" class="row mb-3">
+            <label :for="'m-' + c.key" class="col-sm-5 col-form-label">{{ c.label }}</label>
+            <div class="col-sm-7">
+              <select :id="'m-' + c.key" v-model="form[c.key]" class="form-select">
+                <option v-for="o in c.options" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+              <div class="form-text">{{ c.help }}</div>
+            </div>
+          </div>
+          <div v-if="msg" class="alert alert-success py-2">
+            {{ msg }} <router-link v-if="existing" to="/ranking">See which bikes fit you</router-link>
+          </div>
           <div v-if="error" class="alert alert-danger py-2">{{ error }}</div>
           <div class="d-flex gap-2 flex-wrap">
             <button type="submit" class="btn btn-primary">{{ existing ? 'Update' : 'Save' }}</button>
@@ -29,11 +41,38 @@ import { onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
 
 const fields = [
-  { key: 'height_cm', label: 'Height (cm)' },
-  { key: 'inseam_cm', label: 'Inseam (cm)' },
-  { key: 'arm_span_cm', label: 'Arm span (cm)' },
-  { key: 'shoulder_width_cm', label: 'Shoulder width (cm)' },
-  { key: 'weight_kg', label: 'Weight (kg)' },
+  { key: 'height_cm', label: 'Height (cm)', help: 'Barefoot, standing against a wall.' },
+  {
+    key: 'inseam_cm',
+    label: 'Inseam (cm)',
+    help: 'Barefoot, back to a wall: press a book up firmly between your legs and measure from its top edge to the floor.',
+  },
+  { key: 'arm_span_cm', label: 'Arm span (cm)', help: 'Arms straight out to the sides, fingertip to fingertip.' },
+  { key: 'shoulder_width_cm', label: 'Shoulder width (cm)', help: 'Across the bony points at the top of both shoulders.' },
+  { key: 'weight_kg', label: 'Weight (kg)', help: 'Optional. Used for tyre pressure.' },
+]
+
+const choices = [
+  {
+    key: 'riding_style',
+    label: 'Riding style',
+    help: 'How long and low you like to sit on the bike.',
+    options: [
+      { value: 'race', label: 'Racing: long and low' },
+      { value: 'sport', label: 'Sporty: in between' },
+      { value: 'comfort', label: 'Comfort: upright' },
+    ],
+  },
+  {
+    key: 'flexibility',
+    label: 'Flexibility',
+    help: 'Standing with straight legs, how far can you reach down?',
+    options: [
+      { value: 'low', label: 'Knees or shins' },
+      { value: 'medium', label: 'Ankles or toes' },
+      { value: 'high', label: 'Palms on the floor' },
+    ],
+  },
 ]
 
 function emptyMeasurementsForm() {
@@ -43,6 +82,8 @@ function emptyMeasurementsForm() {
     arm_span_cm: null,
     shoulder_width_cm: null,
     weight_kg: null,
+    riding_style: 'sport',
+    flexibility: 'medium',
   }
 }
 
@@ -60,6 +101,8 @@ async function load() {
       arm_span_cm: data.arm_span_cm ?? null,
       shoulder_width_cm: data.shoulder_width_cm ?? null,
       weight_kg: data.weight_kg ?? null,
+      riding_style: data.riding_style ?? 'sport',
+      flexibility: data.flexibility ?? 'medium',
     })
     existing.value = true
   } catch (e) {

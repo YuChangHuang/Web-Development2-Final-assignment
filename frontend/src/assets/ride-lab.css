@@ -398,3 +398,27 @@ pre.json-out {
 .legal-page h2 {
   font-weight: 600;
 }
+
+/* Fit verdict badges: filled = good, outlined = usable, dashed = poor */
+.fit-verdict {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--text-dark);
+    white-space: nowrap;
+}
+.fit-verdict--recommended {
+    background: var(--text-dark);
+    color: var(--text-light);
+}
+.fit-verdict--adjust {
+    background: #ffffff;
+    color: var(--text-dark);
+}
+.fit-verdict--not_recommended,
+.fit-verdict--unknown {
+    background: #ffffff;
+    color: var(--secondary-color);
+    border-style: dashed;
+    border-color: var(--secondary-color);
+}
