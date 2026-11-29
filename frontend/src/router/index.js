@@ -22,7 +22,6 @@ const routes = [
     path: '/body-measurements',
     name: 'body-measurements',
     component: () => import('@/views/BodyMeasurementsView.vue'),
-    meta: { requiresAuth: true },
   },
   {
     path: '/my-bikes',
@@ -52,7 +51,6 @@ const routes = [
     path: '/ranking',
     name: 'ranking',
     component: () => import('@/views/RankingView.vue'),
-    meta: { requiresAuth: true },
   },
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
 ]

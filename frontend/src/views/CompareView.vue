@@ -2,8 +2,8 @@
   <div>
     <h1 class="h2 mb-3">Compare bikes</h1>
     <p class="text-secondary mb-4">
-      Pick 2–3 bikes from the catalogue. Log in with body measurements to see how each one fits you; the sizing report
-      adds the stem, spacers and saddle height. After you save measurements on Body measurements, click <strong>Compare</strong> again here.
+      Pick 2–3 bikes from the catalogue. Add your <router-link to="/body-measurements">body measurements</router-link> (no account
+      needed) to see how each one fits you.
     </p>
 
     <div class="d-flex flex-wrap gap-2 mb-3">
@@ -141,6 +141,10 @@ import { computed, onMounted, ref } from 'vue'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
+import { useAuthStore } from '@/stores/auth'
+import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
+
+const auth = useAuthStore()
 
 const SPEC_KEYS = [
   { key: 'stack_mm', label: 'Stack (mm)' },
@@ -245,7 +249,9 @@ async function runCompare() {
   result.value = null
   const ids = selected.value.map((x) => x.id).join(',')
   try {
-    const { data } = await api.get('/api/compare', { params: { ids } })
+    // Guests send the measurements kept in this browser so they also see how each bike fits.
+    const local = auth.user ? null : loadGuestMeasurements()
+    const { data } = await api.get('/api/compare', { params: { ids, ...measurementParams(local) } })
     result.value = data
   } catch (e) {
     err.value = e.response?.data?.error || 'Compare failed'

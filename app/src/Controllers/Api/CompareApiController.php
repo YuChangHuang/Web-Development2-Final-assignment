@@ -43,7 +43,10 @@ class CompareApiController extends ApiController
         }
 
         $user = $this->optionalUser();
-        $measurement = $user ? $this->bodyMeasurementService->getByUserId((int) $user->id) : null;
+        // Guests can send their measurements along (height_cm, inseam_cm, ...); otherwise use the saved ones.
+        $guestRider = isset($_GET['height_cm']) && $_GET['height_cm'] !== '';
+        $measurement = $guestRider ? null : ($user ? $this->bodyMeasurementService->getByUserId((int) $user->id) : null);
+        $rider = $guestRider ? $this->riderFromRequest($_GET, $user) : ($measurement ? FitAnalysisService::rider($measurement) : null);
         $premium = $user !== null && PremiumHelper::isPremium($user);
 
         $affiliate = new AffiliateService();
@@ -88,8 +91,7 @@ class CompareApiController extends ApiController
         ];
 
         // Every compared bike is scored with the same method, the third one too.
-        if ($measurement !== null) {
-            $rider = FitAnalysisService::rider($measurement);
+        if ($rider !== null) {
             $fits = [];
             foreach ($bikes as $b) {
                 $fit = $this->fitAnalysis->evaluate($b, $rider);
@@ -122,7 +124,7 @@ class CompareApiController extends ApiController
             $out['fit_hint'] = 'Add body measurements to see how each bike fits you.';
         } else {
             $out['fit_analysis'] = null;
-            $out['fit_hint'] = 'Log in and add body measurements to see how each bike fits you.';
+            $out['fit_hint'] = 'Add your body measurements to see how each bike fits you.';
         }
 
         $this->jsonResponse($out);

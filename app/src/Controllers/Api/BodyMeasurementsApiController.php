@@ -7,6 +7,7 @@ use App\Models\BodyMeasurementModel;
 use App\Repositories\BodyMeasurementRepository;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
+use App\Services\MeasurementValidator;
 
 class BodyMeasurementsApiController extends ApiController
 {
@@ -37,21 +38,9 @@ class BodyMeasurementsApiController extends ApiController
         if ($this->service->getByUserId($uid) !== null) {
             $this->jsonError('Measurements already exist. Use PUT to update.', 409);
         }
-        $body = JsonInput::parseBody();
-        $parsed = $this->parseCreate($body);
-        if ($parsed === null) {
-            $this->jsonError('height_cm, inseam_cm, arm_span_cm, shoulder_width_cm are required', 400);
-        }
-
         $m = new BodyMeasurementModel();
         $m->user_id = $uid;
-        $m->height_cm = $parsed['height_cm'];
-        $m->inseam_cm = $parsed['inseam_cm'];
-        $m->arm_span_cm = $parsed['arm_span_cm'];
-        $m->shoulder_width_cm = $parsed['shoulder_width_cm'];
-        $m->weight_kg = $parsed['weight_kg'];
-        $m->riding_style = $parsed['riding_style'] ?? 'sport';
-        $m->flexibility = $parsed['flexibility'] ?? 'medium';
+        $this->applyBody($m, JsonInput::parseBody());
 
         $id = $this->repo->create($m);
         $created = $this->repo->findById($id);
@@ -68,15 +57,9 @@ class BodyMeasurementsApiController extends ApiController
         if ($existing === null) {
             $this->jsonError('No body measurements to update', 404);
         }
-        $body = JsonInput::parseBody();
-        $parsed = $this->parsePatch($body);
-        if ($parsed === null) {
-            $this->jsonError('Provide at least one field to update', 400);
-        }
-        $this->applyPatch($existing, $parsed);
+        $this->applyBody($existing, JsonInput::parseBody());
         $this->repo->update($existing);
-        $fresh = $this->repo->findById((int) $existing->id);
-        $this->jsonResponse($this->serialize($fresh));
+        $this->jsonResponse($this->serialize($this->repo->findById((int) $existing->id)));
     }
 
     public function updateById($vars = []): void
@@ -90,15 +73,9 @@ class BodyMeasurementsApiController extends ApiController
         if ($existing === null || (int) $existing->user_id !== (int) $user->id) {
             $this->jsonError('Not found', 404);
         }
-        $body = JsonInput::parseBody();
-        $parsed = $this->parsePatch($body);
-        if ($parsed === null) {
-            $this->jsonError('Provide at least one field to update', 400);
-        }
-        $this->applyPatch($existing, $parsed);
+        $this->applyBody($existing, JsonInput::parseBody());
         $this->repo->update($existing);
-        $fresh = $this->repo->findById($id);
-        $this->jsonResponse($this->serialize($fresh));
+        $this->jsonResponse($this->serialize($this->repo->findById($id)));
     }
 
     public function deleteMe($vars = []): void
@@ -128,80 +105,47 @@ class BodyMeasurementsApiController extends ApiController
     }
 
     /**
-     * @param array<string, mixed> $body
-     * @return array<string, float|string|null>|null
-     */
-    private function parseCreate(array $body): ?array
-    {
-        foreach (['height_cm', 'inseam_cm', 'arm_span_cm', 'shoulder_width_cm'] as $k) {
-            if (!isset($body[$k]) || $body[$k] === '') {
-                return null;
-            }
-        }
-        return [
-            'height_cm' => (float) $body['height_cm'],
-            'inseam_cm' => (float) $body['inseam_cm'],
-            'arm_span_cm' => (float) $body['arm_span_cm'],
-            'shoulder_width_cm' => (float) $body['shoulder_width_cm'],
-            'weight_kg' => isset($body['weight_kg']) && $body['weight_kg'] !== '' ? (float) $body['weight_kg'] : null,
-        ] + self::parseChoices($body);
-    }
-
-    /**
-     * Riding style and flexibility; unknown values are ignored so the defaults apply.
+     * Merges the request into the model (fields left out keep their value), then validates the
+     * result. Sends 422 with per-field errors when something cannot be right.
      *
      * @param array<string, mixed> $body
-     * @return array<string, string>
      */
-    private static function parseChoices(array $body): array
+    private function applyBody(BodyMeasurementModel $m, array $body): void
     {
-        $out = [];
+        foreach (array_keys(MeasurementValidator::RANGES) as $k) {
+            if (!array_key_exists($k, $body)) {
+                continue;
+            }
+            $v = $body[$k];
+            if ($v === null || $v === '') {
+                $m->$k = null;
+            } elseif (is_numeric($v)) {
+                $m->$k = (float) $v;
+            } else {
+                $this->jsonError('Please check your measurements.', 422, ['errors' => [$k => 'Must be a number.']]);
+            }
+        }
         if (in_array($body['riding_style'] ?? null, FitAnalysisService::STYLES, true)) {
-            $out['riding_style'] = $body['riding_style'];
+            $m->riding_style = $body['riding_style'];
         }
         if (in_array($body['flexibility'] ?? null, FitAnalysisService::FLEXIBILITY, true)) {
-            $out['flexibility'] = $body['flexibility'];
+            $m->flexibility = $body['flexibility'];
         }
-        return $out;
+
+        $check = MeasurementValidator::check(self::values($m));
+        if ($check['errors'] !== []) {
+            $this->jsonError('Please check your measurements.', 422, ['errors' => $check['errors']]);
+        }
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @return array<string, float|string|null>|null
-     */
-    private function parsePatch(array $body): ?array
+    /** @return array<string, float|null> */
+    private static function values(BodyMeasurementModel $m): array
     {
         $out = [];
-        foreach (['height_cm', 'inseam_cm', 'arm_span_cm', 'shoulder_width_cm'] as $k) {
-            if (array_key_exists($k, $body) && $body[$k] !== '') {
-                $out[$k] = (float) $body[$k];
-            }
+        foreach (array_keys(MeasurementValidator::RANGES) as $k) {
+            $out[$k] = isset($m->$k) ? (float) $m->$k : null;
         }
-        if (array_key_exists('weight_kg', $body)) {
-            $out['weight_kg'] = $body['weight_kg'] === null || $body['weight_kg'] === '' ? null : (float) $body['weight_kg'];
-        }
-        $out += self::parseChoices($body);
-        return $out === [] ? null : $out;
-    }
-
-    /**
-     * @param array<string, float|string|null> $parsed
-     */
-    private function applyPatch(BodyMeasurementModel $m, array $parsed): void
-    {
-        foreach (['height_cm', 'inseam_cm', 'arm_span_cm', 'shoulder_width_cm'] as $k) {
-            if (array_key_exists($k, $parsed)) {
-                $m->$k = (float) $parsed[$k];
-            }
-        }
-        if (array_key_exists('weight_kg', $parsed)) {
-            $m->weight_kg = $parsed['weight_kg'];
-        }
-        foreach (['riding_style', 'flexibility'] as $k) {
-            if (isset($parsed[$k])) {
-                $m->$k = (string) $parsed[$k];
-            }
-        }
+        return $out;
     }
 
     private function serialize(BodyMeasurementModel $m): array
@@ -211,11 +155,12 @@ class BodyMeasurementsApiController extends ApiController
             'user_id' => $m->user_id,
             'height_cm' => (float) $m->height_cm,
             'inseam_cm' => (float) $m->inseam_cm,
-            'arm_span_cm' => (float) $m->arm_span_cm,
-            'shoulder_width_cm' => (float) $m->shoulder_width_cm,
+            'arm_span_cm' => $m->arm_span_cm !== null ? (float) $m->arm_span_cm : null,
+            'shoulder_width_cm' => $m->shoulder_width_cm !== null ? (float) $m->shoulder_width_cm : null,
             'weight_kg' => $m->weight_kg !== null ? (float) $m->weight_kg : null,
             'riding_style' => $m->riding_style,
             'flexibility' => $m->flexibility,
+            'warnings' => MeasurementValidator::check(self::values($m))['warnings'],
             'created_at' => $m->created_at,
             'updated_at' => $m->updated_at,
         ];

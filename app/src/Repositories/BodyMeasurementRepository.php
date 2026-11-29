@@ -37,8 +37,8 @@ class BodyMeasurementRepository extends Repository implements IBodyMeasurementRe
         $stmt->bindValue(':user_id', $measurement->user_id, \PDO::PARAM_INT);
         $stmt->bindValue(':height_cm', $measurement->height_cm);
         $stmt->bindValue(':inseam_cm', $measurement->inseam_cm);
-        $stmt->bindValue(':arm_span_cm', $measurement->arm_span_cm);
-        $stmt->bindValue(':shoulder_width_cm', $measurement->shoulder_width_cm);
+        $stmt->bindValue(':arm_span_cm', $measurement->arm_span_cm, $measurement->arm_span_cm === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
+        $stmt->bindValue(':shoulder_width_cm', $measurement->shoulder_width_cm, $measurement->shoulder_width_cm === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
         $stmt->bindValue(':weight_kg', $measurement->weight_kg, $measurement->weight_kg === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
         $stmt->bindValue(':riding_style', $measurement->riding_style);
         $stmt->bindValue(':flexibility', $measurement->flexibility);
@@ -55,8 +55,8 @@ class BodyMeasurementRepository extends Repository implements IBodyMeasurementRe
         $stmt->bindValue(':id', $measurement->id, \PDO::PARAM_INT);
         $stmt->bindValue(':height_cm', $measurement->height_cm);
         $stmt->bindValue(':inseam_cm', $measurement->inseam_cm);
-        $stmt->bindValue(':arm_span_cm', $measurement->arm_span_cm);
-        $stmt->bindValue(':shoulder_width_cm', $measurement->shoulder_width_cm);
+        $stmt->bindValue(':arm_span_cm', $measurement->arm_span_cm, $measurement->arm_span_cm === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
+        $stmt->bindValue(':shoulder_width_cm', $measurement->shoulder_width_cm, $measurement->shoulder_width_cm === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
         $stmt->bindValue(':weight_kg', $measurement->weight_kg, $measurement->weight_kg === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
         $stmt->bindValue(':riding_style', $measurement->riding_style);
         $stmt->bindValue(':flexibility', $measurement->flexibility);

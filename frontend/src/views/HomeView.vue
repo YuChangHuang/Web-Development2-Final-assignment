@@ -2,107 +2,21 @@
   <div class="row">
     <div class="col-12">
       <div class="hero-section fade-in">
-        <h1>Welcome to Ride Lab</h1>
-        <p class="lead">Your comprehensive bike fitting and comparison tool.</p>
+        <h1>Find the bike size that fits you</h1>
+        <p class="lead">
+          Enter your height and inseam, and see which size of 20 popular road, gravel and mountain bikes fits you best,
+          using the brands' own geometry. Free, no account needed.
+        </p>
+        <router-link :to="fitLink" class="btn btn-primary">Find my size</router-link>
       </div>
 
-      <template v-if="!auth.user">
-        <div class="alert alert-info fade-in">
-          <h4 class="h6">Get started</h4>
-          <p class="mb-0">
-            Please <router-link to="/login">login</router-link> or <router-link to="/register">register</router-link> to access
-            rankings, saved measurements, and personal bike setups. You can still browse the catalogue, compare bikes, and use
-            the tyre pressure tool as a guest where noted.
-          </p>
-        </div>
-      </template>
-
-      <template v-else>
-        <div class="row mt-4">
-          <div class="col-md-4 mb-4 fade-in">
-            <div class="card bike-card h-100">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Body measurements</h5>
-                <p class="card-text">Enter your body measurements to get personalized bike fit recommendations.</p>
-                <router-link to="/body-measurements" class="btn btn-primary mt-auto">Manage measurements</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4 fade-in">
-            <div class="card bike-card h-100">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title">My bikes</h5>
-                <p class="card-text">Manage your bike collection and compare geometries.</p>
-                <router-link to="/my-bikes" class="btn btn-primary mt-auto">View my bikes</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4 fade-in">
-            <div class="card bike-card h-100">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Compare bikes</h5>
-                <p class="card-text">Compare two or three bikes side by side to see geometry differences.</p>
-                <router-link to="/compare" class="btn btn-primary mt-auto">Compare now</router-link>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row mt-2">
-          <div class="col-md-4 mb-4 fade-in">
-            <div class="card bike-card h-100">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Bike rankings</h5>
-                <p class="card-text">See which bikes fit you best based on your measurements.</p>
-                <router-link to="/ranking" class="btn btn-primary mt-auto">View rankings</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4 fade-in">
-            <div class="card bike-card h-100">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Tyre pressure</h5>
-                <p class="card-text">Calculate optimal tyre pressure based on your weight and setup.</p>
-                <router-link to="/tyre-pressure" class="btn btn-primary mt-auto">Calculate</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4 fade-in">
-            <div class="card bike-card h-100">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Bike catalogue</h5>
-                <p class="card-text">Browse and filter road bikes by brand, category, and geometry.</p>
-                <router-link to="/bikes" class="btn btn-primary mt-auto">Browse catalogue</router-link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </template>
-
-      <div v-if="!auth.user" class="row mt-4">
-        <div class="col-md-4 mb-4 fade-in">
+      <div class="row mt-4">
+        <div v-for="c in cards" :key="c.to" class="col-md-6 col-lg-3 mb-4 fade-in">
           <div class="card bike-card h-100">
             <div class="card-body d-flex flex-column">
-              <h5 class="card-title">Bike catalogue</h5>
-              <p class="card-text">Search and filter bikes — no login required.</p>
-              <router-link to="/bikes" class="btn btn-primary mt-auto">Browse</router-link>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4 fade-in">
-          <div class="card bike-card h-100">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title">Compare bikes</h5>
-              <p class="card-text">Pick 2–3 bikes and compare geometry.</p>
-              <router-link to="/compare" class="btn btn-primary mt-auto">Compare</router-link>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4 fade-in">
-          <div class="card bike-card h-100">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title">Tyre pressure</h5>
-              <p class="card-text">Quick estimates with guest weight input.</p>
-              <router-link to="/tyre-pressure" class="btn btn-primary mt-auto">Calculate</router-link>
+              <h2 class="h5 card-title">{{ c.title }}</h2>
+              <p class="card-text">{{ c.text }}</p>
+              <router-link :to="c.to" class="btn btn-primary mt-auto">{{ c.button }}</router-link>
             </div>
           </div>
         </div>
@@ -112,7 +26,25 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { loadGuestMeasurements } from '@/utils/measurements'
 
 const auth = useAuthStore()
+
+// Straight to the results when we already have measurements; otherwise to the form.
+const fitLink = computed(() => (auth.user || loadGuestMeasurements() ? '/ranking' : '/body-measurements'))
+
+const cards = computed(() => {
+  const list = [
+    { title: 'Find my size', text: 'The best size of every bike for your body, with the reasons.', to: fitLink.value, button: 'Find my size' },
+    { title: 'Compare bikes', text: 'Put two or three bikes side by side and see how each one fits you.', to: '/compare', button: 'Compare' },
+    { title: 'Tyre pressure', text: 'Front and rear starting pressure for your weight, tyres and roads.', to: '/tyre-pressure', button: 'Calculate' },
+    { title: 'Bike catalogue', text: 'Geometry for every size, straight from the manufacturers.', to: '/bikes', button: 'Browse' },
+  ]
+  if (auth.user) {
+    list.push({ title: 'My bikes', text: 'Keep track of your own bikes and their setup.', to: '/my-bikes', button: 'View my bikes' })
+  }
+  return list
+})
 </script>

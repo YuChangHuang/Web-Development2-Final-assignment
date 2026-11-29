@@ -19,7 +19,10 @@
         <div id="navbarNav" class="collapse navbar-collapse">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
-              <router-link class="nav-link" to="/">Home</router-link>
+              <router-link class="nav-link" to="/ranking">Find my size</router-link>
+            </li>
+            <li class="nav-item">
+              <router-link class="nav-link" to="/body-measurements">My measurements</router-link>
             </li>
             <li class="nav-item">
               <router-link class="nav-link" to="/bikes">Bike catalogue</router-link>
@@ -31,12 +34,6 @@
               <router-link class="nav-link" to="/tyre-pressure">Tyre pressure</router-link>
             </li>
             <template v-if="auth.user">
-              <li class="nav-item">
-                <router-link class="nav-link" to="/ranking">Bike rankings</router-link>
-              </li>
-              <li class="nav-item">
-                <router-link class="nav-link" to="/body-measurements">Body measurements</router-link>
-              </li>
               <li class="nav-item">
                 <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
               </li>
@@ -94,9 +91,8 @@
               <li><router-link to="/" class="text-decoration-none">Home</router-link></li>
               <li><router-link to="/bikes" class="text-decoration-none">Bike catalogue</router-link></li>
               <li><router-link to="/compare" class="text-decoration-none">Compare bikes</router-link></li>
-              <li v-if="auth.user">
-                <router-link to="/body-measurements" class="text-decoration-none">Body measurements</router-link>
-              </li>
+              <li><router-link to="/ranking" class="text-decoration-none">Find my size</router-link></li>
+              <li><router-link to="/tyre-pressure" class="text-decoration-none">Tyre pressure</router-link></li>
               <li v-if="auth.user">
                 <router-link to="/my-bikes" class="text-decoration-none">My bikes</router-link>
               </li>

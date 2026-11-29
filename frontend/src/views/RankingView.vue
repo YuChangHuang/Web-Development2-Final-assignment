@@ -22,7 +22,7 @@
     </div>
 
     <div v-if="needsMeasurements" class="alert alert-info">
-      Add your body measurements first, then come back here.
+      Add your height and inseam first (no account needed), then come back here.
       <router-link to="/body-measurements">Add measurements</router-link>
     </div>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
@@ -59,6 +59,10 @@
       </li>
     </ol>
 
+    <p v-if="!loading && !error && rows.length && guest" class="small text-secondary mt-3 mb-0">
+      Using the measurements saved in this browser. <router-link to="/register">Create an account</router-link> to keep them.
+    </p>
+
     <p v-if="!loading && !error && rows.length && !metaPremium" class="small text-secondary mt-3 mb-0">
       Want the stem length, spacers, saddle height and bar width for each bike?
       <router-link to="/premium">Get your personal sizing report</router-link>.
@@ -77,6 +81,8 @@ import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
+import { useAuthStore } from '@/stores/auth'
+import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 
 const DISCIPLINES = [
   { value: 'road', label: 'Road' },
@@ -84,6 +90,7 @@ const DISCIPLINES = [
   { value: 'mtb', label: 'Mountain' },
 ]
 
+const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
 const rows = ref([])
@@ -91,6 +98,7 @@ const metaPremium = ref(false)
 const loading = ref(true)
 const error = ref('')
 const needsMeasurements = ref(false)
+const guest = ref(false)
 const discipline = ref(DISCIPLINES.some((d) => d.value === route.query.type) ? route.query.type : 'road')
 
 function formatScore(v) {
@@ -104,7 +112,18 @@ async function load() {
   error.value = ''
   needsMeasurements.value = false
   try {
-    const { data } = await api.get('/api/ranking', { params: { discipline: discipline.value } })
+    // Logged in: saved measurements. Guest (or logged in with nothing saved yet): the ones kept in this browser.
+    const local = loadGuestMeasurements()
+    let data
+    try {
+      if (!auth.user) throw Object.assign(new Error('guest'), { response: { status: 404 } })
+      ;({ data } = await api.get('/api/ranking', { params: { discipline: discipline.value } }))
+      guest.value = false
+    } catch (e) {
+      if (e.response?.status !== 404 || !local) throw e
+      ;({ data } = await api.post('/api/ranking', { discipline: discipline.value, ...measurementParams(local) }))
+      guest.value = true
+    }
     rows.value = Array.isArray(data.data) ? data.data : []
     metaPremium.value = Boolean(data.meta?.premium)
   } catch (e) {

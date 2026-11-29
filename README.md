@@ -67,7 +67,7 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - Body measurements: `GET /api/body-measurements/me`, `POST /api/body-measurements`, `PUT`/`DELETE` on `/me` or `/{id}`
 - My bikes: `GET/POST/PUT/DELETE /api/my-bikes` (free: max 3 setups, premium: max 10)
 - `GET /api/compare?ids=1,2,3`
-- `GET /api/ranking?discipline=road|gravel|mtb` (auth + measurements): best one or two sizes per model
+- `GET /api/ranking?discipline=road|gravel|mtb` (saved measurements) or `POST /api/ranking` with measurements in the body (guests): best one or two sizes per model
 - `GET|POST /api/tyre-pressure/calculate` (no login): rider_weight_kg, tyre_width_mm, bike_type, surface, rim_internal_mm, tubeless, hookless, wet. Checks: `php app/tests/TyrePressureTest.php`
 - Premium: `POST /api/premium/checkout-session`, `GET /api/premium/status`, `POST /api/premium/verify-session` (server-side Stripe session verification)
 
@@ -84,8 +84,8 @@ an existing database with `app/database/update_bike_catalogue.sql`.
 torso and arm length, riding style (race, sport, comfort) and flexibility. For each frame size it searches stem lengths
 and spacer stacks to get the bars as close to that point as possible, and gives a verdict: good fit (normal stem and
 spacers), fits with changes, or poor fit. The constants were tuned against brands' own size advice in
-`app/tests/reference_sizes.php`. Run the checks with `php app/tests/FitAnalysisTest.php` (no database needed).
-Existing databases: run `app/database/update_add_riding_style.sql` once.
+`app/tests/reference_sizes.php`. Run the checks with `for t in app/tests/*Test.php; do php $t; done` (no database needed).
+Existing databases: run `app/database/update_body_measurements.sql` once.
 
 ## Affiliate links (income)
 

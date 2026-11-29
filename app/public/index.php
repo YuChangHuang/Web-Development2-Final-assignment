@@ -38,6 +38,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
 
     $r->addRoute('GET', '/api/compare', ['App\Controllers\Api\CompareApiController', 'compare']);
     $r->addRoute('GET', '/api/ranking', ['App\Controllers\Api\RankingApiController', 'ranking']);
+    $r->addRoute('POST', '/api/ranking', ['App\Controllers\Api\RankingApiController', 'ranking']);
 
     $r->addRoute('GET', '/api/tyre-pressure/calculate', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);
     $r->addRoute('POST', '/api/tyre-pressure/calculate', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);

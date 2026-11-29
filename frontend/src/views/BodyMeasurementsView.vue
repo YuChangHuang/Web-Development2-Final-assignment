@@ -1,16 +1,38 @@
 <template>
   <div class="row">
-    <div class="col-lg-6">
+    <div class="col-lg-7">
       <h1 class="h2 mb-2">Body measurements</h1>
-      <p class="text-secondary small mb-4">One profile per account. Update or save your measurements below.</p>
+      <p v-if="auth.user" class="text-secondary small mb-4">Saved to your account. Only height and inseam are required.</p>
+      <p v-else class="text-secondary small mb-4">
+        No account needed. Your measurements are kept in this browser only.
+        <router-link to="/register">Create an account</router-link> to keep them on other devices.
+      </p>
 
-      <form class="card" @submit.prevent="save">
+      <div v-if="filledFromBrowser" class="alert alert-info small">
+        We filled in the measurements saved in this browser. Press Save to keep them in your account.
+      </div>
+
+      <form class="card" novalidate @submit.prevent="save">
         <div class="card-body">
           <div v-for="f in fields" :key="f.key" class="row mb-3">
-            <label :for="'m-' + f.key" class="col-sm-5 col-form-label">{{ f.label }}</label>
+            <label :for="'m-' + f.key" class="col-sm-5 col-form-label">
+              {{ f.label }} <span v-if="f.optional" class="text-secondary small">(optional)</span>
+            </label>
             <div class="col-sm-7">
-              <input :id="'m-' + f.key" v-model.number="form[f.key]" type="number" step="0.1" class="form-control" />
-              <div v-if="f.help" class="form-text">{{ f.help }}</div>
+              <input
+                :id="'m-' + f.key"
+                v-model.number="form[f.key]"
+                type="number"
+                step="0.1"
+                :min="RANGES[f.key][0]"
+                :max="RANGES[f.key][1]"
+                class="form-control"
+                :class="{ 'is-invalid': shownErrors[f.key] }"
+                :aria-describedby="'m-' + f.key + '-help'"
+              />
+              <div v-if="shownErrors[f.key]" class="invalid-feedback d-block">{{ shownErrors[f.key] }}</div>
+              <div v-else-if="check.warnings[f.key]" class="form-text text-warning-emphasis">{{ check.warnings[f.key] }}</div>
+              <div :id="'m-' + f.key + '-help'" class="form-text">{{ f.help }}</div>
             </div>
           </div>
           <div v-for="c in choices" :key="c.key" class="row mb-3">
@@ -33,23 +55,43 @@
         </div>
       </form>
     </div>
+    <div class="col-lg-5 mt-4 mt-lg-0">
+      <div class="border p-3 small">
+        <h2 class="h6">How to measure</h2>
+        <ol class="ps-3 mb-0">
+          <li class="mb-2">Take off your shoes and stand with your back against a wall.</li>
+          <li class="mb-2">
+            <strong>Inseam</strong> matters most. Put a hardback book between your legs, spine up, and pull it up firmly
+            as a saddle would. Mark the top of the spine on the wall and measure from the floor.
+          </li>
+          <li class="mb-2">Measure twice. If the two results differ by more than 1 cm, measure a third time.</li>
+          <li>Ask someone to help with arm span: arms straight out, fingertip to fingertip.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
+import { useAuthStore } from '@/stores/auth'
+import {
+  RANGES,
+  checkMeasurements,
+  clearGuestMeasurements,
+  loadGuestMeasurements,
+  saveGuestMeasurements,
+} from '@/utils/measurements'
+
+const auth = useAuthStore()
 
 const fields = [
   { key: 'height_cm', label: 'Height (cm)', help: 'Barefoot, standing against a wall.' },
-  {
-    key: 'inseam_cm',
-    label: 'Inseam (cm)',
-    help: 'Barefoot, back to a wall: press a book up firmly between your legs and measure from its top edge to the floor.',
-  },
-  { key: 'arm_span_cm', label: 'Arm span (cm)', help: 'Arms straight out to the sides, fingertip to fingertip.' },
-  { key: 'shoulder_width_cm', label: 'Shoulder width (cm)', help: 'Across the bony points at the top of both shoulders.' },
-  { key: 'weight_kg', label: 'Weight (kg)', help: 'Optional. Used for tyre pressure.' },
+  { key: 'inseam_cm', label: 'Inseam (cm)', help: 'Floor to crotch, barefoot. See "How to measure".' },
+  { key: 'arm_span_cm', label: 'Arm span (cm)', optional: true, help: 'Fingertip to fingertip. We use your height if empty.' },
+  { key: 'shoulder_width_cm', label: 'Shoulder width (cm)', optional: true, help: 'Across the bony points at the top of both shoulders. Sets the bar width.' },
+  { key: 'weight_kg', label: 'Weight (kg)', optional: true, help: 'Only used for tyre pressure.' },
 ]
 
 const choices = [
@@ -91,24 +133,44 @@ const form = reactive(emptyMeasurementsForm())
 const existing = ref(false)
 const msg = ref('')
 const error = ref('')
+const submitted = ref(false)
+const serverErrors = ref({})
+const filledFromBrowser = ref(false)
+
+const check = computed(() => checkMeasurements(form))
+// "Required" only after the first save attempt; out-of-range values right away.
+const shownErrors = computed(() => {
+  const out = { ...serverErrors.value }
+  for (const [k, v] of Object.entries(check.value.errors)) {
+    if (submitted.value || v !== 'Required.') out[k] = v
+  }
+  return out
+})
+
+function fill(data) {
+  const empty = emptyMeasurementsForm()
+  for (const k of Object.keys(empty)) form[k] = data?.[k] ?? empty[k]
+}
 
 async function load() {
+  if (!auth.user) {
+    const local = loadGuestMeasurements()
+    if (local) {
+      fill(local)
+      existing.value = true
+    }
+    return
+  }
   try {
     const { data } = await api.get('/api/body-measurements/me')
-    Object.assign(form, {
-      height_cm: data.height_cm ?? null,
-      inseam_cm: data.inseam_cm ?? null,
-      arm_span_cm: data.arm_span_cm ?? null,
-      shoulder_width_cm: data.shoulder_width_cm ?? null,
-      weight_kg: data.weight_kg ?? null,
-      riding_style: data.riding_style ?? 'sport',
-      flexibility: data.flexibility ?? 'medium',
-    })
+    fill(data)
     existing.value = true
   } catch (e) {
     if (e.response?.status === 404) {
       existing.value = false
-      Object.assign(form, emptyMeasurementsForm())
+      const local = loadGuestMeasurements()
+      fill(local)
+      filledFromBrowser.value = Boolean(local)
     }
   }
 }
@@ -116,6 +178,21 @@ async function load() {
 async function save() {
   msg.value = ''
   error.value = ''
+  serverErrors.value = {}
+  submitted.value = true
+  if (Object.keys(check.value.errors).length) {
+    error.value = 'Please check the highlighted fields.'
+    return
+  }
+  if (!auth.user) {
+    if (saveGuestMeasurements(form)) {
+      existing.value = true
+      msg.value = 'Saved in this browser.'
+    } else {
+      error.value = 'Your browser blocked saving. You can still see results on the fit page this time.'
+    }
+    return
+  }
   try {
     if (existing.value) {
       await api.put('/api/body-measurements/me', { ...form })
@@ -125,17 +202,33 @@ async function save() {
       existing.value = true
       msg.value = 'Saved.'
     }
+    if (filledFromBrowser.value) {
+      clearGuestMeasurements()
+      filledFromBrowser.value = false
+    }
   } catch (e) {
+    serverErrors.value = e.response?.data?.errors || {}
     error.value = e.response?.data?.error || 'Save failed'
   }
 }
 
 async function remove() {
-  if (!confirm('Delete measurements?')) return
+  if (!confirm('Delete your measurements?')) return
+  msg.value = ''
+  error.value = ''
+  if (!auth.user) {
+    clearGuestMeasurements()
+    existing.value = false
+    fill(null)
+    submitted.value = false
+    msg.value = 'Deleted from this browser.'
+    return
+  }
   try {
     await api.delete('/api/body-measurements/me')
     existing.value = false
-    Object.assign(form, emptyMeasurementsForm())
+    fill(null)
+    submitted.value = false
     msg.value = 'Deleted.'
   } catch (e) {
     error.value = e.response?.data?.error || 'Delete failed'
