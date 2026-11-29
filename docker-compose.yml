@@ -30,6 +30,9 @@ services:
             STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
             STRIPE_PRICE_SINGLE: ${STRIPE_PRICE_SINGLE:-}
             STRIPE_PRICE_PASS: ${STRIPE_PRICE_PASS:-}
+            STRIPE_INVOICES: ${STRIPE_INVOICES:-0}
+            STRIPE_AUTOMATIC_TAX: ${STRIPE_AUTOMATIC_TAX:-0}
+            STRIPE_TAX_ID: ${STRIPE_TAX_ID:-0}
         volumes:
             - ./app:/app
         depends_on:

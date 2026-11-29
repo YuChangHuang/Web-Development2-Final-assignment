@@ -33,6 +33,7 @@ Settings live in `.env` (copied from `.env.example`, never committed). Important
 | `STRIPE_PUBLISHABLE_KEY` | Stripe **test** publishable key (exposed to frontend via `/api/premium/status`) |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret of the `/api/stripe/webhook` endpoint |
 | `STRIPE_PRICE_SINGLE`, `STRIPE_PRICE_PASS` | Optional Price IDs; if empty, Checkout uses €9.99 / €19 from `StripePremiumService::PRODUCTS` |
+| `STRIPE_INVOICES`, `STRIPE_AUTOMATIC_TAX`, `STRIPE_TAX_ID` | Optional, `1` = on: invoice per purchase, VAT by Stripe Tax, VAT number field (see `deploy/DEPLOY.md`) |
 
 ### Frontend (development with Vite proxy)
 

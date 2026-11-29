@@ -121,6 +121,26 @@ Log out and back in, and the Admin menu appears.
 5. Buy a report once with a test card (`4242 4242 4242 4242`) while on test keys, and
    check the webhook shows a 200 response in the Dashboard.
 
+### Receipts, invoices and VAT
+
+* **Receipts:** every checkout sends the buyer's email as `receipt_email`. Also turn on
+  Settings → Customer emails → "Successful payments" in the Dashboard, or Stripe sends nothing.
+  Put your business name, address and VAT/KvK number under Settings → Business → Public details;
+  they appear on receipts.
+* **Invoices:** set `STRIPE_INVOICES=1` and Stripe creates a numbered invoice (PDF) for every
+  purchase and emails it. Business buyers need this to reclaim VAT. Stripe charges a small fee per
+  invoice; check Billing → Invoices pricing first.
+* **VAT (Stripe Tax):** selling digital services to consumers in the EU means charging the VAT of the
+  buyer's country (OSS scheme). Turn on Stripe Tax in the Dashboard (Tax → Get started: add your
+  business address and your OSS registration, set the default tax behaviour to **inclusive** so
+  EUR 9.99 / EUR 19 stay the prices people pay), then set `STRIPE_AUTOMATIC_TAX=1`. Checkout then
+  asks for the billing country and adds the right VAT. If you use your own Price IDs, set their tax
+  behaviour to inclusive too. Ask your accountant whether you need OSS or are under the EUR 10,000
+  EU-wide threshold.
+* **VAT numbers:** `STRIPE_TAX_ID=1` adds a field for business buyers' VAT numbers (reverse charge).
+
+Restart after changing these (`docker compose -f docker-compose.prod.yml up -d`).
+
 A purchase is unlocked by whichever comes first: the buyer returning to `/premium`, or
 the webhook (so closing the tab after paying is fine). Refunds: refund the payment in
 the Stripe Dashboard; the webhook then ends the pass or removes the unused report.

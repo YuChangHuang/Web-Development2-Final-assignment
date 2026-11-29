@@ -86,7 +86,6 @@ class Config
         return self::env('STRIPE_WEBHOOK_SECRET', '');
     }
 
-    /** Public base URL of the SPA (used in Stripe success/cancel URLs), no trailing slash */
     /** The built Vue index.html, which PHP fills in for the bike pages (see SeoController). */
     public static function spaIndexFile(): string
     {
@@ -94,6 +93,18 @@ class Config
         return $env !== false && $env !== '' ? $env : dirname(__DIR__) . '/public/index.html';
     }
 
+    /**
+     * Optional Stripe Checkout features, off unless set to 1:
+     * STRIPE_INVOICES        a numbered invoice (PDF) for every purchase, emailed by Stripe
+     * STRIPE_AUTOMATIC_TAX   Stripe Tax works out and adds VAT for the buyer's country (needs Stripe Tax set up)
+     * STRIPE_TAX_ID          business buyers can enter their VAT number
+     */
+    public static function stripeFlag(string $name): bool
+    {
+        return in_array(strtolower(self::env('STRIPE_' . $name, '0')), ['1', 'true', 'yes', 'on'], true);
+    }
+
+    /** Public base URL of the SPA (used in Stripe success/cancel URLs), no trailing slash */
     public static function appPublicUrl(): string
     {
         $env = getenv('APP_PUBLIC_URL');

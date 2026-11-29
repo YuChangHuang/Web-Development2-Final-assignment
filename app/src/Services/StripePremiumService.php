@@ -73,19 +73,12 @@ class StripePremiumService
             : ['price_data' => [
                 'currency' => 'eur',
                 'unit_amount' => $p['cents'],
+                // Consumer prices include VAT; with Stripe Tax on, it is taken out of this amount, not added.
+                'tax_behavior' => 'inclusive',
                 'product_data' => ['name' => $p['name'], 'description' => $p['description']],
             ], 'quantity' => 1];
 
-        $session = Session::create([
-            'mode' => 'payment',
-            'line_items' => [$lineItem],
-            'success_url' => Config::appPublicUrl() . '/premium?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => Config::appPublicUrl() . '/premium?cancelled=1',
-            'client_reference_id' => (string) $user->id,
-            'customer_email' => $user->email,
-            'metadata' => ['user_id' => (string) $user->id, 'product' => $product],
-            'payment_intent_data' => ['metadata' => ['user_id' => (string) $user->id, 'product' => $product]],
-        ]);
+        $session = Session::create(self::sessionParams($user, $product, $lineItem));
 
         $id = (string) ($session->id ?? '');
         $url = (string) ($session->url ?? '');
@@ -93,6 +86,47 @@ class StripePremiumService
             throw new \RuntimeException('Stripe did not return a checkout page.');
         }
         return ['url' => $url, 'session_id' => $id];
+    }
+
+    /**
+     * Checkout Session parameters. Stripe emails the receipt to receipt_email (also turn on
+     * "Successful payments" under Settings > Customer emails in the Stripe dashboard).
+     *
+     * @param array<string, mixed> $lineItem
+     * @return array<string, mixed>
+     */
+    public static function sessionParams(UserModel $user, string $product, array $lineItem): array
+    {
+        $meta = ['user_id' => (string) $user->id, 'product' => $product];
+        $params = [
+            'mode' => 'payment',
+            'line_items' => [$lineItem],
+            'success_url' => Config::appPublicUrl() . '/premium?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => Config::appPublicUrl() . '/premium?cancelled=1',
+            'client_reference_id' => (string) $user->id,
+            'customer_email' => $user->email,
+            'locale' => 'auto',
+            'metadata' => $meta,
+            'payment_intent_data' => ['metadata' => $meta, 'receipt_email' => $user->email],
+        ];
+        if (Config::stripeFlag('INVOICES')) {
+            // A proper numbered invoice, which EU business buyers need for their VAT.
+            $params['invoice_creation'] = [
+                'enabled' => true,
+                'invoice_data' => ['metadata' => $meta, 'description' => self::PRODUCTS[$product]['name']],
+            ];
+        }
+        if (Config::stripeFlag('AUTOMATIC_TAX')) {
+            // Stripe Tax adds the right VAT for the buyer's country; Checkout asks for the address it needs.
+            $params['automatic_tax'] = ['enabled' => true];
+            $params['billing_address_collection'] = 'required';
+        }
+        if (Config::stripeFlag('TAX_ID')) {
+            // Stripe saves the VAT number on a customer, so Checkout must create one.
+            $params['tax_id_collection'] = ['enabled' => true];
+            $params['customer_creation'] = 'always';
+        }
+        return $params;
     }
 
     /**
