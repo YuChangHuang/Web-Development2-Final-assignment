@@ -136,6 +136,17 @@ class BodyMeasurementsApiController extends ApiController
         if ($check['errors'] !== []) {
             $this->jsonError('Please check your measurements.', 422, ['errors' => $check['errors']]);
         }
+
+        // Body measurements (weight above all) can count as health data, so we only store them
+        // with the user's explicit agreement. Withdrawing it = deleting the measurements.
+        if (($body['consent'] ?? false) === true && $m->consent_at === null) {
+            $m->consent_at = gmdate('Y-m-d H:i:s');
+        }
+        if ($m->consent_at === null) {
+            $this->jsonError('Please agree to us storing your measurements.', 422, [
+                'errors' => ['consent' => 'Tick the box to let us store your measurements in your account.'],
+            ]);
+        }
     }
 
     /** @return array<string, float|null> */
@@ -160,6 +171,7 @@ class BodyMeasurementsApiController extends ApiController
             'weight_kg' => $m->weight_kg !== null ? (float) $m->weight_kg : null,
             'riding_style' => $m->riding_style,
             'flexibility' => $m->flexibility,
+            'consent_at' => $m->consent_at,
             'warnings' => MeasurementValidator::check(self::values($m))['warnings'],
             'created_at' => $m->created_at,
             'updated_at' => $m->updated_at,

@@ -30,6 +30,7 @@ class BikeResource
             'wheel_size' => $bike->wheel_size,
             'source_url' => $bike->source_url,
             'data_note' => $bike->data_note,
+            'checked_on' => $bike->checked_on,
             'created_at' => $bike->created_at,
         ];
     }

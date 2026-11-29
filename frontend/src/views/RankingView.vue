@@ -3,7 +3,7 @@
     <h1 class="h2 mb-2">Which bikes fit you</h1>
     <p class="text-secondary small mb-3">
       Each model is shown in the size that fits you best, based on your measurements, riding style and flexibility. Scores are
-      a starting point, not a guarantee: try a bike or ask a bike fitter before you buy.
+      a starting point: test ride a bike before you buy.
       <router-link to="/body-measurements">Change my measurements</router-link>
     </p>
 
@@ -68,6 +68,8 @@
       <router-link to="/premium">Get your personal sizing report</router-link>.
     </p>
 
+    <FitDisclaimer v-if="!loading && !error && rows.length" class="mt-3" />
+
     <p v-if="!loading && !error && rows.some((r) => r.offers?.length)" class="small text-secondary mt-3 mb-0">
       The shop buttons are links to retailers. We may earn a commission if you buy through them, at no extra cost to you. Rankings
       are never affected. <router-link to="/affiliate-disclosure">How this works</router-link>.
@@ -81,6 +83,7 @@ import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
+import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 

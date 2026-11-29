@@ -15,6 +15,8 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/api/auth/login', ['App\Controllers\Api\AuthApiController', 'login']);
     $r->addRoute('GET', '/api/auth/me', ['App\Controllers\Api\AuthApiController', 'me']);
     $r->addRoute('POST', '/api/auth/logout', ['App\Controllers\Api\AuthApiController', 'logout']);
+    $r->addRoute('GET', '/api/account/export', ['App\Controllers\Api\AccountApiController', 'export']);
+    $r->addRoute('DELETE', '/api/account', ['App\Controllers\Api\AccountApiController', 'destroy']);
 
     $r->addRoute('GET', '/api/bikes', ['App\Controllers\Api\BikesApiController', 'index']);
     $r->addRoute('GET', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'show']);

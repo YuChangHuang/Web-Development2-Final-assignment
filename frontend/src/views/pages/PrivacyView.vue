@@ -18,7 +18,10 @@
         We never store the password itself.
       </li>
       <li>
-        <strong>Body measurements:</strong> height, inseam, arm span, shoulder width and, if you enter it, weight.
+        <strong>Body measurements:</strong> height, inseam, arm span, shoulder width, riding style, flexibility and, if you
+        enter it, weight. Without an account they stay in your own browser; we only receive them for the moment it takes
+        to work out your result, and do not store them. With an account we store them only after you tick the box that
+        allows it.
       </li>
       <li>
         <strong>Your bikes:</strong> the setups, notes, dates and photos you add under My bikes.
@@ -36,8 +39,12 @@
     <h2 class="h5 mt-4">Why we use it</h2>
     <ul>
       <li>
-        To run your account and show you fit scores, comparisons, rankings and your saved bikes. The legal basis is our
-        agreement with you when you sign up.
+        To run your account and show you your saved bikes. The legal basis is our agreement with you when you sign up.
+      </li>
+      <li>
+        To store your body measurements in your account and show you sizes that fit. Measurements such as weight can say
+        something about your health, so the legal basis is your explicit consent. You can withdraw it at any time by
+        deleting your measurements; that does not affect anything we did before.
       </li>
       <li>To process Premium payments and keep the records the law requires. The legal basis is our agreement with you and our legal duties.</li>
       <li>
@@ -50,8 +57,9 @@
     <h2 class="h5 mt-4">Cookies and local storage</h2>
     <p>
       {{ SITE.name }} does not set tracking or advertising cookies. When you log in, your browser keeps a login token in
-      local storage so you stay signed in. It is strictly necessary for the service you asked for, so it does not need
-      consent. It is removed when you log out.
+      local storage so you stay signed in. It is removed when you log out. If you use the size tool without an account, your
+      measurements are kept in your browser's local storage so you don't have to type them again; delete them on the
+      measurements page. Both are strictly necessary for the service you asked for, so they do not need cookie consent.
     </p>
     <p>
       When you click through to a shop, that shop and its affiliate network (for example AWIN) may set their own cookies to
@@ -68,14 +76,16 @@
 
     <h2 class="h5 mt-4">How long we keep it</h2>
     <p>
-      We keep your account data until you ask us to delete your account. Payment records are kept for as long as tax law
-      requires (in {{ SITE.country }}, usually 7 years). Click records are kept for up to 24 months.
+      We keep your account data until you delete your account. Payment records are kept for as long as tax law requires
+      (in {{ SITE.country }}, usually 7 years); when you delete your account they are kept without your name or email.
+      Click records are kept for up to 24 months.
     </p>
 
     <h2 class="h5 mt-4">Your rights</h2>
     <p>
-      You can ask to see, correct, export or delete your data, or object to how we use it, by emailing us. You can delete
-      your measurements and bikes yourself at any time. If you are unhappy with how we handle your data, you can complain
+      You can see, correct, export or delete your data, or object to how we use it. On your
+      <router-link to="/account">account page</router-link> you can download all your data as a file and delete your
+      account in one step; you can also delete your measurements and bikes on their own pages, or email us. If you are unhappy with how we handle your data, you can complain
       to your national data protection authority (in the Netherlands, the {{ SITE.dataProtectionAuthority }}).
     </p>
 

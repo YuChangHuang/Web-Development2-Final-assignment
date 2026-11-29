@@ -65,8 +65,10 @@
             N/A means the manufacturer does not publish this value.
             <template v-if="safeSourceUrl">
               Geometry source:
-              <a :href="safeSourceUrl" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a>
+              <a :href="safeSourceUrl" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a><template v-if="checkedOn">,
+                checked {{ checkedOn }}</template>.
             </template>
+            Brands sometimes change geometry between model years, so check the brand's own chart before you buy.
           </p>
         </div>
       </div>
@@ -125,6 +127,13 @@ const specs = computed(() => {
 const safeSourceUrl = computed(() => {
   const u = bike.value?.source_url
   return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null
+})
+
+const checkedOn = computed(() => {
+  const d = bike.value?.checked_on
+  if (!d) return ''
+  const date = new Date(d + 'T00:00:00')
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 })
 
 const sourceHost = computed(() => {

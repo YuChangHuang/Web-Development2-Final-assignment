@@ -57,7 +57,9 @@
             <template v-else>
               <li class="nav-item d-flex align-items-center flex-wrap">
                 <span class="navbar-text me-3 small">
-                  Welcome, <strong>{{ auth.user.username }}</strong>
+                  <router-link to="/account" class="text-decoration-none text-dark" title="Your account">
+                    <strong>{{ auth.user.username }}</strong>
+                  </router-link>
                   <span v-if="auth.isPremium" class="badge bg-dark text-white ms-1">Premium</span>
                 </span>
               </li>

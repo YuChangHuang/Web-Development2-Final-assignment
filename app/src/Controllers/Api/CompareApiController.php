@@ -68,6 +68,7 @@ class CompareApiController extends ApiController
                 'image_url' => $b->image_url,
                 'source_url' => $b->source_url,
                 'data_note' => $b->data_note,
+                'checked_on' => $b->checked_on,
                 'offers' => $affiliate->offersForModel($b->brand, $b->model, (int) $b->id, 'compare'),
             ];
         }

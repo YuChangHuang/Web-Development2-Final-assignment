@@ -44,6 +44,15 @@
               <div class="form-text">{{ c.help }}</div>
             </div>
           </div>
+          <div v-if="auth.user && !consentAt" class="form-check mb-3">
+            <input id="m-consent" v-model="consent" class="form-check-input" type="checkbox" :class="{ 'is-invalid': shownErrors.consent }" />
+            <label for="m-consent" class="form-check-label small">
+              Store my measurements in my account so I can use them later. I can delete them at any time.
+              <router-link to="/privacy">How we handle them</router-link>
+            </label>
+            <div v-if="shownErrors.consent" class="invalid-feedback d-block">{{ shownErrors.consent }}</div>
+          </div>
+          <FitDisclaimer class="mb-3" />
           <div v-if="msg" class="alert alert-success py-2">
             {{ msg }} <router-link v-if="existing" to="/ranking">See which bikes fit you</router-link>
           </div>
@@ -75,6 +84,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
+import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import { useAuthStore } from '@/stores/auth'
 import {
   RANGES,
@@ -136,6 +146,8 @@ const error = ref('')
 const submitted = ref(false)
 const serverErrors = ref({})
 const filledFromBrowser = ref(false)
+const consent = ref(false)
+const consentAt = ref(null)
 
 const check = computed(() => checkMeasurements(form))
 // "Required" only after the first save attempt; out-of-range values right away.
@@ -164,6 +176,7 @@ async function load() {
   try {
     const { data } = await api.get('/api/body-measurements/me')
     fill(data)
+    consentAt.value = data.consent_at ?? null
     existing.value = true
   } catch (e) {
     if (e.response?.status === 404) {
@@ -180,7 +193,10 @@ async function save() {
   error.value = ''
   serverErrors.value = {}
   submitted.value = true
-  if (Object.keys(check.value.errors).length) {
+  if (auth.user && !consentAt.value && !consent.value) {
+    serverErrors.value = { consent: 'Tick the box to let us store your measurements in your account.' }
+  }
+  if (Object.keys(check.value.errors).length || serverErrors.value.consent) {
     error.value = 'Please check the highlighted fields.'
     return
   }
@@ -194,14 +210,13 @@ async function save() {
     return
   }
   try {
-    if (existing.value) {
-      await api.put('/api/body-measurements/me', { ...form })
-      msg.value = 'Updated.'
-    } else {
-      await api.post('/api/body-measurements', { ...form })
-      existing.value = true
-      msg.value = 'Saved.'
-    }
+    const payload = { ...form, consent: consent.value }
+    const { data } = existing.value
+      ? await api.put('/api/body-measurements/me', payload)
+      : await api.post('/api/body-measurements', payload)
+    msg.value = existing.value ? 'Updated.' : 'Saved.'
+    existing.value = true
+    consentAt.value = data.consent_at ?? consentAt.value
     if (filledFromBrowser.value) {
       clearGuestMeasurements()
       filledFromBrowser.value = false
@@ -227,6 +242,8 @@ async function remove() {
   try {
     await api.delete('/api/body-measurements/me')
     existing.value = false
+    consentAt.value = null
+    consent.value = false
     fill(null)
     submitted.value = false
     msg.value = 'Deleted.'

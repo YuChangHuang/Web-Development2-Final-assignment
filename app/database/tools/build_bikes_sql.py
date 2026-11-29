@@ -14,6 +14,7 @@ CSV rules:
   * leave a cell empty when the source does not publish the value
   * source_url must point at the page the numbers were copied from
   * data_note explains anything missing, unverified or guessed
+  * checked_on is the date (YYYY-MM-DD) the numbers were last compared with the source
 """
 import csv
 import os
@@ -51,7 +52,7 @@ DEC_COLS = ['head_tube_angle', 'seat_tube_angle', 'trail_mm']
 COLUMNS = ['brand', 'model', 'category', 'year', 'frame_size',
            'stack_mm', 'reach_mm', 'head_tube_angle', 'seat_tube_angle',
            'chainstay_length_mm', 'wheelbase_mm', 'front_center_mm', 'bb_drop_mm',
-           'trail_mm', 'fork_offset_mm', 'image_url', 'wheel_size', 'source_url', 'data_note']
+           'trail_mm', 'fork_offset_mm', 'image_url', 'wheel_size', 'source_url', 'data_note', 'checked_on']
 
 
 def sql_str(v):
@@ -83,6 +84,8 @@ def load_rows():
             raise SystemExit('Unknown category %r on CSV row %d' % (r['category'], i + 2))
         if not r['source_url']:
             raise SystemExit('Missing source_url on CSV row %d' % (i + 2))
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', r.get('checked_on') or ''):
+            raise SystemExit('checked_on must be YYYY-MM-DD on CSV row %d' % (i + 2))
     # Group by brand + model, keep the CSV size order inside each model.
     rows = [dict(r, _i=i) for i, r in enumerate(rows)]
     rows.sort(key=lambda r: (r['brand'], r['model'], r['_i']))

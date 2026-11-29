@@ -135,6 +135,8 @@ docker compose -f docker-compose.prod.yml exec -T mysql \
   sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" ride_lab' < app/database/update_bike_catalogue.sql
 ```
 
+The README lists which update scripts exist and the order to run them in ("Updating an existing database").
+
 ## Backups
 
 Back up both the database and the uploaded photos. Run this daily (for example

@@ -13,6 +13,7 @@ class BodyMeasurementModel
     public ?float $weight_kg = null;
     public string $riding_style = 'sport';
     public string $flexibility = 'medium';
+    public ?string $consent_at = null;
     public ?string $created_at = null;
     public ?string $updated_at = null;
 }

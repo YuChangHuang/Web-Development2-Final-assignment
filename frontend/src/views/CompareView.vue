@@ -127,6 +127,7 @@
               </div>
             </div>
           </div>
+          <FitDisclaimer class="mt-3" />
           <p v-if="result.fit_analysis.upgrade_hint" class="small text-secondary mb-0 mt-3">
             {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">See the report</router-link>
           </p>
@@ -141,6 +142,7 @@ import { computed, onMounted, ref } from 'vue'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
+import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 

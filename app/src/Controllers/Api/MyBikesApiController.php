@@ -79,7 +79,7 @@ class MyBikesApiController extends ApiController
         $body = JsonInput::parseBody();
 
         if (array_key_exists('image_url', $body) && $body['image_url'] === null && $row->image_url && strpos((string) $row->image_url, '/uploads/bikes/') !== false) {
-            $this->unlinkUploadedBikeImage((string) $row->image_url);
+            self::unlinkUploadedBikeImage((string) $row->image_url);
         }
 
         $this->applyPatchBody($body, $row);
@@ -100,7 +100,7 @@ class MyBikesApiController extends ApiController
             $this->jsonError('Not found', 404);
         }
         if ($row->image_url && strpos((string) $row->image_url, '/uploads/bikes/') !== false) {
-            $this->unlinkUploadedBikeImage((string) $row->image_url);
+            self::unlinkUploadedBikeImage((string) $row->image_url);
         }
         $this->service->delete($id);
         $this->jsonResponse(['message' => 'Deleted']);
@@ -153,7 +153,7 @@ class MyBikesApiController extends ApiController
 
         $newUrl = '/uploads/bikes/' . $filename;
         if ($row->image_url && strpos((string) $row->image_url, '/uploads/bikes/') !== false) {
-            $this->unlinkUploadedBikeImage((string) $row->image_url);
+            self::unlinkUploadedBikeImage((string) $row->image_url);
         }
 
         $row->image_url = $newUrl;
@@ -338,7 +338,7 @@ class MyBikesApiController extends ApiController
         return $out;
     }
 
-    private function unlinkUploadedBikeImage(string $publicUrl): void
+    public static function unlinkUploadedBikeImage(string $publicUrl): void
     {
         // Only ever delete a file we uploaded ourselves (no "../" tricks).
         if (!preg_match(self::UPLOAD_URL_PATTERN, $publicUrl)) {

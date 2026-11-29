@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS body_measurements (
     weight_kg DECIMAL(5,2),
     riding_style ENUM('race','sport','comfort') NOT NULL DEFAULT 'sport',
     flexibility ENUM('low','medium','high') NOT NULL DEFAULT 'medium',
+    consent_at TIMESTAMP NULL DEFAULT NULL,  -- when the user agreed to us storing their measurements
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -46,6 +47,7 @@ CREATE TABLE IF NOT EXISTS bikes (
     wheel_size VARCHAR(20) NULL,
     source_url VARCHAR(500) NULL,   -- page the geometry numbers were copied from
     data_note VARCHAR(500) NULL,    -- values that are missing or not yet verified
+    checked_on DATE NULL,           -- when the numbers were last compared with the source
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_bikes_model (brand, model),
     INDEX idx_bikes_category (category)
@@ -79,14 +81,14 @@ CREATE TABLE IF NOT EXISTS my_bikes (
 
 CREATE TABLE IF NOT EXISTS stripe_payments (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
+    user_id INT NULL,  -- NULL once the account is deleted; the payment record is kept for the tax records
     stripe_checkout_session_id VARCHAR(255) NOT NULL,
     amount_cents INT NOT NULL DEFAULT 0,
     currency VARCHAR(10) NOT NULL DEFAULT 'eur',
     status VARCHAR(50) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uniq_stripe_session (stripe_checkout_session_id),
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    CONSTRAINT fk_stripe_payments_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Where a bike model can be bought. One model can have several shops; offers apply to every

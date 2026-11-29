@@ -102,6 +102,19 @@ replace the placeholder `product_url` values in `bike_offers` with real product 
 `frontend/src/siteInfo.js` and list your programs on the affiliate disclosure page. Existing databases: run
 `app/database/update_add_affiliate_links.sql` once.
 
+## Updating an existing database
+
+New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once
+each, in this order: `update_bike_catalogue.sql`, `update_add_affiliate_links.sql`, `update_body_measurements.sql`,
+`update_privacy.sql`.
+
+## Privacy
+
+Guests' measurements stay in their browser. Accounts store measurements only after the user ticks the consent box
+(`body_measurements.consent_at`). `GET /api/account/export` returns everything stored about the user as JSON, and
+`DELETE /api/account` (with the password) deletes the account, measurements, bikes and uploaded photos; payment rows
+are kept without the user for the tax records. Both are on the `/account` page.
+
 ## Upgrading an existing WD1 database
 
 Run `app/database/migration_wd2_from_wd1.sql` once (adjust if columns already exist).

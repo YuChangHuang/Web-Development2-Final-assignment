@@ -24,5 +24,6 @@ class BikeModel
     public ?string $wheel_size = null;
     public ?string $source_url = null;
     public ?string $data_note = null;
+    public ?string $checked_on = null;
     public ?string $created_at;
 }
