@@ -29,11 +29,13 @@ temp/
 *.tmp
 
 # Node modules (if any)
-node_modules/
+**/node_modules
 
 # Environment files
 .env
-.env.local
+.env.*
+!.env.example
+!deploy/.env.production.example
 
 # Docker
 docker-compose.override.yml

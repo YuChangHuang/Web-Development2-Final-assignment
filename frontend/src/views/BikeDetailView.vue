@@ -16,7 +16,7 @@
           <h1 class="h2">{{ bike.brand }} {{ bike.model }}</h1>
           <div class="text-secondary mt-1 bike-size-row">
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <span>Year {{ bike.year ?? '—' }}</span>
+              <span>Year {{ bike.year ?? 'N/A' }}</span>
               <template v-if="hasMultipleSizes">
                 <span aria-hidden="true">·</span>
                 <span class="small text-uppercase">Frame size</span>
@@ -56,21 +56,69 @@
               </div>
             </div>
           </div>
+          <div v-if="offers.length" class="mt-4">
+            <h2 class="h6 mb-2">Where to buy</h2>
+            <ShopLinks :offers="offers" />
+          </div>
+          <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
+          <p class="small text-secondary mt-2 mb-0">
+            N/A means the manufacturer does not publish this value.
+            <template v-if="safeSourceUrl">
+              Geometry source:
+              <a :href="safeSourceUrl" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a><template v-if="checkedOn">,
+                checked {{ checkedOn }}</template>.
+            </template>
+            Brands sometimes change geometry between model years, so check the brand's own chart before you buy.
+          </p>
         </div>
       </div>
+      <section v-if="variants.length > 1" class="mt-5">
+        <h2 class="h5">{{ title }} geometry, all sizes</h2>
+        <div class="table-responsive">
+          <table class="table table-sm small align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col" class="text-end">Stack (mm)</th>
+                <th scope="col" class="text-end">Reach (mm)</th>
+                <th scope="col" class="text-end">Head angle (°)</th>
+                <th scope="col" class="text-end">Seat angle (°)</th>
+                <th scope="col" class="text-end">Wheelbase (mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="v in variants" :key="v.id" :class="{ 'table-active': isSizeActive(v.id) }">
+                <th scope="row"><router-link :to="bikePath(v)">{{ v.frame_size ?? '—' }}</router-link></th>
+                <td class="text-end">{{ v.stack_mm ?? NA }}</td>
+                <td class="text-end">{{ v.reach_mm ?? NA }}</td>
+                <td class="text-end">{{ v.head_tube_angle ?? NA }}</td>
+                <td class="text-end">{{ v.seat_tube_angle ?? NA }}</td>
+                <td class="text-end">{{ v.wheelbase_mm ?? NA }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-secondary mb-0">
+          Not sure which size? <router-link to="/ranking">Find my size</router-link> compares your body with every size.
+        </p>
+      </section>
     </article>
   </div>
 </template>
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { bikePath, setPageMeta } from '@/utils/seo'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
+import ShopLinks from '@/components/ShopLinks.vue'
 
 const route = useRoute()
 const router = useRouter()
 const bike = ref(null)
 const variants = ref([])
+/** Shop links are per brand + model, so they stay the same when the size changes. */
+const offers = ref([])
 const sizeOptions = ref([])
 const loading = ref(true)
 const error = ref('')
@@ -85,21 +133,46 @@ function isSizeActive(optId) {
 
 const title = computed(() => (bike.value ? `${bike.value.brand} ${bike.value.model}` : ''))
 
+const NA = 'N/A'
+
 const specs = computed(() => {
   if (!bike.value) return []
   const b = bike.value
-  return [
-    { label: 'Stack (mm)', value: b.stack_mm ?? '—' },
-    { label: 'Reach (mm)', value: b.reach_mm ?? '—' },
-    { label: 'Head angle (°)', value: b.head_tube_angle ?? '—' },
-    { label: 'Seat angle (°)', value: b.seat_tube_angle ?? '—' },
-    { label: 'Chainstay (mm)', value: b.chainstay_length_mm ?? '—' },
-    { label: 'Wheelbase (mm)', value: b.wheelbase_mm ?? '—' },
-    { label: 'Front centre (mm)', value: b.front_center_mm ?? '—' },
-    { label: 'BB drop (mm)', value: b.bb_drop_mm ?? '—' },
-    { label: 'Trail (mm)', value: b.trail_mm ?? '—' },
-    { label: 'Fork offset (mm)', value: b.fork_offset_mm ?? '—' },
+  const rows = [
+    { label: 'Stack (mm)', value: b.stack_mm ?? NA },
+    { label: 'Reach (mm)', value: b.reach_mm ?? NA },
+    { label: 'Head angle (°)', value: b.head_tube_angle ?? NA },
+    { label: 'Seat angle (°)', value: b.seat_tube_angle ?? NA },
+    { label: 'Chainstay (mm)', value: b.chainstay_length_mm ?? NA },
+    { label: 'Wheelbase (mm)', value: b.wheelbase_mm ?? NA },
+    { label: 'Front centre (mm)', value: b.front_center_mm ?? NA },
+    { label: 'BB drop (mm)', value: b.bb_drop_mm ?? NA },
+    { label: 'Trail (mm)', value: b.trail_mm ?? NA },
+    { label: 'Fork offset (mm)', value: b.fork_offset_mm ?? NA },
   ]
+  if (b.wheel_size) rows.push({ label: 'Wheel size', value: b.wheel_size })
+  return rows
+})
+
+/** Only link to http(s) sources. */
+const safeSourceUrl = computed(() => {
+  const u = bike.value?.source_url
+  return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null
+})
+
+const checkedOn = computed(() => {
+  const d = bike.value?.checked_on
+  if (!d) return ''
+  const date = new Date(d + 'T00:00:00')
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+})
+
+const sourceHost = computed(() => {
+  try {
+    return new URL(safeSourceUrl.value).hostname.replace(/^www\./, '')
+  } catch {
+    return 'link'
+  }
 })
 
 function normalizeSizeOptions(raw) {
@@ -134,8 +207,9 @@ async function fetchVariantsFromCatalog(brand, model) {
 }
 
 function applyBikePayload(data) {
-  const { variants: vApi, size_options: _so, ...rest } = data
+  const { variants: vApi, size_options: _so, offers: offersApi, ...rest } = data
   bike.value = rest
+  offers.value = Array.isArray(offersApi) ? offersApi : []
   let list = Array.isArray(vApi) && vApi.length ? [...vApi] : []
   return list
 }
@@ -148,7 +222,7 @@ async function loadBike() {
   }
   error.value = ''
   try {
-    const { data } = await api.get(`/api/bikes/${route.params.id}`)
+    const { data } = await api.get(`/api/bikes/${bikeId.value}`)
     let list = applyBikePayload(data)
     if (list.length <= 1 && bike.value?.brand && bike.value?.model) {
       const rows = await fetchVariantsFromCatalog(bike.value.brand, bike.value.model)
@@ -175,13 +249,34 @@ function selectSize(id) {
   if (v) {
     bike.value = { ...v }
     skipLoadingOnce.value = true
-    router.replace({ path: `/bikes/${nid}` })
+    router.replace({ path: bikePath(v) })
     return
   }
   router.push({ path: `/bikes/${nid}` })
 }
 
-watch(() => route.params.id, loadBike, { immediate: true })
+// Only the number in /bikes/12-specialized-tarmac-sl8-56 matters; the words are for people and search engines.
+const bikeId = computed(() => parseInt(String(route.params.id), 10))
+
+watch(bikeId, loadBike, { immediate: true })
+
+// Readable URL, title and description once the bike is known. Every size of a model points
+// search engines at the model's first size, so the model is listed once.
+watch([bike, sizeOptions], ([b]) => {
+  if (!b) return
+  const path = bikePath(b)
+  if (route.path !== path) router.replace({ path, query: route.query, hash: route.hash })
+  const first = sizeOptions.value[0]
+  const canonical = first && first.id !== b.id ? bikePath({ ...b, id: first.id, frame_size: first.frame_size }) : path
+  const sizes = sizeOptions.value.map((s) => s.frame_size).filter(Boolean)
+  setPageMeta({
+    title: `${b.brand} ${b.model} geometry${b.frame_size ? ', size ' + b.frame_size : ''}`,
+    description: `${b.brand} ${b.model}${b.year ? ' (' + b.year + ')' : ''} geometry: stack, reach and angles${
+      sizes.length > 1 ? ' for sizes ' + sizes.join(', ') : ''
+    }. Check which size fits you.`,
+    path: canonical,
+  })
+})
 </script>
 
 <style scoped>

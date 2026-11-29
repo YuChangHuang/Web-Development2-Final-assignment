@@ -9,7 +9,7 @@ class UserRepository extends Repository implements IUserRepository
 {
     public function findByUsername(string $username): ?UserModel
     {
-        $sql = 'SELECT id, username, email, password_hash, role, premium_until, created_at FROM users WHERE username = :username';
+        $sql = 'SELECT id, username, email, password_hash, role, premium_until, report_credits, created_at FROM users WHERE username = :username';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':username', $username);
         $stmt->execute();
@@ -19,7 +19,7 @@ class UserRepository extends Repository implements IUserRepository
 
     public function findByEmail(string $email): ?UserModel
     {
-        $sql = 'SELECT id, username, email, password_hash, role, premium_until, created_at FROM users WHERE email = :email';
+        $sql = 'SELECT id, username, email, password_hash, role, premium_until, report_credits, created_at FROM users WHERE email = :email';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':email', $email);
         $stmt->execute();
@@ -29,7 +29,7 @@ class UserRepository extends Repository implements IUserRepository
 
     public function findById(int $id): ?UserModel
     {
-        $sql = 'SELECT id, username, email, password_hash, role, premium_until, created_at FROM users WHERE id = :id';
+        $sql = 'SELECT id, username, email, password_hash, role, premium_until, report_credits, created_at FROM users WHERE id = :id';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
         $stmt->execute();

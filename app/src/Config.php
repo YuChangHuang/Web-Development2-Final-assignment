@@ -2,21 +2,55 @@
 
 namespace App;
 
+/**
+ * App configuration. Secrets come from environment variables, never from this file:
+ * locally from the project's `.env` (loaded by docker compose, see `.env.example`),
+ * on the live server from the server's `.env` (see deploy/DEPLOY.md).
+ */
 class Config
 {
-    public const DB_SERVER_NAME = 'mysql';
-    public const DB_USERNAME = 'root';
-    public const DB_PASSWORD = 'secret123';
-    public const DB_NAME = 'ride_lab';
+    private const DEV_JWT_SECRET = 'dev-only-change-me-in-production-use-long-random-string';
 
-    /** HS256 secret for JWT — set JWT_SECRET in the environment for production */
+    public static function dbHost(): string
+    {
+        return self::env('DB_HOST', 'mysql');
+    }
+
+    public static function dbName(): string
+    {
+        return self::env('DB_NAME', 'ride_lab');
+    }
+
+    public static function dbUser(): string
+    {
+        return self::required('DB_USER');
+    }
+
+    public static function dbPassword(): string
+    {
+        return self::required('DB_PASSWORD');
+    }
+
+    /** "development" or "production". Anything other than "development" is treated as production. */
+    public static function isDevelopment(): bool
+    {
+        return self::env('APP_ENV', 'production') === 'development';
+    }
+
+    /** HS256 secret for JWT. Production refuses to run with a missing, short or example secret. */
     public static function jwtSecret(): string
     {
         $env = getenv('JWT_SECRET');
-        if ($env !== false && $env !== '') {
-            return $env;
+        $secret = ($env !== false && $env !== '') ? $env : '';
+        if (self::isDevelopment()) {
+            return $secret !== '' ? $secret : self::DEV_JWT_SECRET;
         }
-        return 'dev-only-change-me-in-production-use-long-random-string';
+        $known = [self::DEV_JWT_SECRET, 'change-me-in-production', 'use-a-long-random-string-in-production'];
+        if (strlen($secret) < 32 || in_array($secret, $known, true)) {
+            error_log('JWT_SECRET must be set to a random string of at least 32 characters in production');
+            throw new \RuntimeException('Server configuration error');
+        }
+        return $secret;
     }
 
     public static function jwtTtlSeconds(): int
@@ -37,22 +71,37 @@ class Config
         return $env !== false ? $env : '';
     }
 
-    public static function stripePremiumPriceId(): string
+    /**
+     * Optional Stripe Price ID per product (STRIPE_PRICE_SINGLE, STRIPE_PRICE_PASS). Empty: Checkout uses the
+     * price in StripePremiumService::PRODUCTS.
+     */
+    public static function stripePriceId(string $product): string
     {
-        $env = getenv('STRIPE_PREMIUM_PRICE_ID');
-        return $env !== false ? $env : '';
+        return self::env('STRIPE_PRICE_' . strtoupper($product), '');
+    }
+
+    /** Signing secret of the Stripe webhook endpoint (whsec_...). */
+    public static function stripeWebhookSecret(): string
+    {
+        return self::env('STRIPE_WEBHOOK_SECRET', '');
+    }
+
+    /** The built Vue index.html, which PHP fills in for the bike pages (see SeoController). */
+    public static function spaIndexFile(): string
+    {
+        $env = getenv('SPA_INDEX_FILE');
+        return $env !== false && $env !== '' ? $env : dirname(__DIR__) . '/public/index.html';
     }
 
     /**
-     * Checkout amount in minor units (cents) when not using STRIPE_PREMIUM_PRICE_ID. Default €4.99.
+     * Optional Stripe Checkout features, off unless set to 1:
+     * STRIPE_INVOICES        a numbered invoice (PDF) for every purchase, emailed by Stripe
+     * STRIPE_AUTOMATIC_TAX   Stripe Tax works out and adds VAT for the buyer's country (needs Stripe Tax set up)
+     * STRIPE_TAX_ID          business buyers can enter their VAT number
      */
-    public static function stripePremiumUnitAmountCents(): int
+    public static function stripeFlag(string $name): bool
     {
-        $env = getenv('STRIPE_PREMIUM_AMOUNT_CENTS');
-        if ($env !== false && $env !== '') {
-            return max(50, (int) $env);
-        }
-        return 499;
+        return in_array(strtolower(self::env('STRIPE_' . $name, '0')), ['1', 'true', 'yes', 'on'], true);
     }
 
     /** Public base URL of the SPA (used in Stripe success/cancel URLs), no trailing slash */
@@ -65,13 +114,13 @@ class Config
         return 'http://localhost';
     }
 
+    /**
+     * Origin allowed to call the API from another site. Empty (the default) sends no CORS
+     * headers, which is right when the SPA and API share one domain, as in production.
+     */
     public static function corsAllowedOrigin(): string
     {
-        $env = getenv('CORS_ORIGIN');
-        if ($env !== false && $env !== '') {
-            return $env;
-        }
-        return '*';
+        return self::env('CORS_ORIGIN', '');
     }
 
     public static function freeMyBikeLimit(): int
@@ -82,5 +131,63 @@ class Config
     public static function premiumMyBikeLimit(): int
     {
         return 10;
+    }
+
+    /**
+     * Affiliate programs, keyed by bike_offers.retailer_key.
+     *
+     * link_template turns the plain product URL into a tracked affiliate link:
+     *   {url}     the product URL, URL-encoded (for networks like AWIN that wrap the link)
+     *   {raw_url} the product URL as stored
+     *
+     * While 'enabled' is false the button links straight to the shop, so the site works
+     * before you are approved, it just earns nothing. Set 'enabled' to true once you have
+     * replaced the placeholder IDs with the ones from your affiliate dashboard.
+     *
+     * GUESS: the networks below are where these shops ran programs when this was written.
+     * Check each one when you apply, because programs move between networks.
+     */
+    public const AFFILIATE_RETAILERS = [
+        // Bike-Discount (Germany, ships across the EU). Program on AWIN.
+        'bike-discount' => [
+            'enabled' => false,
+            'link_template' => 'https://www.awin1.com/cread.php?awinmid=AWIN_MERCHANT_ID&awinaffid=YOUR_AWIN_PUBLISHER_ID&ued={url}',
+        ],
+        // Canyon sells direct to consumers. Program on AWIN in several countries.
+        'canyon' => [
+            'enabled' => false,
+            'link_template' => 'https://www.awin1.com/cread.php?awinmid=AWIN_MERCHANT_ID&awinaffid=YOUR_AWIN_PUBLISHER_ID&ued={url}',
+        ],
+        // These brands mostly sell through local dealers. Many have no public program, so they
+        // stay plain links until you find one (check AWIN, Impact and Partnerize).
+        'trek' => ['enabled' => false, 'link_template' => null],
+        'specialized' => ['enabled' => false, 'link_template' => null],
+        'cannondale' => ['enabled' => false, 'link_template' => null],
+        'giant' => ['enabled' => false, 'link_template' => null],
+        'pinarello' => ['enabled' => false, 'link_template' => null],
+        'cervelo' => ['enabled' => false, 'link_template' => null],
+        'scott' => ['enabled' => false, 'link_template' => null],
+        'bmc' => ['enabled' => false, 'link_template' => null],
+        'orbea' => ['enabled' => false, 'link_template' => null],
+        'bianchi' => ['enabled' => false, 'link_template' => null],
+        'colnago' => ['enabled' => false, 'link_template' => null],
+        'santa-cruz' => ['enabled' => false, 'link_template' => null],
+    ];
+
+    private static function env(string $key, string $default): string
+    {
+        $value = getenv($key);
+        return ($value === false || $value === '') ? $default : $value;
+    }
+
+    private static function required(string $key): string
+    {
+        $value = getenv($key);
+        if ($value === false || $value === '') {
+            // Fail loudly in the logs, but never show config details to visitors.
+            error_log("Missing required environment variable: $key");
+            throw new \RuntimeException('Server configuration error');
+        }
+        return $value;
     }
 }

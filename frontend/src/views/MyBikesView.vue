@@ -6,7 +6,7 @@
         Record geometry, components, purchase and service dates — everything in one place. Link a catalogue bike as a
         baseline, or fill measurements yourself.
         <span v-if="auth.user" class="d-block mt-1">
-          {{ auth.isPremium ? 'Premium: up to 10 saved setups.' : 'Free: up to 3 setups. Premium unlocks 10.' }}
+          {{ auth.isPremium ? 'With your pass: up to 10 saved setups.' : 'Free: up to 3 setups. The 6-month pass allows 10.' }}
         </span>
       </p>
 

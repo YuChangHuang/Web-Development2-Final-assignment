@@ -2,7 +2,7 @@
   <div>
     <h1 class="h2 mb-2">Bike catalogue</h1>
     <p class="text-secondary small mb-4">
-      Browse our road lineup. Use search or category to narrow the list — results update as you type.
+      Road, gravel and mountain bikes with real manufacturer geometry for every frame size. Use search or category to narrow the list — results update as you type.
     </p>
 
     <div class="row g-2 align-items-end mb-4">
@@ -24,7 +24,8 @@
           <option value="race">Race</option>
           <option value="aero">Aero</option>
           <option value="endurance">Endurance</option>
-          <option value="road">Road</option>
+          <option value="gravel">Gravel</option>
+          <option value="mtb">Mountain bike</option>
         </select>
       </div>
     </div>
@@ -45,7 +46,7 @@
               <p class="small text-uppercase text-secondary mb-1">{{ b.category }}</p>
               <h2 class="h5 card-title">{{ b.brand }} {{ b.model }}</h2>
               <p class="card-text small text-secondary">{{ catalogIntroLine(b.category) }}</p>
-              <router-link :to="'/bikes/' + b.id" class="catalog-detail-link mt-auto small fw-medium">View details →</router-link>
+              <router-link :to="bikePath(b)" class="catalog-detail-link mt-auto small fw-medium">View details →</router-link>
             </div>
           </div>
         </div>
@@ -75,6 +76,7 @@
 </template>
 
 <script setup>
+import { bikePath } from '@/utils/seo'
 import { onMounted, ref } from 'vue'
 import api from '@/api/client'
 import { useCatalogStore } from '@/stores/catalog'
@@ -94,6 +96,8 @@ function catalogIntroLine(category) {
     aero: 'Sleek aero profile built to cut drag and hold speed.',
     endurance: 'Stable, comfortable geometry for long days in the saddle.',
     road: 'Versatile road platform for training and everyday miles.',
+    gravel: 'Wide tyre clearance and relaxed handling for mixed surfaces.',
+    mtb: 'Full-suspension trail geometry for climbing and descending off-road.',
   }
   return lines[c] ?? lines.road
 }

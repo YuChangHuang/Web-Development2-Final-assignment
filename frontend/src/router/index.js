@@ -1,51 +1,69 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { getToken } from '@/api/client'
+import { setPageMeta } from '@/utils/seo'
 
 const routes = [
   { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
-  { path: '/bikes', name: 'bikes', component: () => import('@/views/BikesView.vue') },
+  { path: '/bikes', name: 'bikes', component: () => import('@/views/BikesView.vue'), meta: { title: 'Bike geometry catalogue', description: 'Stack, reach and angles for every size of 20 popular road, gravel and mountain bikes, copied from the manufacturers.' } },
   { path: '/bikes/:id', name: 'bike-detail', component: () => import('@/views/BikeDetailView.vue') },
-  { path: '/compare', name: 'compare', component: () => import('@/views/CompareView.vue') },
-  { path: '/tyre-pressure', name: 'tyre-pressure', component: () => import('@/views/TyrePressureView.vue') },
-  { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
-  { path: '/register', name: 'register', component: () => import('@/views/RegisterView.vue') },
+  { path: '/compare', name: 'compare', component: () => import('@/views/CompareView.vue'), meta: { title: 'Compare bike geometry', description: 'Put two or three bikes side by side: stack, reach, angles, and how each one fits you.' } },
+  { path: '/tyre-pressure', name: 'tyre-pressure', component: () => import('@/views/TyrePressureView.vue'), meta: { title: 'Tyre pressure calculator', description: 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.' } },
+  { path: '/about', name: 'about', component: () => import('@/views/pages/AboutView.vue'), meta: { title: 'About' } },
+  {
+    path: '/affiliate-disclosure',
+    name: 'affiliate-disclosure',
+    component: () => import('@/views/pages/AffiliateDisclosureView.vue'),
+    meta: { title: 'Affiliate disclosure' },
+  },
+  { path: '/privacy', name: 'privacy', component: () => import('@/views/pages/PrivacyView.vue'), meta: { title: 'Privacy policy' } },
+  { path: '/terms', name: 'terms', component: () => import('@/views/pages/TermsView.vue'), meta: { title: 'Terms of use' } },
+  { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { title: 'Log in', noindex: true } },
+  { path: '/register', name: 'register', component: () => import('@/views/RegisterView.vue'), meta: { title: 'Create an account', noindex: true } },
   {
     path: '/body-measurements',
     name: 'body-measurements',
     component: () => import('@/views/BodyMeasurementsView.vue'),
-    meta: { requiresAuth: true },
+    meta: { title: 'My measurements', description: 'How to measure your height and inseam for bike sizing, and save them.' },
   },
   {
     path: '/my-bikes',
     name: 'my-bikes',
     component: () => import('@/views/MyBikesView.vue'),
-    meta: { requiresAuth: true },
+    meta: { noindex: true, requiresAuth: true },
   },
   {
     path: '/my-bikes/:id',
     name: 'my-bike-detail',
     component: () => import('@/views/MyBikeDetailView.vue'),
-    meta: { requiresAuth: true },
+    meta: { noindex: true, requiresAuth: true },
   },
   {
-    path: '/premium',
-    name: 'premium',
-    component: () => import('@/views/PremiumView.vue'),
-    meta: { requiresAuth: true },
+    path: '/account',
+    name: 'account',
+    component: () => import('@/views/AccountView.vue'),
+    meta: { noindex: true, requiresAuth: true },
+  },
+  { path: '/premium', name: 'premium', component: () => import('@/views/PremiumView.vue'), meta: { title: 'Personal sizing report', description: 'Stem length, spacers, saddle height and bar width for every bike that fits you. One report or a 6-month pass.' } },
+  {
+    path: '/reports/:id(\\d+)',
+    name: 'report',
+    component: () => import('@/views/ReportView.vue'),
+    meta: { title: 'Sizing report', noindex: true, requiresAuth: true },
   },
   {
     path: '/admin/bikes',
     name: 'admin-bikes',
     component: () => import('@/views/AdminBikesView.vue'),
-    meta: { requiresAuth: true, requiresAdmin: true },
+    meta: { noindex: true, requiresAuth: true, requiresAdmin: true },
   },
   {
     path: '/ranking',
     name: 'ranking',
     component: () => import('@/views/RankingView.vue'),
-    meta: { requiresAuth: true },
+    meta: { title: 'Find my bike size', description: 'Which size of each bike fits you? Enter your height and inseam and get the best size of 20 road, gravel and mountain bikes, with reasons.' },
   },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue'), meta: { title: 'Page not found', noindex: true } },
 ]
 
 const router = createRouter({
@@ -68,6 +86,12 @@ router.beforeEach(async (to) => {
     return { name: 'home' }
   }
   return true
+})
+
+// Title, description and robots tag per page. The bike detail page sets its own once the bike has loaded.
+router.afterEach((to) => {
+  if (to.name === 'bike-detail') return
+  setPageMeta({ title: to.meta.title, description: to.meta.description, noindex: to.meta.noindex, path: to.path })
 })
 
 export default router

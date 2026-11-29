@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Mtb bike illustration">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#234d2c"/><stop offset="1" stop-color="#3e7c4a"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="11" opacity="0.95">
+    <circle cx="230" cy="390" r="120"/><circle cx="570" cy="390" r="120"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 390 L360 390 L300 230 Z"/>
+    <path d="M360 390 L540 215 L320 215"/>
+    <path d="M540 215 L570 390"/>
+    <path d="M300 230 L285 190 M255 185 h60"/>
+    <path d="M540 200 h55" />
+    <path d="M540 215 L545 195"/>
+  </g>
+  <rect x="365" y="270" width="60" height="16" rx="6" fill="#f2c14e" stroke="none" transform="rotate(-25 395 278)"/>
+  <circle cx="360" cy="390" r="18" fill="#ffffff"/>
+  <text x="40" y="70" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" letter-spacing="6">MTB</text>
+  <text x="40" y="560" fill="#ffffff" opacity="0.7" font-family="Arial, Helvetica, sans-serif" font-size="20">Illustration only - not a photo of this model</text>
+</svg>

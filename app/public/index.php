@@ -11,10 +11,18 @@ use function FastRoute\simpleDispatcher;
 Cors::handlePreflight();
 
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
+    $r->addRoute('GET', '/api/health', ['App\Controllers\HealthController', 'check']);
+    $r->addRoute('GET', '/robots.txt', ['App\Controllers\SeoController', 'robots']);
+    $r->addRoute('GET', '/sitemap.xml', ['App\Controllers\SeoController', 'sitemap']);
+    // Bike pages are rendered with their content for search engines; the Vue app takes over in the browser.
+    $r->addRoute('GET', '/bikes', ['App\Controllers\SeoController', 'bikeList']);
+    $r->addRoute('GET', '/bikes/{id:\d+}{slug:(?:-[^/]*)?}', ['App\Controllers\SeoController', 'bikePage']);
     $r->addRoute('POST', '/api/auth/register', ['App\Controllers\Api\AuthApiController', 'register']);
     $r->addRoute('POST', '/api/auth/login', ['App\Controllers\Api\AuthApiController', 'login']);
     $r->addRoute('GET', '/api/auth/me', ['App\Controllers\Api\AuthApiController', 'me']);
     $r->addRoute('POST', '/api/auth/logout', ['App\Controllers\Api\AuthApiController', 'logout']);
+    $r->addRoute('GET', '/api/account/export', ['App\Controllers\Api\AccountApiController', 'export']);
+    $r->addRoute('DELETE', '/api/account', ['App\Controllers\Api\AccountApiController', 'destroy']);
 
     $r->addRoute('GET', '/api/bikes', ['App\Controllers\Api\BikesApiController', 'index']);
     $r->addRoute('GET', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'show']);
@@ -38,6 +46,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
 
     $r->addRoute('GET', '/api/compare', ['App\Controllers\Api\CompareApiController', 'compare']);
     $r->addRoute('GET', '/api/ranking', ['App\Controllers\Api\RankingApiController', 'ranking']);
+    $r->addRoute('POST', '/api/ranking', ['App\Controllers\Api\RankingApiController', 'ranking']);
 
     $r->addRoute('GET', '/api/tyre-pressure/calculate', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);
     $r->addRoute('POST', '/api/tyre-pressure/calculate', ['App\Controllers\Api\TyrePressureApiController', 'calculate']);
@@ -45,6 +54,13 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/api/premium/checkout-session', ['App\Controllers\Api\PremiumApiController', 'checkoutSession']);
     $r->addRoute('GET', '/api/premium/status', ['App\Controllers\Api\PremiumApiController', 'status']);
     $r->addRoute('POST', '/api/premium/verify-session', ['App\Controllers\Api\PremiumApiController', 'verifySession']);
+    $r->addRoute('POST', '/api/stripe/webhook', ['App\Controllers\Api\PremiumApiController', 'webhook']);
+    $r->addRoute('GET', '/api/reports', ['App\Controllers\Api\ReportApiController', 'index']);
+    $r->addRoute('POST', '/api/reports', ['App\Controllers\Api\ReportApiController', 'create']);
+    $r->addRoute('GET', '/api/reports/{id:\d+}', ['App\Controllers\Api\ReportApiController', 'show']);
+
+    // Affiliate "Check price" redirect (a normal link, not JSON)
+    $r->addRoute('GET', '/go/{id:\d+}', ['App\Controllers\OutboundController', 'go']);
 });
 
 $httpMethod = $_SERVER['REQUEST_METHOD'];
@@ -68,8 +84,18 @@ switch ($routeInfo[0]) {
     case FastRoute\Dispatcher::FOUND:
         $class = $routeInfo[1][0];
         $method = $routeInfo[1][1];
-        $controller = new $class();
         $vars = $routeInfo[2];
-        $controller->$method($vars);
+        try {
+            $controller = new $class();
+            $controller->$method($vars);
+        } catch (\Throwable $e) {
+            // Log the details, show visitors nothing internal.
+            error_log('Unhandled ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+            if (!headers_sent()) {
+                http_response_code(500);
+                header('Content-Type: application/json');
+            }
+            echo json_encode(['error' => 'Something went wrong. Please try again later.']);
+        }
         break;
 }

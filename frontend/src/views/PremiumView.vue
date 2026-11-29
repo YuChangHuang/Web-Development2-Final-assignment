@@ -1,243 +1,223 @@
 <template>
   <div class="premium-page">
-    <div v-if="paySuccess" class="alert alert-success border-0 rounded-0 mb-4 py-3 shadow-sm" role="status">
-      <strong>Payment successful.</strong>
-      Premium is now active on your account.
+    <div v-if="paySuccess" class="alert alert-success mb-4" role="status">
+      <strong>Payment received, thank you.</strong> {{ paySuccess }}
     </div>
-    <section class="premium-hero p-4 p-lg-5 mb-4 mb-lg-5 text-white">
-      <p class="premium-hero-eyebrow text-uppercase small mb-2">Ride Lab · Membership</p>
-      <h1 class="display-6 fw-semibold mb-3">Plans built for serious riders</h1>
-      <p class="lead premium-hero-lead mb-0 col-lg-9">
-        Compare geometry with confidence, keep every bike’s story in one place, and upgrade when you need deeper insight —
-        not before.
+    <div v-if="cancelled" class="alert alert-warning small mb-4">Checkout was cancelled. You have not been charged.</div>
+
+    <section class="mb-4 mb-lg-5">
+      <h1 class="h2 mb-2">Your personal sizing report</h1>
+      <p class="lead text-secondary mb-0 col-lg-9">
+        The free size check tells you which size fits. The report tells you how to set it up: for every bike and size that
+        fits you, the stem length, spacer stack, saddle height and setback, bar width and crank length, in one page you can print or take to the
+        shop.
       </p>
     </section>
 
-    <div class="row g-4 align-items-stretch mb-4">
-      <div class="col-lg-6">
-        <article class="card premium-tier h-100 border">
-          <div class="card-body p-4 p-lg-5 d-flex flex-column">
-            <header class="mb-4">
-              <h2 class="h4 fw-semibold mb-1">Free</h2>
-              <p class="display-5 fw-light mb-0">€0</p>
-              <p class="small text-secondary mt-2 mb-0">Core tools for planning your next ride.</p>
-            </header>
-            <ul class="list-unstyled premium-list flex-grow-1 mb-0">
-              <li v-for="(line, i) in freeFeatures" :key="'f' + i">
-                <span class="premium-list-mark" aria-hidden="true">✓</span>
-                <span>{{ line }}</span>
-              </li>
-            </ul>
-            <footer class="mt-4 pt-3 border-top small text-secondary">Included with every account.</footer>
-          </div>
-        </article>
+    <section v-if="auth.user && canMakeReport" class="card mb-4 report-ready">
+      <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h2 class="h5 mb-1">Ready to make your report</h2>
+          <p class="small text-secondary mb-0">
+            <template v-if="status?.premium">Your pass runs until {{ formatDate(status.premium_until) }}: make as many as you like.</template>
+            <template v-else>You have {{ status?.report_credits }} report{{ status?.report_credits === 1 ? '' : 's' }} to use.</template>
+            It uses the measurements saved in <router-link to="/body-measurements">your profile</router-link>.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" :disabled="making" @click="makeReport">
+          {{ making ? 'Making your report…' : 'Make my report' }}
+        </button>
       </div>
+      <div v-if="makeError" class="alert alert-danger small m-3 mt-0">{{ makeError }}</div>
+    </section>
 
-      <div class="col-lg-6">
-        <article class="card premium-tier premium-tier-highlight h-100 border-0 text-white">
-          <div class="card-body p-4 p-lg-5 d-flex flex-column">
-            <header class="mb-4">
-              <h2 class="h4 fw-semibold mb-1">Premium</h2>
-              <p class="display-5 fw-light mb-1">{{ priceDisplay }}</p>
-              <p class="small premium-muted mb-0">
-                One-time payment · 1 year access. Secure checkout with Stripe (use test cards in demo environments).
-              </p>
-            </header>
-            <p class="small premium-muted mb-3">Everything in Free, plus:</p>
-            <ul class="list-unstyled premium-list premium-list-on-dark flex-grow-1 mb-4">
-              <li v-for="(line, i) in premiumFeatures" :key="'p' + i">
-                <span class="premium-list-mark premium-list-mark-light" aria-hidden="true">✓</span>
-                <span>{{ line }}</span>
-              </li>
+    <div class="row g-4 align-items-stretch mb-4">
+      <div v-for="plan in plans" :key="plan.key" class="col-lg-6">
+        <article class="card h-100" :class="{ 'plan-highlight': plan.key === 'pass' }">
+          <div class="card-body p-4 d-flex flex-column">
+            <h2 class="h4 mb-1">{{ plan.title }}</h2>
+            <p class="display-6 fw-light mb-1">{{ price(plan.key) }}</p>
+            <p class="small text-secondary mb-3">{{ plan.sub }}</p>
+            <ul class="plan-list flex-grow-1 mb-4">
+              <li v-for="(line, i) in plan.features" :key="i">{{ line }}</li>
             </ul>
-
-            <div v-if="auth.isPremium" class="mt-auto">
-              <div class="d-flex align-items-center gap-2 mb-3 p-3 premium-active-banner">
-                <span class="premium-dot" aria-hidden="true" />
-                <div>
-                  <strong>Active</strong>
-                  <span v-if="status?.premium_until" class="d-block small premium-muted">
-                    Valid through {{ status.premium_until }}
-                  </span>
-                  <span v-else class="d-block small premium-muted">Your subscription is active.</span>
-                </div>
-              </div>
-              <button type="button" class="btn w-100 py-2 premium-btn premium-btn-muted" disabled>
-                You’re on Premium
-              </button>
-            </div>
-            <div v-else class="mt-auto">
-              <div v-if="cancelled" class="alert alert-warning border-0 rounded-0 small mb-3 py-2">Checkout was cancelled.</div>
-              <div v-if="error" class="alert alert-danger border-0 rounded-0 small mb-3 py-2">{{ error }}</div>
-              <button
-                type="button"
-                class="btn w-100 py-3 fw-semibold premium-btn premium-btn-upgrade premium-cta"
-                :disabled="loading"
-                @click="startCheckout"
-              >
-                {{ loading ? 'Opening checkout…' : 'Upgrade to Premium' }}
-              </button>
-              <p class="small premium-muted text-center mt-3 mb-0">
-                You’ll return here after payment; we confirm your session server-side before unlocking features.
-              </p>
-            </div>
+            <button
+              type="button"
+              class="btn w-100 py-2"
+              :class="plan.key === 'pass' ? 'plan-btn-filled' : 'btn-outline-dark'"
+              :disabled="loading !== '' || (auth.user && !agreed)"
+              @click="buy(plan.key)"
+            >
+              {{ loading === plan.key ? 'Opening checkout…' : auth.user ? 'Buy ' + plan.short : 'Log in to buy' }}
+            </button>
           </div>
         </article>
       </div>
     </div>
 
-    <section class="premium-footnote p-3 p-md-4 small text-secondary">
-      <p class="mb-2 fw-medium text-body">What changes in the app?</p>
-      <ul class="mb-0 ps-3">
-        <li>Higher saved bike setup limit (10 vs 3).</li>
-        <li>Richer fit notes on Compare when your profile and measurements allow.</li>
-        <li>More detailed tyre-pressure guidance strings where Premium logic applies.</li>
+    <div v-if="auth.user" class="form-check small mb-2">
+      <input id="premium-agree" v-model="agreed" class="form-check-input" type="checkbox" />
+      <label class="form-check-label" for="premium-agree">
+        I agree to the <router-link to="/terms">terms</router-link> and ask for my purchase to start straight away. I
+        understand that I then lose the legal 14-day right of withdrawal; the 30-day money-back promise below still applies.
+      </label>
+    </div>
+    <div v-if="error" class="alert alert-danger small">{{ error }}</div>
+
+    <section class="border p-3 p-md-4 small text-secondary mt-4">
+      <p class="mb-2"><strong class="text-body">30-day money-back promise.</strong> Not happy with your report? Email
+        <a :href="'mailto:' + SITE.contactEmail">{{ SITE.contactEmail }}</a> within 30 days of paying and we refund you in full.</p>
+      <p class="mb-2">One-time payments through Stripe. Nothing renews automatically. Buying the pass while one is running adds
+        6 months to the end date.</p>
+      <p class="mb-0">The report is an estimate from your measurements and the brands' published geometry, not a professional
+        bike fit.</p>
+    </section>
+
+    <section v-if="reports.length" class="mt-4">
+      <h2 class="h5">Your reports</h2>
+      <ul class="list-group">
+        <li v-for="r in reports" :key="r.id" class="list-group-item d-flex justify-content-between">
+          <router-link :to="'/reports/' + r.id">Sizing report</router-link>
+          <span class="small text-secondary">{{ formatDate(r.created_at) }}</span>
+        </li>
       </ul>
     </section>
   </div>
 </template>
 
 <script setup>
-import { loadStripe } from '@stripe/stripe-js'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
+import { SITE } from '@/siteInfo'
 
 /**
- * Stripe-hosted Checkout: server creates a Session, browser must open session.url
- * (or use stripe.redirectToCheckout({ sessionId })). See:
- * https://docs.stripe.com/checkout/quickstart
- * https://docs.stripe.com/js/checkout/redirect_to_checkout
+ * Stripe-hosted Checkout: the server creates a Session and the browser opens session.url.
+ * The purchase is granted when the buyer returns here (verify-session) or by Stripe's webhook, whichever is first.
  */
 
 const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
-const loading = ref(false)
+const loading = ref('')
 const error = ref('')
 const status = ref(null)
 const cancelled = ref(false)
-const paySuccess = ref(false)
+const paySuccess = ref('')
+const agreed = ref(false)
+const reports = ref([])
+const making = ref(false)
+const makeError = ref('')
 
-/** Matches backend Config / Stripe inline price (default €4.99). */
-const priceDisplay = computed(() => {
-  const cents = status.value?.checkout_amount_cents ?? 499
+const plans = [
+  {
+    key: 'single',
+    title: 'One report',
+    short: 'one report',
+    sub: 'One-time payment.',
+    features: [
+      'Your best size of all 20 road, gravel and mountain bikes',
+      'Stem, spacers, saddle height and setback, bar width and crank length',
+      'Why each size fits or not, and what to change on the bikes you own',
+      'Saved in your account, ready to print',
+    ],
+  },
+  {
+    key: 'pass',
+    title: '6-month pass',
+    short: 'the pass',
+    sub: 'One-time payment for 6 months. Does not renew.',
+    features: [
+      'As many reports as you like, e.g. after a bike fit or for a friend',
+      'Setup numbers on every Find my size and Compare result',
+      'Up to 10 bikes under My bikes (instead of 3)',
+      'New bikes in the catalogue included',
+    ],
+  },
+]
+
+const canMakeReport = computed(() => Boolean(status.value?.premium || status.value?.report_credits > 0))
+
+function price(key) {
+  const cents = status.value?.products?.[key]?.price_cents ?? (key === 'pass' ? 1900 : 999)
+  return new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(cents / 100)
+}
+
+function formatDate(v) {
+  if (!v) return ''
+  const d = new Date(String(v).replace(' ', 'T'))
+  return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+async function loadStatus() {
   try {
-    const cur = (status.value?.checkout_currency || 'EUR').toUpperCase()
-    return new Intl.NumberFormat('nl-NL', { style: 'currency', currency: cur }).format(cents / 100)
+    status.value = (await api.get('/api/premium/status')).data
   } catch {
-    return `€${(cents / 100).toFixed(2)}`
+    /* prices fall back to the defaults */
   }
-})
-
-const freeFeatures = [
-  'Up to 3 personal bike setups',
-  'Bike catalogue, compare & rankings',
-  'Tyre pressure calculator',
-  'Body measurements for basic fit scoring',
-]
-
-const premiumFeatures = [
-  'Up to 10 saved setups',
-  'Advanced compare notes (stack / reach detail) when unlocked',
-  'Extended tyre-pressure coaching copy',
-  'Priority use of premium-only ranking & compare hints',
-]
-
-async function loadPremiumStatus() {
-  try {
-    const { data } = await api.get('/api/premium/status')
-    status.value = data
-  } catch {
-    /* optional */
+  if (auth.user) {
+    try {
+      reports.value = (await api.get('/api/reports')).data.data || []
+    } catch {
+      reports.value = []
+    }
   }
 }
 
 onMounted(async () => {
-  await loadPremiumStatus()
-
   const sid = route.query.session_id
-  if (typeof sid === 'string' && sid.length > 0) {
+  if (typeof sid === 'string' && sid && auth.user) {
     try {
       await api.post('/api/premium/verify-session', { session_id: sid })
       await auth.fetchMe()
-      paySuccess.value = true
+      paySuccess.value = 'You can make your report now.'
     } catch (e) {
-      error.value =
-        e.response?.data?.error ||
-        'Payment could not be confirmed. If you were charged, contact support with your receipt.'
-    } finally {
-      await router.replace({ path: '/premium' })
+      error.value = e.response?.data?.error || 'We could not confirm the payment yet. Refresh this page in a minute.'
     }
-    await loadPremiumStatus()
-    return
-  }
-
-  if (route.query.cancelled != null && String(route.query.cancelled) !== '') {
+    await router.replace({ path: '/premium' })
+  } else if (route.query.cancelled) {
     cancelled.value = true
     await router.replace({ path: '/premium' })
   }
+  await loadStatus()
 })
 
-async function publishableKey() {
-  if (status.value?.stripe_publishable_key) {
-    return status.value.stripe_publishable_key
+async function buy(product) {
+  if (!auth.user) {
+    router.push({ name: 'login', query: { redirect: '/premium' } })
+    return
   }
-  const { data } = await api.get('/api/premium/status')
-  status.value = data
-  return data?.stripe_publishable_key || ''
-}
-
-async function startCheckout() {
-  loading.value = true
+  if (!agreed.value) return
+  loading.value = product
   error.value = ''
   try {
-    const { data } = await api.post('/api/premium/checkout-session', {}, { timeout: 45000 })
-    if (!data || typeof data !== 'object') {
-      error.value = 'Invalid response from server (expected JSON). Check Network tab / PHP output.'
+    const { data } = await api.post('/api/premium/checkout-session', { product }, { timeout: 45000 })
+    const url = typeof data?.url === 'string' ? data.url : ''
+    // Only ever leave the site for Stripe's own checkout page.
+    if (!/^https:\/\/checkout\.stripe\.com\//.test(url)) {
+      error.value = 'Could not open the payment page. Please try again later.'
       return
     }
-    if (data.error && typeof data.error === 'string') {
-      error.value = data.error
-      return
-    }
-    const url = typeof data.url === 'string' ? data.url : ''
-    const sessionId = typeof data.session_id === 'string' ? data.session_id : ''
-    if (!url && !sessionId) {
-      error.value = 'Server did not return url or session_id. Rebuild the PHP image (display_errors must not break JSON).'
-      return
-    }
-
-    const pk = await publishableKey()
-    if (pk && sessionId) {
-      const stripe = await loadStripe(pk)
-      if (stripe) {
-        const result = await stripe.redirectToCheckout({ sessionId })
-        if (result?.error) {
-          if (url) {
-            window.location.assign(url)
-            return
-          }
-          error.value = result.error.message || 'Could not open Stripe Checkout'
-        }
-        return
-      }
-    }
-
-    if (url) {
-      window.location.assign(url)
-      return
-    }
-    error.value = 'Missing Stripe publishable key. Set STRIPE_PUBLISHABLE_KEY on the server.'
+    window.location.assign(url)
   } catch (e) {
-    const msg = String(e?.message || '')
-    const timedOut = e?.code === 'ECONNABORTED' || /timeout/i.test(msg)
-    error.value = timedOut
-      ? 'Request timed out. Your server may be unable to reach Stripe (api.stripe.com). Check firewall/VPN or try another network.'
-      : e.response?.data?.error || msg || 'Could not start checkout'
+    error.value = e.response?.data?.error || 'Could not open the payment page. Please try again later.'
   } finally {
-    loading.value = false
+    loading.value = ''
+  }
+}
+
+async function makeReport() {
+  making.value = true
+  makeError.value = ''
+  try {
+    const { data } = await api.post('/api/reports')
+    await auth.fetchMe()
+    router.push('/reports/' + data.id)
+  } catch (e) {
+    makeError.value = e.response?.data?.error || 'Could not make the report.'
+  } finally {
+    making.value = false
   }
 }
 </script>
@@ -248,141 +228,22 @@ async function startCheckout() {
   margin-left: auto;
   margin-right: auto;
 }
-
-.premium-hero {
-  /* Match global .card / layout: square corners (see app/public/assets/css/main.css) */
-  border-radius: 0;
-  background: linear-gradient(145deg, #0f0f12 0%, #1a1a22 48%, #0c0c10 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: none;
+.plan-highlight {
+  border: 2px solid #000 !important;
 }
-
-.premium-hero-eyebrow {
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.45);
+.plan-list {
+  padding-left: 1.1rem;
 }
-
-.premium-hero-lead {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 1.05rem;
-  line-height: 1.65;
+.plan-list li {
+  margin-bottom: 0.5rem;
 }
-
-.premium-tier {
-  border-radius: 0;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.premium-tier:not(.premium-tier-highlight):hover {
+/* The global .btn style is outlined; the pass gets a filled button. */
+.plan-btn-filled {
+  background: #000 !important;
+  color: #fff !important;
   border-color: #000 !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
 }
-
-.premium-tier-highlight {
-  background: linear-gradient(160deg, #16161c 0%, #0a0a0d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: none;
-  border-radius: 0;
-}
-
-.premium-muted {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.premium-tier-highlight .text-secondary {
-  color: rgba(255, 255, 255, 0.5) !important;
-}
-
-.premium-list li {
-  display: flex;
-  gap: 0.65rem;
-  align-items: flex-start;
-  margin-bottom: 0.85rem;
-  line-height: 1.45;
-  font-size: 0.95rem;
-}
-
-.premium-list li:last-child {
-  margin-bottom: 0;
-}
-
-.premium-list-mark {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.1rem;
-  border-radius: 0;
-  background: #000;
-  color: #fff;
-  font-size: 0.65rem;
-  line-height: 1;
-}
-
-.premium-list-on-dark .premium-list-mark-light {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 0;
-}
-
-.premium-cta {
-  letter-spacing: 0.02em;
-}
-
-/*
- * Global ride-lab.css sets .btn { background: transparent; color: #000 } — on dark cards
- * that makes "Upgrade" nearly invisible. Force high-contrast styles inside Premium card.
- */
-.premium-tier-highlight .premium-btn {
-  border-radius: 0 !important;
-}
-
-.premium-tier-highlight .premium-btn-upgrade {
-  background: linear-gradient(180deg, #ffffff 0%, #f0f0f2 100%) !important;
-  color: #0a0a0d !important;
-  border: 2px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-}
-
-.premium-tier-highlight .premium-btn-upgrade:hover:not(:disabled) {
-  background: #ffffff !important;
-  color: #000 !important;
-  filter: brightness(1.03);
-}
-
-.premium-tier-highlight .premium-btn-upgrade:disabled {
-  opacity: 0.75;
-  cursor: wait;
-}
-
-.premium-tier-highlight .premium-btn-muted {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: rgba(255, 255, 255, 0.92) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-}
-
-.premium-active-banner {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0;
-}
-
-.premium-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #5bd37a;
-  box-shadow: 0 0 0 4px rgba(91, 211, 122, 0.25);
-  flex-shrink: 0;
-  margin-top: 0.35rem;
-}
-
-.premium-footnote {
-  background: #fafafa;
-  border: 1px solid #e8e8e8;
-  border-radius: 0;
+.report-ready {
+  border: 2px solid #000;
 }
 </style>

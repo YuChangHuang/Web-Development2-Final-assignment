@@ -11,5 +11,6 @@ class UserModel
     /** @var 'user'|'admin' */
     public string $role = 'user';
     public ?string $premium_until = null;
+    public int $report_credits = 0;
     public ?string $created_at;
 }

@@ -11,12 +11,12 @@ class Repository
 
     public function __construct()
     {
-        $connectionString = 'mysql:host=' . Config::DB_SERVER_NAME . ';dbname=' . Config::DB_NAME . ';charset=utf8mb4';
+        $connectionString = 'mysql:host=' . Config::dbHost() . ';dbname=' . Config::dbName() . ';charset=utf8mb4';
 
         $this->connection = new PDO(
             $connectionString,
-            Config::DB_USERNAME,
-            Config::DB_PASSWORD
+            Config::dbUser(),
+            Config::dbPassword()
         );
 
         $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

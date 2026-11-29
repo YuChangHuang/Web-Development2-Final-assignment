@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
     premium_until DATETIME NULL DEFAULT NULL,
+    report_credits INT NOT NULL DEFAULT 0,  -- single sizing reports bought and not used yet
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15,9 +16,14 @@ CREATE TABLE IF NOT EXISTS body_measurements (
     user_id INT NOT NULL UNIQUE,
     height_cm DECIMAL(5,2) NOT NULL,
     inseam_cm DECIMAL(5,2) NOT NULL,
-    arm_span_cm DECIMAL(5,2) NOT NULL,
-    shoulder_width_cm DECIMAL(5,2) NOT NULL,
+    arm_span_cm DECIMAL(5,2) NULL,
+    shoulder_width_cm DECIMAL(5,2) NULL,
     weight_kg DECIMAL(5,2),
+    riding_style ENUM('race','sport','comfort') NOT NULL DEFAULT 'sport',
+    flexibility ENUM('low','medium','high') NOT NULL DEFAULT 'medium',
+    experience ENUM('new','some','experienced') NOT NULL DEFAULT 'some',
+    pain VARCHAR(100) NULL,  -- comma-separated: back, neck, hands, knees, saddle (health data, needs consent)
+    consent_at TIMESTAMP NULL DEFAULT NULL,  -- when the user agreed to us storing their measurements
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -41,7 +47,13 @@ CREATE TABLE IF NOT EXISTS bikes (
     trail_mm DECIMAL(5,1),
     fork_offset_mm INT,
     image_url VARCHAR(500),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    wheel_size VARCHAR(20) NULL,
+    source_url VARCHAR(500) NULL,   -- page the geometry numbers were copied from
+    data_note VARCHAR(500) NULL,    -- values that are missing or not yet verified
+    checked_on DATE NULL,           -- when the numbers were last compared with the source
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_bikes_model (brand, model),
+    INDEX idx_bikes_category (category)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS my_bikes (
@@ -72,12 +84,60 @@ CREATE TABLE IF NOT EXISTS my_bikes (
 
 CREATE TABLE IF NOT EXISTS stripe_payments (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
+    user_id INT NULL,  -- NULL once the account is deleted; the payment record is kept for the tax records
     stripe_checkout_session_id VARCHAR(255) NOT NULL,
     amount_cents INT NOT NULL DEFAULT 0,
     currency VARCHAR(10) NOT NULL DEFAULT 'eur',
-    status VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL,                -- paid / refunded
+    product VARCHAR(20) NULL,                   -- single / pass (see StripePremiumService::PRODUCTS)
+    stripe_payment_intent VARCHAR(255) NULL,    -- used to match refunds
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uniq_stripe_session (stripe_checkout_session_id),
+    KEY idx_payment_intent (stripe_payment_intent),
+    CONSTRAINT fk_stripe_payments_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Where a bike model can be bought. One model can have several shops; offers apply to every
+-- frame size of that brand + model, so they survive a catalogue rebuild.
+-- product_url is the plain shop URL. Affiliate tracking is added at click time from
+-- App\Config::AFFILIATE_RETAILERS, so affiliate IDs can change without touching the data.
+CREATE TABLE IF NOT EXISTS bike_offers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    brand VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    retailer_key VARCHAR(50) NOT NULL,
+    retailer_name VARCHAR(100) NOT NULL,
+    product_url VARCHAR(1000) NOT NULL,
+    price DECIMAL(10,2) NULL,
+    currency CHAR(3) NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_offer (brand, model, retailer_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- One row per "Check price" click, so you can see which bikes and pages earn.
+-- No IP address, user agent or user id is stored.
+CREATE TABLE IF NOT EXISTS affiliate_clicks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    offer_id INT NOT NULL,
+    bike_id INT NULL,
+    source_page VARCHAR(30) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (offer_id) REFERENCES bike_offers(id) ON DELETE CASCADE,
+    INDEX idx_affiliate_clicks_offer (offer_id),
+    INDEX idx_affiliate_clicks_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Personal sizing reports: a snapshot of the rider's measurements and the full fit results
+-- (with stem, spacers, saddle height and bar width) at the moment the report was made.
+CREATE TABLE IF NOT EXISTS fit_reports (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    measurements JSON NOT NULL,
+    results JSON NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_fit_reports_user (user_id),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -2,6 +2,8 @@
 
 namespace App\Controllers\Api;
 
+use App\Framework\JsonInput;
+use App\Services\AffiliateService;
 use App\Services\BikeService;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
@@ -9,6 +11,8 @@ use App\Services\PremiumHelper;
 
 class RankingApiController extends ApiController
 {
+    private const DISCIPLINES = ['road', 'gravel', 'mtb'];
+
     private BikeService $bikeService;
     private BodyMeasurementService $bodyMeasurementService;
     private FitAnalysisService $fitAnalysis;
@@ -21,45 +25,81 @@ class RankingApiController extends ApiController
         $this->fitAnalysis = new FitAnalysisService();
     }
 
+    /**
+     * GET /api/ranking?discipline=road|gravel|mtb       uses the saved measurements (login needed)
+     * POST /api/ranking {discipline, height_cm, ...}    uses the measurements sent (works for guests too)
+     * The best one or two sizes of every model in that discipline, best fit first.
+     */
     public function ranking($vars = []): void
     {
-        $user = $this->requireAuthUser();
-        $measurement = $this->bodyMeasurementService->getByUserId((int) $user->id);
-        if ($measurement === null) {
-            $this->jsonError('Body measurements not found. Please add your measurements first.', 404);
+        $user = $this->optionalUser();
+        $body = $_SERVER['REQUEST_METHOD'] === 'POST' ? JsonInput::parseBody() : $_GET;
+        $rider = $this->riderFromRequest($body, $user);
+
+        $discipline = (string) ($body['discipline'] ?? 'road');
+        if (!in_array($discipline, self::DISCIPLINES, true)) {
+            $discipline = 'road';
         }
 
-        $premium = PremiumHelper::isPremium($user);
-        $bikes = $this->bikeService->getAll();
-        $rankings = [];
+        $premium = $user !== null && PremiumHelper::isPremium($user);
+        $bikes = array_values(array_filter(
+            $this->bikeService->getAll(),
+            static fn ($b) => FitAnalysisService::discipline($b->category ?? 'road') === $discipline
+        ));
 
-        foreach ($bikes as $bike) {
-            $fitScore = $this->fitAnalysis->calculateFitScore($bike, $measurement);
-            $row = [
+        $affiliate = new AffiliateService();
+        $offers = $affiliate->allOffersByModel();
+        $rankings = [];
+        foreach ($this->fitAnalysis->rankModels($bikes, $rider) as $row) {
+            $bike = $row['bike'];
+            $fit = $row['fit'];
+            $out = [
                 'id' => $bike->id,
                 'brand' => $bike->brand,
                 'model' => $bike->model,
                 'category' => $bike->category ?? 'road',
                 'year' => $bike->year,
                 'frame_size' => $bike->frame_size,
-                'fit_score' => round($fitScore, 2),
+                'image_url' => $bike->image_url,
+                'fit_score' => $fit['score'],
+                'verdict' => $fit['verdict'],
+                'reasons' => $fit['reasons'],
+                'offers' => $affiliate->pick($offers, $bike->brand, $bike->model, (int) $bike->id, 'ranking'),
             ];
             if ($premium) {
-                $row['advanced'] = $this->fitAnalysis->advancedFitDetail($bike, $measurement);
+                $out['setup'] = self::setup($fit);
             }
-            $rankings[] = $row;
+            $rankings[] = $out;
         }
-
-        usort($rankings, static function ($a, $b) {
-            return $b['fit_score'] <=> $a['fit_score'];
-        });
 
         $this->jsonResponse([
             'data' => $rankings,
             'meta' => [
                 'premium' => $premium,
-                'advanced_columns' => $premium,
+                'discipline' => $discipline,
+                'riding_style' => $rider['riding_style'],
+                'flexibility' => $rider['flexibility'],
+                'experience' => $rider['experience'],
+                'pain' => $rider['pain'],
+                'tips' => FitAnalysisService::riderTips($rider),
             ],
         ]);
+    }
+
+    /** Setup numbers for a fit result (premium). */
+    public static function setup(array $fit): ?array
+    {
+        if ($fit['score'] === null) {
+            return null;
+        }
+        return [
+            'stem_mm' => $fit['stem_mm'],
+            'spacers_mm' => $fit['spacers_mm'],
+            'saddle_height_mm' => $fit['saddle_height_mm'],
+            'bar_width_mm' => $fit['bar_width_mm'],
+            'saddle_setback_mm' => $fit['saddle_setback_mm'],
+            'crank_length_mm' => $fit['crank_length_mm'],
+            'miss_mm' => $fit['miss_mm'],
+        ];
     }
 }

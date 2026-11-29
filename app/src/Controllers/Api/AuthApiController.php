@@ -89,6 +89,7 @@ class AuthApiController extends ApiController
             'role' => $user->role ?? 'user',
             'premium' => PremiumHelper::isPremium($user),
             'premium_until' => $user->premium_until,
+            'report_credits' => $user->report_credits,
         ];
     }
 }

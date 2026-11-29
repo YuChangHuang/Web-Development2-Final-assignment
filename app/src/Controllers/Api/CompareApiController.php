@@ -2,6 +2,7 @@
 
 namespace App\Controllers\Api;
 
+use App\Services\AffiliateService;
 use App\Services\BikeService;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
@@ -42,9 +43,13 @@ class CompareApiController extends ApiController
         }
 
         $user = $this->optionalUser();
-        $measurement = $user ? $this->bodyMeasurementService->getByUserId((int) $user->id) : null;
+        // Guests can send their measurements along (height_cm, inseam_cm, ...); otherwise use the saved ones.
+        $guestRider = isset($_GET['height_cm']) && $_GET['height_cm'] !== '';
+        $measurement = $guestRider ? null : ($user ? $this->bodyMeasurementService->getByUserId((int) $user->id) : null);
+        $rider = $guestRider ? $this->riderFromRequest($_GET, $user) : ($measurement ? FitAnalysisService::rider($measurement) : null);
         $premium = $user !== null && PremiumHelper::isPremium($user);
 
+        $affiliate = new AffiliateService();
         $bikePayload = [];
         foreach ($bikes as $b) {
             $bikePayload[] = [
@@ -52,6 +57,8 @@ class CompareApiController extends ApiController
                 'brand' => $b->brand,
                 'model' => $b->model,
                 'category' => $b->category ?? 'road',
+                'year' => $b->year,
+                'frame_size' => $b->frame_size,
                 'stack_mm' => $b->stack_mm,
                 'reach_mm' => $b->reach_mm,
                 'head_tube_angle' => $b->head_tube_angle,
@@ -59,6 +66,10 @@ class CompareApiController extends ApiController
                 'chainstay_length_mm' => $b->chainstay_length_mm,
                 'wheelbase_mm' => $b->wheelbase_mm,
                 'image_url' => $b->image_url,
+                'source_url' => $b->source_url,
+                'data_note' => $b->data_note,
+                'checked_on' => $b->checked_on,
+                'offers' => $affiliate->offersForModel($b->brand, $b->model, (int) $b->id, 'compare'),
             ];
         }
 
@@ -66,11 +77,12 @@ class CompareApiController extends ApiController
         if (count($bikes) === 2) {
             $a = $bikes[0];
             $b = $bikes[1];
+            // null when either bike has no published value, so the page shows N/A instead of a fake number
             $diff = [
-                'stack_mm' => (int) (($a->stack_mm ?? 0) - ($b->stack_mm ?? 0)),
-                'reach_mm' => (int) (($a->reach_mm ?? 0) - ($b->reach_mm ?? 0)),
-                'head_tube_angle' => round(($a->head_tube_angle ?? 0) - ($b->head_tube_angle ?? 0), 1),
-                'seat_tube_angle' => round(($a->seat_tube_angle ?? 0) - ($b->seat_tube_angle ?? 0), 1),
+                'stack_mm' => self::difference($a->stack_mm, $b->stack_mm, 0),
+                'reach_mm' => self::difference($a->reach_mm, $b->reach_mm, 0),
+                'head_tube_angle' => self::difference($a->head_tube_angle, $b->head_tube_angle, 1),
+                'seat_tube_angle' => self::difference($a->seat_tube_angle, $b->seat_tube_angle, 1),
             ];
         }
 
@@ -79,36 +91,52 @@ class CompareApiController extends ApiController
             'differences' => $diff,
         ];
 
-        // Fit scores use the first two bikes when 2–3 bikes are compared (same table order as columns).
-        if ($measurement !== null && count($bikes) >= 2) {
-            $simple = $this->fitAnalysis->simpleTwoBikeFit($bikes[0], $bikes[1], $measurement);
-            $out['fit_analysis'] = [
-                'bike1_fit_score' => round($simple['bike1_fit_score'], 1),
-                'bike2_fit_score' => round($simple['bike2_fit_score'], 1),
-                'better_fit' => $simple['better_fit'],
-            ];
-            if (count($bikes) === 3) {
-                $out['fit_analysis']['three_bikes_note'] =
-                    'Fit scores compare the first two bikes in your selection (columns 1 & 2).';
-            }
-            if ($premium) {
-                $out['fit_analysis']['advanced'] = [
-                    'bike1' => $this->fitAnalysis->advancedFitDetail($bikes[0], $measurement),
-                    'bike2' => $this->fitAnalysis->advancedFitDetail($bikes[1], $measurement),
+        // Every compared bike is scored with the same method, the third one too.
+        if ($rider !== null) {
+            $fits = [];
+            foreach ($bikes as $b) {
+                $fit = $this->fitAnalysis->evaluate($b, $rider);
+                $row = [
+                    'bike_id' => $b->id,
+                    'fit_score' => $fit['score'],
+                    'verdict' => $fit['verdict'],
+                    'reasons' => $fit['reasons'],
                 ];
-            } else {
-                $out['fit_analysis']['advanced'] = null;
-                $out['fit_analysis']['advanced_locked'] = true;
-                $out['fit_analysis']['upgrade_hint'] = 'Premium unlocks detailed stack/reach deltas and setup notes.';
+                if ($premium) {
+                    $row['setup'] = RankingApiController::setup($fit);
+                }
+                $fits[] = $row;
             }
-        } elseif ($measurement === null && $user !== null) {
+            $scored = array_filter($fits, static fn ($f) => $f['fit_score'] !== null);
+            usort($scored, static fn ($x, $y) => FitAnalysisService::compareFits(
+                ['verdict' => $x['verdict'], 'score' => $x['fit_score']],
+                ['verdict' => $y['verdict'], 'score' => $y['fit_score']]
+            ));
+            $out['fit_analysis'] = [
+                'bikes' => $fits,
+                'best_fit_bike_id' => $scored === [] ? null : $scored[0]['bike_id'],
+                'premium' => $premium,
+            ];
+            if (!$premium) {
+                $out['fit_analysis']['upgrade_hint'] = 'The personal sizing report adds stem, spacer, saddle height and bar width for each bike.';
+            }
+        } elseif ($user !== null) {
             $out['fit_analysis'] = null;
-            $out['fit_hint'] = 'Add body measurements to see a basic fit comparison.';
-        } elseif ($user === null) {
+            $out['fit_hint'] = 'Add body measurements to see how each bike fits you.';
+        } else {
             $out['fit_analysis'] = null;
-            $out['fit_hint'] = 'Log in and add body measurements to see fit scoring.';
+            $out['fit_hint'] = 'Add your body measurements to see how each bike fits you.';
         }
 
         $this->jsonResponse($out);
+    }
+
+    private static function difference(int|float|null $a, int|float|null $b, int $decimals): int|float|null
+    {
+        if ($a === null || $b === null) {
+            return null;
+        }
+        $d = round((float) $a - (float) $b, $decimals);
+        return $decimals === 0 ? (int) $d : $d;
     }
 }
