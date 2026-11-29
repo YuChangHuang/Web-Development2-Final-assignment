@@ -28,7 +28,13 @@
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <p v-else-if="loading" class="text-secondary">Loading…</p>
     <p v-else-if="!rows.length" class="text-secondary">No bikes with published geometry in this group yet.</p>
-    <ol v-else class="list-group list-group-numbered">
+    <div v-if="!loading && !error && tips.length" class="border p-3 mb-3 small">
+      <h2 class="h6 mb-2">Based on your answers</h2>
+      <ul class="mb-0 ps-3">
+        <li v-for="(t, i) in tips" :key="i" class="mb-1">{{ t }}</li>
+      </ul>
+    </div>
+    <ol v-if="!loading && !error && !needsMeasurements && rows.length" class="list-group list-group-numbered">
       <li v-for="r in rows" :key="r.id" class="list-group-item">
         <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
           <span class="me-2">
@@ -54,6 +60,12 @@
           <dd class="col-6 col-md-3 mb-0">{{ r.setup.saddle_height_mm }} mm</dd>
           <dt class="col-6 col-md-3 mb-0">Bar width</dt>
           <dd class="col-6 col-md-3 mb-0">{{ r.setup.bar_width_mm }} mm</dd>
+          <template v-if="r.setup.saddle_setback_mm != null">
+            <dt class="col-6 col-md-3 mb-0 mt-1">Saddle setback</dt>
+            <dd class="col-6 col-md-3 mb-0 mt-1">{{ r.setup.saddle_setback_mm }} mm</dd>
+          </template>
+          <dt class="col-6 col-md-3 mb-0 mt-1">Crank length</dt>
+          <dd class="col-6 col-md-3 mb-0 mt-1">{{ r.setup.crank_length_mm }} mm</dd>
         </dl>
         <ShopLinks v-if="r.offers?.length" :offers="r.offers" compact class="mt-2" />
       </li>
@@ -64,7 +76,7 @@
     </p>
 
     <p v-if="!loading && !error && rows.length && !metaPremium" class="small text-secondary mt-3 mb-0">
-      Want the stem length, spacers, saddle height and bar width for each bike?
+      Want the stem length, spacers, saddle height, setback, bar width and crank length for each bike?
       <router-link to="/premium">Get your personal sizing report</router-link>.
     </p>
 
@@ -99,6 +111,7 @@ const route = useRoute()
 const router = useRouter()
 const rows = ref([])
 const metaPremium = ref(false)
+const tips = ref([])
 const loading = ref(true)
 const error = ref('')
 const needsMeasurements = ref(false)
@@ -130,6 +143,7 @@ async function load() {
     }
     rows.value = Array.isArray(data.data) ? data.data : []
     metaPremium.value = Boolean(data.meta?.premium)
+    tips.value = Array.isArray(data.meta?.tips) ? data.meta.tips : []
   } catch (e) {
     if (e.response?.status === 404) needsMeasurements.value = true
     else error.value = e.response?.data?.error || 'Could not load the fit list'

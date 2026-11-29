@@ -50,7 +50,7 @@ export function checkMeasurements(m) {
 
 // Guests keep their measurements in this browser only; nothing is sent until they ask for a result.
 const GUEST_KEY = 'ride_lab_guest_measurements'
-const FIELDS = [...Object.keys(RANGES), 'riding_style', 'flexibility']
+const FIELDS = [...Object.keys(RANGES), 'riding_style', 'flexibility', 'experience', 'pain']
 
 export function loadGuestMeasurements() {
   try {
@@ -86,7 +86,10 @@ export function clearGuestMeasurements() {
 export function measurementParams(m) {
   const out = {}
   for (const k of FIELDS) {
-    if (m?.[k] !== null && m?.[k] !== undefined && m[k] !== '') out[k] = m[k]
+    const v = m?.[k]
+    if (Array.isArray(v)) {
+      if (v.length) out[k] = v.join(',')
+    } else if (v !== null && v !== undefined && v !== '') out[k] = v
   }
   return out
 }

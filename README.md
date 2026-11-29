@@ -117,7 +117,7 @@ After launch, add the site in Google Search Console and submit the sitemap.
 
 New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once
 each, in this order: `update_bike_catalogue.sql`, `update_add_affiliate_links.sql`, `update_body_measurements.sql`,
-`update_privacy.sql`, `update_sizing_report.sql`.
+`update_privacy.sql`, `update_sizing_report.sql`, `update_rider_profile.sql`.
 
 ## Privacy
 

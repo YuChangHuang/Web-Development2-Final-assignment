@@ -82,6 +82,8 @@ class ApiController extends BaseController
             return FitAnalysisService::rider($m + [
                 'riding_style' => $src['riding_style'] ?? null,
                 'flexibility' => $src['flexibility'] ?? null,
+                'experience' => $src['experience'] ?? null,
+                'pain' => $src['pain'] ?? null,
             ]);
         }
         if ($user === null) {

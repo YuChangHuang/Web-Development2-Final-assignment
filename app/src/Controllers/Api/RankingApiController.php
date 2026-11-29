@@ -79,6 +79,9 @@ class RankingApiController extends ApiController
                 'discipline' => $discipline,
                 'riding_style' => $rider['riding_style'],
                 'flexibility' => $rider['flexibility'],
+                'experience' => $rider['experience'],
+                'pain' => $rider['pain'],
+                'tips' => FitAnalysisService::riderTips($rider),
             ],
         ]);
     }
@@ -94,6 +97,8 @@ class RankingApiController extends ApiController
             'spacers_mm' => $fit['spacers_mm'],
             'saddle_height_mm' => $fit['saddle_height_mm'],
             'bar_width_mm' => $fit['bar_width_mm'],
+            'saddle_setback_mm' => $fit['saddle_setback_mm'],
+            'crank_length_mm' => $fit['crank_length_mm'],
             'miss_mm' => $fit['miss_mm'],
         ];
     }

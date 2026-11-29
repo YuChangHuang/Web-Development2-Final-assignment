@@ -9,7 +9,7 @@
       <h1 class="h2 mb-2">Your personal sizing report</h1>
       <p class="lead text-secondary mb-0 col-lg-9">
         The free size check tells you which size fits. The report tells you how to set it up: for every bike and size that
-        fits you, the stem length, spacer stack, saddle height and bar width, in one page you can print or take to the
+        fits you, the stem length, spacer stack, saddle height and setback, bar width and crank length, in one page you can print or take to the
         shop.
       </p>
     </section>
@@ -118,8 +118,8 @@ const plans = [
     sub: 'One-time payment.',
     features: [
       'Your best size of all 20 road, gravel and mountain bikes',
-      'Stem length, spacers, saddle height and bar width for each',
-      'Why each size fits or not, in plain words',
+      'Stem, spacers, saddle height and setback, bar width and crank length',
+      'Why each size fits or not, and what to change on the bikes you own',
       'Saved in your account, ready to print',
     ],
   },

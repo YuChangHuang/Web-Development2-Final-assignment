@@ -131,6 +131,13 @@ class BodyMeasurementsApiController extends ApiController
         if (in_array($body['flexibility'] ?? null, FitAnalysisService::FLEXIBILITY, true)) {
             $m->flexibility = $body['flexibility'];
         }
+        if (in_array($body['experience'] ?? null, FitAnalysisService::EXPERIENCE, true)) {
+            $m->experience = $body['experience'];
+        }
+        if (array_key_exists('pain', $body)) {
+            $pain = FitAnalysisService::painList($body['pain'] ?? '');
+            $m->pain = $pain === [] ? null : implode(',', $pain);
+        }
 
         $check = MeasurementValidator::check(self::values($m));
         if ($check['errors'] !== []) {
@@ -171,6 +178,8 @@ class BodyMeasurementsApiController extends ApiController
             'weight_kg' => $m->weight_kg !== null ? (float) $m->weight_kg : null,
             'riding_style' => $m->riding_style,
             'flexibility' => $m->flexibility,
+            'experience' => $m->experience,
+            'pain' => FitAnalysisService::painList($m->pain ?? ''),
             'consent_at' => $m->consent_at,
             'warnings' => MeasurementValidator::check(self::values($m))['warnings'],
             'created_at' => $m->created_at,

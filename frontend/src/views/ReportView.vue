@@ -21,12 +21,54 @@
         </dl>
       </section>
 
-      <section v-for="block in report.results" :key="block.discipline" class="mb-5 report-block">
+      <section v-if="tips.length" class="border p-3 mb-4 small report-block">
+        <h2 class="h6">Advice from your answers</h2>
+        <ul class="mb-0 ps-3">
+          <li v-for="(t, i) in tips" :key="i" class="mb-1">{{ t }}</li>
+        </ul>
+      </section>
+
+      <section v-if="ownBikes.length" class="mb-5 report-block">
+        <h2 class="h4 mb-1">Your own bikes</h2>
+        <p class="small text-secondary">From <router-link to="/my-bikes">My bikes</router-link>: how each one compares with your target position.</p>
+        <div v-for="b in ownBikes" :key="b.my_bike_id" class="border p-3 mb-2 small">
+          <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+            <strong>{{ b.name }}</strong>
+            <FitVerdict :verdict="b.verdict" />
+          </div>
+          <p class="mb-1 text-secondary">{{ b.reasons?.join(' ') }}</p>
+          <ul v-if="b.changes?.length" class="mb-0 ps-3">
+            <li v-for="(c, i) in b.changes" :key="i">{{ c }}</li>
+          </ul>
+          <p v-else-if="b.setup" class="mb-0">
+            Set it up with a {{ b.setup.stem_mm }} mm stem and {{ b.setup.spacers_mm }} mm of spacers.
+          </p>
+        </div>
+      </section>
+
+      <section v-for="block in blocks" :key="block.discipline" class="mb-5 report-block">
         <h2 class="h4 mb-1">{{ block.label }} bikes</h2>
-        <p v-if="block.saddle_height_mm" class="small text-secondary">
-          Saddle height for you: <strong class="text-body">{{ block.saddle_height_mm }} mm</strong>, from the centre of the
-          bottom bracket to the top of the saddle, along the seat tube.
-        </p>
+        <dl v-if="block.saddle_height_mm" class="row small text-secondary mb-2">
+          <dt class="col-sm-4 col-md-3 mb-1">Saddle height</dt>
+          <dd class="col-sm-8 col-md-9 mb-1">
+            <strong class="text-body">{{ block.saddle_height_mm }} mm</strong>, from the centre of the bottom bracket to the top
+            of the saddle, along the seat tube.
+          </dd>
+          <template v-if="block.saddle_setback_mm != null">
+            <dt class="col-sm-4 col-md-3 mb-1">Saddle setback</dt>
+            <dd class="col-sm-8 col-md-9 mb-1">
+              <strong class="text-body">{{ block.saddle_setback_mm }} mm</strong>: the saddle nose sits this far behind the
+              bottom bracket, measured level (hang a plumb line from the nose). A starting point: move it in small steps.
+            </dd>
+          </template>
+          <template v-if="block.crank_length_mm">
+            <dt class="col-sm-4 col-md-3 mb-1">Crank length</dt>
+            <dd class="col-sm-8 col-md-9 mb-1">
+              <strong class="text-body">{{ block.crank_length_mm }} mm</strong> suits your leg length. Worth asking for when
+              you buy; not worth replacing a crank for on its own.
+            </dd>
+          </template>
+        </dl>
         <div class="table-responsive">
           <table class="table table-sm align-middle small">
             <thead>
@@ -62,7 +104,8 @@
         <p class="mb-2">
           <strong class="text-body">How to use this.</strong> Bikes are listed best fit first. Stem and spacers are the
           setup that puts your hands where your body needs them; shops can swap a stem when you buy. Spacers are measured
-          under the stem. Bar width is centre to centre for drop bars, end to end for flat bars.
+          under the stem. Bar width is centre to centre for drop bars, end to end for flat bars. Make one change at a time and ride a
+          few times before the next.
         </p>
         <FitDisclaimer />
       </section>
@@ -84,6 +127,8 @@ const error = ref('')
 
 const STYLE = { race: 'Racing', sport: 'Sporty', comfort: 'Comfort' }
 const FLEX = { low: 'Low', medium: 'Medium', high: 'High' }
+const EXPERIENCE = { new: 'New', some: 'Some', experienced: 'Experienced' }
+const PAIN = { back: 'lower back', neck: 'neck or shoulders', hands: 'hands or wrists', knees: 'knees', saddle: 'saddle area' }
 
 const measurementRows = computed(() => {
   const m = report.value?.measurements || {}
@@ -95,8 +140,19 @@ const measurementRows = computed(() => {
     { label: 'Shoulder width', value: cm(m.shoulder_width_cm) },
     { label: 'Riding style', value: STYLE[m.riding_style] ?? m.riding_style },
     { label: 'Flexibility', value: FLEX[m.flexibility] ?? m.flexibility },
+    { label: 'Experience', value: EXPERIENCE[m.experience] ?? 'Some' },
+    { label: 'Pain or injuries', value: (m.pain || []).map((p) => PAIN[p] ?? p).join(', ') || 'none' },
   ]
 })
+
+// Older reports stored only the list of bike blocks.
+const results = computed(() => {
+  const r = report.value?.results
+  return Array.isArray(r) ? { blocks: r, tips: [], own_bikes: [] } : r || {}
+})
+const blocks = computed(() => results.value.blocks || [])
+const tips = computed(() => results.value.tips || [])
+const ownBikes = computed(() => results.value.own_bikes || [])
 
 function formatDate(v) {
   const d = new Date(String(v).replace(' ', 'T'))

@@ -122,7 +122,13 @@
                   <dt class="col-7">Saddle height</dt>
                   <dd class="col-5 mb-1">{{ f.setup.saddle_height_mm }} mm</dd>
                   <dt class="col-7">Bar width</dt>
-                  <dd class="col-5 mb-0">{{ f.setup.bar_width_mm }} mm</dd>
+                  <dd class="col-5 mb-1">{{ f.setup.bar_width_mm }} mm</dd>
+                  <template v-if="f.setup.saddle_setback_mm != null">
+                    <dt class="col-7">Saddle setback</dt>
+                    <dd class="col-5 mb-1">{{ f.setup.saddle_setback_mm }} mm</dd>
+                  </template>
+                  <dt class="col-7">Crank length</dt>
+                  <dd class="col-5 mb-0">{{ f.setup.crank_length_mm }} mm</dd>
                 </dl>
               </div>
             </div>

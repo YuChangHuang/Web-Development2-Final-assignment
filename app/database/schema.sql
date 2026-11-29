@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS body_measurements (
     weight_kg DECIMAL(5,2),
     riding_style ENUM('race','sport','comfort') NOT NULL DEFAULT 'sport',
     flexibility ENUM('low','medium','high') NOT NULL DEFAULT 'medium',
+    experience ENUM('new','some','experienced') NOT NULL DEFAULT 'some',
+    pain VARCHAR(100) NULL,  -- comma-separated: back, neck, hands, knees, saddle (health data, needs consent)
     consent_at TIMESTAMP NULL DEFAULT NULL,  -- when the user agreed to us storing their measurements
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

@@ -24,6 +24,7 @@ $check = static function (bool $ok, string $msg) use (&$failures): void {
 // 1. Agreement with the brands' own size advice (see reference_sizes.php).
 $ref = require __DIR__ . '/reference_sizes.php';
 $total = $exact = $withinOne = 0;
+$misses = [];
 foreach ($ref as $key => $rows) {
     $labels = array_map(static fn ($b) => $b->frame_size, $models[$key]);
     foreach ($rows as $height => $accepted) {
@@ -32,12 +33,22 @@ foreach ($ref as $key => $rows) {
         $i = array_search($got, $labels, true);
         $distance = min(array_map(static fn ($a) => abs(array_search($a, $labels, true) - $i), $accepted));
         $total++;
+        if ($distance > 0) {
+            // Explain each mismatch: which way it is off and what the suggested setup looks like.
+            $dir = array_search($accepted[0], $labels, true) > $i ? 'smaller' : 'larger';
+            $misses[] = sprintf('%s, %d cm: suggests %s (%s than the brand\'s %s) with a %d mm stem and %d mm spacers, %d mm from target',
+                $key, $height, $got, $dir, implode(' or ', $accepted), $best['fit']['stem_mm'], $best['fit']['spacers_mm'], $best['fit']['miss_mm']);
+        }
         $exact += $distance === 0 ? 1 : 0;
         $withinOne += $distance <= 1 ? 1 : 0;
     }
 }
 printf("Brand size advice: %d/%d exact (%.0f%%), %d within one size\n", $exact, $total, 100 * $exact / $total, $withinOne);
-$check($exact / $total >= 0.75, 'fewer than 75% of suggested sizes match the brand size advice');
+if ($misses && in_array('-v', $argv, true)) {
+    echo "Sizes that differ from the brand's advice (each is one size off; brands disagree among themselves\n"
+        . "by about that much, and their charts go by height only):\n - " . implode("\n - ", $misses) . "\n";
+}
+$check($exact / $total >= 0.85, 'fewer than 85% of suggested sizes match the brand size advice');
 $check($withinOne / $total >= 0.97, 'more than 3% of suggested sizes are two or more sizes off');
 
 // 2. Taller riders never get a smaller size of the same model.
@@ -45,7 +56,7 @@ $check($withinOne / $total >= 0.97, 'more than 3% of suggested sizes are two or 
 foreach ($models as $key => $sizes) {
     $labels = array_map(static fn ($b) => $b->frame_size, $sizes);
     $last = -1;
-    for ($h = 155; $h <= 200; $h += 5) {
+    for ($h = 150; $h <= 200; $h += 5) {
         $best = $svc->bestSize($sizes, rider_for_height($h));
         if ($best['fit']['verdict'] === FitAnalysisService::VERDICT_NOT_RECOMMENDED) {
             continue;
@@ -72,7 +83,7 @@ foreach ([165, 175, 185] as $h) {
             continue;
         }
         $d = $row['fit']['discipline'];
-        [$min, $max] = $d === 'mtb' ? [35, 60] : ($d === 'gravel' ? [70, 110] : [90, 120]);
+        [$min, $max] = FitAnalysisService::normalStems($d, $h);
         $check($row['fit']['stem_mm'] >= $min && $row['fit']['stem_mm'] <= $max,
             "{$row['bike']->brand} {$row['bike']->model} {$row['bike']->frame_size}: recommended with an unusual stem");
     }
@@ -84,7 +95,34 @@ $comfort = $svc->target(rider_for_height(178, 'comfort'), 'road');
 $check($comfort['drop_mm'] < $race['drop_mm'] && $comfort['saddle_to_bar_mm'] < $race['saddle_to_bar_mm'],
     'comfort style is not more upright than race style');
 
-// 6. A size without stack/reach is reported as unknown, never scored as 0.
+// 6. The whole height range gets an answer: 150 cm and 200 cm riders still find bikes that fit.
+foreach ([150, 200] as $h) {
+    $rows = $svc->rankModels($catalogue, rider_for_height($h), 1);
+    $good = array_filter($rows, static fn ($r) => $r['fit']['verdict'] !== FitAnalysisService::VERDICT_NOT_RECOMMENDED);
+    $check(count($good) >= 5, "fewer than 5 models fit a {$h} cm rider");
+}
+
+// 7. Experience and pain make the position more upright, never longer or lower.
+$base = $svc->target(rider_for_height(178), 'road');
+$newRider = rider_for_height(178);
+$newRider['experience'] = 'new';
+$sore = FitAnalysisService::rider(['height_cm' => 178, 'inseam_cm' => 83.7, 'pain' => 'back,hands']);
+foreach (['new rider' => $svc->target($newRider, 'road'), 'back pain' => $svc->target($sore, 'road')] as $label => $t) {
+    $check($t['drop_mm'] < $base['drop_mm'] && $t['saddle_to_bar_mm'] < $base['saddle_to_bar_mm'], "$label is not more upright");
+}
+$check(FitAnalysisService::painList('knees, nonsense,back') === ['back', 'knees'], 'pain list is not cleaned');
+$check(count(FitAnalysisService::riderTips($sore)) === 3, 'pain tips missing');
+
+// 8. Crank length grows with inseam and stays short enough on mountain bikes.
+$last = 0.0;
+foreach ([150, 165, 180, 195] as $h) {
+    $c = FitAnalysisService::crankLength(rider_for_height($h), 'road');
+    $check($c >= $last && $c >= 155 && $c <= 175, "crank length for {$h} cm is off ({$c})");
+    $last = $c;
+}
+$check(FitAnalysisService::crankLength(rider_for_height(195), 'mtb') <= 170, 'mountain bike crank too long');
+
+// 9. A size without stack/reach is reported as unknown, never scored as 0.
 $blank = clone $tarmac[0];
 $blank->stack_mm = null;
 $check($svc->evaluate($blank, $rider180)['verdict'] === FitAnalysisService::VERDICT_UNKNOWN, 'missing geometry is scored');

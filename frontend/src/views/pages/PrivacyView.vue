@@ -18,8 +18,9 @@
         We never store the password itself.
       </li>
       <li>
-        <strong>Body measurements:</strong> height, inseam, arm span, shoulder width, riding style, flexibility and, if you
-        enter it, weight. Without an account they stay in your own browser; we only receive them for the moment it takes
+        <strong>Body measurements:</strong> height, inseam, arm span, shoulder width, riding style, flexibility, riding
+        experience and, if you enter them, weight and any pain or old injuries you tick. Pain is health data: we use it only
+        to adjust your fit result and never share it. Without an account they stay in your own browser; we only receive them for the moment it takes
         to work out your result, and do not store them. With an account we store them only after you tick the box that
         allows it.
       </li>

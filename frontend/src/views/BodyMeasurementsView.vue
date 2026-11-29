@@ -44,10 +44,20 @@
               <div class="form-text">{{ c.help }}</div>
             </div>
           </div>
+          <fieldset class="row mb-3">
+            <legend class="col-sm-5 col-form-label pt-0">Pain or old injuries <span class="text-secondary small">(optional)</span></legend>
+            <div class="col-sm-7">
+              <div v-for="p in PAIN" :key="p.value" class="form-check">
+                <input :id="'m-pain-' + p.value" v-model="form.pain" class="form-check-input" type="checkbox" :value="p.value" />
+                <label :for="'m-pain-' + p.value" class="form-check-label">{{ p.label }}</label>
+              </div>
+              <div class="form-text">We set a more upright position for back, neck and hand pain, and add advice to your result.</div>
+            </div>
+          </fieldset>
           <div v-if="auth.user && !consentAt" class="form-check mb-3">
             <input id="m-consent" v-model="consent" class="form-check-input" type="checkbox" :class="{ 'is-invalid': shownErrors.consent }" />
             <label for="m-consent" class="form-check-label small">
-              Store my measurements in my account so I can use them later. I can delete them at any time.
+              Store my measurements (and any pain I ticked) in my account so I can use them later. I can delete them at any time.
               <router-link to="/privacy">How we handle them</router-link>
             </label>
             <div v-if="shownErrors.consent" class="invalid-feedback d-block">{{ shownErrors.consent }}</div>
@@ -116,6 +126,16 @@ const choices = [
     ],
   },
   {
+    key: 'experience',
+    label: 'Riding experience',
+    help: 'On road, gravel or mountain bikes.',
+    options: [
+      { value: 'new', label: 'New: this is my first one' },
+      { value: 'some', label: 'Some: a season or more' },
+      { value: 'experienced', label: 'Experienced: several years' },
+    ],
+  },
+  {
     key: 'flexibility',
     label: 'Flexibility',
     help: 'Standing with straight legs, how far can you reach down?',
@@ -136,8 +156,18 @@ function emptyMeasurementsForm() {
     weight_kg: null,
     riding_style: 'sport',
     flexibility: 'medium',
+    experience: 'some',
+    pain: [],
   }
 }
+
+const PAIN = [
+  { value: 'back', label: 'Lower back' },
+  { value: 'neck', label: 'Neck or shoulders' },
+  { value: 'hands', label: 'Hands or wrists (numbness, pain)' },
+  { value: 'knees', label: 'Knees' },
+  { value: 'saddle', label: 'Saddle area (pain, numbness)' },
+]
 
 const form = reactive(emptyMeasurementsForm())
 const existing = ref(false)
@@ -162,6 +192,9 @@ const shownErrors = computed(() => {
 function fill(data) {
   const empty = emptyMeasurementsForm()
   for (const k of Object.keys(empty)) form[k] = data?.[k] ?? empty[k]
+  // Older saves keep pain as a comma-separated string.
+  if (typeof form.pain === 'string') form.pain = form.pain.split(',').filter(Boolean)
+  if (!Array.isArray(form.pain)) form.pain = []
 }
 
 async function load() {

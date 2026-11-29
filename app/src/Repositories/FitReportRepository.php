@@ -48,7 +48,21 @@ class FitReportRepository extends Repository
             'id' => (int) $row['id'],
             'created_at' => $row['created_at'],
             'measurements' => json_decode($row['measurements'], true),
-            'results' => json_decode($row['results'], true),
+            // Older reports stored only the list of blocks.
+            'results' => self::normalise(json_decode($row['results'], true)),
+        ];
+    }
+
+    /** @return array{blocks: array, tips: array, own_bikes: array} */
+    private static function normalise(mixed $results): array
+    {
+        if (is_array($results) && array_is_list($results)) {
+            return ['blocks' => $results, 'tips' => [], 'own_bikes' => []];
+        }
+        return [
+            'blocks' => $results['blocks'] ?? [],
+            'tips' => $results['tips'] ?? [],
+            'own_bikes' => $results['own_bikes'] ?? [],
         ];
     }
 }

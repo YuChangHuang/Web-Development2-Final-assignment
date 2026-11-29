@@ -16,7 +16,7 @@ class AccountRepository extends Repository
                 $userId
             ),
             'body_measurements' => $this->one(
-                'SELECT height_cm, inseam_cm, arm_span_cm, shoulder_width_cm, weight_kg, riding_style, flexibility,
+                'SELECT height_cm, inseam_cm, arm_span_cm, shoulder_width_cm, weight_kg, riding_style, flexibility, experience, pain,
                         consent_at, created_at, updated_at
                  FROM body_measurements WHERE user_id = :id',
                 $userId
