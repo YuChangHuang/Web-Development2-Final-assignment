@@ -42,7 +42,7 @@
     </ol>
 
     <p v-if="!loading && !error && rows.some((r) => r.offers?.length)" class="small text-secondary mt-3 mb-0">
-      Green buttons are shop links. We may earn a commission if you buy through them, at no extra cost to you. Rankings
+      The shop buttons are links to retailers. We may earn a commission if you buy through them, at no extra cost to you. Rankings
       are never affected. <router-link to="/affiliate-disclosure">How this works</router-link>.
     </p>
 

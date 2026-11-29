@@ -122,10 +122,17 @@ class MyBikesApiController extends ApiController
         }
 
         $file = $_FILES['image'];
-        $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+        // The saved file's extension comes from the detected type, never from the uploaded
+        // file name, so a file called "photo.php" can never be stored as runnable PHP.
+        $allowedTypes = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/gif' => 'gif',
+            'image/webp' => 'webp',
+        ];
         $finfo = finfo_open(\FILEINFO_MIME_TYPE);
         $mimeType = $finfo ? finfo_file($finfo, $file['tmp_name']) : '';
-        if (!\in_array($mimeType, $allowedTypes, true)) {
+        if (!isset($allowedTypes[$mimeType])) {
             $this->jsonError('Invalid file type. Use JPEG, PNG, GIF or WebP.', 400);
         }
 
@@ -133,8 +140,8 @@ class MyBikesApiController extends ApiController
             $this->jsonError('File too large (max 5MB).', 400);
         }
 
-        $extension = pathinfo($file['name'], \PATHINFO_EXTENSION);
-        $filename = uniqid('bike_', true) . '.' . $extension;
+        $extension = $allowedTypes[$mimeType];
+        $filename = 'bike_' . bin2hex(random_bytes(12)) . '.' . $extension;
         $uploadDir = __DIR__ . '/../../../public/uploads/bikes/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
@@ -173,7 +180,7 @@ class MyBikesApiController extends ApiController
         $m->crank_length_mm = $this->floatOrNull($body['crank_length_mm'] ?? null);
         $m->stem_length_mm = $this->intOrNull($body['stem_length_mm'] ?? null);
         $m->handlebar_width_mm = $this->intOrNull($body['handlebar_width_mm'] ?? null);
-        $m->image_url = $this->trimOrNull($body['image_url'] ?? null);
+        $m->image_url = $this->safeImageUrl($body['image_url'] ?? null);
     }
 
     private function applyPatchBody(array $body, MyBikeModel $m): void
@@ -228,8 +235,23 @@ class MyBikesApiController extends ApiController
         }
         if (array_key_exists('image_url', $body)) {
             $v = $body['image_url'];
-            $m->image_url = $v === null ? null : $this->trimOrNull($v);
+            $m->image_url = $this->safeImageUrl($v);
         }
+    }
+
+    private const UPLOAD_URL_PATTERN = '#^/uploads/bikes/bike_[A-Za-z0-9._-]+\.(jpe?g|png|gif|webp)$#';
+
+    /** Accept only our own upload paths or an https image link; anything else is dropped. */
+    private function safeImageUrl($v): ?string
+    {
+        $s = $this->trimOrNull($v);
+        if ($s === null) {
+            return null;
+        }
+        if (preg_match(self::UPLOAD_URL_PATTERN, $s) || preg_match('#^https://[^\s"\'<>]+$#i', $s)) {
+            return mb_substr($s, 0, 500);
+        }
+        return null;
     }
 
     private function trimOrNull($v): ?string
@@ -318,7 +340,8 @@ class MyBikesApiController extends ApiController
 
     private function unlinkUploadedBikeImage(string $publicUrl): void
     {
-        if (strpos($publicUrl, '/uploads/bikes/') === false) {
+        // Only ever delete a file we uploaded ourselves (no "../" tricks).
+        if (!preg_match(self::UPLOAD_URL_PATTERN, $publicUrl)) {
             return;
         }
         $path = __DIR__ . '/../../../public' . $publicUrl;

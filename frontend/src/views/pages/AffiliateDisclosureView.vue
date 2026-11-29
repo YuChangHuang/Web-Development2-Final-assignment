@@ -10,7 +10,7 @@
 
     <h2 class="h5 mt-4">What this means for you</h2>
     <ul>
-      <li>Shop links are green buttons, are marked as sponsored, and open in a new tab.</li>
+      <li>Shop links are the Check price buttons. They are marked as sponsored and open in a new tab.</li>
       <li>
         Fit scores, rankings and comparisons are calculated from bike geometry and your measurements only. Whether a bike
         has an affiliate link, or how much a shop pays, does not change them.

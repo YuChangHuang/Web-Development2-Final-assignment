@@ -2,21 +2,55 @@
 
 namespace App;
 
+/**
+ * App configuration. Secrets come from environment variables, never from this file:
+ * locally from the project's `.env` (loaded by docker compose, see `.env.example`),
+ * on the live server from the server's `.env` (see deploy/DEPLOY.md).
+ */
 class Config
 {
-    public const DB_SERVER_NAME = 'mysql';
-    public const DB_USERNAME = 'root';
-    public const DB_PASSWORD = 'secret123';
-    public const DB_NAME = 'ride_lab';
+    private const DEV_JWT_SECRET = 'dev-only-change-me-in-production-use-long-random-string';
 
-    /** HS256 secret for JWT — set JWT_SECRET in the environment for production */
+    public static function dbHost(): string
+    {
+        return self::env('DB_HOST', 'mysql');
+    }
+
+    public static function dbName(): string
+    {
+        return self::env('DB_NAME', 'ride_lab');
+    }
+
+    public static function dbUser(): string
+    {
+        return self::required('DB_USER');
+    }
+
+    public static function dbPassword(): string
+    {
+        return self::required('DB_PASSWORD');
+    }
+
+    /** "development" or "production". Anything other than "development" is treated as production. */
+    public static function isDevelopment(): bool
+    {
+        return self::env('APP_ENV', 'production') === 'development';
+    }
+
+    /** HS256 secret for JWT. Production refuses to run with a missing, short or example secret. */
     public static function jwtSecret(): string
     {
         $env = getenv('JWT_SECRET');
-        if ($env !== false && $env !== '') {
-            return $env;
+        $secret = ($env !== false && $env !== '') ? $env : '';
+        if (self::isDevelopment()) {
+            return $secret !== '' ? $secret : self::DEV_JWT_SECRET;
         }
-        return 'dev-only-change-me-in-production-use-long-random-string';
+        $known = [self::DEV_JWT_SECRET, 'change-me-in-production', 'use-a-long-random-string-in-production'];
+        if (strlen($secret) < 32 || in_array($secret, $known, true)) {
+            error_log('JWT_SECRET must be set to a random string of at least 32 characters in production');
+            throw new \RuntimeException('Server configuration error');
+        }
+        return $secret;
     }
 
     public static function jwtTtlSeconds(): int
@@ -65,13 +99,13 @@ class Config
         return 'http://localhost';
     }
 
+    /**
+     * Origin allowed to call the API from another site. Empty (the default) sends no CORS
+     * headers, which is right when the SPA and API share one domain, as in production.
+     */
     public static function corsAllowedOrigin(): string
     {
-        $env = getenv('CORS_ORIGIN');
-        if ($env !== false && $env !== '') {
-            return $env;
-        }
-        return '*';
+        return self::env('CORS_ORIGIN', '');
     }
 
     public static function freeMyBikeLimit(): int
@@ -124,4 +158,21 @@ class Config
         'colnago' => ['enabled' => false, 'link_template' => null],
         'santa-cruz' => ['enabled' => false, 'link_template' => null],
     ];
+
+    private static function env(string $key, string $default): string
+    {
+        $value = getenv($key);
+        return ($value === false || $value === '') ? $default : $value;
+    }
+
+    private static function required(string $key): string
+    {
+        $value = getenv($key);
+        if ($value === false || $value === '') {
+            // Fail loudly in the logs, but never show config details to visitors.
+            error_log("Missing required environment variable: $key");
+            throw new \RuntimeException('Server configuration error');
+        }
+        return $value;
+    }
 }

@@ -7,22 +7,27 @@ Road cycling catalogue, geometry comparison, tyre pressure estimates, personal s
 ### Backend (Docker)
 
 ```bash
+cp .env.example .env
 docker compose up -d --build
 ```
 
 - App (nginx + PHP + built SPA): http://localhost  
-- phpMyAdmin: http://localhost:8081  
-- MySQL: `localhost:3307` (user `root`, password `secret123`, database `ride_lab`)
+- MySQL: `127.0.0.1:3307` (user and password from your `.env`, database `ride_lab`)
+- phpMyAdmin (optional): `docker compose --profile tools up -d`, then http://localhost:8081
 
-First run loads `app/database/schema.sql` and `app/database/seed.sql`.
+First run loads `app/database/schema.sql`, `app/database/seed.sql` (bike catalogue and shop links) and
+`app/database/demo_data.sql` (demo accounts, local only).
+
+For the live site see [deploy/DEPLOY.md](deploy/DEPLOY.md) (Hetzner, Docker, Caddy with automatic HTTPS).
 
 ### Backend environment
 
-Copy `.env.example` to your shell or add variables to `docker-compose.yml` under `php.environment`. Important:
+Settings live in `.env` (copied from `.env.example`, never committed). Important:
 
 | Variable | Purpose |
 |----------|---------|
-| `JWT_SECRET` | Signing key for JWT (change in production) |
+| `DB_USER`, `DB_PASSWORD`, `DB_ROOT_PASSWORD` | Database accounts, set when the database volume is first created |
+| `JWT_SECRET` | Signing key for JWT. Optional locally, required (32+ random characters) in production |
 | `APP_PUBLIC_URL` | Public URL of the SPA (no trailing slash), used in Stripe success/cancel URLs |
 | `STRIPE_SECRET_KEY` | Stripe **test** secret key |
 | `STRIPE_PUBLISHABLE_KEY` | Stripe **test** publishable key (exposed to frontend via `/api/premium/status`) |
@@ -48,7 +53,7 @@ npm run build
 
 This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx serves the SPA and forwards `/api/*` to PHP.
 
-## Demo accounts (from seed)
+## Demo accounts (local only, from `demo_data.sql`)
 
 | Username | Password | Role |
 |----------|----------|------|
@@ -65,6 +70,28 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - `GET /api/ranking` (auth + measurements)
 - `GET|POST /api/tyre-pressure/calculate`
 - Premium: `POST /api/premium/checkout-session`, `GET /api/premium/status`, `POST /api/premium/verify-session` (server-side Stripe session verification)
+
+## Bike catalogue
+
+Geometry is real manufacturer data: 20 road, gravel and mountain bike models, 122 frame sizes, each with the page it
+was copied from. The source of truth is `app/database/data/bikes.csv` (rules and coverage in
+`app/database/data/README.md`). After editing it run `python3 app/database/tools/build_bikes_sql.py`, and load it into
+an existing database with `app/database/update_bike_catalogue.sql`.
+
+## Affiliate links (income)
+
+Bike detail, compare and ranking pages show **Check price** buttons from the `bike_offers` table (one or more shops per
+brand + model), with a short notice and a full `/affiliate-disclosure` page.
+
+1. A button links to `/go/{offerId}`, never straight to the shop.
+2. `OutboundController` records the click in `affiliate_clicks` (offer, bike, page, time; no user or IP address).
+3. It then redirects. If that shop is enabled in `App\Config::AFFILIATE_RETAILERS`, the product URL is wrapped in your
+   affiliate tracking link first.
+
+To go live with a program: replace the placeholder IDs in that retailer's `link_template` and set `'enabled' => true`;
+replace the placeholder `product_url` values in `bike_offers` with real product pages; put your contact email in
+`frontend/src/siteInfo.js` and list your programs on the affiliate disclosure page. Existing databases: run
+`app/database/update_add_affiliate_links.sql` once.
 
 ## Upgrading an existing WD1 database
 

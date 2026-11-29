@@ -42,7 +42,7 @@ class ApiController extends BaseController
         return $this->users->findById((int) $payload->sub);
     }
 
-    /** 401 JSON if missing; renamed to avoid PHP override clash with BaseController::requireAuth(): void */
+    /** 401 JSON if missing */
     protected function requireAuthUser(): UserModel
     {
         $u = $this->optionalUser();

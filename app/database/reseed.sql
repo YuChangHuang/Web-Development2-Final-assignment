@@ -1,6 +1,7 @@
+-- LOCAL DEVELOPMENT ONLY (creates demo accounts, one is an admin with password "password").
 -- Full reset of seed data (users, bikes, my_bikes). Run against existing ride_lab DB.
 -- Usage (from project root; MariaDB image uses `mariadb` client):
---   Get-Content app/database/reseed.sql -Raw | docker compose exec -T mysql mariadb -uroot -psecret123 ride_lab
+--   docker compose exec -T mysql sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" ride_lab' < app/database/reseed.sql
 
 USE ride_lab;
 

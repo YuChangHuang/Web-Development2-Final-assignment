@@ -1,0 +1,62 @@
+# Ride Lab production web server.
+# DOMAIN and ACME_EMAIL come from the .env file on the server.
+# Caddy requests a free Let's Encrypt certificate for the domain on first start
+# and renews it automatically. HTTP is redirected to HTTPS.
+
+{
+	email {$ACME_EMAIL}
+}
+
+# Send www.example.com to example.com
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+{$DOMAIN} {
+	root * /app/public
+	encode zstd gzip
+
+	request_body {
+		max_size 10MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	# JSON API and the affiliate "Check price" redirect go to PHP (always the front controller).
+	@backend path /api /api/* /go/*
+	handle @backend {
+		rewrite * /index.php
+		php_fastcgi php:9000
+	}
+
+	# Everything else is the Vue app and its static files. PHP is never run here,
+	# so an uploaded file can never execute.
+	handle {
+		@hashed path /assets/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@images path /images/* /uploads/*
+		header @images Cache-Control "public, max-age=604800"
+		@php path *.php
+		respond @php 404
+		@dotfiles path */.*
+		respond @dotfiles 404
+
+		# Unknown paths load the app, which shows its own "page not found" screen.
+		try_files {path} /index.html
+		header /index.html Cache-Control "no-cache"
+		file_server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

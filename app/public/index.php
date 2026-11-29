@@ -71,8 +71,18 @@ switch ($routeInfo[0]) {
     case FastRoute\Dispatcher::FOUND:
         $class = $routeInfo[1][0];
         $method = $routeInfo[1][1];
-        $controller = new $class();
         $vars = $routeInfo[2];
-        $controller->$method($vars);
+        try {
+            $controller = new $class();
+            $controller->$method($vars);
+        } catch (\Throwable $e) {
+            // Log the details, show visitors nothing internal.
+            error_log('Unhandled ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+            if (!headers_sent()) {
+                http_response_code(500);
+                header('Content-Type: application/json');
+            }
+            echo json_encode(['error' => 'Something went wrong. Please try again later.']);
+        }
         break;
 }

@@ -1,0 +1,78 @@
+# Production setup for Ride Lab (the live site).
+#
+# On the server:
+#   cp deploy/.env.production.example .env   # then fill in real values
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# See deploy/DEPLOY.md for the full guide.
+
+services:
+    caddy:
+        build:
+            context: .
+            dockerfile: deploy/Caddy.Dockerfile   # also builds the Vue frontend
+        restart: unless-stopped
+        ports:
+            - "80:80"
+            - "443:443"
+            - "443:443/udp"
+        environment:
+            DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+            ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+        volumes:
+            - caddy_data:/data      # HTTPS certificates live here, keep this volume
+            - caddy_config:/config
+            - uploads:/app/public/uploads:ro
+        depends_on:
+            - php
+
+    php:
+        build:
+            context: .
+            dockerfile: deploy/PHP.prod.Dockerfile
+        restart: unless-stopped
+        environment:
+            APP_ENV: production
+            APP_PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in .env}
+            DB_HOST: mysql
+            DB_NAME: ride_lab
+            DB_USER: ${DB_USER:?Set DB_USER in .env}
+            DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+            JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+            JWT_TTL_SECONDS: ${JWT_TTL_SECONDS:-86400}
+            STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+            STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+            STRIPE_PREMIUM_PRICE_ID: ${STRIPE_PREMIUM_PRICE_ID:-}
+            STRIPE_PREMIUM_AMOUNT_CENTS: ${STRIPE_PREMIUM_AMOUNT_CENTS:-}
+        volumes:
+            - uploads:/app/public/uploads   # photos people upload to My bikes
+        depends_on:
+            mysql:
+                condition: service_healthy
+
+    mysql:
+        image: mariadb:11.4
+        restart: unless-stopped
+        # No "ports:" on purpose. The database is only reachable from the php container.
+        environment:
+            MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+            MARIADB_DATABASE: ride_lab
+            MARIADB_USER: ${DB_USER}
+            MARIADB_PASSWORD: ${DB_PASSWORD}
+        volumes:
+            - dbdata:/var/lib/mysql
+            # Runs only the first time, when the database is empty.
+            # Loads the tables, bike catalogue and shop links, but NOT the demo accounts.
+            - ./app/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+            - ./app/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+        healthcheck:
+            test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+
+volumes:
+    dbdata: {}
+    uploads: {}
+    caddy_data: {}
+    caddy_config: {}

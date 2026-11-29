@@ -20,6 +20,7 @@ composer.phar
 .env.*
 !.env.example
 !/app/.env.example
+!deploy/.env.production.example
 # Optional copy of project .env for PHP when container env is stale (see EnvBootstrap)
 app/.env
 
@@ -43,3 +44,6 @@ node_modules/
 # Docker overrides (optional local overrides)
 docker-compose.override.yml
 
+
+# Photos uploaded through My bikes (user content, not code)
+app/public/uploads/

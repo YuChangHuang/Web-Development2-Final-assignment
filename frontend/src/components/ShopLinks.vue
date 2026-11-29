@@ -5,8 +5,8 @@
         v-for="(offer, i) in safeOffers"
         :key="offer.id"
         :href="offer.url"
-        class="btn btn-sm"
-        :class="i === 0 ? 'btn-success' : 'btn-outline-success'"
+        class="btn btn-sm shop-btn"
+        :class="{ 'shop-btn--primary': i === 0 }"
         target="_blank"
         rel="sponsored nofollow noopener"
       >
@@ -53,3 +53,15 @@ function label(offer) {
   return price ? `${price} at ${offer.retailer}` : `Check price at ${offer.retailer}`
 }
 </script>
+
+<style scoped>
+/* The global .btn style is outlined; the first shop gets a filled button so it stands out. */
+.shop-btn--primary {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+}
+.shop-btn--primary:hover {
+  background: #1a1a1a !important;
+}
+</style>
