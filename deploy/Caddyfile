@@ -55,8 +55,6 @@ www.{$DOMAIN} {
 		file_server
 	}
 
-	log {
-		output stdout
-		format console
-	}
+	# No access log on purpose: it would store every visitor's IP address, which the
+	# privacy policy says we do not keep. Errors are still logged by Caddy and PHP.
 }

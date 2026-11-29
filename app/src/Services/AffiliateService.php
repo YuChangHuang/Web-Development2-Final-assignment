@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Config;
 use App\Models\BikeOfferModel;
 use App\Repositories\BikeOfferRepository;
+use App\Repositories\BikeRepository;
 
 /**
  * "Check price" shop links. The browser only ever sees our own /go/{offerId} link;
@@ -82,10 +83,19 @@ class AffiliateService
         if (!in_array($sourcePage, self::SOURCE_PAGES, true)) {
             $sourcePage = null;
         }
-        if ($bikeId !== null && $bikeId < 1) {
-            $bikeId = null;
+        if ($bikeId !== null && !$this->bikeMatchesOffer($bikeId, $offer)) {
+            $bikeId = null; // ?bike= is user-editable; only keep it if it is a size of this offer's model
         }
         $this->offers->logClick((int) $offer->id, $bikeId, $sourcePage);
+    }
+
+    private function bikeMatchesOffer(int $bikeId, BikeOfferModel $offer): bool
+    {
+        if ($bikeId < 1) {
+            return false;
+        }
+        $bike = (new BikeRepository())->findById($bikeId);
+        return $bike !== null && $bike->brand === $offer->brand && $bike->model === $offer->model;
     }
 
     /** @return array<string, mixed> */
