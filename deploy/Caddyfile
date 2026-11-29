@@ -30,9 +30,10 @@ www.{$DOMAIN} {
 		-Server
 	}
 
-	# JSON API, the affiliate "Check price" redirect, robots.txt and the sitemap go to PHP
-	# (always the front controller).
-	@backend path /api /api/* /go/* /robots.txt /sitemap.xml
+	# JSON API, the affiliate "Check price" redirect, robots.txt, the sitemap and the bike pages
+	# go to PHP (always the front controller). PHP sends bike pages as the app's index.html with
+	# the title, description and geometry table already filled in, for search engines.
+	@backend path /api /api/* /go/* /robots.txt /sitemap.xml /bikes /bikes/*
 	handle @backend {
 		rewrite * /index.php
 		php_fastcgi php:9000

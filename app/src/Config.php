@@ -87,6 +87,13 @@ class Config
     }
 
     /** Public base URL of the SPA (used in Stripe success/cancel URLs), no trailing slash */
+    /** The built Vue index.html, which PHP fills in for the bike pages (see SeoController). */
+    public static function spaIndexFile(): string
+    {
+        $env = getenv('SPA_INDEX_FILE');
+        return $env !== false && $env !== '' ? $env : dirname(__DIR__) . '/public/index.html';
+    }
+
     public static function appPublicUrl(): string
     {
         $env = getenv('APP_PUBLIC_URL');

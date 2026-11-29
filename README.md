@@ -111,7 +111,11 @@ Bike pages have readable URLs (`/bikes/12-cannondale-supersix-evo-54`; only the 
 its own title, description, canonical link and robots tag (`frontend/src/utils/seo.js`, route `meta` in the router).
 All sizes of a model point to the model's first size as canonical. `/robots.txt` and `/sitemap.xml` are built by
 `App\Controllers\SeoController` from the live catalogue, using `APP_PUBLIC_URL`, so set that to the real domain.
-After launch, add the site in Google Search Console and submit the sitemap.
+The bike pages (`/bikes` and `/bikes/{id}-{slug}`) are also rendered by `SeoController`: PHP sends the built
+`index.html` with the title, description, canonical link, Product structured data (JSON-LD) and the geometry table
+already in it, so search engines and link previews see the content without running JavaScript. The Vue app then
+mounts over it. The production PHP image builds the frontend itself to get that `index.html`
+(`SPA_INDEX_FILE` can point elsewhere). After launch, add the site in Google Search Console and submit the sitemap.
 
 ## Updating an existing database
 

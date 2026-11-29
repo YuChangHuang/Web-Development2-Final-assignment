@@ -13,6 +13,9 @@ Cors::handlePreflight();
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/robots.txt', ['App\Controllers\SeoController', 'robots']);
     $r->addRoute('GET', '/sitemap.xml', ['App\Controllers\SeoController', 'sitemap']);
+    // Bike pages are rendered with their content for search engines; the Vue app takes over in the browser.
+    $r->addRoute('GET', '/bikes', ['App\Controllers\SeoController', 'bikeList']);
+    $r->addRoute('GET', '/bikes/{id:\d+}{slug:(?:-[^/]*)?}', ['App\Controllers\SeoController', 'bikePage']);
     $r->addRoute('POST', '/api/auth/register', ['App\Controllers\Api\AuthApiController', 'register']);
     $r->addRoute('POST', '/api/auth/login', ['App\Controllers\Api\AuthApiController', 'login']);
     $r->addRoute('GET', '/api/auth/me', ['App\Controllers\Api\AuthApiController', 'me']);
