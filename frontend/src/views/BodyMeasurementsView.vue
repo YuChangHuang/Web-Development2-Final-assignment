@@ -77,6 +77,7 @@
     <div class="col-lg-5 mt-4 mt-lg-0">
       <div class="border p-3 small">
         <h2 class="h6">How to measure</h2>
+        <MeasureGuide class="mb-3" />
         <ol class="ps-3 mb-0">
           <li class="mb-2">Take off your shoes and stand with your back against a wall.</li>
           <li class="mb-2">
@@ -95,6 +96,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
+import MeasureGuide from '@/components/MeasureGuide.vue'
 import { useAuthStore } from '@/stores/auth'
 import {
   RANGES,
