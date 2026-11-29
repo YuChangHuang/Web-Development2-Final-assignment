@@ -1,0 +1,131 @@
+<template>
+  <div class="report">
+    <p v-if="loading" class="text-secondary">Loading…</p>
+    <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
+    <template v-else-if="report">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+          <h1 class="h2 mb-1">Personal sizing report</h1>
+          <p class="text-secondary small mb-0">Made on {{ formatDate(report.created_at) }} · Ride Lab</p>
+        </div>
+        <button type="button" class="btn btn-outline-dark btn-sm d-print-none" @click="print">Print or save as PDF</button>
+      </div>
+
+      <section class="border p-3 mb-4 small">
+        <h2 class="h6">Your measurements</h2>
+        <dl class="row mb-0">
+          <template v-for="m in measurementRows" :key="m.label">
+            <dt class="col-6 col-md-3 mb-1">{{ m.label }}</dt>
+            <dd class="col-6 col-md-3 mb-1">{{ m.value }}</dd>
+          </template>
+        </dl>
+      </section>
+
+      <section v-for="block in report.results" :key="block.discipline" class="mb-5 report-block">
+        <h2 class="h4 mb-1">{{ block.label }} bikes</h2>
+        <p v-if="block.saddle_height_mm" class="small text-secondary">
+          Saddle height for you: <strong class="text-body">{{ block.saddle_height_mm }} mm</strong>, from the centre of the
+          bottom bracket to the top of the saddle, along the seat tube.
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle small">
+            <thead>
+              <tr>
+                <th scope="col">Bike</th>
+                <th scope="col">Size</th>
+                <th scope="col">Fit</th>
+                <th scope="col" class="text-end">Stem</th>
+                <th scope="col" class="text-end">Spacers</th>
+                <th scope="col" class="text-end">Bar width</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template v-for="b in block.bikes" :key="b.bike_id">
+                <tr>
+                  <td>{{ b.brand }} {{ b.model }} <span v-if="b.year" class="text-secondary">({{ b.year }})</span></td>
+                  <td>{{ b.frame_size }}</td>
+                  <td><FitVerdict :verdict="b.verdict" /></td>
+                  <td class="text-end">{{ b.setup?.stem_mm ?? '—' }} mm</td>
+                  <td class="text-end">{{ b.setup?.spacers_mm ?? '—' }} mm</td>
+                  <td class="text-end">{{ b.setup?.bar_width_mm ?? '—' }} mm</td>
+                </tr>
+                <tr class="report-reasons">
+                  <td colspan="6" class="text-secondary pt-0">{{ b.reasons?.join(' ') }}</td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="small text-secondary border-top pt-3">
+        <p class="mb-2">
+          <strong class="text-body">How to use this.</strong> Bikes are listed best fit first. Stem and spacers are the
+          setup that puts your hands where your body needs them; shops can swap a stem when you buy. Spacers are measured
+          under the stem. Bar width is centre to centre for drop bars, end to end for flat bars.
+        </p>
+        <FitDisclaimer />
+      </section>
+    </template>
+  </div>
+</template>
+
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import api from '@/api/client'
+import FitVerdict from '@/components/FitVerdict.vue'
+import FitDisclaimer from '@/components/FitDisclaimer.vue'
+
+const route = useRoute()
+const report = ref(null)
+const loading = ref(true)
+const error = ref('')
+
+const STYLE = { race: 'Racing', sport: 'Sporty', comfort: 'Comfort' }
+const FLEX = { low: 'Low', medium: 'Medium', high: 'High' }
+
+const measurementRows = computed(() => {
+  const m = report.value?.measurements || {}
+  const cm = (v) => (v ? `${v} cm` : 'not given')
+  return [
+    { label: 'Height', value: cm(m.height_cm) },
+    { label: 'Inseam', value: cm(m.inseam_cm) },
+    { label: 'Arm span', value: cm(m.arm_span_cm) },
+    { label: 'Shoulder width', value: cm(m.shoulder_width_cm) },
+    { label: 'Riding style', value: STYLE[m.riding_style] ?? m.riding_style },
+    { label: 'Flexibility', value: FLEX[m.flexibility] ?? m.flexibility },
+  ]
+})
+
+function formatDate(v) {
+  const d = new Date(String(v).replace(' ', 'T'))
+  return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+function print() {
+  window.print()
+}
+
+onMounted(async () => {
+  try {
+    report.value = (await api.get('/api/reports/' + Number(route.params.id))).data
+  } catch (e) {
+    error.value = e.response?.status === 404 ? 'Report not found.' : 'Could not load the report.'
+  } finally {
+    loading.value = false
+  }
+})
+</script>
+
+<style scoped>
+.report-reasons td {
+  border-top: 0;
+  font-size: 0.8rem;
+}
+@media print {
+  .report-block {
+    break-inside: avoid-page;
+  }
+}
+</style>

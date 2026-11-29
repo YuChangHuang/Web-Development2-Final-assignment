@@ -71,22 +71,19 @@ class Config
         return $env !== false ? $env : '';
     }
 
-    public static function stripePremiumPriceId(): string
+    /**
+     * Optional Stripe Price ID per product (STRIPE_PRICE_SINGLE, STRIPE_PRICE_PASS). Empty: Checkout uses the
+     * price in StripePremiumService::PRODUCTS.
+     */
+    public static function stripePriceId(string $product): string
     {
-        $env = getenv('STRIPE_PREMIUM_PRICE_ID');
-        return $env !== false ? $env : '';
+        return self::env('STRIPE_PRICE_' . strtoupper($product), '');
     }
 
-    /**
-     * Checkout amount in minor units (cents) when not using STRIPE_PREMIUM_PRICE_ID. Default €4.99.
-     */
-    public static function stripePremiumUnitAmountCents(): int
+    /** Signing secret of the Stripe webhook endpoint (whsec_...). */
+    public static function stripeWebhookSecret(): string
     {
-        $env = getenv('STRIPE_PREMIUM_AMOUNT_CENTS');
-        if ($env !== false && $env !== '') {
-            return max(50, (int) $env);
-        }
-        return 499;
+        return self::env('STRIPE_WEBHOOK_SECRET', '');
     }
 
     /** Public base URL of the SPA (used in Stripe success/cancel URLs), no trailing slash */

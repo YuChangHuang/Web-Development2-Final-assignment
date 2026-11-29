@@ -31,7 +31,8 @@ Settings live in `.env` (copied from `.env.example`, never committed). Important
 | `APP_PUBLIC_URL` | Public URL of the SPA (no trailing slash), used in Stripe success/cancel URLs |
 | `STRIPE_SECRET_KEY` | Stripe **test** secret key |
 | `STRIPE_PUBLISHABLE_KEY` | Stripe **test** publishable key (exposed to frontend via `/api/premium/status`) |
-| `STRIPE_PREMIUM_PRICE_ID` | Optional Price ID; if empty, Checkout uses inline `price_data` (test mode) |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret of the `/api/stripe/webhook` endpoint |
+| `STRIPE_PRICE_SINGLE`, `STRIPE_PRICE_PASS` | Optional Price IDs; if empty, Checkout uses €9.99 / €19 from `StripePremiumService::PRODUCTS` |
 
 ### Frontend (development with Vite proxy)
 
@@ -69,7 +70,9 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - `GET /api/compare?ids=1,2,3`
 - `GET /api/ranking?discipline=road|gravel|mtb` (saved measurements) or `POST /api/ranking` with measurements in the body (guests): best one or two sizes per model
 - `GET|POST /api/tyre-pressure/calculate` (no login): rider_weight_kg, tyre_width_mm, bike_type, surface, rim_internal_mm, tubeless, hookless, wet. Checks: `php app/tests/TyrePressureTest.php`
-- Premium: `POST /api/premium/checkout-session`, `GET /api/premium/status`, `POST /api/premium/verify-session` (server-side Stripe session verification)
+- Sizing report (what the site sells): `GET /api/premium/status` (prices, pass end date, unused reports),
+  `POST /api/premium/checkout-session` with `{"product": "single"|"pass"}`, `POST /api/premium/verify-session` after the
+  buyer returns, `POST /api/stripe/webhook` (Stripe, checked by signature), `GET|POST /api/reports`, `GET /api/reports/{id}`
 
 ## Bike catalogue
 
@@ -106,7 +109,7 @@ replace the placeholder `product_url` values in `bike_offers` with real product 
 
 New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once
 each, in this order: `update_bike_catalogue.sql`, `update_add_affiliate_links.sql`, `update_body_measurements.sql`,
-`update_privacy.sql`.
+`update_privacy.sql`, `update_sizing_report.sql`.
 
 ## Privacy
 

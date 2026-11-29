@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
     premium_until DATETIME NULL DEFAULT NULL,
+    report_credits INT NOT NULL DEFAULT 0,  -- single sizing reports bought and not used yet
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -85,9 +86,12 @@ CREATE TABLE IF NOT EXISTS stripe_payments (
     stripe_checkout_session_id VARCHAR(255) NOT NULL,
     amount_cents INT NOT NULL DEFAULT 0,
     currency VARCHAR(10) NOT NULL DEFAULT 'eur',
-    status VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL,                -- paid / refunded
+    product VARCHAR(20) NULL,                   -- single / pass (see StripePremiumService::PRODUCTS)
+    stripe_payment_intent VARCHAR(255) NULL,    -- used to match refunds
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uniq_stripe_session (stripe_checkout_session_id),
+    KEY idx_payment_intent (stripe_payment_intent),
     CONSTRAINT fk_stripe_payments_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -122,4 +126,16 @@ CREATE TABLE IF NOT EXISTS affiliate_clicks (
     FOREIGN KEY (offer_id) REFERENCES bike_offers(id) ON DELETE CASCADE,
     INDEX idx_affiliate_clicks_offer (offer_id),
     INDEX idx_affiliate_clicks_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Personal sizing reports: a snapshot of the rider's measurements and the full fit results
+-- (with stem, spacers, saddle height and bar width) at the moment the report was made.
+CREATE TABLE IF NOT EXISTS fit_reports (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    measurements JSON NOT NULL,
+    results JSON NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_fit_reports_user (user_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

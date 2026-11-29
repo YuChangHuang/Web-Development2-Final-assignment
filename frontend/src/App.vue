@@ -33,12 +33,12 @@
             <li class="nav-item">
               <router-link class="nav-link" to="/tyre-pressure">Tyre pressure</router-link>
             </li>
+            <li class="nav-item">
+              <router-link class="nav-link" to="/premium">Sizing report</router-link>
+            </li>
             <template v-if="auth.user">
               <li class="nav-item">
                 <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
-              </li>
-              <li class="nav-item">
-                <router-link class="nav-link" to="/premium">Premium</router-link>
               </li>
               <li v-if="auth.isAdmin" class="nav-item">
                 <router-link class="nav-link" to="/admin/bikes">Admin</router-link>
@@ -60,7 +60,7 @@
                   <router-link to="/account" class="text-decoration-none text-dark" title="Your account">
                     <strong>{{ auth.user.username }}</strong>
                   </router-link>
-                  <span v-if="auth.isPremium" class="badge bg-dark text-white ms-1">Premium</span>
+                  <span v-if="auth.isPremium" class="badge bg-dark text-white ms-1">Pass</span>
                 </span>
               </li>
               <li class="nav-item">

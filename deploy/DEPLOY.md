@@ -107,17 +107,23 @@ docker compose -f docker-compose.prod.yml exec mysql \
 
 Log out and back in, and the Admin menu appears.
 
-## 6. Stripe (Premium payments)
+## 6. Stripe (sizing report payments)
 
 1. In the Stripe Dashboard, finish account activation (business details, bank account).
 2. Put the keys in `.env`: test keys (`sk_test_`, `pk_test_`) to try it, live keys
-   (`sk_live_`, `pk_live_`) to take real money. Then restart:
-   `docker compose -f docker-compose.prod.yml up -d`
-3. Buy Premium once with a test card (`4242 4242 4242 4242`) while on test keys.
+   (`sk_live_`, `pk_live_`) to take real money.
+3. Add a webhook: Developers → Webhooks → Add endpoint, URL
+   `https://YOUR_DOMAIN/api/stripe/webhook`, events `checkout.session.completed`,
+   `checkout.session.async_payment_succeeded` and `charge.refunded`. Copy its signing
+   secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`. Test and live mode each have
+   their own webhook and secret.
+4. Restart: `docker compose -f docker-compose.prod.yml up -d`
+5. Buy a report once with a test card (`4242 4242 4242 4242`) while on test keys, and
+   check the webhook shows a 200 response in the Dashboard.
 
-Premium is unlocked when the buyer comes back to `/premium` after paying. If someone
-closes the tab before that, unlock them by hand (`UPDATE users SET premium_until = ...`)
-until a Stripe webhook is added.
+A purchase is unlocked by whichever comes first: the buyer returning to `/premium`, or
+the webhook (so closing the tab after paying is fine). Refunds: refund the payment in
+the Stripe Dashboard; the webhook then ends the pass or removes the unused report.
 
 ## Updating the site
 

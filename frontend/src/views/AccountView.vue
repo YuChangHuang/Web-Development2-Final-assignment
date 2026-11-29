@@ -10,10 +10,14 @@
             <dd class="col-sm-8">{{ auth.user?.username }}</dd>
             <dt class="col-sm-4">Email</dt>
             <dd class="col-sm-8">{{ auth.user?.email }}</dd>
-            <dt class="col-sm-4">Premium</dt>
-            <dd class="col-sm-8 mb-0">
+            <dt class="col-sm-4">Sizing pass</dt>
+            <dd class="col-sm-8">
               <template v-if="auth.isPremium && auth.user?.premium_until">until {{ formatDate(auth.user.premium_until) }}</template>
-              <template v-else>No</template>
+              <template v-else>None</template>
+            </dd>
+            <dt class="col-sm-4">Reports to use</dt>
+            <dd class="col-sm-8 mb-0">
+              {{ auth.user?.report_credits ?? 0 }} · <router-link to="/premium">Your reports</router-link>
             </dd>
           </dl>
         </div>
@@ -38,7 +42,7 @@
           <p class="small text-secondary">
             This deletes your account, measurements and bikes straight away and cannot be undone. Payment records are kept,
             without your name or email, because tax law requires it.
-            <template v-if="auth.isPremium"> Premium time you have left is not refunded.</template>
+            <template v-if="auth.isPremium"> Pass time you have left is not refunded.</template>
           </p>
           <form @submit.prevent="removeAccount">
             <label for="acc-password" class="form-label">Enter your password to confirm</label>

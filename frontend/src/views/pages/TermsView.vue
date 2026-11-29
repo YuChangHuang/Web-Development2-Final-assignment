@@ -27,17 +27,22 @@
       <li>We may close accounts that break these terms.</li>
     </ul>
 
-    <h2 class="h5 mt-4">Premium</h2>
+    <h2 class="h5 mt-4">Sizing reports and the pass</h2>
     <ul>
       <li>
-        Premium is a one-time payment (the price is shown on the Premium page before you pay) that unlocks Premium features
-        for one year from the moment of payment. It does not renew automatically.
+        A sizing report is a one-time payment for one report. The 6-month pass is a one-time payment that lets you make as
+        many reports as you like and shows setup numbers on the fit pages for 6 months from payment. Buying the pass while
+        one is running adds 6 months to the end date. Nothing renews automatically. Prices are shown before you pay and
+        include VAT.
       </li>
       <li>Payments are handled by Stripe.</li>
       <li>
-        Premium is digital content that starts straight away. When you buy it you ask us to start immediately and agree
-        that you then lose your 14-day right of withdrawal. If Premium does not work as described, email us and we will fix
-        it or refund you.
+        Reports and the pass are digital content that starts straight away. When you buy you ask us to start immediately
+        and agree that you then lose your legal 14-day right of withdrawal.
+      </li>
+      <li>
+        30-day money-back promise: if you are not happy, email us within 30 days of paying and we refund the full amount.
+        A refunded pass ends; a refunded report you have not used yet is removed.
       </li>
     </ul>
 

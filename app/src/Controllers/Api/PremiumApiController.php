@@ -2,7 +2,6 @@
 
 namespace App\Controllers\Api;
 
-use App\Config;
 use App\Framework\JsonInput;
 use App\Services\PremiumHelper;
 use App\Services\StripePremiumService;
@@ -10,62 +9,75 @@ use App\Services\UserService;
 
 class PremiumApiController extends ApiController
 {
-    private StripePremiumService $stripe;
-
-    public function __construct()
-    {
-        parent::__construct();
-        $this->stripe = new StripePremiumService();
-    }
-
+    /** POST /api/premium/checkout-session  {"product": "single"|"pass"} */
     public function checkoutSession($vars = []): void
     {
         $user = $this->requireAuthUser();
+        $product = (string) (JsonInput::parseBody()['product'] ?? '');
+        if (!isset(StripePremiumService::PRODUCTS[$product])) {
+            $this->jsonError('product must be "single" or "pass"', 400);
+        }
         try {
-            $session = $this->stripe->createCheckoutSession($user);
-            $this->jsonResponse($session);
+            $this->jsonResponse((new StripePremiumService())->createCheckoutSession($user, $product));
         } catch (\Throwable $e) {
-            $this->jsonError($e->getMessage(), 500);
+            error_log('Stripe checkout failed: ' . $e->getMessage());
+            $this->jsonError('Could not open the payment page. Please try again later.', 502);
         }
     }
 
+    /** GET /api/premium/status  (works logged out too, for the prices) */
     public function status($vars = []): void
     {
-        $user = $this->requireAuthUser();
+        $user = $this->optionalUser();
+        $products = [];
+        foreach (StripePremiumService::PRODUCTS as $key => $p) {
+            $products[$key] = ['price_cents' => $p['cents'], 'currency' => 'eur', 'name' => $p['name']];
+        }
         $this->jsonResponse([
-            'premium' => PremiumHelper::isPremium($user),
-            'premium_until' => $user->premium_until,
-            'stripe_publishable_key' => Config::stripePublishableKey(),
-            'checkout_amount_cents' => Config::stripePremiumUnitAmountCents(),
-            'checkout_currency' => 'eur',
+            'premium' => $user !== null && PremiumHelper::isPremium($user),
+            'premium_until' => $user?->premium_until,
+            'report_credits' => $user?->report_credits ?? 0,
+            'pass_months' => StripePremiumService::PASS_MONTHS,
+            'products' => $products,
         ]);
     }
 
-    /**
-     * Server-side verification of Checkout Session after redirect (no webhook required for local demo).
-     */
+    /** POST /api/premium/verify-session  after the buyer returns from Stripe */
     public function verifySession($vars = []): void
     {
         $user = $this->requireAuthUser();
-        $body = JsonInput::parseBody();
-        $sessionId = trim((string) ($body['session_id'] ?? ''));
-        if ($sessionId === '') {
+        $sessionId = trim((string) (JsonInput::parseBody()['session_id'] ?? ''));
+        if (!preg_match('/^cs_[A-Za-z0-9_]+$/', $sessionId)) {
             $this->jsonError('session_id is required', 400);
         }
         try {
-            $ok = $this->stripe->verifyCheckoutSessionAndGrant((int) $user->id, $sessionId);
-            if (!$ok) {
-                $this->jsonError('Payment not completed or session mismatch', 400);
-            }
+            $ok = (new StripePremiumService())->verifyCheckoutSessionAndGrant((int) $user->id, $sessionId);
         } catch (\Throwable $e) {
-            $this->jsonError('Verification failed: ' . $e->getMessage(), 400);
+            error_log('Stripe verify failed: ' . $e->getMessage());
+            $ok = false;
         }
-        $users = new UserService();
-        $fresh = $users->findById((int) $user->id);
+        if (!$ok) {
+            $this->jsonError('We could not confirm this payment yet. If you were charged, it will appear within a few minutes.', 400);
+        }
+        $fresh = (new UserService())->findById((int) $user->id);
         $this->jsonResponse([
             'success' => true,
-            'premium' => $fresh !== null && PremiumHelper::isPremium($fresh),
-            'premium_until' => $fresh->premium_until ?? null,
+            'premium' => PremiumHelper::isPremium($fresh),
+            'premium_until' => $fresh?->premium_until,
+            'report_credits' => $fresh?->report_credits ?? 0,
         ]);
+    }
+
+    /** POST /api/stripe/webhook  (called by Stripe; checked by signature, not login) */
+    public function webhook($vars = []): void
+    {
+        $payload = (string) file_get_contents('php://input');
+        $signature = (string) ($_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '');
+        try {
+            $result = (new StripePremiumService())->handleWebhook($payload, $signature);
+        } catch (\UnexpectedValueException | \Stripe\Exception\SignatureVerificationException $e) {
+            $this->jsonError('Invalid webhook', 400);
+        }
+        $this->jsonResponse(['received' => true, 'result' => $result]);
     }
 }

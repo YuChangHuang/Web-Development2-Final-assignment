@@ -422,3 +422,12 @@ pre.json-out {
     border-style: dashed;
     border-color: var(--secondary-color);
 }
+
+/* Printing (sizing report): just the content */
+@media print {
+    .navbar,
+    footer,
+    .footer {
+        display: none !important;
+    }
+}

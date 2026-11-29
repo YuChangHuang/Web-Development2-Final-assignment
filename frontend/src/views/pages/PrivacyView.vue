@@ -27,8 +27,9 @@
         <strong>Your bikes:</strong> the setups, notes, dates and photos you add under My bikes.
       </li>
       <li>
-        <strong>Premium payments:</strong> if you buy Premium, we store the Stripe checkout reference, the amount, the
-        currency, the payment status and your Premium end date. Card details go straight to Stripe and never reach us.
+        <strong>Payments and reports:</strong> if you buy a sizing report or pass, we store the Stripe checkout and payment
+        references, the product, the amount, the currency, the payment status, your pass end date and the reports you make
+        (a copy of your measurements and results). Card details go straight to Stripe and never reach us.
       </li>
       <li>
         <strong>Shop link clicks:</strong> when you click a Check price button we record which link, which bike, on which
@@ -46,7 +47,7 @@
         something about your health, so the legal basis is your explicit consent. You can withdraw it at any time by
         deleting your measurements; that does not affect anything we did before.
       </li>
-      <li>To process Premium payments and keep the records the law requires. The legal basis is our agreement with you and our legal duties.</li>
+      <li>To process payments for reports and passes and keep the records the law requires. The legal basis is our agreement with you and our legal duties.</li>
       <li>
         To count shop link clicks, so we can see which bikes people are interested in and check the commissions we are
         paid. The legal basis is our legitimate interest in running the site.
@@ -63,14 +64,14 @@
     </p>
     <p>
       When you click through to a shop, that shop and its affiliate network (for example AWIN) may set their own cookies to
-      record that you came from {{ SITE.name }}. When you pay for Premium you are sent to Stripe's checkout page, where
+      record that you came from {{ SITE.name }}. When you pay you are sent to Stripe's checkout page, where
       Stripe may use cookies for security and fraud prevention. Those are covered by the shop's or Stripe's own privacy
       policy.
     </p>
 
     <h2 class="h5 mt-4">Who else handles your data</h2>
     <ul>
-      <li><strong>Stripe</strong> processes Premium payments.</li>
+      <li><strong>Stripe</strong> processes payments.</li>
       <li><strong>Our hosting provider</strong> (Hetzner, in the EU) stores the website and database.</li>
     </ul>
 

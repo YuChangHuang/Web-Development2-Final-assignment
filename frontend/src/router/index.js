@@ -41,10 +41,11 @@ const routes = [
     component: () => import('@/views/AccountView.vue'),
     meta: { requiresAuth: true },
   },
+  { path: '/premium', name: 'premium', component: () => import('@/views/PremiumView.vue') },
   {
-    path: '/premium',
-    name: 'premium',
-    component: () => import('@/views/PremiumView.vue'),
+    path: '/reports/:id(\\d+)',
+    name: 'report',
+    component: () => import('@/views/ReportView.vue'),
     meta: { requiresAuth: true },
   },
   {
