@@ -14,7 +14,7 @@
       wheels, cassette and crankset are redrawn as clean shapes at the positions measured from it.
     -->
     <defs>
-      <path id="hb-rim-rear" d="M320.9 859.3 A224 224 0 0 1 243.4 460.8" />
+      <path id="hb-rim-rear" d="M263.1 836.0 A224 224 0 0 1 298.5 431.5" />
       <path id="hb-rim-front" d="M1172.1 854.9 A224 224 0 0 1 1094.6 456.4" />
     </defs>
 
@@ -29,7 +29,7 @@
       <circle cx="375.1" cy="642.0" r="271" class="hb-edge draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="217" class="hb-edge draw" pathLength="1" />
       <text class="hb-rim-logo"><textPath href="#hb-rim-rear" textLength="493" lengthAdjust="spacing">RIDE LAB</textPath></text>
-      <rect x="582.3" y="714.4" width="38" height="38" class="hb-rim-patch" transform="rotate(112 601.3 733.4)" />
+      <rect x="548.4" y="773.2" width="38" height="38" class="hb-rim-patch" transform="rotate(128 567.4 792.2)" />
       <text x="375.1" y="904.0" class="hb-rim-depth" text-anchor="middle">62</text>
       <circle cx="375.1" cy="642.0" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="290" class="hb-tread" />
