@@ -299,7 +299,7 @@ const whys = [
   max-width: var(--rl-max);
   margin: 0 auto;
   padding: 0 var(--rl-gutter) 56px;
-  min-height: 880px;
+  min-height: 970px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;

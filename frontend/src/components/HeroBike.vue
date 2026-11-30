@@ -2,7 +2,7 @@
   <svg
     class="hero-bike"
     :class="{ 'hero-bike--animate': animate }"
-    viewBox="60 0 1580 960"
+    viewBox="60 0 1580 1070"
     role="img"
     aria-label="Illustration of a modern aero road bike, with its stack and reach marked"
   >
@@ -15,7 +15,11 @@
     -->
     <defs>
       <path id="hb-rim-rear" d="M466.2 846.6 A224 224 0 0 1 159.8 580.3" />
+      <path id="hb-spec-a-rear" d="M410.2 392.5 A252 252 0 0 1 547.0 457.7" />
+      <path id="hb-spec-b-rear" d="M595.5 519.8 A252 252 0 0 1 625.7 668.3" />
       <path id="hb-rim-front" d="M1172.1 854.9 A224 224 0 0 1 1094.6 456.4" />
+      <path id="hb-spec-a-front" d="M1407.6 462.5 A252 252 0 0 1 1475.2 598.2" />
+      <path id="hb-spec-b-front" d="M1475.2 677.0 A252 252 0 0 1 1407.6 812.7" />
     </defs>
 
     <!-- ground -->
@@ -30,7 +34,10 @@
       <circle cx="375.1" cy="642.0" r="217" class="hb-edge draw" pathLength="1" />
       <text class="hb-rim-logo"><textPath href="#hb-rim-rear" textLength="493" lengthAdjust="spacing">RIDE LAB</textPath></text>
       <rect x="548.4" y="472.8" width="38" height="38" class="hb-rim-patch" transform="rotate(52 567.4 491.8)" />
-      <text x="375.1" y="904.0" class="hb-rim-depth" text-anchor="middle" transform="rotate(-38 375.1 642.0)">62</text>
+      <text class="hb-rim-spec"><textPath href="#hb-spec-a-rear" text-anchor="end" startOffset="100%">RL·62 / CARBON</textPath></text>
+      <text class="hb-rim-spec"><textPath href="#hb-spec-b-rear">700C · TLR · Nº 0418</textPath></text>
+      <path d="M347.6 380.4 A263 263 0 0 1 402.6 380.4" class="hb-rim-tick" />
+      <path d="M635.5 678.6 A263 263 0 0 1 622.2 732.0" class="hb-rim-tick" />
       <circle cx="375.1" cy="642.0" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="290" class="hb-tread" />
       <circle cx="375.1" cy="642.0" r="293" class="hb-edge draw" pathLength="1" />
@@ -52,7 +59,10 @@
       <circle cx="1226.3" cy="637.6" r="217" class="hb-edge draw" pathLength="1" />
       <text class="hb-rim-logo"><textPath href="#hb-rim-front" textLength="493" lengthAdjust="spacing">RIDE LAB</textPath></text>
       <rect x="1451.3" y="618.6" width="38" height="38" class="hb-rim-patch" transform="rotate(90 1470.3 637.6)" />
-      <text x="1226.3" y="899.6" class="hb-rim-depth" text-anchor="middle" transform="rotate(0 1226.3 637.6)">62</text>
+      <text class="hb-rim-spec"><textPath href="#hb-spec-a-front" text-anchor="end" startOffset="100%">RL·62 / CARBON</textPath></text>
+      <text class="hb-rim-spec"><textPath href="#hb-spec-b-front">700C · TLR · Nº 0417</textPath></text>
+      <path d="M1365.7 414.6 A263 263 0 0 1 1409.0 448.4" class="hb-rim-tick" />
+      <path d="M1409.0 826.8 A263 263 0 0 1 1365.7 860.6" class="hb-rim-tick" />
       <circle cx="1226.3" cy="637.6" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="1226.3" cy="637.6" r="290" class="hb-tread" />
       <circle cx="1226.3" cy="637.6" r="293" class="hb-edge draw" pathLength="1" />
@@ -104,6 +114,24 @@
         <circle cx="1050" cy="205" r="8" class="hb-geo-dot" />
       <text x="884" y="26" text-anchor="middle" class="hb-geo-label">REACH</text>
       <text x="1626" y="460" class="hb-geo-label" transform="rotate(90 1626 460)" text-anchor="middle">STACK</text>
+
+      <!-- saddle height: bottom bracket to the top of the saddle, along the seat axis -->
+      <path d="M718 716 L 479 82" class="hb-geo-guide" />
+      <path d="M706.8 720.2 L 729.2 711.8 M467.8 86.2 L 490.2 77.8" class="hb-geo-dim" />
+      <text x="456" y="226" class="hb-geo-label hb-geo-label--sm" text-anchor="middle" transform="rotate(69.4 456 226)">SADDLE HEIGHT</text>
+
+      <!-- head angle: steering axis against the horizontal -->
+      <path d="M1050 205 L 1012 80" class="hb-geo-guide" />
+      <path d="M992 205 A58 58 0 0 1 1033 149.5" class="hb-geo-dim" />
+      <text x="984" y="178" class="hb-geo-label hb-geo-label--sm" text-anchor="end">HEAD ANGLE</text>
+
+      <!-- horizontal geometry along the ground -->
+      <path d="M375 660 V 1030 M1226 660 V 1030 M718 816 V 975" class="hb-geo-ext" />
+      <path d="M375 975 H 1226 M375 965 V 985 M718 965 V 985 M1226 965 V 985" class="hb-geo-dim" />
+      <path d="M375 1030 H 1226 M375 1020 V 1040 M1226 1020 V 1040" class="hb-geo-dim" />
+      <text x="546" y="1004" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">CHAINSTAY</text>
+      <text x="972" y="1004" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">FRONT CENTRE</text>
+      <text x="800" y="1062" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">WHEELBASE</text>
     </g>
   </svg>
 </template>
@@ -158,7 +186,8 @@ onMounted(() => {
   font-size: 76px;
   letter-spacing: 0.04em;
 }
-.hb-rim-depth { fill: var(--hb-line); font-family: var(--rl-font-mono); font-size: 13px; letter-spacing: 0.1em; }
+.hb-rim-spec { fill: var(--hb-line); opacity: 0.75; font-family: var(--rl-font-mono); font-size: 14px; letter-spacing: 0.14em; }
+.hb-rim-tick { fill: none; stroke: var(--rl-accent); stroke-width: 2; }
 
 /* drivetrain */
 .hb-cogs circle { fill: none; stroke: var(--hb-line); stroke-width: 3; }
@@ -180,6 +209,7 @@ onMounted(() => {
 .hb-geo-ext { fill: none; stroke: var(--rl-accent); stroke-width: 1.5; stroke-dasharray: 3 9; opacity: 0.45; }
 .hb-geo-dot { fill: var(--rl-accent); }
 .hb-geo-label { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-size: 24px; letter-spacing: 0.18em; }
+.hb-geo-label--sm { font-size: 19px; }
 
 /* Draw-in on first load: wheels draw, then the bike fades up, then the measurements */
 .hero-bike--animate .draw {
@@ -193,7 +223,8 @@ onMounted(() => {
 .hero-bike--animate .hb-rim-logo,
 .hero-bike--animate .hb-frame-logo,
 .hero-bike--animate .hb-rim-patch,
-.hero-bike--animate .hb-rim-depth,
+.hero-bike--animate .hb-rim-spec,
+.hero-bike--animate .hb-rim-tick,
 .hero-bike--animate .hb-cogs,
 .hero-bike--animate .hb-chain,
 .hero-bike--animate .hb-frame,
