@@ -83,11 +83,13 @@
     </g>
 
     <!-- seatpost, clamp and saddle -->
-    <path d="M368 164 L338 66" class="hb-tube hb-post draw" pathLength="1" />
-    <rect x="326" y="62" width="24" height="9" rx="2" class="hb-clamp" />
-    <path d="M284 64 L398 60" class="hb-rail" />
+    <path d="M368 164 L339 72" class="hb-tube hb-post draw" pathLength="1" />
+    <!-- road saddle in profile: flat padded top, thin shell, rails gripped by the post clamp -->
+    <path d="M298 63 Q 318 75 338 75 Q 362 75 396 61" class="hb-rail" />
+    <rect x="327" y="68" width="22" height="9" rx="2" class="hb-clamp" />
+    <path d="M272 58 L 412 58" class="hb-shell" />
     <path
-      d="M258 46 Q 262 42 272 46 Q 300 55 340 54 L 398 50 Q 414 49 420 54 Q 418 61 404 62 L 330 66 Q 288 67 268 60 Q 256 54 258 46 Z"
+      d="M274 47 Q 268 47 268 52 Q 268 57 274 58 L 412 58 Q 420 57.5 422 55 Q 421 52 414 51 L 300 47.5 Z"
       class="hb-saddle"
     />
 
@@ -222,6 +224,7 @@ onMounted(() => {
 .hb-lever { fill: none; stroke: #c9ccc6; stroke-width: 5; stroke-linecap: round; }
 .hb-rail { fill: none; stroke: #8e938d; stroke-width: 3; stroke-linecap: round; }
 .hb-saddle { fill: #e9ebe6; }
+.hb-shell { fill: none; stroke: #4a4f4a; stroke-width: 4; stroke-linecap: round; }
 .hb-bottle { fill: #1c1f1c; stroke: #8e938d; stroke-width: 1.5; }
 .hb-bottle-cap { fill: var(--rl-accent); }
 
