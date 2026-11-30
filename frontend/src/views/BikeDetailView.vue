@@ -17,7 +17,7 @@
     <article v-else-if="bike">
       <div class="row g-4 g-lg-5">
         <div class="col-lg-7 min-w-0">
-          <div class="bd-media">
+          <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
             <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
             <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" />
           </div>
@@ -313,6 +313,21 @@ watch([bike, sizeOptions], ([b]) => {
     position: sticky;
     top: 24px;
   }
+}
+.bd-media--xray {
+  padding: 0;
+  background: #03070b;
+}
+.bd-media--xray .bd-media__img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.bd-media--xray .bd-media__tag {
+  top: auto;
+  bottom: 14px;
 }
 .bd-media__img {
   max-width: 100%;

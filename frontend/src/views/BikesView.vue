@@ -38,7 +38,7 @@
       <p v-if="items.length === 0" class="text-secondary py-4">No bikes match.</p>
       <div v-else class="cat-grid">
         <router-link v-for="(b, i) in items" :key="b.id" :to="bikePath(b)" class="cat-card">
-          <div class="cat-card__media">
+          <div class="cat-card__media" :class="{ 'cat-card__media--xray': isIllustration(b.image_url) }">
             <span class="cat-card__index">{{ String((meta?.page - 1 || 0) * 24 + i + 1).padStart(3, '0') }}</span>
             <img v-if="b.image_url" :src="b.image_url" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" />
           </div>
@@ -107,6 +107,10 @@ const categories = [
 
 function catLabel(c) {
   return categories.find((x) => x.value === c)?.label ?? c
+}
+
+function isIllustration(url) {
+  return typeof url === 'string' && url.includes('/illustrations/')
 }
 
 function setCategory(v) {
@@ -262,6 +266,20 @@ onMounted(load)
   justify-content: center;
   padding: 28px 20px 16px;
   overflow: hidden;
+}
+.cat-card__media--xray {
+  padding: 0;
+  background: #03070b;
+}
+.cat-card__media--xray .cat-card__img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.cat-card__media--xray .cat-card__index {
+  display: none;
 }
 .cat-card__img {
   max-width: 100%;
