@@ -14,7 +14,7 @@
       wheels, cassette and crankset are redrawn as clean shapes at the positions measured from it.
     -->
     <defs>
-      <path id="hb-rim-rear" d="M263.1 836.0 A224 224 0 0 1 298.5 431.5" />
+      <path id="hb-rim-rear" d="M398.5 864.8 A224 224 0 0 1 189.4 516.7" />
       <path id="hb-rim-front" d="M1172.1 854.9 A224 224 0 0 1 1094.6 456.4" />
     </defs>
 
@@ -29,8 +29,8 @@
       <circle cx="375.1" cy="642.0" r="271" class="hb-edge draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="217" class="hb-edge draw" pathLength="1" />
       <text class="hb-rim-logo"><textPath href="#hb-rim-rear" textLength="493" lengthAdjust="spacing">RIDE LAB</textPath></text>
-      <rect x="548.4" y="773.2" width="38" height="38" class="hb-rim-patch" transform="rotate(128 567.4 792.2)" />
-      <text x="375.1" y="904.0" class="hb-rim-depth" text-anchor="middle">62</text>
+      <rect x="585.4" y="539.5" width="38" height="38" class="hb-rim-patch" transform="rotate(70 604.4 558.5)" />
+      <text x="375.1" y="904.0" class="hb-rim-depth" text-anchor="middle" transform="rotate(-20 375.1 642.0)">62</text>
       <circle cx="375.1" cy="642.0" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="290" class="hb-tread" />
       <circle cx="375.1" cy="642.0" r="293" class="hb-edge draw" pathLength="1" />
@@ -52,7 +52,7 @@
       <circle cx="1226.3" cy="637.6" r="217" class="hb-edge draw" pathLength="1" />
       <text class="hb-rim-logo"><textPath href="#hb-rim-front" textLength="493" lengthAdjust="spacing">RIDE LAB</textPath></text>
       <rect x="1451.3" y="618.6" width="38" height="38" class="hb-rim-patch" transform="rotate(90 1470.3 637.6)" />
-      <text x="1226.3" y="899.6" class="hb-rim-depth" text-anchor="middle">62</text>
+      <text x="1226.3" y="899.6" class="hb-rim-depth" text-anchor="middle" transform="rotate(0 1226.3 637.6)">62</text>
       <circle cx="1226.3" cy="637.6" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="1226.3" cy="637.6" r="290" class="hb-tread" />
       <circle cx="1226.3" cy="637.6" r="293" class="hb-edge draw" pathLength="1" />
