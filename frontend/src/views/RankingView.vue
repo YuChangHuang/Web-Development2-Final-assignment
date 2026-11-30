@@ -1,6 +1,7 @@
 <template>
   <div>
-    <h1 class="h2 mb-2">Which bikes fit you</h1>
+    <span class="rl-eyebrow">Find my size</span>
+    <h1 class="display-4 mt-2 mb-3">Which bikes fit you</h1>
     <p class="text-secondary small mb-3">
       Each model is shown in the size that fits you best, based on your measurements, riding style and flexibility. Scores are
       a starting point: test ride a bike before you buy.
@@ -165,8 +166,8 @@ onMounted(load)
 <style scoped>
 /* The global .btn style is outlined; the chosen type is filled. */
 .discipline-btn--active {
-  background: #000 !important;
-  color: #fff !important;
-  border-color: #000 !important;
+  background: var(--rl-ink) !important;
+  color: var(--rl-accent) !important;
+  border-color: var(--rl-ink) !important;
 }
 </style>
