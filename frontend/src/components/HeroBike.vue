@@ -14,8 +14,10 @@
       wheels, cassette and crankset are redrawn as clean shapes at the positions measured from it.
     -->
     <defs>
-      <path id="hb-rimtext-rear" d="M153.3 722.7 A236 236 0 0 0 354.5 877.1" />
-      <path id="hb-rimtext-front" d="M1004.5 718.3 A236 236 0 0 0 1205.7 872.7" />
+      <path id="hb-rim-lo-rear" d="M221.1 854.0 A262 262 0 0 0 602.0 773.0" />
+      <path id="hb-rim-hi-rear" d="M179.4 529.0 A226 226 0 0 1 507.9 459.2" />
+      <path id="hb-rim-lo-front" d="M964.5 646.7 A262 262 0 0 0 1262.8 897.1" />
+      <path id="hb-rim-hi-front" d="M1194.8 413.8 A226 226 0 0 1 1452.2 629.7" />
     </defs>
 
     <!-- ground -->
@@ -28,7 +30,8 @@
       <circle cx="375.1" cy="642.0" r="244" class="hb-rim" />
       <circle cx="375.1" cy="642.0" r="271" class="hb-edge draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="217" class="hb-edge draw" pathLength="1" />
-      <text class="hb-rim-text"><textPath href="#hb-rimtext-rear" startOffset="50%" text-anchor="middle">RIDE LAB</textPath></text>
+      <text class="hb-rim-logo"><textPath href="#hb-rim-lo-rear" startOffset="50%" text-anchor="middle">RIDE LAB</textPath></text>
+      <text class="hb-rim-logo"><textPath href="#hb-rim-hi-rear" startOffset="50%" text-anchor="middle">RIDE LAB</textPath></text>
       <circle cx="375.1" cy="642.0" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="375.1" cy="642.0" r="290" class="hb-tread" />
       <circle cx="375.1" cy="642.0" r="293" class="hb-edge draw" pathLength="1" />
@@ -48,7 +51,8 @@
       <circle cx="1226.3" cy="637.6" r="244" class="hb-rim" />
       <circle cx="1226.3" cy="637.6" r="271" class="hb-edge draw" pathLength="1" />
       <circle cx="1226.3" cy="637.6" r="217" class="hb-edge draw" pathLength="1" />
-      <text class="hb-rim-text"><textPath href="#hb-rimtext-front" startOffset="50%" text-anchor="middle">RIDE LAB</textPath></text>
+      <text class="hb-rim-logo"><textPath href="#hb-rim-lo-front" startOffset="50%" text-anchor="middle">RIDE LAB</textPath></text>
+      <text class="hb-rim-logo"><textPath href="#hb-rim-hi-front" startOffset="50%" text-anchor="middle">RIDE LAB</textPath></text>
       <circle cx="1226.3" cy="637.6" r="278" class="hb-sidewall draw" pathLength="1" />
       <circle cx="1226.3" cy="637.6" r="290" class="hb-tread" />
       <circle cx="1226.3" cy="637.6" r="293" class="hb-edge draw" pathLength="1" />
@@ -136,7 +140,14 @@ onMounted(() => {
 .hb-sidewall { fill: none; stroke: var(--hb-line); stroke-opacity: 0.9; stroke-width: 12; }
 .hb-tread { fill: none; stroke: var(--hb-body); stroke-width: 6; }
 .hb-hub { fill: var(--hb-body); stroke: var(--hb-line); stroke-width: 4; }
-.hb-rim-text { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-weight: 700; font-size: 30px; letter-spacing: 0.3em; }
+.hb-rim-logo {
+  fill: var(--rl-accent);
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 62px;
+  letter-spacing: 0.02em;
+}
 
 /* drivetrain */
 .hb-cogs circle { fill: none; stroke: var(--hb-line); stroke-width: 3; }
@@ -168,7 +179,7 @@ onMounted(() => {
 .hero-bike--animate .hb-spokes,
 .hero-bike--animate .hb-disc,
 .hero-bike--animate .hb-caliper,
-.hero-bike--animate .hb-rim-text,
+.hero-bike--animate .hb-rim-logo,
 .hero-bike--animate .hb-cogs,
 .hero-bike--animate .hb-chain,
 .hero-bike--animate .hb-frame,
