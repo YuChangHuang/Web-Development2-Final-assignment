@@ -1,65 +1,72 @@
 <template>
-  <div>
-    <h1 class="h2 mb-2">Bike catalogue</h1>
-    <p class="text-secondary small mb-4">
-      Road, gravel and mountain bikes with real manufacturer geometry for every frame size. Use search or category to narrow the list — results update as you type.
-    </p>
-
-    <div class="row g-2 align-items-end mb-4">
-      <div class="col-md-8">
-        <label class="form-label small text-secondary mb-1">Search</label>
+  <PageHeader
+    :eyebrow="meta ? `Catalogue · ${meta.total} models` : 'Catalogue'"
+    title="Bike catalogue"
+    lead="Road, gravel and mountain bikes with the brands' own geometry for every frame size. Search or pick a category, results update as you type."
+  >
+    <div class="cat-filter">
+      <div class="cat-filter__chips" role="group" aria-label="Category">
+        <button
+          v-for="c in categories"
+          :key="c.value"
+          type="button"
+          class="cat-chip"
+          :class="{ 'cat-chip--on': catalog.category === c.value }"
+          :aria-pressed="catalog.category === c.value"
+          @click="setCategory(c.value)"
+        >
+          {{ c.label }}
+        </button>
+      </div>
+      <label class="cat-filter__search">
+        <span class="visually-hidden">Search</span>
         <input
           v-model="catalog.search"
           type="search"
           autocomplete="off"
-          placeholder="Brand or model"
-          class="form-control"
+          placeholder="Search brand or model"
           @input="onSearchInput"
         />
-      </div>
-      <div class="col-md-4">
-        <label class="form-label small text-secondary mb-1">Category</label>
-        <select v-model="catalog.category" class="form-select" @change="onCategoryChange">
-          <option value="">All</option>
-          <option value="race">Race</option>
-          <option value="aero">Aero</option>
-          <option value="endurance">Endurance</option>
-          <option value="gravel">Gravel</option>
-          <option value="mtb">Mountain bike</option>
-        </select>
-      </div>
+      </label>
     </div>
+  </PageHeader>
 
+  <div>
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <p v-else-if="loading" class="text-secondary">Loading…</p>
     <template v-else>
       <p v-if="items.length === 0" class="text-secondary py-4">No bikes match.</p>
-      <div v-else class="row g-4">
-        <div v-for="b in items" :key="b.id" class="col-sm-6 col-lg-4 min-w-0">
-          <div class="card bike-card h-100 overflow-hidden">
-            <div class="ratio ratio-4x3 bg-white border-bottom overflow-hidden">
-              <div v-if="b.image_url" class="catalog-thumb-frame">
-                <img :src="b.image_url" :alt="b.brand + ' ' + b.model" class="catalog-thumb" />
-              </div>
-            </div>
-            <div class="card-body d-flex flex-column">
-              <p class="small text-uppercase text-secondary mb-1">{{ b.category }}</p>
-              <h2 class="h5 card-title">{{ b.brand }} {{ b.model }}</h2>
-              <p class="card-text small text-secondary">{{ catalogIntroLine(b.category) }}</p>
-              <router-link :to="bikePath(b)" class="catalog-detail-link mt-auto small fw-medium">View details →</router-link>
-            </div>
+      <div v-else class="cat-grid">
+        <router-link v-for="(b, i) in items" :key="b.id" :to="bikePath(b)" class="cat-card">
+          <div class="cat-card__media">
+            <span class="cat-card__index">{{ String((meta?.page - 1 || 0) * 24 + i + 1).padStart(3, '0') }}</span>
+            <img v-if="b.image_url" :src="b.image_url" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" />
           </div>
-        </div>
+          <div class="cat-card__body">
+            <span class="cat-card__tag">{{ catLabel(b.category) }}</span>
+            <h2 class="cat-card__title">
+              <span class="cat-card__brand">{{ b.brand }}</span>
+              {{ b.model }}
+            </h2>
+            <p class="cat-card__line">{{ catalogIntroLine(b.category) }}</p>
+            <dl class="cat-card__geo">
+              <div><dt>Stack</dt><dd>{{ b.stack_mm ?? '—' }}</dd></div>
+              <div><dt>Reach</dt><dd>{{ b.reach_mm ?? '—' }}</dd></div>
+              <div><dt>HTA</dt><dd>{{ b.head_tube_angle ? b.head_tube_angle + '°' : '—' }}</dd></div>
+            </dl>
+            <span class="cat-card__more">View geometry <span aria-hidden="true">→</span></span>
+          </div>
+        </router-link>
       </div>
     </template>
 
     <div
       v-if="meta && meta.total > 0 && meta.total_pages > 1"
-      class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 small text-secondary"
+      class="cat-pager"
     >
-      <span>Page {{ meta.page }} / {{ meta.total_pages }} — {{ meta.total }} bikes</span>
-      <div>
-        <button type="button" class="btn btn-outline-dark btn-sm me-2" :disabled="meta.page <= 1" @click="pagePrev">
+      <span>Page {{ meta.page }} / {{ meta.total_pages }} · {{ meta.total }} bikes</span>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline-dark btn-sm" :disabled="meta.page <= 1" @click="pagePrev">
           Previous
         </button>
         <button
@@ -88,6 +95,24 @@ const loading = ref(true)
 const error = ref('')
 
 let searchDebounce = null
+
+const categories = [
+  { value: '', label: 'All' },
+  { value: 'race', label: 'Race' },
+  { value: 'aero', label: 'Aero' },
+  { value: 'endurance', label: 'Endurance' },
+  { value: 'gravel', label: 'Gravel' },
+  { value: 'mtb', label: 'Mountain' },
+]
+
+function catLabel(c) {
+  return categories.find((x) => x.value === c)?.label ?? c
+}
+
+function setCategory(v) {
+  catalog.category = v
+  onCategoryChange()
+}
 
 function catalogIntroLine(category) {
   const c = (category || 'road').toLowerCase()
@@ -157,34 +182,192 @@ onMounted(load)
 </script>
 
 <style scoped>
-/* Full bike visible: contain scales down inside 4:3 (cover was cropping tall/narrow photos) */
-.catalog-thumb-frame {
-  position: absolute;
-  inset: 0;
+.cat-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rl-line-dark);
+}
+.cat-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cat-chip {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: transparent;
+  border: 1px solid var(--rl-line-dark);
+  padding: 8px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.cat-chip:hover {
+  border-color: #fff;
+}
+.cat-chip--on {
+  background: var(--rl-accent);
+  border-color: var(--rl-accent);
+  color: var(--rl-ink);
+}
+.cat-filter__search {
+  flex: 0 1 340px;
+  min-width: 220px;
+}
+.cat-filter__search input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--rl-night-2);
+  border: 1px solid var(--rl-line-dark);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.cat-filter__search input::placeholder {
+  color: #8d908b;
+}
+.cat-filter__search input:focus {
+  outline: none;
+  border-color: var(--rl-accent);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1px;
+  background: var(--rl-line);
+  border: 1px solid var(--rl-line);
+}
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--rl-paper);
+  color: var(--rl-ink);
+  text-decoration: none;
+  min-width: 0;
+}
+.cat-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--rl-mist);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  box-sizing: border-box;
+  padding: 28px 20px 16px;
   overflow: hidden;
-  background: #fff;
 }
-.catalog-thumb {
+.cat-card__img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
   object-fit: contain;
-  object-position: center;
+  mix-blend-mode: multiply;
+  transition: transform 0.35s ease;
+}
+.cat-card:hover .cat-card__img {
+  transform: scale(1.04);
+}
+.cat-card__index {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--rl-muted-2);
+}
+.cat-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 20px 22px;
+  border-top: 1px solid var(--rl-line);
+}
+.cat-card__tag {
+  align-self: flex-start;
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--rl-ink);
+  color: var(--rl-accent);
+  padding: 3px 8px;
+}
+.cat-card__title {
+  margin: 12px 0 0;
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 0.95;
+}
+.cat-card__brand {
   display: block;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--rl-muted-2);
 }
-.catalog-detail-link {
-  color: #000 !important;
-  text-decoration: none;
+.cat-card__line {
+  margin: 10px 0 16px;
+  font-size: 14px;
+  color: var(--rl-muted-2);
 }
-.catalog-detail-link:hover,
-.catalog-detail-link:focus-visible {
-  color: #000 !important;
+.cat-card__geo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: auto 0 0;
+  border-top: 1px solid var(--rl-line);
+  border-bottom: 1px solid var(--rl-line);
+}
+.cat-card__geo div {
+  padding: 10px 0 9px;
+}
+.cat-card__geo div + div {
+  padding-left: 12px;
+  border-left: 1px solid var(--rl-line);
+}
+.cat-card__geo dt {
+  font-family: var(--rl-font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rl-muted-2);
+}
+.cat-card__geo dd {
+  margin: 2px 0 0;
+  font-family: var(--rl-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.cat-card__more {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cat-card:hover .cat-card__more,
+.cat-card:focus-visible .cat-card__more {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cat-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  font-family: var(--rl-font-mono);
+  font-size: 13px;
+  color: var(--rl-muted-2);
 }
 </style>

@@ -1,14 +1,24 @@
 <template>
+  <PageHeader
+    class="d-print-none"
+    compact
+    eyebrow="Premium · Sizing report"
+    title="Your sizing report"
+    :lead="report ? 'Made on ' + formatDate(report.created_at) + ' · Ride Lab' : ''"
+  >
+    <template #aside>
+      <button v-if="report" type="button" class="btn btn-accent" @click="print">Print or save as PDF</button>
+    </template>
+  </PageHeader>
   <div class="report">
     <p v-if="loading" class="text-secondary">Loading…</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <template v-else-if="report">
-      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+      <div class="d-none d-print-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
         <div>
           <h1 class="h2 mb-1">Personal sizing report</h1>
           <p class="text-secondary small mb-0">Made on {{ formatDate(report.created_at) }} · Ride Lab</p>
         </div>
-        <button type="button" class="btn btn-outline-dark btn-sm d-print-none" @click="print">Print or save as PDF</button>
       </div>
 
       <section class="border p-3 mb-4 small">

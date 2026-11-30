@@ -1,7 +1,7 @@
 <template>
+  <PageHeader compact eyebrow="Account" :title="auth.user?.username || 'Your account'" lead="Your details, sizing pass and saved data." />
   <div class="row">
     <div class="col-lg-7">
-      <h1 class="h2 mb-4">Your account</h1>
 
       <section class="card mb-4">
         <div class="card-body">

@@ -1,14 +1,13 @@
 <template>
-  <div class="row">
-    <div class="col-lg-8">
-      <h1 class="h2 mb-2">My bikes</h1>
-      <p class="text-secondary mb-4">
-        Record geometry, components, purchase and service dates — everything in one place. Link a catalogue bike as a
+  <PageHeader eyebrow="Garage" title="My bikes">
+    <template #lead>Record geometry, components, purchase and service dates — everything in one place. Link a catalogue bike as a
         baseline, or fill measurements yourself.
         <span v-if="auth.user" class="d-block mt-1">
           {{ auth.isPremium ? 'With your pass: up to 10 saved setups.' : 'Free: up to 3 setups. The 6-month pass allows 10.' }}
-        </span>
-      </p>
+        </span></template>
+  </PageHeader>
+  <div class="row">
+    <div class="col-lg-8">
 
       <div class="mb-4">
         <button type="button" class="btn btn-primary" @click="showForm = !showForm">

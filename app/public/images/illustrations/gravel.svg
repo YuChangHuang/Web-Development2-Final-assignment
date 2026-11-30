@@ -1,19 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Gravel bike illustration">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b4a2f"/><stop offset="1" stop-color="#8c6d3f"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
-  <g fill="none" stroke="#ffffff" stroke-width="7" opacity="0.95">
-    <circle cx="230" cy="390" r="120"/><circle cx="570" cy="390" r="120"/>
-  </g>
-  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M230 390 L360 390 L300 230 Z"/>
-    <path d="M360 390 L540 215 L320 215"/>
-    <path d="M540 215 L570 390"/>
-    <path d="M300 230 L285 190 M255 185 h60"/>
-    <path d="M560 205 q30 0 30 25 q0 22 -22 22" />
-    <path d="M540 215 L545 195"/>
-  </g>
-  
-  <circle cx="360" cy="390" r="18" fill="#ffffff"/>
-  <text x="40" y="70" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" letter-spacing="6">GRAVEL</text>
-  <text x="40" y="560" fill="#ffffff" opacity="0.7" font-family="Arial, Helvetica, sans-serif" font-size="20">Illustration only - not a photo of this model</text>
+<g transform="translate(400 322) scale(0.8) translate(-402 -330)">
+<path d="M222.0 398.0L340.0 398.0M221.0 402.3L335.6 431.1M220.7 403.0L322.9 462.0M217.7 406.2L302.5 488.5M217.0 406.7L276.0 508.9M212.8 408.0L245.1 521.6M212.0 408.0L212.0 526.0M207.7 407.0L178.9 521.6M207.0 406.7L148.0 508.9M203.8 403.7L121.5 488.5M203.3 403.0L101.1 462.0M202.0 398.8L88.4 431.1M202.0 398.0L84.0 398.0M203.0 393.7L88.4 364.9M203.3 393.0L101.1 334.0M206.3 389.8L121.5 307.5M207.0 389.3L148.0 287.1M211.2 388.0L178.9 274.4M212.0 388.0L212.0 270.0M216.3 389.0L245.1 274.4M217.0 389.3L276.0 287.1M220.2 392.3L302.5 307.5M220.7 393.0L322.9 334.0M222.0 397.2L335.6 364.9" stroke="#0b0b0b" stroke-opacity=".45" stroke-width="1.6" fill="none"/>
+<circle cx="212" cy="398" r="138" fill="none" stroke="#0b0b0b" stroke-width="4"/>
+<circle cx="212" cy="398" r="128" fill="none" stroke="#0b0b0b" stroke-width="3"/>
+<circle cx="212" cy="398" r="152" fill="none" stroke="#0b0b0b" stroke-width="16"/>
+<circle cx="212" cy="398" r="161.5" fill="none" stroke="#0b0b0b" stroke-width="5" stroke-dasharray="7.2 5.9"/>
+<circle cx="212" cy="398" r="34" fill="#fff" stroke="#0b0b0b" stroke-width="3.5"/>
+<circle cx="212" cy="398" r="27" fill="none" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="212" cy="398" r="11" fill="#fff" stroke="#0b0b0b" stroke-width="3.5"/>
+<path d="M600.0 398.0L718.0 398.0M599.0 402.3L713.6 431.1M598.7 403.0L700.9 462.0M595.7 406.2L680.5 488.5M595.0 406.7L654.0 508.9M590.8 408.0L623.1 521.6M590.0 408.0L590.0 526.0M585.7 407.0L556.9 521.6M585.0 406.7L526.0 508.9M581.8 403.7L499.5 488.5M581.3 403.0L479.1 462.0M580.0 398.8L466.4 431.1M580.0 398.0L462.0 398.0M581.0 393.7L466.4 364.9M581.3 393.0L479.1 334.0M584.3 389.8L499.5 307.5M585.0 389.3L526.0 287.1M589.2 388.0L556.9 274.4M590.0 388.0L590.0 270.0M594.3 389.0L623.1 274.4M595.0 389.3L654.0 287.1M598.2 392.3L680.5 307.5M598.7 393.0L700.9 334.0M600.0 397.2L713.6 364.9" stroke="#0b0b0b" stroke-opacity=".45" stroke-width="1.6" fill="none"/>
+<circle cx="590" cy="398" r="138" fill="none" stroke="#0b0b0b" stroke-width="4"/>
+<circle cx="590" cy="398" r="128" fill="none" stroke="#0b0b0b" stroke-width="3"/>
+<circle cx="590" cy="398" r="152" fill="none" stroke="#0b0b0b" stroke-width="16"/>
+<circle cx="590" cy="398" r="161.5" fill="none" stroke="#0b0b0b" stroke-width="5" stroke-dasharray="7.2 5.9"/>
+<circle cx="590" cy="398" r="34" fill="#fff" stroke="#0b0b0b" stroke-width="3.5"/>
+<circle cx="590" cy="398" r="27" fill="none" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="590" cy="398" r="11" fill="#fff" stroke="#0b0b0b" stroke-width="3.5"/>
+<path d="M212 372L372 380M212 424L372 460" stroke="#0b0b0b" stroke-width="3" stroke-dasharray="6 3"/><circle cx="212" cy="398" r="26" fill="#fff" stroke="#0b0b0b" stroke-width="3"/><circle cx="212" cy="398" r="18" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<path d="M212 398L338 248" stroke="#0b0b0b" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 398L372 420" stroke="#0b0b0b" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372 420L328 208" stroke="#0b0b0b" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334 232L552 220" stroke="#0b0b0b" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372 420L562 262" stroke="#0b0b0b" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M552 214L566 268" stroke="#0b0b0b" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M566 268Q580 340 590 398" stroke="#0b0b0b" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 208L322 182" stroke="#0b0b0b" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550 210L550 196" stroke="#0b0b0b" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550 197L596 190" stroke="#0b0b0b" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 398L338 248" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 398L372 420" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372 420L328 208" stroke="#fff" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334 232L552 220" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372 420L562 262" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M552 214L566 268" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M566 268Q580 340 590 398" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 208L322 182" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550 210L550 196" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550 197L596 190" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286 176 Q300 168 324 172 L364 176 Q368 182 360 184 L300 186 Q284 186 286 176Z" fill="#fff" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M594 190 Q624 188 628 210 L632 250 Q634 276 606 280 L590 280" stroke="#0b0b0b" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M594 188 L612 186 L622 202" stroke="#0b0b0b" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M594 190 Q624 188 628 210 L632 250 Q634 276 606 280 L590 280" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M594 188 L612 186 L622 202" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M612 186 Q630 178 632 196 L628 214" stroke="#0b0b0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="372" cy="420" r="40" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><circle cx="372" cy="420" r="33" fill="none" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M372 420L330 488" stroke="#0b0b0b" stroke-width="17" stroke-linecap="round"/><path d="M372 420L330 488" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="313" y="483" width="34" height="10" fill="#fff" stroke="#0b0b0b" stroke-width="3.5"/><circle cx="372" cy="420" r="10" fill="#c8f53c" stroke="#0b0b0b" stroke-width="3.5"/>
+<rect x="-11" y="-46" width="22" height="92" rx="9" transform="translate(452 330) rotate(49)" fill="#fff" stroke="#0b0b0b" stroke-width="3.5"/>
+</g>
+<text x="36" y="56" fill="#0b0b0b" font-family="'Space Mono', ui-monospace, monospace" font-size="20" font-weight="700" letter-spacing="4">GRAVEL</text>
+<rect x="36" y="68" width="40" height="4" fill="#c8f53c"/>
+<text x="36" y="574" fill="#0b0b0b" opacity="0.55" font-family="'Space Mono', ui-monospace, monospace" font-size="13" letter-spacing="1">ILLUSTRATION · NOT A PHOTO OF THIS MODEL</text>
 </svg>

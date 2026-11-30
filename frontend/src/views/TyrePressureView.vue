@@ -1,11 +1,7 @@
 <template>
+  <PageHeader eyebrow="Tool · Free" title="Tyre pressure" lead="Front and rear starting pressures from your weight, tyre and rim width, and the roads you ride. Free, no account needed." />
   <div class="row justify-content-center">
     <div class="col-12 col-lg-9 col-xl-8">
-      <h1 class="h2 mb-2">Tyre pressure calculator</h1>
-      <p class="text-secondary small mb-4">
-        Front and rear starting pressures from your weight, tyre and rim width, and the roads you ride. Free, no account
-        needed.
-      </p>
 
       <form class="card" @submit.prevent="calc">
         <div class="card-body">

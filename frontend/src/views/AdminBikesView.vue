@@ -1,7 +1,6 @@
 <template>
+  <PageHeader compact eyebrow="Admin" title="Catalogue bikes" lead="Create, update, or delete bikes in the public catalogue." />
   <div>
-    <h1 class="h2 mb-2">Admin — catalogue bikes</h1>
-    <p class="text-secondary small mb-4">Create, update, or delete bikes in the public catalogue.</p>
 
     <form class="card mb-4" @submit.prevent="save">
       <div class="card-body row g-2">

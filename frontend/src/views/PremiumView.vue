@@ -1,18 +1,16 @@
 <template>
+  <PageHeader eyebrow="Sizing report · Premium" title="Dial it in">
+    <template #lead>
+      The free size check tells you which size fits. The report tells you how to set it up: for every bike and size that
+      fits you, the stem length, spacer stack, saddle height and setback, bar width and crank length, in one page you can
+      print or take to the shop.
+    </template>
+  </PageHeader>
   <div class="premium-page">
     <div v-if="paySuccess" class="alert alert-success mb-4" role="status">
       <strong>Payment received, thank you.</strong> {{ paySuccess }}
     </div>
     <div v-if="cancelled" class="alert alert-warning small mb-4">Checkout was cancelled. You have not been charged.</div>
-
-    <section class="mb-4 mb-lg-5">
-      <h1 class="h2 mb-2">Your personal sizing report</h1>
-      <p class="lead text-secondary mb-0 col-lg-9">
-        The free size check tells you which size fits. The report tells you how to set it up: for every bike and size that
-        fits you, the stem length, spacer stack, saddle height and setback, bar width and crank length, in one page you can print or take to the
-        shop.
-      </p>
-    </section>
 
     <section v-if="auth.user && canMakeReport" class="card mb-4 report-ready">
       <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
@@ -33,18 +31,21 @@
 
     <div class="row g-4 align-items-stretch mb-4">
       <div v-for="plan in plans" :key="plan.key" class="col-lg-6">
-        <article class="card h-100" :class="{ 'plan-highlight': plan.key === 'pass' }">
-          <div class="card-body p-4 d-flex flex-column">
-            <h2 class="h4 mb-1">{{ plan.title }}</h2>
-            <p class="display-6 fw-light mb-1">{{ price(plan.key) }}</p>
-            <p class="small text-secondary mb-3">{{ plan.sub }}</p>
+        <article class="plan h-100" :class="{ 'plan--dark': plan.key === 'pass' }">
+          <div class="p-4 p-lg-5 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="plan__title">{{ plan.title }}</h2>
+              <span v-if="plan.key === 'pass'" class="plan__flag">Best value</span>
+            </div>
+            <p class="plan__price">{{ price(plan.key) }}</p>
+            <p class="plan__sub">{{ plan.sub }}</p>
             <ul class="plan-list flex-grow-1 mb-4">
               <li v-for="(line, i) in plan.features" :key="i">{{ line }}</li>
             </ul>
             <button
               type="button"
               class="btn w-100 py-2"
-              :class="plan.key === 'pass' ? 'plan-btn-filled' : 'btn-outline-dark'"
+              :class="plan.key === 'pass' ? 'btn-accent' : 'btn-primary'"
               :disabled="loading !== '' || (auth.user && !agreed)"
               @click="buy(plan.key)"
             >
@@ -64,7 +65,7 @@
     </div>
     <div v-if="error" class="alert alert-danger small">{{ error }}</div>
 
-    <section class="border p-3 p-md-4 small text-secondary mt-4">
+    <section class="plan-fine small text-secondary mt-4">
       <p class="mb-2"><strong class="text-body">30-day money-back promise.</strong> Not happy with your report? Email
         <a :href="'mailto:' + SITE.contactEmail">{{ SITE.contactEmail }}</a> within 30 days of paying and we refund you in full.</p>
       <p class="mb-2">One-time payments through Stripe. Nothing renews automatically. Buying the pass while one is running adds
@@ -228,22 +229,86 @@ async function makeReport() {
   margin-left: auto;
   margin-right: auto;
 }
-.plan-highlight {
-  border: 2px solid #000 !important;
+.plan {
+  border: 1px solid var(--rl-line);
+  background: var(--rl-paper);
+}
+.plan--dark {
+  background: var(--rl-night);
+  border-color: var(--rl-night);
+  color: #fff;
+}
+.plan__title {
+  margin: 0;
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 34px;
+  line-height: 1;
+}
+.plan--dark .plan__title {
+  color: #fff;
+}
+.plan__flag {
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--rl-accent);
+  color: var(--rl-ink);
+  padding: 4px 8px;
+}
+.plan__price {
+  margin: 20px 0 4px;
+  font-family: var(--rl-font-mono);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+}
+.plan--dark .plan__price {
+  color: var(--rl-accent);
+}
+.plan__sub {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--rl-muted-2);
+}
+.plan--dark .plan__sub {
+  color: var(--rl-on-dark-muted);
 }
 .plan-list {
-  padding-left: 1.1rem;
+  list-style: none;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rl-line);
+}
+.plan--dark .plan-list {
+  border-top-color: var(--rl-line-dark);
 }
 .plan-list li {
-  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+  font-size: 15px;
 }
-/* The global .btn style is outlined; the pass gets a filled button. */
-.plan-btn-filled {
-  background: #000 !important;
-  color: #fff !important;
-  border-color: #000 !important;
+.plan-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: var(--rl-accent);
+  outline: 1px solid var(--rl-ink);
+}
+.plan--dark .plan-list li::before {
+  outline: none;
+}
+.plan-fine {
+  padding: 20px 24px;
+  background: var(--rl-mist);
 }
 .report-ready {
-  border: 2px solid #000;
+  border: 2px solid var(--rl-ink);
 }
 </style>

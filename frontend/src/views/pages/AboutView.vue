@@ -1,7 +1,6 @@
 <template>
+  <PageHeader eyebrow="About" :title="'About ' + SITE.name" :lead="SITE.name + ' helps you pick a bike that fits your body, before you spend thousands on one.'" />
   <article class="legal-page">
-    <h1 class="h2 mb-3">About {{ SITE.name }}</h1>
-    <p class="lead">{{ SITE.name }} helps you pick a bike that fits your body, before you spend thousands on one.</p>
 
     <h2 class="h5 mt-4">What we do</h2>
     <p>

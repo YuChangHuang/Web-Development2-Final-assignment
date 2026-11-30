@@ -648,3 +648,60 @@ pre.json-out {
         display: none !important;
     }
 }
+
+/* full-bleed bands use 100vw; keep the scrollbar from causing a sideways scroll */
+main {
+    overflow-x: clip;
+}
+
+/* Filter chips that sit on the dark page header */
+.rl-chip {
+    font-family: var(--rl-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: transparent;
+    border: 1px solid var(--rl-line-dark);
+    padding: 8px 14px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.rl-chip:hover {
+    border-color: #fff;
+}
+.rl-chip--on,
+.rl-chip--on:hover {
+    background: var(--rl-accent);
+    border-color: var(--rl-accent);
+    color: var(--rl-ink);
+}
+
+/* Back link used in the dark page header's aside */
+.rl-back {
+    font-family: var(--rl-font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rl-accent);
+    padding-bottom: 4px;
+}
+.rl-back:hover {
+    color: var(--rl-accent);
+}
+
+/* Outlined button for dark backgrounds */
+.rl-btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.rl-btn-ghost:hover,
+.rl-btn-ghost:focus-visible {
+    background: #fff;
+    color: var(--rl-ink);
+    border-color: #fff;
+}
