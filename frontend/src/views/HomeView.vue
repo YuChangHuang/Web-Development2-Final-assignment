@@ -244,7 +244,11 @@ function onQuickFit() {
   quickErrors.height_cm = errors.height_cm || ''
   quickErrors.inseam_cm = errors.inseam_cm || ''
   if (quickErrors.height_cm || quickErrors.inseam_cm) return
-  saveGuestMeasurements(merged)
+  if (!saveGuestMeasurements(merged)) {
+    // Storage blocked or full: the results page would not see these numbers.
+    quickErrors.inseam_cm = 'This browser blocked saving your measurements. Allow site storage, or create an account to save them.'
+    return
+  }
   router.push({ path: '/ranking', query: { type: quick.type } })
 }
 
