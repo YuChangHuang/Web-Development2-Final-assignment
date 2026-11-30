@@ -2,159 +2,87 @@
   <svg
     class="hero-bike"
     :class="{ 'hero-bike--animate': animate }"
-    viewBox="0 0 1040 630"
+    viewBox="60 0 1660 1050"
     role="img"
-    aria-label="Technical drawing of a road racing bike, with its stack and reach marked"
+    aria-label="Illustration of a road bike, with its stack and reach marked"
   >
     <!--
-      Drawn to the proportions of a 56 cm endurance-race road bike at 0.55 px per mm:
-      chainstay 410, BB drop 70, stack 570, reach 390, head angle 73°, seat angle 73.5°,
-      700x25 tyres on 50 mm deep rims, 172.5 mm cranks, 53/39 chainrings.
+      Traced from a side-on photo of a real aluminium road bike (Shimano 105, 700x25 tyres)
+      so every proportion and part shape matches the real thing. Photo: Unsplash
+      (unsplash.com/photos/fUHu_m_OD2I, Unsplash License). The frame outline is the traced
+      silhouette; wheels, chainring and rear derailleur are redrawn as clean shapes at the
+      positions measured from the photo, because the photo's rear wheel is washed out by light.
     -->
 
     <!-- ground -->
-    <line x1="20" y1="597" x2="1020" y2="597" class="hb-ground" />
-    <ellipse cx="502" cy="600" rx="420" ry="6" class="hb-shadow" />
-
-    <!-- non-drive-side parts, seen behind the bike -->
-    <circle cx="775" cy="410" r="44" class="hb-rotor" />
+    <line x1="80" y1="1025" x2="1700" y2="1025" class="hb-ground" />
+    <ellipse cx="850" cy="1028" rx="720" ry="8" class="hb-shadow" />
 
     <!-- wheels -->
-    <g v-for="w in wheels" :key="w.id">
-      <line
-        v-for="(s, i) in w.spokes"
-        :key="i"
-        :x1="s.x1"
-        :y1="s.y1"
-        :x2="s.x2"
-        :y2="s.y2"
-        class="hb-spoke"
-      />
-      <circle :cx="w.x" :cy="w.y" r="159.5" class="hb-rim-fill" />
-      <circle :cx="w.x" :cy="w.y" r="173" class="hb-rim-line draw" pathLength="1" />
-      <circle :cx="w.x" :cy="w.y" r="146" class="hb-rim-line draw" pathLength="1" />
-      <circle
-        :cx="w.x"
-        :cy="w.y"
-        r="159.5"
-        class="hb-rim-decal"
-        pathLength="100"
-        stroke-dasharray="7 43"
-        :stroke-dashoffset="w.id === 'front' ? -3 : -28"
-      />
-      <circle :cx="w.x" :cy="w.y" r="180" class="hb-tyre draw" pathLength="1" />
-      <circle :cx="w.x" :cy="w.y" r="186.5" class="hb-tread" />
-      <line :x1="w.x" :y1="w.y - 146" :x2="w.x" :y2="w.y - 132" class="hb-valve" />
-      <circle :cx="w.x" :cy="w.y" r="16" class="hb-hub" />
-      <circle :cx="w.x" :cy="w.y" r="5" class="hb-axle" />
+    <g class="hb-wheel hb-wheel--rear">
+      <path class="hb-spokes" d="M411.9 716.2L654.9 720.1M411.2 719.2L630.5 824.0M409.7 722.0L618.2 846.9M407.6 724.3L545.1 924.7M404.9 725.9L523.1 938.3M401.9 726.8L420.8 969.1M398.8 726.9L394.9 969.9M395.8 726.2L291.0 945.5M393.0 724.7L268.1 933.2M390.7 722.6L190.3 860.1M389.1 719.9L176.7 838.1M388.2 716.9L145.9 735.8M388.1 713.8L145.1 709.9M388.8 710.8L169.5 606.0M390.3 708.0L181.8 583.1M392.4 705.7L254.9 505.3M395.1 704.1L276.9 491.7M398.1 703.2L379.2 460.9M401.2 703.1L405.1 460.1M404.2 703.8L509.0 484.5M407.0 705.3L531.9 496.8M409.3 707.4L609.7 569.9M410.9 710.1L623.3 591.9M411.8 713.1L654.1 694.2" />
+      <circle cx="400" cy="715" r="263" class="hb-rim draw" pathLength="1" />
+      <circle cx="400" cy="715" r="274" class="hb-decal" stroke-dasharray="70 503.9" />
+      <circle cx="400" cy="715" r="289" class="hb-tyre draw" pathLength="1" />
+      <circle cx="400" cy="715" r="16" class="hb-hub" />
+    </g>
+    <g class="hb-wheel hb-wheel--front">
+      <path class="hb-spokes" d="M1312.1 722.7L1557.9 747.4M1311.2 726.3L1537.3 825.7M1309.2 729.5L1493.5 893.9M1306.2 731.9L1430.8 945.2M1302.8 733.2L1355.2 974.6M1299.0 733.4L1274.3 979.2M1295.4 732.5L1196.0 958.6M1292.2 730.5L1127.8 914.8M1289.8 727.5L1076.5 852.1M1288.5 724.1L1047.1 776.5M1288.3 720.3L1042.5 695.6M1289.2 716.7L1063.1 617.3M1291.2 713.5L1106.9 549.1M1294.2 711.1L1169.6 497.8M1297.6 709.8L1245.2 468.4M1301.4 709.6L1326.1 463.8M1305.0 710.5L1404.4 484.4M1308.2 712.5L1472.6 528.2M1310.6 715.5L1523.9 590.9M1311.9 718.9L1553.3 666.5" />
+      <circle cx="1300.2" cy="721.5" r="267" class="hb-rim draw" pathLength="1" />
+      <circle cx="1300.2" cy="721.5" r="278" class="hb-decal" stroke-dasharray="70 512.2" />
+      <circle cx="1300.2" cy="721.5" r="293" class="hb-tyre draw" pathLength="1" />
+      <circle cx="1300.2" cy="721.5" r="16" class="hb-hub" />
     </g>
 
-    <!-- non-drive crank arm and pedal, behind the frame -->
-    <path d="M452 449 L385 382" class="hb-crank hb-crank--back" />
-    <path d="M362 377 L408 376 L406 388 L365 390 Z" class="hb-pedal hb-pedal--back" />
-    <circle cx="385" cy="382" r="4" class="hb-axle hb-axle--back" />
+    <!-- cassette, rear derailleur, chain -->
+    <g class="hb-cogs">
+      <circle cx="400" cy="715" r="22" />
+      <circle cx="400" cy="715" r="30" />
+      <circle cx="400" cy="715" r="38" />
+      <circle cx="400" cy="715" r="46" />
+      <circle cx="400" cy="715" r="54" />
+    </g>
+    <path d="M400 689 L 750 697" class="hb-chain" />
+    <path d="M412 878 L 738 877" class="hb-chain" />
+    <path d="M400 715 L 428 742 L 430 784" class="hb-hanger" />
+    <path d="M412 772 L 436 780 L 424 878 L 396 872 Z" class="hb-part" />
+    <circle cx="422" cy="788" r="11" class="hb-part" />
+    <circle cx="408" cy="866" r="11" class="hb-part" />
 
-    <!-- cassette + rear derailleur -->
-    <circle v-for="r in [28, 24, 20, 16, 12]" :key="'c' + r" cx="230" cy="410" :r="r" class="hb-cog" />
-    <path d="M226 418 L240 432 L252 446" class="hb-part-line" />
-    <path d="M246 436 L262 444 L254 478 L238 470 Z" class="hb-cage" />
-    <circle cx="252" cy="446" r="7" class="hb-pulley" />
-    <circle cx="246" cy="472" r="7" class="hb-pulley" />
+    <!-- frame, fork, seatpost, saddle, cockpit: traced outline -->
+    <path class="hb-frame" fill-rule="evenodd" d="M 1360.3 86.6 C 1353.7 88.1, 1349.9 93.9, 1348.9 104 C 1346.8 124.7, 1341.9 128.9, 1303 143.5 C 1300.2 144.6, 1298.8 144.5, 1295 143.4 C 1280.9 139.2, 1272.5 140.6, 1265.2 148.5 C 1260.7 153.5, 1260 153.9, 1254.5 154.5 C 1236.9 156.5, 1224.3 160.4, 1215.5 166.4 C 1205.1 173.5, 1191.1 174.8, 1188 169 C 1186.6 166.3, 1189.3 163.7, 1195.9 161.5 C 1201.6 159.7, 1203.7 157.1, 1202.1 154.1 C 1200.5 151.2, 1197.7 151.2, 1177.9 154 C 1149.3 158.2, 1145 161.1, 1153.1 171.2 C 1157.7 176.9, 1153 179.8, 1134.1 183 C 1119.5 185.4, 1116.4 185.5, 1111.9 183.6 C 1103.9 180.3, 1088.7 185.3, 1084.8 192.5 C 1080.8 199.8, 1081.1 202.3, 1086.2 205.2 C 1091.6 208.1, 1093.1 212.4, 1090.7 217.6 C 1088 223.1, 1088.5 225.8, 1092.4 228.1 C 1097.5 231.1, 1099.4 236.4, 1099.6 248.5 C 1099.7 254, 1100.1 260.9, 1100.5 263.8 C 1101.9 273.1, 1099.8 274.2, 1073 277 C 1062.3 278.1, 1034.2 281.3, 1010.5 284 C 986.9 286.7, 962.5 289.4, 956.5 290 C 870.2 298.4, 749.2 312.8, 693.5 321.5 C 688.5 322.2, 680.7 323.4, 676 324 C 671.3 324.7, 665 325.8, 661.9 326.6 C 642.9 331.3, 633.9 327.4, 632 313.8 C 631.3 309.3, 630.3 306.7, 627.9 303.7 C 625.4 300.6, 623.6 296.1, 619.9 283.1 C 617.3 274, 611.1 252.3, 606 235 C 600.9 217.7, 595.9 200.1, 594.8 196 C 593.7 191.9, 592 185.6, 590.9 182 C 589.8 178.4, 589 175.1, 589 174.5 C 589.1 169.1, 583.1 158.1, 576.8 152.1 C 567.6 143.3, 567.8 141.9, 578.6 139.1 C 586.5 137, 591.8 134.5, 598.1 129.8 C 624.3 110.1, 628.7 108.1, 639 112 C 644.9 114.2, 646 114.3, 662.6 113.6 C 683 112.8, 683 112.8, 683 108.5 C 683 92.4, 646.8 86.9, 580 93 C 539.7 96.7, 488.9 96.5, 469.5 92.7 C 461.8 91.2, 451.4 89.6, 446.3 89.3 L 437.1 88.7 434.1 91.8 C 427.9 98, 431.4 103.6, 445 109.5 C 449.7 111.5, 455.1 114.4, 457.1 116 C 462.5 120.3, 477.7 127, 484.5 128.1 C 488.1 128.7, 492.6 130.4, 496 132.4 C 509.5 140.6, 516.1 143.2, 524.6 143.9 C 534.1 144.6, 535.1 145.3, 539.1 153.2 C 541.2 157.3, 543.5 160.1, 546.9 162.5 C 555.1 168.4, 556.8 173.4, 553.4 181.6 C 551.8 185.5, 551.8 187.2, 553.8 199.8 C 555.3 209.1, 560.8 211.3, 566.6 204.9 C 571.1 199.9, 572.8 202.2, 578 220.4 C 591.1 265.6, 599.1 293.1, 600.4 297.5 C 602.5 304.3, 602.4 308.7, 599.9 311.8 C 597.2 315.2, 598 318.4, 602.9 323.5 C 608.6 329.5, 620.5 369.2, 620.3 381.8 C 620.2 389.5, 620.3 390.2, 622.6 391.7 C 625.9 393.8, 626.4 394.8, 631 409.9 C 636.5 427.9, 636.5 428.3, 628.3 437.2 C 603.6 464, 601.3 465.7, 595.9 459.8 C 591.1 454.5, 591.5 452.2, 598.6 444.8 C 601.6 441.7, 604 438.7, 604 438.1 C 604 437.5, 605.4 434.9, 607 432.3 C 610.3 427.2, 611 422, 608.5 422 C 604.1 422, 595.2 430, 590.9 437.8 C 587.5 444.1, 585 445.3, 577.4 444.5 C 569.8 443.7, 567.6 444.7, 566 449.5 C 564.1 455.3, 565.3 457.5, 573.4 463 C 583.4 469.7, 584.2 471.7, 578.1 475.1 C 576.5 476.1, 570.5 483.4, 564.6 491.6 C 554.7 505.5, 554 506.8, 554 511.3 C 554 518.3, 552.7 520.1, 532.7 541.8 C 522.7 552.7, 503.5 573.7, 490 588.5 C 476.5 603.4, 462.1 619.1, 458 623.5 C 453.9 627.9, 443.8 639, 435.5 648.2 C 427.3 657.4, 419.5 665.4, 418.2 666.1 C 412.5 669.2, 398 691.6, 398 697.3 C 398 698.5, 399.7 701, 402 703.1 C 406.7 707.4, 407.4 711.9, 403.9 715.6 C 399.8 719.9, 400 728.9, 404.4 734.8 C 409.2 741.4, 407.2 741, 438.6 741 C 463.9 741, 466.5 741.2, 470.8 743 C 473.4 744.1, 479.8 745.9, 485 746.9 C 490.2 748, 496.5 749.6, 498.9 750.4 C 501.3 751.3, 505.1 752, 507.2 752 C 511.4 752, 581.4 765.5, 585.6 767.1 C 596.5 771.2, 602.1 780.1, 600 790 C 597.6 801.4, 600.5 808.4, 609.6 813 C 613 814.8, 614.7 816.3, 615.2 818.2 C 617.7 827.3, 616.9 826.5, 624 826.2 C 629.6 826, 630.7 826.3, 632.9 828.4 C 641.2 836.3, 644.4 834.1, 652.1 815.1 C 658.4 799.4, 658.9 798.6, 661.6 799.2 C 665.7 799.9, 664.2 807.2, 654.9 831.4 L 652.6 837.3 654.9 839.1 C 657.6 841.3, 668.8 841.7, 676.7 839.9 C 685.7 837.8, 692.4 842.8, 692.5 851.8 C 692.5 856.9, 692.4 856.8, 702.4 859.9 C 706.2 861.1, 710.6 863.1, 712.2 864.5 C 713.8 865.9, 715.8 867, 716.7 867 C 717.5 867, 719.6 867.6, 721.3 868.4 C 738.6 876.1, 768.2 876.6, 784.5 869.5 C 795.8 864.6, 799.8 862.6, 802.7 860.4 C 804.4 859.1, 806.2 858, 806.7 858 C 808 858, 826 840.4, 826 839.2 C 826 838.6, 827.3 836.6, 828.9 834.8 C 830.4 833, 832.1 830.4, 832.5 829.1 C 832.9 827.7, 834.1 825.3, 835.1 823.6 C 836.1 821.9, 837 819.1, 837 817.5 C 837 815.8, 837.5 813.9, 838.2 813.2 C 839.2 812.2, 840.5 807.1, 841.6 799 C 842.6 792.2, 843 791.2, 845.7 790.2 C 847.3 789.6, 850.3 788.9, 852.5 788.6 C 854.7 788.3, 865.4 786.6, 876.4 784.9 C 898.4 781.4, 899.5 781.5, 903 787.2 C 905.7 791.6, 905.5 792.7, 902 796 C 898 799.7, 897.8 805.9, 901.5 809.5 C 904.4 812.5, 905.9 812.6, 912.3 810.3 C 922.9 806.5, 924.5 801, 919.6 786.1 L 916.9 777.9 919.9 772.6 C 925.9 762.2, 923.2 754.4, 912.1 750 C 906.6 747.8, 905.2 746.6, 901.9 741.8 C 894.9 731.5, 888.1 728, 886 733.5 C 884.9 736.4, 886.6 741.6, 889.3 743.9 C 891.7 745.8, 891.4 748.9, 888.8 750 C 887.5 750.5, 875.7 751.6, 862.6 752.5 C 836.1 754.2, 834.8 754, 833.3 748.2 C 833 746.7, 831.8 744.1, 830.8 742.5 C 826.2 734.9, 827.4 732.4, 843.8 715.6 C 858.1 701, 936.8 618.8, 956 598.5 C 993.3 559.1, 1077.2 471.5, 1086.6 462.2 C 1090.4 458.4, 1091.4 458, 1095.7 458 C 1101.4 458, 1103.9 456.5, 1108 450.5 C 1112.1 444.5, 1123.5 435.5, 1128.7 434.1 C 1130.9 433.5, 1135 431.2, 1137.6 429 C 1142.5 425, 1146.2 424, 1147.7 426.2 C 1149.2 428.7, 1150.8 453.2, 1149.7 457.6 C 1148.4 462.6, 1154.7 475, 1161.1 480.1 C 1163.9 482.3, 1164.9 483.9, 1165.3 487 C 1165.6 489.3, 1167.1 493, 1168.7 495.2 C 1177.2 507.4, 1185.7 523.1, 1189 532.5 C 1190 535.2, 1193.4 541.8, 1196.7 547 C 1203.6 557.9, 1205 560.6, 1227.3 603 C 1253 652.2, 1257 660.3, 1265.3 679.5 C 1274.3 700.8, 1276.3 706.6, 1275 709.1 C 1273.4 712, 1268 716, 1265.6 716 C 1264.4 716, 1262.5 716.6, 1261.4 717.4 C 1258.3 719.8, 1260.8 722.2, 1269.6 725.3 C 1275.3 727.3, 1278.5 729.1, 1281.3 731.9 C 1283.3 734.1, 1286.3 736.1, 1287.8 736.5 C 1289.3 736.8, 1293.5 738.5, 1297.2 740.1 C 1309.4 745.4, 1317.9 743, 1323.5 732.6 C 1329.1 722.3, 1328.1 715.8, 1319.6 706.3 C 1317.2 703.7, 1314.5 699.9, 1313.5 698 C 1312.5 696.1, 1310.4 693.4, 1308.9 692 C 1306.8 690.2, 1304 684.6, 1299.1 672.5 C 1295.3 663.1, 1289.4 649, 1286 641 C 1282.6 633, 1279 623.6, 1277.9 620.1 C 1276.9 616.7, 1274.9 611.8, 1273.5 609.4 C 1271.3 605.6, 1267.2 596.1, 1252.4 560.5 C 1250.6 556.1, 1247.5 548.7, 1245.5 544 C 1243.5 539.3, 1237.8 525.6, 1232.9 513.5 C 1227.9 501.4, 1222.5 488.7, 1220.9 485.2 C 1217.2 477.4, 1217.2 477.6, 1222 473.3 C 1226.6 469.1, 1226.7 468.6, 1224 460.5 C 1220.3 449.4, 1215.9 431.9, 1216.2 429.7 C 1216.4 428.2, 1218 426.8, 1220.8 425.5 C 1223.1 424.3, 1226.3 421.9, 1227.8 420.1 L 1230.6 416.7 1233.9 418.4 C 1238 420.5, 1242.4 420.2, 1242.8 417.7 C 1243.5 414.3, 1233.3 406, 1228.7 406 C 1226.1 406, 1224.2 402.5, 1223.6 396.5 C 1222.5 384.6, 1221.2 377.9, 1219.6 375.5 C 1214.2 367.3, 1206 369.4, 1209.7 378.1 C 1211.5 382.4, 1210.6 400.3, 1208.4 403.7 C 1206.7 406.4, 1196 412, 1192.6 412 C 1189.4 412, 1187.3 409.8, 1186.1 405.2 C 1183.6 395.4, 1181.8 389.1, 1176.6 372.7 C 1168.6 347.2, 1167.6 349.6, 1191.3 339.1 C 1200.2 335.1, 1209.8 330.3, 1212.5 328.4 C 1218.1 324.6, 1220.7 324.3, 1227 326.5 C 1233.8 328.9, 1239.9 328.4, 1245.1 325.2 C 1247.5 323.6, 1255.9 319.2, 1263.7 315.3 C 1283.2 305.7, 1296.2 296.6, 1309.1 284 C 1314.9 278.2, 1321.4 272.2, 1323.4 270.7 C 1325.4 269.1, 1327 267.1, 1327 266.1 C 1327 265.1, 1328.3 261.9, 1330 258.9 C 1338.1 244.4, 1345 229.7, 1346.5 223.9 C 1349 214.4, 1348.1 197, 1344.6 187.1 C 1340.5 175.4, 1341.1 173.6, 1351 167 C 1352.9 165.7, 1358.9 160.5, 1364.2 155.4 C 1378.6 141.7, 1377 141.7, 1385.4 154.4 C 1392.3 164.9, 1392.6 165.9, 1390.7 169.7 C 1389.8 171.3, 1388.8 174.4, 1388.4 176.5 C 1388 178.7, 1386.2 183.5, 1384.4 187.2 C 1379 198, 1379.4 199.8, 1389.3 209.4 C 1405.3 225.1, 1418.7 235.4, 1421.5 234.3 C 1425.5 232.8, 1423.9 228.6, 1418 224.5 C 1412.9 221, 1410.9 217.1, 1408.2 206 C 1404.5 190.8, 1399.9 160, 1399.6 149.4 C 1399.5 139.8, 1399.2 138.9, 1396.9 136.3 C 1393.9 133.1, 1388.6 125.3, 1387.8 122.9 C 1387.4 122, 1388.9 118, 1391 113.9 C 1393.2 109.8, 1394.9 105.4, 1395 104 C 1395 100.1, 1386.9 89.8, 1382.5 88.3 C 1378.7 87, 1363.8 85.9, 1360.3 86.6 M 1283 197.2 C 1280.3 200.1, 1278 202.8, 1278 203.2 C 1278 203.5, 1274.4 206.8, 1270 210.4 C 1260.7 218.2, 1260.3 219.4, 1264.6 230.6 C 1269.9 244.7, 1268.6 258.2, 1260.4 275 C 1253.9 288.4, 1254.5 291, 1263.3 286.5 C 1271.6 282.1, 1284.5 272.3, 1291 265.4 C 1298.3 257.5, 1298.7 254.9, 1293.5 249.2 C 1286.4 241.3, 1286.4 238.5, 1293.5 224.6 C 1301.2 209.5, 1301.4 202.9, 1294.3 196.3 C 1288.4 191, 1289 190.9, 1283 197.2 M 1310.9 195.1 C 1308.9 198.9, 1310.1 223.9, 1312.3 225.5 C 1316.1 228.3, 1319.4 223.5, 1321.2 212.6 C 1323.2 200.8, 1315.2 187.2, 1310.9 195.1 M 1141 211.9 C 1126.9 214, 1125 214.9, 1125 219.4 C 1125 225.5, 1129.7 237.1, 1133.9 241.5 C 1136.7 244.3, 1138.4 247.4, 1139.8 252 C 1140.9 255.6, 1143.9 264.8, 1146.5 272.5 C 1149 280.2, 1151.5 288.8, 1152 291.5 C 1153.4 299.2, 1160.9 320.3, 1162.7 321.8 C 1169 326.5, 1207.5 307, 1209.5 298 C 1210.3 294.4, 1212.6 292.4, 1217.1 291.6 C 1224 290.4, 1227 285, 1227 274.1 L 1227 266.2 1223.2 264.3 C 1218.9 262.2, 1218 259.2, 1220.4 255.4 C 1223.7 250.4, 1229.5 255.2, 1228.7 262.2 C 1228.4 265.7, 1233.1 265.4, 1234.4 261.9 C 1235.5 258.6, 1234.3 246.7, 1232.5 244.3 C 1231.1 242.6, 1231 242.6, 1227.1 244.7 C 1221.4 247.9, 1216 245.5, 1216 239.7 C 1216 229.4, 1208.8 224.1, 1197.4 226 C 1179.3 229.1, 1170.8 225.8, 1163.8 213.1 C 1161.7 209.3, 1159 209.2, 1141 211.9 M 1078 303.5 C 1070 304.1, 1062.2 305.2, 1060.6 305.9 C 1058.5 306.8, 1056.4 306.7, 1051.9 305.8 C 1047 304.8, 1043 304.9, 1028.2 306.4 C 1018.5 307.4, 1002 308.6, 991.7 309.1 C 972.4 310, 959.5 311.2, 898 318 C 827.5 325.8, 734.1 337.3, 729.5 338.7 C 728.4 339, 725.8 340.8, 723.6 342.7 C 720 346, 719.5 346.2, 715.6 345.4 C 703.1 342.8, 653.9 347.2, 647.4 351.5 C 643.8 353.8, 643.7 356.6, 646.5 366.3 C 649.3 376, 649.6 379.8, 647.8 384.6 C 646.7 387.7, 646.9 388.1, 650.3 391.9 C 656.1 398.3, 657.1 401.1, 671.5 450 C 697.8 539.4, 697.2 537.7, 702.1 540.3 C 707.6 543.2, 711.1 550.3, 719.3 575.5 C 732.7 616.2, 734.2 621.9, 733.6 627.4 C 732.7 635.8, 736.2 641, 742.8 641 C 745.4 641, 764 636.8, 774.3 633.9 C 782.9 631.6, 782.5 627.4, 771.4 599.7 C 765.3 584.5, 764.9 583.3, 766 579.8 C 768.3 572, 770.2 574.3, 777.3 593 C 790.5 628, 790.4 630.4, 775.8 636.3 C 769.3 638.9, 741.2 645, 735.9 645 C 731.8 645, 731.1 647.5, 734 652.4 C 735.8 655.5, 736.4 658.3, 736.7 665 C 737.2 677.5, 737.6 679.3, 741 686.5 C 744.8 694.5, 749.5 698, 756.5 698 C 758.9 698, 762.9 698.4, 765.2 699 C 767.6 699.5, 772.2 700.4, 775.5 701 C 778.8 701.7, 783.3 703, 785.5 704 C 794.4 708, 797.9 709.2, 799.7 708.6 C 801.9 707.9, 855 652.1, 856.4 649 C 857.5 646.6, 856 644.5, 851.1 642 C 844.7 638.7, 821.6 620.6, 819.3 617.1 C 812.7 607.2, 823.6 587, 835.6 587 L 840.2 587 837.9 590.8 C 836.7 592.8, 833 597.3, 829.8 600.7 C 821.6 609.4, 821.3 608.8, 839.2 624.5 C 856.8 640, 859 640.2, 865.6 627.1 C 867.3 623.7, 871.4 618.2, 874.6 614.7 C 899.9 587.7, 917.1 570.3, 921.4 567.6 C 930.6 561.6, 932.3 559.1, 930.9 553.7 C 929.4 547.6, 930.3 544, 933.3 544 C 937.8 544, 939.8 550.3, 936.5 554.6 C 934.4 557.4, 934.6 560, 937.1 560 C 939.2 560, 946.5 553.1, 963 535.5 C 967.7 530.5, 972.6 525.6, 974 524.4 C 975.4 523.3, 977.9 520.3, 979.7 517.7 C 981.5 515.2, 984.6 512, 986.7 510.7 C 991.2 507.8, 998.6 499.9, 1001.9 494.3 C 1003.1 492.1, 1005.6 489.5, 1007.4 488.5 C 1011 486.3, 1017.3 479.5, 1021.2 473.4 C 1022.7 471, 1025.6 468, 1027.8 466.7 C 1030.1 465.2, 1032.6 462.3, 1034.1 459.5 C 1035.6 456.5, 1037.8 454.1, 1039.9 452.9 C 1044.8 450.3, 1048.8 446.2, 1051.6 441 C 1054.6 435.3, 1058 431.5, 1062.1 429.2 C 1063.9 428.2, 1066.3 425.8, 1067.4 423.8 C 1070.9 417.8, 1074.5 414.3, 1079.8 411.6 C 1085.2 408.9, 1087.4 406.4, 1088.5 401.8 C 1089.3 398.5, 1092.9 395.1, 1098.3 392.5 C 1101.8 390.8, 1103.1 389.3, 1106 383.5 C 1109.3 377.1, 1110.1 376.2, 1116 373 L 1122.5 369.5 1125.3 361 C 1127.2 355.1, 1127.9 351.4, 1127.5 349 C 1126.2 341.2, 1114.8 306.4, 1112.9 304.5 C 1110.4 302, 1099.1 301.6, 1078 303.5 M 630.3 458.7 C 626 463.5, 618.9 471.3, 614.5 476 C 604 487.2, 602.4 490.3, 605 494.8 C 608.2 500.1, 607.6 502, 601 508.5 C 595.1 514.3, 594.8 514.5, 589.7 514.5 L 584.5 514.5 584.5 520.3 C 584.5 528.1, 581.9 530.5, 574.8 529.6 C 570.1 528.9, 570.1 529, 566.3 533.8 C 558.2 544, 499.4 613.5, 485.3 629.5 C 477.2 638.7, 468.5 648.8, 466 651.8 C 463.5 654.8, 457.3 661.3, 452.2 666.3 C 438.6 679.6, 439.9 682.9, 459.6 684.3 C 463.5 684.6, 469.3 685.3, 472.6 685.9 C 475.8 686.5, 482.2 687.7, 486.8 688.5 C 491.3 689.3, 496.6 690, 498.5 690 C 500.4 690, 506.3 690.9, 511.7 691.9 C 529.9 695.6, 538.5 697, 542 697 C 543.9 697, 549.1 697.7, 553.5 698.6 C 557.9 699.4, 563.5 700.3, 566 700.4 C 572.6 700.9, 587.6 702.9, 594 704 C 597 704.6, 603.3 705.5, 608 706 C 618.2 707.1, 637.7 709.7, 644 710.8 C 650.4 711.9, 653.2 711, 655.2 707 C 658.3 701, 658.5 700.9, 675.9 699.8 C 693.6 698.7, 694.3 698.9, 695.4 704 C 696.2 708.1, 699.6 708, 707.4 703.7 C 710.8 701.8, 715.8 699.5, 718.7 698.6 C 728.6 695.3, 735.1 681, 725.5 683.4 C 722.9 684.1, 722 684.8, 716.2 691.3 C 710.4 697.9, 709.5 697, 707.5 682.3 C 703.8 654.8, 700.7 642.6, 679.5 573 C 673 551.9, 644 454.1, 644 453.5 C 644 452.6, 640.7 450, 639.5 450 C 638.8 450, 634.6 453.9, 630.3 458.7 M 444.8 690 C 437.3 698, 438.6 699.3, 458 703.6 C 464.9 705.1, 472 707, 473.8 707.7 C 475.6 708.4, 486.8 711.1, 498.8 713.6 C 510.7 716, 527.9 719.6, 537 721.5 C 546.1 723.4, 564.5 727.2, 578 730 C 592.6 733, 603.5 734.8, 605.2 734.5 C 606.9 734.1, 609.6 734.6, 612.7 736 C 619 738.8, 647.7 744.6, 651.1 743.7 C 652.5 743.3, 654.2 741.9, 655 740.6 L 656.3 738.1 675.4 738.5 C 685.9 738.7, 696.6 739.2, 699.1 739.5 C 705.5 740.5, 708 738.1, 708 731.1 C 708 728.2, 707.5 725.8, 706.8 725.3 C 705.1 724.2, 682.9 722.8, 670.3 723 L 660.1 723.1 656.2 719.2 C 652.5 715.4, 652.2 715.3, 644.8 715.2 C 640.6 715.1, 634.1 714.5, 630.4 714 C 626.6 713.4, 618.5 712.3, 612.5 711.5 C 596.4 709.4, 580.4 707.2, 573 706 C 569.4 705.5, 562.9 704.6, 558.5 704 C 554.1 703.5, 548.5 702.5, 546 701.9 C 543.5 701.3, 537.7 700.4, 533 700 C 523.7 699, 514.5 697.7, 506 696 C 503 695.4, 497.4 694.7, 493.5 694.4 C 489.6 694.2, 484 693.3, 481 692.5 C 478 691.8, 472.1 690.6, 468 690 C 463.9 689.3, 458.7 688.2, 456.5 687.4 C 450.4 685.3, 449.1 685.6, 444.8 690" />
 
-    <!-- chain -->
-    <path d="M230 382 L452 390" class="hb-chain" />
-    <path d="M452 508 L250 479" class="hb-chain" />
-
-    <!-- frame -->
-    <path d="M230 410 L452 449" class="hb-tube hb-chainstay draw" pathLength="1" />
-    <path d="M230 410 L388 231" class="hb-tube hb-seatstay draw" pathLength="1" />
-    <path d="M452 449 L368 164" class="hb-tube hb-seat draw" pathLength="1" />
-    <path d="M372 172 L668 146" class="hb-tube hb-top draw" pathLength="1" />
-    <path d="M452 449 L694 222" class="hb-tube hb-down draw" pathLength="1" />
-    <path d="M667 134 L694 226" class="hb-tube hb-head draw" pathLength="1" />
-    <path d="M694 226 L700 246 Q 744 336 775 410" class="hb-tube hb-fork draw" pathLength="1" />
-    <circle cx="230" cy="410" r="9" class="hb-dropout" />
-    <circle cx="775" cy="410" r="9" class="hb-dropout" />
-
-    <!-- bottle in its cage -->
-    <g transform="rotate(-43 560 330)">
-      <rect x="500" y="316" width="118" height="26" rx="10" class="hb-bottle" />
-      <rect x="610" y="320" width="18" height="18" rx="4" class="hb-bottle-cap" />
+    <!-- crankset, drive side -->
+    <g class="hb-crankset">
+      <circle cx="750" cy="787" r="86" class="hb-teeth" stroke-dasharray="5.10 5.10" />
+      <circle cx="750" cy="787" r="82" class="hb-part" />
+      <circle cx="750" cy="787" r="64" class="hb-ring-inner" />
+      <path d="M771.8 804.6L799.7 827.3M732.4 808.8L709.7 836.7M728.2 769.4L700.3 746.7M767.6 765.2L790.3 737.3" class="hb-spider" />
+      <path d="M771.8 804.6L799.7 827.3M732.4 808.8L709.7 836.7M728.2 769.4L700.3 746.7M767.6 765.2L790.3 737.3" class="hb-spider-fill" />
+      <circle cx="750" cy="787" r="30" class="hb-part" />
+      <path d="M750 773 L 900 761 Q 912 770 900 781 L 750 801 Z" class="hb-part" />
+      <circle cx="750" cy="787" r="9" class="hb-bolt" />
+      <rect x="892" y="742" width="22" height="58" rx="5" class="hb-part" />
+      <circle cx="903" cy="771" r="4" class="hb-pin" />
     </g>
 
-    <!-- seatpost, clamp and saddle -->
-    <path d="M368 164 L339 72" class="hb-tube hb-post draw" pathLength="1" />
-    <!-- road saddle in profile: flat padded top, thin shell, rails gripped by the post clamp -->
-    <path d="M298 63 Q 318 75 338 75 Q 362 75 396 61" class="hb-rail" />
-    <rect x="327" y="68" width="22" height="9" rx="2" class="hb-clamp" />
-    <path d="M272 58 L 412 58" class="hb-shell" />
-    <path
-      d="M274 47 Q 268 47 268 52 Q 268 57 274 58 L 412 58 Q 420 57.5 422 55 Q 421 52 414 51 L 300 47.5 Z"
-      class="hb-saddle"
-    />
-
-    <!-- cockpit: spacers, stem, drop bar, hood, lever -->
-    <rect x="660" y="122" width="16" height="12" class="hb-clamp" transform="rotate(-17 668 128)" />
-    <path d="M664 120 L668 116" class="hb-cap" />
-    <path d="M666 124 L730 116" class="hb-tube hb-stem draw" pathLength="1" />
-    <circle cx="730" cy="116" r="7" class="hb-bar-clamp" />
-    <path d="M730 116 L764 115 Q 798 114 800 146 Q 801 176 774 188 L 736 193" class="hb-bar draw" pathLength="1" />
-    <path d="M736 193 L742 192" class="hb-bar-end" />
-    <path d="M758 112 Q 774 101 792 100 Q 804 100 806 109 L 799 121 Q 781 121 762 122 Z" class="hb-hood" />
-    <path d="M798 118 Q 810 150 797 180" class="hb-lever" />
-
-    <!-- crankset: 53/39 rings, spider, drive-side arm and pedal -->
-    <circle cx="452" cy="449" r="59" class="hb-teeth" />
-    <circle cx="452" cy="449" r="55" class="hb-ring draw" pathLength="1" />
-    <circle cx="452" cy="449" r="43" class="hb-ring-small" />
-    <g class="hb-spider">
-      <line x1="452" y1="449" x2="490" y2="420" />
-      <line x1="452" y1="449" x2="481" y2="488" />
-      <line x1="452" y1="449" x2="414" y2="478" />
-      <line x1="452" y1="449" x2="423" y2="410" />
-    </g>
-    <path d="M452 449 L519 516" class="hb-crank" />
-    <path d="M496 510 L542 509 L540 521 L499 523 Z" class="hb-pedal" />
-    <circle cx="519" cy="516" r="4" class="hb-axle" />
-    <circle cx="452" cy="449" r="13" class="hb-hub" />
-
-    <!-- geometry overlay -->
+    <!-- geometry overlay: bottom bracket to top of head tube -->
     <g class="hb-geo">
-      <path d="M452 449 V 134 H 667" class="hb-geo-guide" />
-      <path d="M452 96 H 667 M452 86 V 106 M667 86 V 106" class="hb-geo-dim" />
-      <path d="M990 134 V 449 M980 134 H 1000 M980 449 H 1000" class="hb-geo-dim" />
-      <path d="M810 134 H 980 M560 449 H 980" class="hb-geo-ext" />
-      <circle cx="452" cy="449" r="6" class="hb-geo-dot" />
-      <circle cx="667" cy="134" r="6" class="hb-geo-dot" />
-      <text x="560" y="78" text-anchor="middle" class="hb-geo-label">REACH</text>
-      <text x="1014" y="292" class="hb-geo-label" transform="rotate(90 1014 292)" text-anchor="middle">STACK</text>
+      <path d="M750 787 V 212 H 1118" class="hb-geo-guide" />
+      <path d="M750 30 H 1118 M750 18 V 42 M1118 18 V 42" class="hb-geo-dim" />
+      <path d="M750 42 V 212 M1118 42 V 200" class="hb-geo-ext" />
+      <path d="M1680 212 V 787 M1668 212 H 1692 M1668 787 H 1692" class="hb-geo-dim" />
+      <path d="M1180 212 H 1668 M920 787 H 1668" class="hb-geo-ext" />
+      <circle cx="750" cy="787" r="8" class="hb-geo-dot" />
+      <circle cx="1118" cy="212" r="8" class="hb-geo-dot" />
+      <text x="934" y="-2" text-anchor="middle" class="hb-geo-label">REACH</text>
+      <text x="1706" y="500" class="hb-geo-label" transform="rotate(90 1706 500)" text-anchor="middle">STACK</text>
     </g>
   </svg>
 </template>
 
 <script setup>
 import { onMounted, ref } from 'vue'
-
-/** Spokes from the hub flange to the inside of the rim. cross=0: radial, otherwise tangential lacing. */
-function spokes(cx, cy, count, cross) {
-  const out = []
-  for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2
-    const b = a + (cross ? (i % 2 ? cross : -cross) : 0)
-    out.push({
-      x1: +(cx + Math.cos(a) * 15).toFixed(1),
-      y1: +(cy + Math.sin(a) * 15).toFixed(1),
-      x2: +(cx + Math.cos(b) * 146).toFixed(1),
-      y2: +(cy + Math.sin(b) * 146).toFixed(1),
-    })
-  }
-  return out
-}
-
-const wheels = [
-  { id: 'rear', x: 230, y: 410, spokes: spokes(230, 410, 24, 0.5) },
-  { id: 'front', x: 775, y: 410, spokes: spokes(775, 410, 20, 0) },
-]
 
 const animate = ref(false)
 onMounted(() => {
@@ -165,83 +93,61 @@ onMounted(() => {
 
 <style scoped>
 .hero-bike {
+  --hb-line: #eef0ec;
+  --hb-body: #262926;
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-.hb-ground { stroke: #2e322e; stroke-width: 1.5; }
+.hb-ground { stroke: #2e322e; stroke-width: 2; }
 .hb-shadow { fill: #000; opacity: 0.45; }
 
 /* wheels */
-.hb-tyre { fill: none; stroke: #2f332f; stroke-width: 13; }
-.hb-tread { fill: none; stroke: #474c47; stroke-width: 1; }
-.hb-rim-fill { fill: none; stroke: #1b1e1b; stroke-width: 27; }
-.hb-rim-line { fill: none; stroke: #8e938d; stroke-width: 1.4; }
-.hb-rim-decal { fill: none; stroke: var(--rl-accent); stroke-width: 5; }
-.hb-spoke { stroke: #737872; stroke-width: 1.1; }
-.hb-valve { stroke: #8e938d; stroke-width: 3; stroke-linecap: round; }
-.hb-hub { fill: #101110; stroke: #c9ccc6; stroke-width: 2; }
-.hb-axle { fill: #c9ccc6; }
-.hb-dropout { fill: #e9ebe6; }
-.hb-rotor { fill: none; stroke: #3f443e; stroke-width: 3; stroke-dasharray: 5 3; }
+.hb-spokes { fill: none; stroke: var(--hb-line); stroke-opacity: 0.5; stroke-width: 1.6; }
+.hb-rim { fill: none; stroke: var(--hb-line); stroke-opacity: 0.85; stroke-width: 16; }
+.hb-decal { fill: none; stroke: var(--rl-accent); stroke-width: 3; }
+.hb-tyre { fill: none; stroke: var(--hb-line); stroke-width: 20; }
+.hb-hub { fill: var(--hb-body); stroke: var(--hb-line); stroke-width: 4; }
 
 /* drivetrain */
-.hb-cog { fill: none; stroke: #7d827c; stroke-width: 2; stroke-dasharray: 2 1.6; }
-.hb-chain { fill: none; stroke: #9a9f99; stroke-width: 4; stroke-dasharray: 3 2; }
-.hb-part-line { fill: none; stroke: #b5b9b3; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.hb-cage { fill: #2a2e2a; stroke: #b5b9b3; stroke-width: 1.5; stroke-linejoin: round; }
-.hb-pulley { fill: #101110; stroke: #c9ccc6; stroke-width: 2; }
-.hb-teeth { fill: none; stroke: #c9ccc6; stroke-width: 5; stroke-dasharray: 2.6 2.2; }
-.hb-ring { fill: #141614; stroke: #c9ccc6; stroke-width: 2; }
-.hb-ring-small { fill: none; stroke: #8e938d; stroke-width: 2; stroke-dasharray: 2.4 2; }
-.hb-spider line { stroke: #8e938d; stroke-width: 7; stroke-linecap: round; }
-.hb-crank { fill: none; stroke: #e9ebe6; stroke-width: 12; stroke-linecap: round; }
-.hb-crank--back { stroke: #6b706a; }
-.hb-pedal { fill: #e9ebe6; }
-.hb-pedal--back { fill: #6b706a; }
-.hb-axle--back { fill: #2a2e2a; }
+.hb-cogs circle { fill: none; stroke: var(--hb-line); stroke-width: 3; }
+.hb-chain { fill: none; stroke: var(--hb-line); stroke-width: 5; stroke-dasharray: 6 3; }
+.hb-hanger { fill: none; stroke: var(--hb-line); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.hb-part { fill: var(--hb-body); stroke: var(--hb-line); stroke-width: 4; stroke-linejoin: round; }
+.hb-teeth { fill: none; stroke: var(--hb-line); stroke-width: 9; }
+.hb-ring-inner { fill: none; stroke: var(--hb-line); stroke-width: 2.5; }
+.hb-spider { stroke: var(--hb-line); stroke-width: 14; stroke-linecap: round; }
+.hb-spider-fill { stroke: var(--hb-body); stroke-width: 7; stroke-linecap: round; }
+.hb-bolt { fill: var(--rl-accent); }
+.hb-pin { fill: var(--hb-line); }
 
-/* frame */
-.hb-tube { fill: none; stroke: #e9ebe6; stroke-linecap: round; stroke-linejoin: round; }
-.hb-chainstay { stroke-width: 9; }
-.hb-seatstay { stroke-width: 7; }
-.hb-seat { stroke-width: 15; }
-.hb-top { stroke-width: 13; }
-.hb-down { stroke-width: 21; }
-.hb-head { stroke-width: 20; }
-.hb-fork { stroke-width: 12; }
-.hb-stem { stroke-width: 11; }
-.hb-post { stroke-width: 10; stroke: #b5b9b3; }
-.hb-clamp { fill: #2a2e2a; stroke: #b5b9b3; stroke-width: 1.5; }
-.hb-cap { stroke: #b5b9b3; stroke-width: 4; stroke-linecap: round; }
-
-/* cockpit + saddle */
-.hb-bar { fill: none; stroke: #e9ebe6; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.hb-bar-end { stroke: #4a4f4a; stroke-width: 9; stroke-linecap: round; }
-.hb-bar-clamp { fill: #2a2e2a; stroke: #e9ebe6; stroke-width: 2; }
-.hb-hood { fill: #2a2e2a; stroke: #e9ebe6; stroke-width: 2; stroke-linejoin: round; }
-.hb-lever { fill: none; stroke: #c9ccc6; stroke-width: 5; stroke-linecap: round; }
-.hb-rail { fill: none; stroke: #8e938d; stroke-width: 3; stroke-linecap: round; }
-.hb-saddle { fill: #e9ebe6; }
-.hb-shell { fill: none; stroke: #4a4f4a; stroke-width: 4; stroke-linecap: round; }
-.hb-bottle { fill: #1c1f1c; stroke: #8e938d; stroke-width: 1.5; }
-.hb-bottle-cap { fill: var(--rl-accent); }
+/* traced frame */
+.hb-frame { fill: var(--hb-body); stroke: var(--hb-line); stroke-width: 4; stroke-linejoin: round; }
 
 /* geometry overlay */
-.hb-geo-guide { fill: none; stroke: var(--rl-accent); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.8; }
-.hb-geo-dim { fill: none; stroke: var(--rl-accent); stroke-width: 1.8; }
-.hb-geo-ext { fill: none; stroke: var(--rl-accent); stroke-width: 1; stroke-dasharray: 2 6; opacity: 0.45; }
+.hb-geo-guide { fill: none; stroke: var(--rl-accent); stroke-width: 2.5; stroke-dasharray: 9 9; opacity: 0.85; }
+.hb-geo-dim { fill: none; stroke: var(--rl-accent); stroke-width: 3; }
+.hb-geo-ext { fill: none; stroke: var(--rl-accent); stroke-width: 1.5; stroke-dasharray: 3 9; opacity: 0.45; }
 .hb-geo-dot { fill: var(--rl-accent); }
-.hb-geo-label { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-size: 15px; letter-spacing: 0.18em; }
+.hb-geo-label { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-size: 24px; letter-spacing: 0.18em; }
 
-/* Draw-in on first load */
+/* Draw-in on first load: wheels draw, then the bike fades up, then the measurements */
 .hero-bike--animate .draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: hb-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: hb-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
-.hero-bike--animate .hb-tube.draw { animation-delay: 0.25s; }
+.hero-bike--animate .hb-spokes,
+.hero-bike--animate .hb-cogs,
+.hero-bike--animate .hb-frame,
+.hero-bike--animate .hb-crankset,
+.hero-bike--animate .hb-chain,
+.hero-bike--animate .hb-part,
+.hero-bike--animate .hb-hanger {
+  opacity: 0;
+  animation: hb-fade 0.9s ease-out 0.7s forwards;
+}
 .hero-bike--animate .hb-geo {
   opacity: 0;
   animation: hb-fade 0.8s ease-out 1.5s forwards;

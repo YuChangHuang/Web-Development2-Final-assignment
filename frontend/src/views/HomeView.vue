@@ -360,8 +360,8 @@ const whys = [
     position: relative;
     top: auto;
     right: auto;
-    width: 112%;
-    margin: 0 -6% 8px;
+    width: 100%;
+    margin: 0 0 8px;
   }
 }
 
