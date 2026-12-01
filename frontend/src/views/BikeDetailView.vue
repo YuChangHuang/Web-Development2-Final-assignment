@@ -97,7 +97,7 @@
           </section>
           <div v-if="offers.length" class="bd-buy">
             <h2 class="bd-label mb-2">Where to buy</h2>
-            <ShopLinks :offers="offers" />
+            <ShopLinks :offers="offers" source="detail" />
           </div>
           <dl class="bd-specs">
             <div v-for="row in specs" :key="row.label" class="bd-specs__row">

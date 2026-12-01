@@ -66,7 +66,7 @@
             <div v-if="r.setup.saddle_setback_mm != null"><dt>Setback</dt><dd>{{ r.setup.saddle_setback_mm }} mm</dd></div>
             <div><dt>Crank</dt><dd>{{ r.setup.crank_length_mm }} mm</dd></div>
           </dl>
-          <ShopLinks v-if="r.offers?.length" :offers="r.offers" compact class="mt-3" />
+          <ShopLinks v-if="r.offers?.length" :offers="r.offers" source="ranking" compact class="mt-3" />
         </div>
       </li>
     </ol>
