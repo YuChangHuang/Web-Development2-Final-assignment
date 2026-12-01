@@ -86,6 +86,44 @@ class RankingApiController extends ApiController
         ]);
     }
 
+    /**
+     * GET /api/fit/bike/{id}            saved measurements (login needed)
+     * POST /api/fit/bike/{id} {height_cm, ...}  measurements sent (guests too)
+     * How every size of this bike's model fits, and which size is best. Used on the bike page.
+     */
+    public function bikeFit($vars = []): void
+    {
+        $bike = $this->bikeService->findById((int) ($vars['id'] ?? 0));
+        if ($bike === null) {
+            $this->jsonError('Bike not found', 404);
+        }
+        $user = $this->optionalUser();
+        $body = $_SERVER['REQUEST_METHOD'] === 'POST' ? JsonInput::parseBody() : $_GET;
+        $rider = $this->riderFromRequest($body, $user);
+
+        $sizes = $this->bikeService->findAllByBrandAndModel($bike->brand, $bike->model) ?: [$bike];
+        $best = $this->fitAnalysis->bestSize($sizes, $rider);
+        $out = [];
+        foreach ($sizes as $s) {
+            $fit = $this->fitAnalysis->evaluate($s, $rider);
+            $out[] = [
+                'id' => $s->id,
+                'frame_size' => $s->frame_size,
+                'fit_score' => $fit['score'],
+                'verdict' => $fit['verdict'],
+                'reasons' => $fit['reasons'],
+            ];
+        }
+        $this->jsonResponse([
+            'data' => [
+                'best_id' => $best ? $best['bike']->id : null,
+                'best_size' => $best ? $best['bike']->frame_size : null,
+                'best_verdict' => $best ? $best['fit']['verdict'] : null,
+                'sizes' => $out,
+            ],
+        ]);
+    }
+
     /** Setup numbers for a fit result (premium). */
     public static function setup(array $fit): ?array
     {
