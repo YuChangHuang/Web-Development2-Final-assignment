@@ -24,6 +24,8 @@ const routes = [
   { path: '/privacy', name: 'privacy', component: () => import('@/views/pages/PrivacyView.vue'), meta: { title: 'Privacy policy' } },
   { path: '/terms', name: 'terms', component: () => import('@/views/pages/TermsView.vue'), meta: { title: 'Terms of use' } },
   { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { title: 'Log in', noindex: true } },
+  { path: '/forgot-password', name: 'forgot-password', component: () => import('@/views/ForgotPasswordView.vue'), meta: { title: 'Forgot password', noindex: true } },
+  { path: '/reset-password', name: 'reset-password', component: () => import('@/views/ResetPasswordView.vue'), meta: { title: 'Choose a new password', noindex: true } },
   { path: '/register', name: 'register', component: () => import('@/views/RegisterView.vue'), meta: { title: 'Create an account', noindex: true } },
   {
     path: '/body-measurements',

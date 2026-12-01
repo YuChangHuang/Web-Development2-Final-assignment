@@ -21,7 +21,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
         '/body-measurements', '/about', '/affiliate-disclosure', '/privacy', '/terms'] as $page) {
         $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'staticPage']);
     }
-    foreach (['/login', '/register', '/account', '/my-bikes', '/my-bikes/{id:\d+}', '/reports/{id:\d+}', '/admin/bikes', '/admin/stats'] as $page) {
+    foreach (['/login', '/register', '/forgot-password', '/reset-password', '/account', '/my-bikes', '/my-bikes/{id:\d+}', '/reports/{id:\d+}', '/admin/bikes', '/admin/stats'] as $page) {
         $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'privatePage']);
     }
     $r->addRoute('GET', '/robots.txt', ['App\Controllers\SeoController', 'robots']);
@@ -37,6 +37,8 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/bikes/{id:\d+}{slug:(?:-[^/]*)?}', ['App\Controllers\SeoController', 'bikePage']);
     $r->addRoute('POST', '/api/auth/register', ['App\Controllers\Api\AuthApiController', 'register']);
     $r->addRoute('POST', '/api/auth/login', ['App\Controllers\Api\AuthApiController', 'login']);
+    $r->addRoute('POST', '/api/auth/forgot', ['App\Controllers\Api\AuthApiController', 'forgot']);
+    $r->addRoute('POST', '/api/auth/reset', ['App\Controllers\Api\AuthApiController', 'reset']);
     $r->addRoute('GET', '/api/auth/me', ['App\Controllers\Api\AuthApiController', 'me']);
     $r->addRoute('POST', '/api/auth/logout', ['App\Controllers\Api\AuthApiController', 'logout']);
     $r->addRoute('GET', '/api/account/export', ['App\Controllers\Api\AccountApiController', 'export']);

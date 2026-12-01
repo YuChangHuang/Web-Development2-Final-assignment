@@ -147,6 +147,30 @@ class Config
      * GUESS: the networks below are where these shops ran programs when this was written.
      * Check each one when you apply, because programs move between networks.
      */
+    /**
+     * Outgoing mail (password reset links). Any SMTP service works, e.g. Brevo, Postmark, Mailgun.
+     * Empty SMTP_HOST = no mail is sent; in development the link is written to the PHP error log.
+     *
+     * @return array{host: string, port: int, user: string, password: string, from: string, from_name: string, secure: string}|null
+     */
+    public static function smtp(): ?array
+    {
+        $host = self::env('SMTP_HOST', '');
+        if ($host === '') {
+            return null;
+        }
+        return [
+            'host' => $host,
+            'port' => (int) self::env('SMTP_PORT', '587'),
+            'user' => self::env('SMTP_USER', ''),
+            'password' => self::env('SMTP_PASSWORD', ''),
+            'from' => self::env('MAIL_FROM', 'no-reply@' . (parse_url(self::appPublicUrl(), PHP_URL_HOST) ?: 'localhost')),
+            'from_name' => self::env('MAIL_FROM_NAME', 'Ride Lab'),
+            // "tls" (STARTTLS, port 587) or "ssl" (port 465)
+            'secure' => self::env('SMTP_SECURE', 'tls'),
+        ];
+    }
+
     public const AFFILIATE_RETAILERS = [
         // Bike-Discount (Germany, ships across the EU). Program on AWIN.
         'bike-discount' => [

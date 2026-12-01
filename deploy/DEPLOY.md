@@ -145,6 +145,25 @@ A purchase is unlocked by whichever comes first: the buyer returning to `/premiu
 the webhook (so closing the tab after paying is fine). Refunds: refund the payment in
 the Stripe Dashboard; the webhook then ends the pass or removes the unused report.
 
+## 7. Email for "forgot password"
+
+Paying customers must be able to get back into their account, so set up outgoing mail before you sell:
+
+1. Make a free account at an SMTP service, for example Brevo (300 mails a day free) or Postmark.
+2. Add your domain there and add the DNS records it shows (SPF and DKIM), so mail does not land in spam.
+3. Put the SMTP details in `.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`)
+   and restart: `docker compose -f docker-compose.prod.yml up -d`.
+4. Test it: Log in → Forgot your password? with your own email.
+
+Without `SMTP_HOST` the site still works, but reset links are not sent (the PHP log says so).
+
+## 8. Visitor numbers
+
+Log in as admin and open **Admin** (`/admin/stats`): page views, how many visitors entered their
+measurements, saw their size, clicked a shop, opened checkout and bought, plus where visitors came from,
+size feedback from owners and the most requested missing bikes. It is counted without cookies, so no
+cookie banner is needed. Also add the site to Google Search Console and submit `https://yourdomain/sitemap.xml`.
+
 ## Updating the site
 
 ```bash
