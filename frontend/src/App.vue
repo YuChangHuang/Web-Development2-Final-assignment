@@ -1,130 +1,118 @@
 <template>
   <div class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg">
-      <div class="container-fluid px-3 py-2">
-        <router-link class="navbar-brand" to="/">
-          <strong>Ride Lab</strong>
-        </router-link>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon" />
-        </button>
-        <div id="navbarNav" class="collapse navbar-collapse">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <router-link class="nav-link" to="/ranking">Find my size</router-link>
-            </li>
-            <li class="nav-item">
-              <router-link class="nav-link" to="/body-measurements">My measurements</router-link>
-            </li>
-            <li class="nav-item">
-              <router-link class="nav-link" to="/bikes">Bike catalogue</router-link>
-            </li>
-            <li class="nav-item">
-              <router-link class="nav-link" to="/compare">Compare bikes</router-link>
-            </li>
-            <li class="nav-item">
-              <router-link class="nav-link" to="/tyre-pressure">Tyre pressure</router-link>
-            </li>
-            <li class="nav-item">
-              <router-link class="nav-link" to="/premium">Sizing report</router-link>
-            </li>
-            <template v-if="auth.user">
+    <a href="#main" class="visually-hidden-focusable rl-skip">Skip to content</a>
+    <header class="rl-header" :class="{ 'rl-header--overlay': isHome }">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container-fluid">
+          <router-link class="rl-brand" to="/">Ride Lab</router-link>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon" />
+          </button>
+          <div id="navbarNav" class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
-              </li>
-              <li v-if="auth.isAdmin" class="nav-item">
-                <router-link class="nav-link" to="/admin/bikes">Admin</router-link>
-              </li>
-            </template>
-          </ul>
-          <ul class="navbar-nav ms-auto">
-            <template v-if="!auth.user">
-              <li class="nav-item">
-                <router-link class="nav-link" to="/login">Login</router-link>
+                <router-link class="nav-link" to="/ranking">Find my size</router-link>
               </li>
               <li class="nav-item">
-                <router-link class="btn btn-primary ms-lg-2 mt-2 mt-lg-0 d-inline-block" to="/register"> Register </router-link>
+                <router-link class="nav-link" to="/body-measurements">My measurements</router-link>
               </li>
-            </template>
-            <template v-else>
-              <li class="nav-item d-flex align-items-center flex-wrap">
-                <span class="navbar-text me-3 small">
-                  <router-link to="/account" class="text-decoration-none text-dark" title="Your account">
-                    <strong>{{ auth.user.username }}</strong>
+              <li class="nav-item">
+                <router-link class="nav-link" to="/bikes">Catalogue</router-link>
+              </li>
+              <li class="nav-item">
+                <router-link class="nav-link" to="/compare">Compare</router-link>
+              </li>
+              <li class="nav-item">
+                <router-link class="nav-link" to="/tyre-pressure">Tyre pressure</router-link>
+              </li>
+              <li class="nav-item">
+                <router-link class="nav-link" to="/premium">Sizing report</router-link>
+              </li>
+              <template v-if="auth.user">
+                <li class="nav-item">
+                  <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
+                </li>
+                <li v-if="auth.isAdmin" class="nav-item">
+                  <router-link class="nav-link" to="/admin/bikes">Admin</router-link>
+                </li>
+              </template>
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <template v-if="!auth.user">
+                <li class="nav-item">
+                  <router-link class="nav-link" to="/login">Log in</router-link>
+                </li>
+                <li class="nav-item">
+                  <router-link class="btn btn-accent btn-sm ms-lg-2 mt-2 mt-lg-0 d-inline-block" to="/register">Register</router-link>
+                </li>
+              </template>
+              <template v-else>
+                <li class="nav-item">
+                  <router-link to="/account" class="nav-link" title="Your account">
+                    {{ auth.user.username }}<span v-if="auth.isPremium" class="rl-pass-badge">PASS</span>
                   </router-link>
-                  <span v-if="auth.isPremium" class="badge bg-dark text-white ms-1">Pass</span>
-                </span>
-              </li>
-              <li class="nav-item">
-                <button type="button" class="nav-link btn btn-link text-dark text-decoration-none p-2" @click="onLogout">
-                  Logout
-                </button>
-              </li>
-            </template>
-          </ul>
+                </li>
+                <li class="nav-item">
+                  <button type="button" class="nav-link" @click="onLogout">Log out</button>
+                </li>
+              </template>
+            </ul>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
 
-    <main class="flex-grow-1">
-      <div class="container mt-3">
+    <main id="main" class="flex-grow-1">
+      <router-view v-if="isHome" />
+      <div v-else class="container rl-page">
         <router-view />
       </div>
     </main>
 
-    <footer class="mt-5">
-      <div class="container">
-        <div class="row py-4">
-          <div class="col-md-4 mb-4">
-            <h5>Ride Lab</h5>
-            <p>Your comprehensive bike fitting and comparison tool. Find your perfect ride today.</p>
+    <footer class="rl-footer">
+      <div class="rl-footer__inner">
+        <div class="rl-footer__cols">
+          <div>
+            <h2>Ride Lab</h2>
+            <p class="mb-0" style="max-width: 300px">
+              Find the bike size that fits you, from the brands' own geometry. Free, no account needed.
+            </p>
           </div>
-          <div class="col-md-4 mb-4">
-            <h5>Quick links</h5>
-            <ul class="list-unstyled">
-              <li><router-link to="/" class="text-decoration-none">Home</router-link></li>
-              <li><router-link to="/bikes" class="text-decoration-none">Bike catalogue</router-link></li>
-              <li><router-link to="/compare" class="text-decoration-none">Compare bikes</router-link></li>
-              <li><router-link to="/ranking" class="text-decoration-none">Find my size</router-link></li>
-              <li><router-link to="/tyre-pressure" class="text-decoration-none">Tyre pressure</router-link></li>
-              <li v-if="auth.user">
-                <router-link to="/my-bikes" class="text-decoration-none">My bikes</router-link>
-              </li>
-              <li v-if="!auth.user">
-                <router-link to="/login" class="text-decoration-none">Login</router-link>
-              </li>
-              <li v-if="!auth.user">
-                <router-link to="/register" class="text-decoration-none">Register</router-link>
-              </li>
+          <div>
+            <h2>Tools</h2>
+            <ul>
+              <li><router-link to="/ranking">Find my size</router-link></li>
+              <li><router-link to="/compare">Compare bikes</router-link></li>
+              <li><router-link to="/tyre-pressure">Tyre pressure</router-link></li>
+              <li><router-link to="/bikes">Bike catalogue</router-link></li>
+              <li><router-link to="/premium">Sizing report</router-link></li>
+              <li v-if="auth.user"><router-link to="/my-bikes">My bikes</router-link></li>
             </ul>
           </div>
-          <div class="col-md-4 mb-4">
-            <h5>About</h5>
-            <p>Ride Lab helps cyclists find the perfect bike fit based on body measurements and geometry comparisons.</p>
-            <ul class="list-unstyled">
-              <li><router-link to="/about" class="text-decoration-none">About Ride Lab</router-link></li>
-              <li><router-link to="/affiliate-disclosure" class="text-decoration-none">Affiliate disclosure</router-link></li>
-              <li><router-link to="/privacy" class="text-decoration-none">Privacy policy</router-link></li>
-              <li><router-link to="/terms" class="text-decoration-none">Terms of use</router-link></li>
+          <div>
+            <h2>About</h2>
+            <ul>
+              <li><router-link to="/about">About Ride Lab</router-link></li>
+              <li><router-link to="/affiliate-disclosure">Affiliate disclosure</router-link></li>
+              <li><router-link to="/privacy">Privacy policy</router-link></li>
+              <li><router-link to="/terms">Terms of use</router-link></li>
+              <li v-if="!auth.user"><router-link to="/login">Log in</router-link></li>
+              <li v-if="!auth.user"><router-link to="/register">Register</router-link></li>
             </ul>
           </div>
         </div>
-        <hr />
-        <div class="row pb-3">
-          <div class="col-12 text-center">
-            <p class="mb-0">&copy; {{ year }} Ride Lab. All rights reserved.</p>
-            <p class="small mb-0 mt-1">
-              Some shop links are affiliate links: we may earn a commission at no extra cost to you.
-            </p>
-          </div>
+        <div class="rl-footer__wordmark" aria-hidden="true">Ride Lab</div>
+        <div class="rl-footer__base">
+          <span>&copy; {{ year }} Ride Lab</span>
+          <span>Some shop links are affiliate links. They never change which size we recommend.</span>
         </div>
       </div>
     </footer>
@@ -133,9 +121,12 @@
 
 <script setup>
 import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
+const route = useRoute()
+const isHome = computed(() => route.name === 'home')
 const year = computed(() => new Date().getFullYear())
 
 onMounted(() => {
@@ -147,3 +138,15 @@ function onLogout() {
   window.location.href = '/'
 }
 </script>
+
+<style>
+.rl-skip {
+  position: absolute;
+  z-index: 50;
+  left: 16px;
+  top: 8px;
+  background: var(--rl-accent);
+  color: var(--rl-ink);
+  padding: 8px 12px;
+}
+</style>

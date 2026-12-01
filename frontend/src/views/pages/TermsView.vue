@@ -1,8 +1,7 @@
 <template>
+  <PageHeader compact eyebrow="Legal" title="Terms of use" :lead="'Last updated: ' + SITE.legalLastUpdated" />
   <article class="legal-page">
     <!-- GUESS: a plain-language starting point, not legal advice. Have it checked before launch. -->
-    <h1 class="h2 mb-1">Terms of use</h1>
-    <p class="text-secondary small">Last updated: {{ SITE.legalLastUpdated }}</p>
 
     <p>By using {{ SITE.name }} you agree to these terms. If you do not agree, please do not use the site.</p>
 

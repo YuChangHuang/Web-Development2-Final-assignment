@@ -1,10 +1,9 @@
 <template>
+  <PageHeader eyebrow="Tool · Side by side" title="Compare bikes">
+    <template #lead>Pick 2–3 bikes from the catalogue. Add your <router-link to="/body-measurements">body measurements</router-link>
+      (no account needed) to see how each one fits you.</template>
+  </PageHeader>
   <div>
-    <h1 class="h2 mb-3">Compare bikes</h1>
-    <p class="text-secondary mb-4">
-      Pick 2–3 bikes from the catalogue. Add your <router-link to="/body-measurements">body measurements</router-link> (no account
-      needed) to see how each one fits you.
-    </p>
 
     <div class="d-flex flex-wrap gap-2 mb-3">
       <span v-for="b in selected" :key="b.key" class="badge bg-dark text-white p-2 fw-normal d-inline-flex align-items-center gap-2">

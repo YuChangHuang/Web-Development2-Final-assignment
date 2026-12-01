@@ -1,7 +1,6 @@
 <template>
+  <PageHeader compact eyebrow="Legal" title="Affiliate disclosure" :lead="'Last updated: ' + SITE.legalLastUpdated" />
   <article class="legal-page">
-    <h1 class="h2 mb-1">Affiliate disclosure</h1>
-    <p class="text-secondary small">Last updated: {{ SITE.legalLastUpdated }}</p>
 
     <p>
       {{ SITE.name }} takes part in affiliate programs. When you click a <strong>Check price</strong> button and then buy

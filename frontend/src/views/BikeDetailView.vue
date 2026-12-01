@@ -1,31 +1,30 @@
 <template>
+  <PageHeader
+    v-if="bike"
+    :eyebrow="`${bike.category} · ${bike.year ?? 'year n/a'} · ${bike.wheel_size || 'geometry'}`"
+  >
+    <template #title>
+      <span class="bd-brand">{{ bike.brand }}</span>
+      {{ bike.model }}
+    </template>
+    <template #aside>
+      <router-link to="/bikes" class="bd-back">← All bikes</router-link>
+    </template>
+  </PageHeader>
   <div>
     <p v-if="loading" class="text-secondary">Loading…</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <article v-else-if="bike">
-      <div class="row g-4">
-        <div class="col-md-6 min-w-0">
-          <div class="ratio ratio-4x3 bg-white border overflow-hidden">
-            <div v-if="bike.image_url" class="detail-thumb-frame">
-              <img :src="bike.image_url" :alt="title" class="detail-hero-img" />
-            </div>
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-7 min-w-0">
+          <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
+            <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
+            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" />
           </div>
         </div>
-        <div class="col-md-6">
-          <p class="small text-uppercase text-secondary mb-1">{{ bike.category }}</p>
-          <h1 class="h2">{{ bike.brand }} {{ bike.model }}</h1>
-          <div class="text-secondary mt-1 bike-size-row">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <span>Year {{ bike.year ?? 'N/A' }}</span>
-              <template v-if="hasMultipleSizes">
-                <span aria-hidden="true">·</span>
-                <span class="small text-uppercase">Frame size</span>
-              </template>
-              <template v-else>
-                <span aria-hidden="true">·</span>
-                <span>Size {{ bike.frame_size ?? '—' }}</span>
-              </template>
-            </div>
+        <div class="col-lg-5">
+          <div class="bike-size-row">
+            <span class="bd-label">Frame size</span>
             <div
               v-if="hasMultipleSizes"
               class="d-flex flex-wrap gap-1 mt-2 bike-size-buttons"
@@ -36,7 +35,7 @@
                 v-for="opt in sizeOptions"
                 :key="opt.id"
                 type="button"
-                class="btn btn-sm bike-size-btn"
+                class="bike-size-btn"
                 :class="isSizeActive(opt.id) ? 'bike-size-btn--selected' : ''"
                 :aria-pressed="isSizeActive(opt.id)"
                 @click="selectSize(opt.id)"
@@ -44,20 +43,20 @@
                 {{ opt.frame_size ?? '—' }}
               </button>
             </div>
+            <p v-else class="bd-single">{{ bike.frame_size ?? '—' }}</p>
             <p v-if="hasMultipleSizes" class="small text-secondary mt-2 mb-0">
-              Tap a size to update geometry below.
+              Tap a size to update the geometry below.
             </p>
           </div>
-          <div class="row g-2 mt-3">
-            <div v-for="row in specs" :key="row.label" class="col-6">
-              <div class="border p-2 h-100">
-                <div class="small text-secondary">{{ row.label }}</div>
-                <div class="fw-medium">{{ row.value }}</div>
-              </div>
+          <dl class="bd-specs">
+            <div v-for="row in specs" :key="row.label" class="bd-specs__row">
+              <dt>{{ row.label }}</dt>
+              <dd>{{ row.value }}</dd>
             </div>
-          </div>
+          </dl>
+          <router-link to="/ranking" class="btn btn-accent w-100 mt-3">Does this size fit me? →</router-link>
           <div v-if="offers.length" class="mt-4">
-            <h2 class="h6 mb-2">Where to buy</h2>
+            <h2 class="bd-label mb-2">Where to buy</h2>
             <ShopLinks :offers="offers" />
           </div>
           <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
@@ -72,8 +71,9 @@
           </p>
         </div>
       </div>
-      <section v-if="variants.length > 1" class="mt-5">
-        <h2 class="h5">{{ title }} geometry, all sizes</h2>
+      <section v-if="variants.length > 1" class="bd-all">
+        <span class="rl-eyebrow">Geometry chart</span>
+        <h2 class="bd-all__title">{{ title }}, all sizes</h2>
         <div class="table-responsive">
           <table class="table table-sm small align-middle">
             <thead>
@@ -280,42 +280,147 @@ watch([bike, sizeOptions], ([b]) => {
 </script>
 
 <style scoped>
-.detail-thumb-frame {
-  position: absolute;
-  inset: 0;
+.bd-brand {
+  display: block;
+  font-size: 0.36em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rl-on-dark-muted);
+  margin-bottom: 0.18em;
+}
+.bd-back {
+  font-family: var(--rl-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rl-accent);
+  padding-bottom: 4px;
+}
+.bd-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--rl-mist);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  box-sizing: border-box;
-  overflow: hidden;
-  background: #fff;
+  padding: clamp(24px, 4vw, 48px);
 }
-.detail-hero-img {
+@media (min-width: 992px) {
+  .bd-media {
+    position: sticky;
+    top: 24px;
+  }
+}
+.bd-media--xray {
+  padding: 0;
+  background: #03070b;
+}
+.bd-media--xray .bd-media__img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.bd-media--xray .bd-media__tag {
+  top: auto;
+  bottom: 14px;
+}
+.bd-media__img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
   object-fit: contain;
-  object-position: center;
+  mix-blend-mode: multiply;
+}
+.bd-media__tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--rl-ink);
+  color: var(--rl-accent);
+  padding: 4px 10px;
+}
+.bd-label {
   display: block;
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rl-muted-2);
+}
+.bd-single {
+  margin: 4px 0 0;
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  font-size: 32px;
 }
 .bike-size-row {
   position: relative;
   z-index: 2;
 }
-/* Global main.css sets .btn { background: transparent } — override so selected size is clearly black */
 .bike-size-btn {
-  min-width: 2.75rem;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-family: var(--rl-font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  background: #fff;
+  color: var(--rl-ink);
+  border: 1px solid var(--rl-line);
+  cursor: pointer;
+  transition: border-color 0.15s;
 }
-.bike-size-btn--selected {
-  background: #000 !important;
-  color: #fff !important;
-  border-color: #000 !important;
+.bike-size-btn:hover {
+  border-color: var(--rl-ink);
 }
+.bike-size-btn--selected,
 .bike-size-btn--selected:hover {
-  background: #1a1a1a !important;
-  color: #fff !important;
-  border-color: #1a1a1a !important;
+  background: var(--rl-ink);
+  color: var(--rl-accent);
+  border-color: var(--rl-ink);
+}
+.bd-specs {
+  margin: 24px 0 0;
+  border-top: 2px solid var(--rl-ink);
+}
+.bd-specs__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rl-line);
+}
+.bd-specs dt {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--rl-muted);
+}
+.bd-specs dd {
+  margin: 0;
+  font-family: var(--rl-font-mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+.bd-all {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.bd-all__title {
+  margin: 8px 0 16px;
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 0.95;
 }
 </style>

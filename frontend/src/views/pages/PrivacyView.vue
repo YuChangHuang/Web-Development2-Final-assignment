@@ -1,9 +1,8 @@
 <template>
+  <PageHeader compact eyebrow="Legal" title="Privacy policy" :lead="'Last updated: ' + SITE.legalLastUpdated" />
   <article class="legal-page">
     <!-- GUESS: a plain-language starting point for a small site in the EU, not legal advice.
          Have it checked before you rely on it, and update it when you add analytics, ads or newsletters. -->
-    <h1 class="h2 mb-1">Privacy policy</h1>
-    <p class="text-secondary small">Last updated: {{ SITE.legalLastUpdated }}</p>
 
     <p>
       This policy explains what personal data {{ SITE.name }} collects, why, and what your rights are. {{ SITE.name }} is

@@ -1,12 +1,13 @@
 <template>
+  <PageHeader eyebrow="Step 01 · Your body" title="Body measurements">
+    <template #lead>
+      <template v-if="auth.user">Saved to your account. Only height and inseam are required.</template>
+      <template v-else>No account needed. Your measurements are kept in this browser only.
+        <router-link to="/register">Create an account</router-link> to keep them on other devices.</template>
+    </template>
+  </PageHeader>
   <div class="row">
     <div class="col-lg-7">
-      <h1 class="h2 mb-2">Body measurements</h1>
-      <p v-if="auth.user" class="text-secondary small mb-4">Saved to your account. Only height and inseam are required.</p>
-      <p v-else class="text-secondary small mb-4">
-        No account needed. Your measurements are kept in this browser only.
-        <router-link to="/register">Create an account</router-link> to keep them on other devices.
-      </p>
 
       <div v-if="filledFromBrowser" class="alert alert-info small">
         We filled in the measurements saved in this browser. Press Save to keep them in your account.

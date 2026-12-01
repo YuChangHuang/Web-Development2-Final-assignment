@@ -1,9 +1,8 @@
 <template>
-  <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-      <h1 class="h2 mb-4">Create account</h1>
-      <form class="card" @submit.prevent="submit">
-        <div class="card-body">
+  <AuthLayout eyebrow="Free account" title="Join Ride Lab">
+    <template #foot>Already have an account? <router-link to="/login">Log in</router-link>.</template>
+      <form @submit.prevent="submit">
+        <div>
           <div class="mb-3">
             <label class="form-label">Username</label>
             <input v-model="username" required class="form-control" autocomplete="username" />
@@ -22,11 +21,11 @@
           </button>
         </div>
       </form>
-    </div>
-  </div>
+  </AuthLayout>
 </template>
 
 <script setup>
+import AuthLayout from '@/components/AuthLayout.vue'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'

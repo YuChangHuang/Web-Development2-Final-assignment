@@ -1,15 +1,16 @@
 <template>
+  <PageHeader compact eyebrow="Garage · My bike" :title="item ? item.nickname || 'Untitled setup' : 'My bike'">
+    <template #aside>
+      <router-link to="/my-bikes" class="rl-back">← Back to My bikes</router-link>
+    </template>
+  </PageHeader>
   <div class="row">
     <div class="col-lg-10">
-      <p class="mb-3">
-        <router-link to="/my-bikes" class="text-decoration-none">← Back to My bikes</router-link>
-      </p>
 
       <div v-if="loading" class="text-secondary">Loading…</div>
       <div v-else-if="err" class="alert alert-danger">{{ err }}</div>
 
       <template v-else-if="item">
-        <h1 class="h2 mb-2">{{ item.nickname || 'Untitled setup' }}</h1>
         <p v-if="item.bike" class="small text-secondary mb-3">
           Catalogue baseline:
           <router-link :to="bikePath(item.bike)" class="text-decoration-none">
