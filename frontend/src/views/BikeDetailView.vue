@@ -108,6 +108,13 @@
           <router-link :to="{ path: '/ranking', query: { type: discipline } }" class="btn btn-outline-dark w-100 mt-3">
             Compare your size across all {{ disciplineLabel }} bikes →
           </router-link>
+          <FitFeedback
+            v-if="sizeOptions.length"
+            :key="bike.brand + bike.model"
+            :model="bike.model"
+            :sizes="sizeOptions"
+            :predicted-id="fit?.best_id ?? null"
+          />
           <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
           <p class="small text-secondary mt-2 mb-0">
             N/A means the manufacturer does not publish this value.
@@ -170,6 +177,7 @@ import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
+import FitFeedback from '@/components/FitFeedback.vue'
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, measurementParams, saveGuestMeasurements } from '@/utils/measurements'
 import { track } from '@/utils/track'

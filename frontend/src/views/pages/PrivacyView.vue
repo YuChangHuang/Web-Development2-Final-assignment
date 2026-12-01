@@ -42,6 +42,16 @@
         cannot be traced back to you. Browsers with Do Not Track switched on send nothing. We keep these counts for about
         13 months.
       </li>
+      <li>
+        <strong>Size feedback and bike requests:</strong> if you tell us whether your bike's size fits, we store the bike,
+        the size, your answer and, if you entered them, your height and inseam rounded to whole centimetres. A bike request
+        stores only the brand, model and note you type. Neither is linked to you.
+      </li>
+      <li>
+        <strong>Abuse protection:</strong> to stop password guessing and spam we count attempts per visitor for a short time
+        (for example 15 minutes). We store a scrambled code made from your IP address, never the address itself, and delete
+        it when that time is up.
+      </li>
     </ul>
 
     <h2 class="h5 mt-4">Why we use it</h2>

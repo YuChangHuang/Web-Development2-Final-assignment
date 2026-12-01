@@ -12,6 +12,9 @@ Cors::handlePreflight();
 
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/api/events', ['App\Controllers\Api\EventsApiController', 'store']);
+    $r->addRoute('POST', '/api/feedback/fit', ['App\Controllers\Api\FeedbackApiController', 'fit']);
+    $r->addRoute('POST', '/api/bike-requests', ['App\Controllers\Api\FeedbackApiController', 'bikeRequest']);
+    $r->addRoute('GET', '/api/admin/feedback', ['App\Controllers\Api\FeedbackApiController', 'adminList']);
     $r->addRoute('GET', '/api/admin/stats', ['App\Controllers\Api\EventsApiController', 'stats']);
     $r->addRoute('GET', '/api/health', ['App\Controllers\HealthController', 'check']);
     foreach (['/', '/ranking', '/compare', '/tyre-pressure', '/premium', '/sample-report', '/methodology',

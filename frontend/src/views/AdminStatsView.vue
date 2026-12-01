@@ -72,6 +72,38 @@
         </section>
       </div>
 
+      <div class="row g-4 mb-5">
+        <section class="col-lg-7">
+          <h2 class="h6">Size feedback from owners</h2>
+          <div class="table-responsive">
+            <table class="table table-sm small">
+              <thead>
+                <tr><th>Bike</th><th>Their size</th><th>We said</th><th>Answer</th><th>Height / inseam</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="f in feedback.fit" :key="f.id">
+                  <td>{{ f.brand }} {{ f.model }}</td>
+                  <td>{{ f.frame_size }}</td>
+                  <td>{{ f.predicted_size ?? '—' }}</td>
+                  <td>{{ ANSWER[f.answer] ?? f.answer }}</td>
+                  <td>{{ f.height_cm ? `${f.height_cm} / ${f.inseam_cm ?? '—'} cm` : '—' }}</td>
+                </tr>
+                <tr v-if="!feedback.fit.length"><td colspan="5" class="text-secondary">No answers yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="col-lg-5">
+          <h2 class="h6">Most requested bikes</h2>
+          <table class="table table-sm small">
+            <tbody>
+              <tr v-for="r in feedback.requests" :key="r.brand + r.model"><td>{{ r.brand }} {{ r.model }}</td><td class="text-end">{{ r.n }}</td></tr>
+              <tr v-if="!feedback.requests.length"><td class="text-secondary">No requests yet</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
       <section>
         <h2 class="h6">By day</h2>
         <div class="table-responsive">
@@ -108,6 +140,8 @@ const LABELS = {
   purchase: 'Bought',
 }
 
+const ANSWER = { fits: 'Fits', too_small: 'Too small', too_big: 'Too big', unsure: 'Not sure' }
+const feedback = ref({ fit: [], requests: [] })
 const days = ref(30)
 const stats = ref(null)
 const loading = ref(true)
@@ -145,7 +179,14 @@ function setDays(d) {
   load()
 }
 
-onMounted(load)
+onMounted(async () => {
+  load()
+  try {
+    feedback.value = (await api.get('/api/admin/feedback')).data
+  } catch {
+    /* the stats still show */
+  }
+})
 </script>
 
 <style scoped>
