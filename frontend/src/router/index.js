@@ -7,6 +7,9 @@ const routes = [
   { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
   { path: '/bikes', name: 'bikes', component: () => import('@/views/BikesView.vue'), meta: { title: 'Bike geometry catalogue', description: 'Stack, reach and angles for every size of 20 popular road, gravel and mountain bikes, copied from the manufacturers.' } },
   { path: '/bikes/:id', name: 'bike-detail', component: () => import('@/views/BikeDetailView.vue') },
+  { path: '/size-guide', name: 'size-guides', component: () => import('@/views/guides/SizeGuideIndexView.vue'), meta: { title: 'Bike size guides by height', description: 'Which frame size do you need? Size charts by rider height for popular road, gravel and mountain bikes, worked out from the brands\' own geometry.' } },
+  { path: '/size-guide/:slug', name: 'size-guide', component: () => import('@/views/guides/SizeGuideView.vue') },
+  { path: '/compare/:pair', name: 'model-compare', component: () => import('@/views/guides/ModelCompareView.vue') },
   { path: '/compare', name: 'compare', component: () => import('@/views/CompareView.vue'), meta: { title: 'Compare bike geometry', description: 'Put two or three bikes side by side: stack, reach, angles, and how each one fits you.' } },
   { path: '/tyre-pressure', name: 'tyre-pressure', component: () => import('@/views/TyrePressureView.vue'), meta: { title: 'Tyre pressure calculator', description: 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.' } },
   { path: '/about', name: 'about', component: () => import('@/views/pages/AboutView.vue'), meta: { title: 'About' } },
@@ -96,7 +99,7 @@ router.beforeEach(async (to) => {
 
 // Title, description and robots tag per page. The bike detail page sets its own once the bike has loaded.
 router.afterEach((to) => {
-  if (to.name === 'bike-detail') return
+  if (['bike-detail', 'size-guide', 'model-compare'].includes(to.name)) return
   setPageMeta({ title: to.meta.title, description: to.meta.description, noindex: to.meta.noindex, path: to.path })
 })
 

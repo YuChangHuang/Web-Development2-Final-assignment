@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 use App\Config;
 use App\Services\BikeService;
+use App\Services\FitAnalysisService;
+use App\Services\SizeGuideService;
 
 /**
  * robots.txt and sitemap.xml, built from the live catalogue so new bikes appear without a deploy,
@@ -52,6 +54,14 @@ class SeoController
                 'loc' => $base . '/bikes/' . $b->id . '-' . self::slug($b->brand . ' ' . $b->model . ' ' . $b->frame_size),
                 'lastmod' => $b->checked_on ?: null,
             ];
+        }
+
+        $guides = new SizeGuideService();
+        foreach ($guides->models() as $m) {
+            $urls[] = ['loc' => $base . '/size-guide/' . $m['slug'], 'lastmod' => $m['sizes'][0]->checked_on ?: null];
+        }
+        foreach ($guides->allPairs() as $pair) {
+            $urls[] = ['loc' => $base . '/compare/' . $pair, 'lastmod' => null];
         }
 
         header('Content-Type: application/xml; charset=utf-8');
@@ -155,6 +165,174 @@ class SeoController
         ]);
     }
 
+    private const VERDICT_TEXT = [
+        FitAnalysisService::VERDICT_RECOMMENDED => 'Good fit',
+        FitAnalysisService::VERDICT_ADJUST => 'Fits with changes',
+        FitAnalysisService::VERDICT_NOT_RECOMMENDED => 'Poor fit',
+        FitAnalysisService::VERDICT_UNKNOWN => 'No data',
+    ];
+
+    /** Breadcrumb structured data: list of [name, path]. */
+    private static function breadcrumbs(array $items): array
+    {
+        $base = Config::appPublicUrl();
+        $list = [];
+        foreach (array_values($items) as $i => [$name, $path]) {
+            $list[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => $base . $path];
+        }
+        return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
+    }
+
+    /** GET /size-guide: every model's size guide. */
+    public function sizeGuideList($vars = []): void
+    {
+        $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $items = '';
+        foreach ((new SizeGuideService())->models() as $m) {
+            $items .= '<li><a href="/size-guide/' . $e($m['slug']) . '">' . $e($m['brand'] . ' ' . $m['model']) . ' size guide</a> ('
+                . $e($m['category']) . ')</li>';
+        }
+        $description = 'Which frame size do you need? Size charts by rider height for popular road, gravel and mountain bikes, worked out from the brands\' own geometry.';
+        $this->sendIndex([
+            'title' => 'Bike size guides by height | Ride Lab',
+            'description' => $description,
+            'canonical' => Config::appPublicUrl() . '/size-guide',
+            'robots' => 'index, follow',
+            'body' => '<main class="container py-4"><h1>Bike size guides</h1><p>' . $e($description) . '</p><ul>' . $items . '</ul></main>',
+            'jsonld' => self::breadcrumbs([['Home', '/'], ['Size guides', '/size-guide']]),
+        ]);
+    }
+
+    /** GET /size-guide/{slug}: which size of one model for which height. */
+    public function sizeGuidePage($vars = []): void
+    {
+        $g = (new SizeGuideService())->guide((string) ($vars['slug'] ?? ''));
+        if ($g === null) {
+            $this->notFound();
+        }
+        $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $base = Config::appPublicUrl();
+        $name = $g['name'];
+
+        $heightRows = '';
+        foreach ($g['heights'] as $r) {
+            $heightRows .= '<tr><th scope="row">' . (int) $r['height_cm'] . ' cm</th><td>' . $e($r['size'] ?? '–')
+                . ($r['alternative'] ? ' or ' . $e($r['alternative']) : '') . '</td><td>' . $e(self::VERDICT_TEXT[$r['verdict']] ?? '') . '</td></tr>';
+        }
+        $sizeRows = '';
+        $ranges = [];
+        foreach ($g['sizes'] as $s) {
+            $range = $s['height_from_cm'] ? $s['height_from_cm'] . '–' . $s['height_to_cm'] . ' cm' : '–';
+            if ($s['height_from_cm']) {
+                $ranges[] = $s['frame_size'] . ' ' . $range;
+            }
+            $sizeRows .= '<tr><th scope="row">' . $e($s['frame_size']) . '</th><td>' . $e($range) . '</td><td>'
+                . $e($s['stack_mm'] ?? '–') . '</td><td>' . $e($s['reach_mm'] ?? '–') . '</td></tr>';
+        }
+        $faqHtml = '';
+        foreach ($g['faq'] as $f) {
+            $faqHtml .= '<h3>' . $e($f['q']) . '</h3><p>' . $e($f['a']) . '</p>';
+        }
+        $compare = '';
+        foreach ($g['compare_with'] as $c) {
+            $compare .= '<li><a href="/compare/' . $e($c['pair']) . '">' . $e($name . ' vs ' . $c['name']) . '</a></li>';
+        }
+
+        $description = $name . ' size chart by height' . ($ranges ? ': ' . implode(', ', array_slice($ranges, 0, 4)) : '')
+            . '. Worked out from the brand\'s geometry. Check your exact size free.';
+        $body = '<main class="container py-4"><h1>' . $e($name) . ' size guide</h1>'
+            . '<p>Which size ' . $e($name) . ' do you need? The table shows the best size by rider height, worked out from '
+            . $e($g['brand']) . '\'s published geometry. Assumes: ' . $e($g['assumptions']) . '</p>'
+            . '<h2>Size by height</h2><table><thead><tr><th>Height</th><th>Size</th><th>Fit</th></tr></thead><tbody>' . $heightRows . '</tbody></table>'
+            . '<h2>Sizes and geometry</h2><table><thead><tr><th>Size</th><th>Rider height</th><th>Stack (mm)</th><th>Reach (mm)</th></tr></thead><tbody>'
+            . $sizeRows . '</tbody></table>'
+            . '<p><a href="/ranking">Find your exact size with your own measurements</a> · <a href="' . $e($g['bike_path']) . '">Full ' . $e($name) . ' geometry</a></p>'
+            . '<h2>Questions</h2>' . $faqHtml
+            . ($compare ? '<h2>Compare the ' . $e($name) . '</h2><ul>' . $compare . '</ul>' : '')
+            . '</main>';
+
+        $faqLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(static fn ($f) => [
+                '@type' => 'Question',
+                'name' => $f['q'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+            ], $g['faq']),
+        ];
+        $this->sendIndex([
+            'title' => $name . ' size guide: which size for your height? | Ride Lab',
+            'description' => $description,
+            'canonical' => $base . '/size-guide/' . $g['slug'],
+            'robots' => 'index, follow',
+            'body' => $body,
+            'jsonld' => [$faqLd, self::breadcrumbs([['Home', '/'], ['Size guides', '/size-guide'], [$name, '/size-guide/' . $g['slug']]])],
+            'image' => $g['image_url'],
+        ]);
+    }
+
+    /** GET /compare/{a}-vs-{b}: geometry and sizing of two models side by side. */
+    public function comparePage($vars = []): void
+    {
+        $c = (new SizeGuideService())->comparison((string) ($vars['pair'] ?? ''));
+        if ($c === null) {
+            $this->notFound();
+        }
+        if (isset($c['redirect'])) {
+            header('Location: /compare/' . $c['redirect'], true, 301);
+            exit;
+        }
+        $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $a = $c['a']['name'];
+        $b = $c['b']['name'];
+        $rows = '';
+        foreach ($c['heights'] as $r) {
+            $rows .= '<tr><th scope="row">' . (int) $r['height_cm'] . ' cm</th><td>' . $e($r['a']['size'] ?? '–') . '</td><td>'
+                . $e($r['b']['size'] ?? '–') . '</td></tr>';
+        }
+        $geo = static function (array $side) use ($e): string {
+            $out = '';
+            foreach ($side['sizes'] as $s) {
+                $out .= '<tr><th scope="row">' . $e($s['frame_size']) . '</th><td>' . $e($s['stack_mm'] ?? '–') . '</td><td>'
+                    . $e($s['reach_mm'] ?? '–') . '</td><td>' . $e($s['head_tube_angle'] ?? '–') . '</td><td>' . $e($s['seat_tube_angle'] ?? '–') . '</td></tr>';
+            }
+            return '<h3>' . $e($side['name']) . '</h3><table><thead><tr><th>Size</th><th>Stack</th><th>Reach</th><th>Head angle</th><th>Seat angle</th></tr></thead><tbody>'
+                . $out . '</tbody></table>';
+        };
+        $summary = implode(' ', $c['summary']);
+        $body = '<main class="container py-4"><h1>' . $e($a) . ' vs ' . $e($b) . ' geometry</h1>'
+            . '<p>' . $e($summary) . '</p>'
+            . '<h2>Which size of each, by height</h2><table><thead><tr><th>Height</th><th>' . $e($a) . '</th><th>' . $e($b)
+            . '</th></tr></thead><tbody>' . $rows . '</tbody></table><p>Assumes: ' . $e($c['assumptions']) . '</p>'
+            . '<h2>Geometry</h2>' . $geo($c['a']) . $geo($c['b'])
+            . '<p><a href="/compare?ids=' . (int) $c['compare_ids'][0] . ',' . (int) $c['compare_ids'][1] . '">Compare how both fit you</a> · '
+            . '<a href="/size-guide/' . $e($c['a']['slug']) . '">' . $e($a) . ' size guide</a> · <a href="/size-guide/' . $e($c['b']['slug']) . '">'
+            . $e($b) . ' size guide</a></p></main>';
+
+        $this->sendIndex([
+            'title' => $a . ' vs ' . $b . ': geometry and sizing compared | Ride Lab',
+            'description' => mb_substr($a . ' vs ' . $b . ' geometry: stack, reach and which size of each fits your height. ' . $summary, 0, 300),
+            'canonical' => Config::appPublicUrl() . '/compare/' . $c['pair'],
+            'robots' => 'index, follow',
+            'body' => $body,
+            'jsonld' => self::breadcrumbs([['Home', '/'], ['Compare', '/compare'], [$a . ' vs ' . $b, '/compare/' . $c['pair']]]),
+            'image' => $c['a']['image_url'],
+        ]);
+    }
+
+    private function notFound(): never
+    {
+        $this->sendIndex([
+            'title' => 'Page not found | Ride Lab',
+            'description' => '',
+            'canonical' => null,
+            'robots' => 'noindex, nofollow',
+            'body' => '',
+            'jsonld' => null,
+        ], 404);
+        exit;
+    }
+
     /** GET /bikes: the catalogue, as plain links to every model. */
     public function bikeList($vars = []): void
     {
@@ -185,7 +363,7 @@ class SeoController
      * Sends the built index.html with this page's head tags and content. Falls back to the plain
      * file (or a minimal page) when the build is missing, so the app still loads.
      *
-     * @param array{title: string, description: string, canonical: ?string, robots: string, body: string, jsonld: ?array} $page
+     * @param array{title: string, description: string, canonical: ?string, robots: string, body: string, jsonld: ?array, image?: ?string} $page
      */
     private function sendIndex(array $page, int $status = 200): void
     {
@@ -208,11 +386,16 @@ class SeoController
             $head .= '<link rel="canonical" href="' . $e($page['canonical']) . '" />'
                 . '<meta property="og:url" content="' . $e($page['canonical']) . '" />';
         }
+        $image = $page['image'] ?? null;
+        $image = $image ? (str_starts_with($image, 'http') ? $image : Config::appPublicUrl() . $image) : Config::appPublicUrl() . '/og-image.png';
+        $head .= '<meta property="og:image" content="' . $e($image) . '" /><meta name="twitter:card" content="summary_large_image" />';
         if ($page['jsonld']) {
-            // JSON_HEX_TAG keeps "</script>" in a value from closing the tag.
-            $head .= '<script type="application/ld+json">'
-                . json_encode($page['jsonld'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)
-                . '</script>';
+            // One object or a list of them. JSON_HEX_TAG keeps "</script>" in a value from closing the tag.
+            foreach (array_is_list($page['jsonld']) ? $page['jsonld'] : [$page['jsonld']] as $ld) {
+                $head .= '<script type="application/ld+json">'
+                    . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)
+                    . '</script>';
+            }
         }
         $html = str_replace('</head>', $head . "\n  </head>", $html);
         $html = str_replace('<div id="app"></div>', '<div id="app">' . $page['body'] . '</div>', $html);

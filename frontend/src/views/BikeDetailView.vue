@@ -155,7 +155,8 @@
           </table>
         </div>
         <p class="small text-secondary mb-0">
-          Not sure which size? <router-link to="/ranking">Find my size</router-link> compares your body with every size.
+          Not sure which size? See the <router-link :to="`/size-guide/${slugify(bike.brand + ' ' + bike.model)}`">{{ title }} size guide by height</router-link>,
+          or <router-link to="/ranking">find my size</router-link> to compare your body with every size.
         </p>
       </section>
     </article>
@@ -164,7 +165,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { bikePath, setPageMeta } from '@/utils/seo'
+import { bikePath, setPageMeta, slugify } from '@/utils/seo'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'

@@ -16,6 +16,12 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/sitemap.xml', ['App\Controllers\SeoController', 'sitemap']);
     // Bike pages are rendered with their content for search engines; the Vue app takes over in the browser.
     $r->addRoute('GET', '/bikes', ['App\Controllers\SeoController', 'bikeList']);
+    $r->addRoute('GET', '/size-guide', ['App\Controllers\SeoController', 'sizeGuideList']);
+    $r->addRoute('GET', '/size-guide/{slug:[a-z0-9.-]+}', ['App\Controllers\SeoController', 'sizeGuidePage']);
+    $r->addRoute('GET', '/compare/{pair:[a-z0-9.-]+-vs-[a-z0-9.-]+}', ['App\Controllers\SeoController', 'comparePage']);
+    $r->addRoute('GET', '/api/size-guides', ['App\Controllers\Api\SizeGuideApiController', 'index']);
+    $r->addRoute('GET', '/api/size-guides/{slug:[a-z0-9.-]+}', ['App\Controllers\Api\SizeGuideApiController', 'show']);
+    $r->addRoute('GET', '/api/model-compare/{pair:[a-z0-9.-]+}', ['App\Controllers\Api\SizeGuideApiController', 'compare']);
     $r->addRoute('GET', '/bikes/{id:\d+}{slug:(?:-[^/]*)?}', ['App\Controllers\SeoController', 'bikePage']);
     $r->addRoute('POST', '/api/auth/register', ['App\Controllers\Api\AuthApiController', 'register']);
     $r->addRoute('POST', '/api/auth/login', ['App\Controllers\Api\AuthApiController', 'login']);
