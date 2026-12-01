@@ -333,6 +333,73 @@ class SeoController
         exit;
     }
 
+    /** Head tags for the app's own pages, so link previews and crawlers see them without JavaScript. Same text as router/index.js. */
+    private const STATIC_META = [
+        '/' => ['Ride Lab: find the bike size that fits you', 'Find the bike size that fits you. Enter your height and inseam and see the best size of popular road, gravel and mountain bikes, using real manufacturer geometry. Free.'],
+        '/ranking' => ['Find my bike size', 'Which size of each bike fits you? Enter your height and inseam and get the best size of 20 road, gravel and mountain bikes, with reasons.'],
+        '/compare' => ['Compare bike geometry', 'Put two or three bikes side by side: stack, reach, angles, a frame overlay, and how each one fits you.'],
+        '/tyre-pressure' => ['Tyre pressure calculator', 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.'],
+        '/premium' => ['Personal sizing report', 'Stem length, spacers, saddle height and bar width for every bike that fits you. One report or a 6-month pass.'],
+        '/sample-report' => ['Sample sizing report', 'A full Ride Lab sizing report for an example rider: best sizes, stem, spacers, saddle height, bar width and crank length for every bike.'],
+        '/methodology' => ['How we work out your bike size', 'The contact-point method behind Ride Lab: saddle height, hand position, stem and spacers, the sources, and the limits.'],
+        '/body-measurements' => ['My measurements', 'How to measure your height and inseam for bike sizing, and save them.'],
+        '/about' => ['About', 'Who makes Ride Lab, where the geometry comes from, and how the site earns money.'],
+        '/affiliate-disclosure' => ['Affiliate disclosure', 'How Ride Lab earns money from shop links, and why that never changes which size we recommend.'],
+        '/privacy' => ['Privacy policy', 'What Ride Lab stores about you, why, and how to export or delete it.'],
+        '/terms' => ['Terms of use', 'The terms for using Ride Lab and buying a sizing report.'],
+    ];
+
+    /** GET on one of the app's own pages: the built index.html with that page's head tags. */
+    public function staticPage($vars = []): void
+    {
+        $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
+        [$title, $description] = self::STATIC_META[$path] ?? self::STATIC_META['/'];
+        $base = Config::appPublicUrl();
+        $jsonld = null;
+        if ($path === '/') {
+            $jsonld = [[
+                '@context' => 'https://schema.org',
+                '@type' => 'WebSite',
+                'name' => 'Ride Lab',
+                'url' => $base . '/',
+                'description' => $description,
+            ], [
+                '@context' => 'https://schema.org',
+                '@type' => 'Organization',
+                'name' => 'Ride Lab',
+                'url' => $base . '/',
+                'logo' => $base . '/og-image.jpg',
+            ]];
+        }
+        $this->sendIndex([
+            'title' => $path === '/' ? $title : $title . ' | Ride Lab',
+            'description' => $description,
+            'canonical' => $base . ($path === '/' ? '/' : $path),
+            'robots' => 'index, follow',
+            'body' => '',
+            'jsonld' => $jsonld,
+        ]);
+    }
+
+    /** Login, account and other private app pages: the app as it is, kept out of search results. */
+    public function privatePage($vars = []): void
+    {
+        $this->sendIndex([
+            'title' => 'Ride Lab',
+            'description' => '',
+            'canonical' => null,
+            'robots' => 'noindex, nofollow',
+            'body' => '',
+            'jsonld' => null,
+        ]);
+    }
+
+    /** Any other GET that is not a file: the app, with a 404 status so search engines skip it. */
+    public function notFoundPage($vars = []): void
+    {
+        $this->notFound();
+    }
+
     /** GET /bikes: the catalogue, as plain links to every model. */
     public function bikeList($vars = []): void
     {
@@ -387,7 +454,7 @@ class SeoController
                 . '<meta property="og:url" content="' . $e($page['canonical']) . '" />';
         }
         $image = $page['image'] ?? null;
-        $image = $image ? (str_starts_with($image, 'http') ? $image : Config::appPublicUrl() . $image) : Config::appPublicUrl() . '/og-image.png';
+        $image = $image ? (str_starts_with($image, 'http') ? $image : Config::appPublicUrl() . $image) : Config::appPublicUrl() . '/og-image.jpg';
         $head .= '<meta property="og:image" content="' . $e($image) . '" /><meta name="twitter:card" content="summary_large_image" />';
         if ($page['jsonld']) {
             // One object or a list of them. JSON_HEX_TAG keeps "</script>" in a value from closing the tag.

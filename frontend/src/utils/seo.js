@@ -1,5 +1,6 @@
 // Page title, description, canonical link and robots tag for each page.
-// Search engines render the app, so setting these from the router and the detail page is enough.
+// The server already puts them in the HTML (app/src/Controllers/SeoController.php); this keeps them right while
+// people move around the app.
 
 const SITE_NAME = 'Ride Lab'
 export const DEFAULT_DESCRIPTION =
@@ -36,6 +37,9 @@ export function setPageMeta({ title, description, path, noindex } = {}) {
   metaTag('property', 'og:title').setAttribute('content', fullTitle)
   metaTag('property', 'og:description').setAttribute('content', desc)
   metaTag('property', 'og:type').setAttribute('content', 'website')
+  if (!document.head.querySelector('meta[property="og:image"]')) {
+    metaTag('property', 'og:image').setAttribute('content', window.location.origin + '/og-image.jpg')
+  }
   metaTag('name', 'robots').setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow')
   const url = window.location.origin + (path ?? window.location.pathname)
   linkTag('canonical').setAttribute('href', url)

@@ -30,31 +30,30 @@ www.{$DOMAIN} {
 		-Server
 	}
 
-	# JSON API, the affiliate "Check price" redirect, robots.txt, the sitemap and the bike pages
-	# go to PHP (always the front controller). PHP sends bike pages as the app's index.html with
-	# the title, description and geometry table already filled in, for search engines.
-	@backend path /api /api/* /go/* /robots.txt /sitemap.xml /bikes /bikes/*
-	handle @backend {
-		rewrite * /index.php
-		php_fastcgi php:9000
+	# Static files (the built app, images, uploads) are served as they are, never run.
+	@static {
+		file {path}
+		not path /
+		not path *.php
 	}
-
-	# Everything else is the Vue app and its static files. PHP is never run here,
-	# so an uploaded file can never execute.
-	handle {
+	handle @static {
 		@hashed path /assets/*
 		header @hashed Cache-Control "public, max-age=31536000, immutable"
-		@images path /images/* /uploads/*
+		@images path /images/* /uploads/* /og-image.jpg
 		header @images Cache-Control "public, max-age=604800"
-		@php path *.php
-		respond @php 404
 		@dotfiles path */.*
 		respond @dotfiles 404
-
-		# Unknown paths load the app, which shows its own "page not found" screen.
-		try_files {path} /index.html
 		header /index.html Cache-Control "no-cache"
 		file_server
+	}
+
+	# Everything else goes to PHP (always the front controller): the JSON API, the "Check price"
+	# redirect, robots.txt, the sitemap, and every page address. PHP sends pages as the app's
+	# index.html with that page's title and description, and fills in the content of the bike,
+	# size guide and comparison pages for search engines. Unknown addresses get a 404 status.
+	handle {
+		rewrite * /index.php
+		php_fastcgi php:9000
 	}
 
 	# No access log on purpose: it would store every visitor's IP address, which the

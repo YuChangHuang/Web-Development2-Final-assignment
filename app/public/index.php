@@ -12,6 +12,13 @@ Cors::handlePreflight();
 
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/api/health', ['App\Controllers\HealthController', 'check']);
+    foreach (['/', '/ranking', '/compare', '/tyre-pressure', '/premium', '/sample-report', '/methodology',
+        '/body-measurements', '/about', '/affiliate-disclosure', '/privacy', '/terms'] as $page) {
+        $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'staticPage']);
+    }
+    foreach (['/login', '/register', '/account', '/my-bikes', '/my-bikes/{id:\d+}', '/reports/{id:\d+}', '/admin/bikes'] as $page) {
+        $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'privatePage']);
+    }
     $r->addRoute('GET', '/robots.txt', ['App\Controllers\SeoController', 'robots']);
     $r->addRoute('GET', '/sitemap.xml', ['App\Controllers\SeoController', 'sitemap']);
     // Bike pages are rendered with their content for search engines; the Vue app takes over in the browser.
@@ -79,6 +86,10 @@ $routeInfo = $dispatcher->dispatch($httpMethod, $uri);
 
 switch ($routeInfo[0]) {
     case FastRoute\Dispatcher::NOT_FOUND:
+        // A page address that matches nothing (e.g. /size-guide/unknown): the app with a 404 status.
+        if ($httpMethod === 'GET' && !str_starts_with($uri, '/api/')) {
+            (new \App\Controllers\SeoController())->notFoundPage();
+        }
         http_response_code(404);
         header('Content-Type: application/json');
         Cors::sendHeaders();
