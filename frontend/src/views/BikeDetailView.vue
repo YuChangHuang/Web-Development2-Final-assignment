@@ -213,10 +213,10 @@ const bestReasons = computed(() => {
 })
 
 /** Saved measurements when logged in, else the ones kept in this browser. Quietly does nothing without either. */
-async function loadFit() {
+async function loadFit(entered = null) {
   const id = bike.value?.id
   if (!id) return
-  const local = loadGuestMeasurements()
+  const local = entered ?? loadGuestMeasurements()
   if (!auth.user && !local) {
     fit.value = null
     return
@@ -249,9 +249,10 @@ async function submitQuickFit() {
     quickError.value = first
     return
   }
+  // Use what was typed even when the browser refuses to store it (private mode, full storage).
   saveGuestMeasurements(m)
   track('measurements_entered', { page: 'detail' })
-  await loadFit()
+  await loadFit(auth.user ? null : m)
 }
 
 function editMeasurements() {

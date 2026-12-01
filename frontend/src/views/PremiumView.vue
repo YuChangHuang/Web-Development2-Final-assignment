@@ -217,7 +217,6 @@ onMounted(async () => {
       await api.post('/api/premium/verify-session', { session_id: sid })
       await auth.fetchMe()
       paySuccess.value = 'You can make your report now.'
-      track('purchase')
     } catch (e) {
       error.value = e.response?.data?.error || 'We could not confirm the payment yet. Refresh this page in a minute.'
     }

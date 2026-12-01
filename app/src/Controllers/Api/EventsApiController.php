@@ -28,7 +28,8 @@ class EventsApiController extends ApiController
             $this->noContent();
         }
         $name = (string) ($data['name'] ?? '');
-        if (!in_array($name, array_merge(self::FUNNEL, self::OTHER), true)) {
+        // Purchases are counted by the server when the payment is granted, never from the browser.
+        if ($name === 'purchase' || !in_array($name, array_merge(self::FUNNEL, self::OTHER), true)) {
             $this->noContent();
         }
         $path = self::clean((string) ($data['path'] ?? ''), '#^/[A-Za-z0-9/_.,-]*$#', 200);
