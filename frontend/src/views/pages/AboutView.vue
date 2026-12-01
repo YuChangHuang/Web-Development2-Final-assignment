@@ -33,8 +33,9 @@
 
     <h2 class="h5 mt-4">A note on fit scores</h2>
     <p>
-      Fit scores are a quick guide based on simple formulas. They are not a replacement for a professional bike fit or a
-      test ride. Always check the brand's own size chart before you buy.
+      Fit results come from a contact-point method that works out where your saddle and hands need to be and whether each
+      frame can get them there with normal parts. <router-link to="/methodology">Read exactly how it works</router-link>.
+      They are not a replacement for a professional bike fit or a test ride. Always check the brand's own size chart before you buy.
     </p>
 
     <h2 class="h5 mt-4">Contact</h2>

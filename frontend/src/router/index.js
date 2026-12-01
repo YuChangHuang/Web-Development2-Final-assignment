@@ -12,6 +12,7 @@ const routes = [
   { path: '/compare/:pair', name: 'model-compare', component: () => import('@/views/guides/ModelCompareView.vue') },
   { path: '/compare', name: 'compare', component: () => import('@/views/CompareView.vue'), meta: { title: 'Compare bike geometry', description: 'Put two or three bikes side by side: stack, reach, angles, and how each one fits you.' } },
   { path: '/tyre-pressure', name: 'tyre-pressure', component: () => import('@/views/TyrePressureView.vue'), meta: { title: 'Tyre pressure calculator', description: 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.' } },
+  { path: '/methodology', name: 'methodology', component: () => import('@/views/pages/MethodologyView.vue'), meta: { title: 'How we work out your bike size', description: 'The contact-point method behind Ride Lab: saddle height, hand position, stem and spacers, the sources, and the limits.' } },
   { path: '/about', name: 'about', component: () => import('@/views/pages/AboutView.vue'), meta: { title: 'About' } },
   {
     path: '/affiliate-disclosure',
