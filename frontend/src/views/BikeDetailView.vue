@@ -19,7 +19,7 @@
         <div class="col-lg-7 min-w-0">
           <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
             <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
-            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" />
+            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" fetchpriority="high" decoding="async" />
           </div>
         </div>
         <div class="col-lg-5">

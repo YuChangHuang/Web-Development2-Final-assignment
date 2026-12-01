@@ -31,14 +31,14 @@ CATEGORIES = ('race', 'aero', 'endurance', 'gravel', 'mtb')
 # that exact bike get a neutral illustration instead of a photo of a different bike.
 PHOTOS = {
     ('Specialized', 'Tarmac SL8'): 'Specialized Tarmac SL8.webp',
-    ('Trek', 'Domane SL Gen 4'): 'Trek Domane SL 7.jpg',
-    ('Cannondale', 'SuperSix EVO'): 'Cannondale SuperSix EVO.jpg',
-    ('Giant', 'TCR Advanced Pro'): 'Giant TCR Advanced Pro.jpg',
+    ('Trek', 'Domane SL Gen 4'): 'Trek Domane SL 7.webp',
+    ('Cannondale', 'SuperSix EVO'): 'Cannondale SuperSix EVO.webp',
+    ('Giant', 'TCR Advanced Pro'): 'Giant TCR Advanced Pro.webp',
     ('Canyon', 'Aeroad CF SLX'): 'Canyon Aeroad CF SLX.webp',
     ('Pinarello', 'Dogma F'): 'Pinarello Dogma F.webp',
     ('Cervelo', 'R5'): 'Cervelo R5.webp',
-    ('Scott', 'Addict RC'): 'Scott Addict RC.png',
-    ('BMC', 'Teammachine SLR01'): 'BMC Teammachine SLR.jpg',
+    ('Scott', 'Addict RC'): 'Scott Addict RC.webp',
+    ('BMC', 'Teammachine SLR01'): 'BMC Teammachine SLR.webp',
     ('Colnago', 'V4Rs'): 'Colnago V4Rs.webp',
 }
 ILLUSTRATION = {

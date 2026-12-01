@@ -52,7 +52,7 @@
           <div class="card comparison-card h-100 overflow-hidden">
             <div class="ratio ratio-4x3 bg-white border-bottom overflow-hidden">
               <div v-if="bike.image_url" class="compare-thumb-frame">
-                <img :src="bike.image_url" :alt="bike.brand + ' ' + bike.model" class="compare-thumb" />
+                <img :src="bike.image_url" :alt="bike.brand + ' ' + bike.model" class="compare-thumb" loading="lazy" decoding="async" />
               </div>
             </div>
             <div class="card-body">

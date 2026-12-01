@@ -56,3 +56,8 @@ CREATE TABLE IF NOT EXISTS password_resets (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     INDEX idx_password_resets_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Smaller WebP versions of the bike photos (the old .jpg/.png files stay for now, so nothing breaks before this runs).
+UPDATE bikes SET image_url = REPLACE(REPLACE(image_url, '.jpg', '.webp'), '.png', '.webp')
+WHERE image_url LIKE '/images/%' AND (image_url LIKE '%.jpg' OR image_url LIKE '%.png')
+  AND image_url NOT LIKE '/images/illustrations/%';

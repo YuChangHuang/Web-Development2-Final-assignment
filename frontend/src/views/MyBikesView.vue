@@ -56,6 +56,8 @@
                   :src="m.display_image_url"
                   alt=""
                   class="my-bike-thumb-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div
                   v-else
