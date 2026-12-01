@@ -94,6 +94,7 @@
 </template>
 
 <script setup>
+import { track } from '@/utils/track'
 import { computed, onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
@@ -240,6 +241,7 @@ async function save() {
     if (saveGuestMeasurements(form)) {
       existing.value = true
       msg.value = 'Saved in this browser.'
+      track('measurements_entered', { from: 'measurements' })
     } else {
       error.value = 'Your browser blocked saving. You can still see results on the fit page this time.'
     }

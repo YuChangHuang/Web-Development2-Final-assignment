@@ -259,6 +259,7 @@ async function makeReport() {
   makeError.value = ''
   try {
     const { data } = await api.post('/api/reports')
+    track('report_made')
     await auth.fetchMe()
     router.push('/reports/' + data.id)
   } catch (e) {

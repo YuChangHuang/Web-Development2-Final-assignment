@@ -41,7 +41,7 @@
                   <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
                 </li>
                 <li v-if="auth.isAdmin" class="nav-item">
-                  <router-link class="nav-link" to="/admin/bikes">Admin</router-link>
+                  <router-link class="nav-link" to="/admin/stats">Admin</router-link>
                 </li>
               </template>
             </ul>

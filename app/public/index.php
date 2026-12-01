@@ -11,12 +11,14 @@ use function FastRoute\simpleDispatcher;
 Cors::handlePreflight();
 
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
+    $r->addRoute('POST', '/api/events', ['App\Controllers\Api\EventsApiController', 'store']);
+    $r->addRoute('GET', '/api/admin/stats', ['App\Controllers\Api\EventsApiController', 'stats']);
     $r->addRoute('GET', '/api/health', ['App\Controllers\HealthController', 'check']);
     foreach (['/', '/ranking', '/compare', '/tyre-pressure', '/premium', '/sample-report', '/methodology',
         '/body-measurements', '/about', '/affiliate-disclosure', '/privacy', '/terms'] as $page) {
         $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'staticPage']);
     }
-    foreach (['/login', '/register', '/account', '/my-bikes', '/my-bikes/{id:\d+}', '/reports/{id:\d+}', '/admin/bikes'] as $page) {
+    foreach (['/login', '/register', '/account', '/my-bikes', '/my-bikes/{id:\d+}', '/reports/{id:\d+}', '/admin/bikes', '/admin/stats'] as $page) {
         $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'privatePage']);
     }
     $r->addRoute('GET', '/robots.txt', ['App\Controllers\SeoController', 'robots']);

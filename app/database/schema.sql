@@ -141,3 +141,16 @@ CREATE TABLE IF NOT EXISTS fit_reports (
     KEY idx_fit_reports_user (user_id),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Cookie-free funnel counting (POST /api/events). No IP address, user agent, user id or cookie is stored:
+-- only what happened, on which page, and where the visit came from (the referring site's host name).
+CREATE TABLE IF NOT EXISTS site_events (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(40) NOT NULL,
+    path VARCHAR(200) NULL,
+    source VARCHAR(30) NULL,
+    ref_host VARCHAR(100) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_site_events_created (created_at),
+    INDEX idx_site_events_name_created (name, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

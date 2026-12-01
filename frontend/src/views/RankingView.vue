@@ -99,6 +99,7 @@ import FitVerdict from '@/components/FitVerdict.vue'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
+import { track } from '@/utils/track'
 
 const DISCIPLINES = [
   { value: 'road', label: 'Road' },
@@ -142,6 +143,7 @@ async function load() {
       guest.value = true
     }
     rows.value = Array.isArray(data.data) ? data.data : []
+    if (rows.value.length) track('fit_result', { from: 'ranking' })
     metaPremium.value = Boolean(data.meta?.premium)
     tips.value = Array.isArray(data.meta?.tips) ? data.meta.tips : []
   } catch (e) {

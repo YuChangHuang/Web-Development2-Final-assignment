@@ -35,6 +35,13 @@
         <strong>Shop link clicks:</strong> when you click a Check price button we record which link, which bike, on which
         page, and when. We do not record who you are, your IP address or your browser for this.
       </li>
+      <li>
+        <strong>Visit counts:</strong> to see which pages help people, your browser tells us what happened (for example
+        "page viewed", "entered measurements", "saw their size", "clicked a shop") and on which page, plus the website you
+        came from for the first page of a visit. No cookie, IP address, browser details or account is linked to it, so it
+        cannot be traced back to you. Browsers with Do Not Track switched on send nothing. We keep these counts for about
+        13 months.
+      </li>
     </ul>
 
     <h2 class="h5 mt-4">Why we use it</h2>

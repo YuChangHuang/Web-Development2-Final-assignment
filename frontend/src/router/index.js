@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { getToken } from '@/api/client'
 import { setPageMeta } from '@/utils/seo'
+import { track } from '@/utils/track'
 
 const routes = [
   { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
@@ -62,6 +63,12 @@ const routes = [
     meta: { title: 'Sizing report', noindex: true, requiresAuth: true },
   },
   {
+    path: '/admin/stats',
+    name: 'admin-stats',
+    component: () => import('@/views/AdminStatsView.vue'),
+    meta: { noindex: true, requiresAuth: true, requiresAdmin: true },
+  },
+  {
     path: '/admin/bikes',
     name: 'admin-bikes',
     component: () => import('@/views/AdminBikesView.vue'),
@@ -99,7 +106,11 @@ router.beforeEach(async (to) => {
 })
 
 // Title, description and robots tag per page. The bike detail page sets its own once the bike has loaded.
+// Count page views (cookie-free, see utils/track.js). The referrer only matters on the first page of a visit.
+let firstView = true
 router.afterEach((to) => {
+  track('page_view', firstView && document.referrer ? { ref: document.referrer } : {})
+  firstView = false
   if (['bike-detail', 'size-guide', 'model-compare'].includes(to.name)) return
   setPageMeta({ title: to.meta.title, description: to.meta.description, noindex: to.meta.noindex, path: to.path })
 })
