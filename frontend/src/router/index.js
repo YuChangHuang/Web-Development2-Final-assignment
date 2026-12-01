@@ -46,6 +46,12 @@ const routes = [
   },
   { path: '/premium', name: 'premium', component: () => import('@/views/PremiumView.vue'), meta: { title: 'Personal sizing report', description: 'Stem length, spacers, saddle height and bar width for every bike that fits you. One report or a 6-month pass.' } },
   {
+    path: '/sample-report',
+    name: 'sample-report',
+    component: () => import('@/views/ReportView.vue'),
+    meta: { title: 'Sample sizing report', description: 'A full Ride Lab sizing report for an example rider: best sizes, stem, spacers, saddle height, bar width and crank length for every bike.' },
+  },
+  {
     path: '/reports/:id(\\d+)',
     name: 'report',
     component: () => import('@/views/ReportView.vue'),

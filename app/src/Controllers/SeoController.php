@@ -15,7 +15,7 @@ use App\Services\BikeService;
 class SeoController
 {
     private const PAGES = ['/', '/ranking', '/bikes', '/compare', '/tyre-pressure', '/premium', '/body-measurements',
-        '/about', '/affiliate-disclosure', '/privacy', '/terms'];
+        '/sample-report', '/size-guide', '/about', '/methodology', '/affiliate-disclosure', '/privacy', '/terms'];
 
     public function robots($vars = []): void
     {
