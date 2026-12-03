@@ -11,6 +11,7 @@ To load the new catalogue into a running database, run `update_bike_catalogue.sq
 - `source_url` is the page the numbers were copied from.
 - Lengths are stored as whole millimetres, so half-millimetre values are rounded when the SQL is built.
 - `category` is one of `race`, `aero`, `endurance`, `gravel`, `mtb` (the catalogue filter on the site).
+- `year` is the first model year of the chart; `year_to` (optional) is the last year it applies to.
 - `frame_size` uses the brand's own label (`56`, `M`, `S3`...). Rows are in the brand's size order.
 
 ## Where the numbers come from
@@ -20,30 +21,47 @@ The current numbers were copied from two geometry databases, [Bike Insights](htt
 They have not yet been checked against each manufacturer's own website. Do that before the site launches,
 and switch `source_url` to the manufacturer page when you do.
 
-## Coverage (122 frame sizes, 20 models)
+## Coverage (903 frame sizes, 140 models, 19 brands, model years 2019–2026)
 
-| Group | Model | Year | Sizes | Source | Gaps and notes |
-|---|---|---|---|---|---|
-| road | BMC Teammachine SLR01 | 2023 | 47, 51, 54, 56, 58, 61 | [link](https://bikeinsights.com/bikes/5d99dbc79aff88001737c087-bmc-switzerland-teammachine?version=2023&build=slr01) | Chainstay not listed by source. |
-| road | Bianchi Oltre RC | 2025 | 50, 59 | [link](https://bikeinsights.com/bikes/66fc2b13eafe36001aab19c7-bianchi-oltre-rc?build=base&version=2025) | Source lists only two of the sizes (labelled 500 and 590); the rest are still missing. The 500 stack looks low - check against Bianchi before launch. |
-| road | Cannondale SuperSix EVO | 2024 | 44, 48, 51, 54, 56, 58, 61 | [link](https://bikeinsights.com/bikes/5b48e33f73697a0014037051-cannondale-bikes-supersix-evo?version=2024&build=lab71) | Complete |
-| road | Canyon Aeroad CF SLX | 2024 | 2XS, XS, S, M, L, XL, 2XL | [link](https://bikeinsights.com/bikes/5c1e6da9c66bd50017df9450-canyon-bicycles-aeroad?version=2024&build=cf-slx) | Complete |
-| road | Cervelo R5 | 2024 | 48, 51, 54, 56, 58, 61 | [link](https://bikeinsights.com/bikes/626f6fdb439858002590d99f-cervelo-cycles-r5?build=base&version=2024) | Complete |
-| road | Colnago V4Rs | 2023 | 42, 45, 48, 51, 53, 55, 57 | [link](https://bikeinsights.com/bikes/63a53497edae89001d6a58e4-colnago-v4rs?version=2023&build=base) | Complete |
-| road | Giant TCR Advanced Pro | 2025 | XS, S, M, ML, L, XL | [link](https://bikeinsights.com/bikes/66e9d7816e3dbf001b3a68da-giant-bicycles-tcr-advanced-pro-0?build=base&version=2025) | Complete |
-| road | Orbea Orca OMX | 2024 | 47, 49, 51, 53, 55, 57, 60 | [link](https://bikeinsights.com/bikes/5df941a2af64310017ada3cb-orbea-orca?version=2024&build=omx) | Complete |
-| road | Pinarello Dogma F | 2025 | 43, 46.5, 50, 51.5, 53, 54, 55, 56, 57.5, 59.5, 62 | [link](https://geometrics.mtb-news.de/bike/pinarello-dogma-f-2025-2025.1780) | Stack, reach and angles copied from source. Chainstay, BB drop and fork offset not verified yet so left empty. |
-| road | Scott Addict RC | 2025 | XXS, XS, S, M, L, XL, XXL | [link](https://geometrics.mtb-news.de/bike/scott-addict-rc-2025.1940) | Trail and fork offset not verified yet so left empty. |
-| road | Specialized Tarmac SL8 | 2024 | 44, 49, 52, 54, 56, 58, 61 | [link](https://bikeinsights.com/bikes/64d218305cc094001b34f10c-specialized-bicycles-tarmac-sl8?version=2024&build=expert) | Complete |
-| road | Trek Domane SL Gen 4 | 2024 | 44, 47, 50, 52, 54, 56, 58, 60, 62 | [link](https://bikeinsights.com/bikes/6a414c7474f204001b4f5aae-trek-bikes-domane?version=2024&build=sl6-gen4) | Source lists several fork offset / trail values per size; the most common one is used. |
-| gravel | Cannondale Topstone Carbon | 2024 | XS, S, M, L, XL | [link](https://bikeinsights.com/bikes/5d2a87ba41846700179c8f83-cannondale-bikes-topstone-carbon?version=2024&build=3) | Complete |
-| gravel | Canyon Grizl CF SL | 2024 | S, M, L, XL, 2XL | [link](https://bikeinsights.com/bikes/609a678f9fed2b001c027a44-canyon-bicycles-grizl?version=2024&build=cf-sl-8-trail) | Complete |
-| gravel | Specialized Diverge Comp Carbon | 2024 | 49, 52, 54, 56, 58, 61 | [link](https://bikeinsights.com/bikes/662d17cde87cf4001bd1240d-specialized-bicycles-diverge?version=2024&build=comp-carbon) | Complete |
-| gravel | Trek Checkpoint Gen 3 | 2025 | XS, S, M, ML, L, XL | [link](https://bikeinsights.com/bikes/66ac3664d2ec7f001bc09bc2-trek-bikes-checkpoint-gen-3?version=2025&build=base) | Seat tube angle not published as a plain value (only seat tube exit angle) so it is left empty. |
-| mtb | Santa Cruz Hightower | 2025 | S, M, L, XL, XXL | [link](https://geometrics.mtb-news.de/bike/santa-cruz-hightower-2025.1866) | 150 mm rear / 160 mm fork. Low flip-chip setting. Trail and fork offset not listed by source. |
-| mtb | Scott Spark RC | 2025 | S, XL | [link](https://bikeinsights.com/bikes/5d80a762bd03a60017b5efa5-scott-sports-spark-rc?build=team-issue&version=2025) | 120 mm rear / 120 mm fork. Source lists only S and XL; M and L still missing. |
-| mtb | Specialized Stumpjumper 15 | 2024 | S1, S2, S3, S4, S5, S6 | [link](https://bikeinsights.com/bikes/66860c000350ed001b5c0c90-specialized-bicycles-stumpjumper-15?build=base&version=2024) | 145 mm rear / 150 mm fork. |
-| mtb | Trek Fuel EX | 2026 | S, M, L, XL, XXL | [link](https://bikeinsights.com/bikes/60261661f6ff9a00171a197f-trek-bikes-fuel?version=2026&build=ex) | 145 mm rear / 150 mm fork. Effective seat tube angle. |
+Road bikes from 2019 to 2026 for the main brands. A new frame generation is its own model, named with its first
+year, e.g. `Scultura (2022)`. When later years keep the same chart, the row covers them through `year_to`
+(`data_note` says which year pages were compared). Rows whose source numbers looked wrong were left out, not
+guessed (see Known gaps).
+
+| Brand | Models (years) | Sizes |
+|---|---|---|
+| BMC | Roadmachine (2019) 2019, Roadmachine (2020) 2020–2023, Roadmachine (2024) 2024–2026, Teammachine ALR (2019) 2019, Teammachine SLR01 2020–2024, Teammachine SLR01 Gen 5 2026, Timemachine Road 01 2020 | 41 |
+| Bianchi | Infinito (2019) 2019, Infinito (2026) 2026, Infinito CV (2021) 2021–2025, Oltre (2023) 2023–2025, Oltre RC 2025, Oltre Race (2026) 2026, Oltre XR4 Disc (2020) 2020, Oltre XR4 rim brake (2021) 2021, Specialissima (2021) 2021, Specialissima (2024) 2024, Sprint 2020–2026 | 69 |
+| Cannondale | CAAD13 2020–2022, SuperSix EVO 2023–2025, SuperSix EVO Gen 3 2020–2022, SuperSix EVO Gen 5 2026, Synapse Alloy (2020) 2020–2021, Synapse Alloy (2023) 2023–2024, Synapse Carbon (2021) 2021, Synapse Carbon (2022) 2022, Synapse Carbon (2025) 2025, SystemSix 2019–2021, Topstone Carbon 2024 | 77 |
+| Canyon | Aeroad CF SLX 2021–2026, Aeroad CF SLX (2020) 2020, Endurace CF (2026) 2026, Grizl CF SL 2024, Ultimate CF SL (2019) 2019–2022, Ultimate CF SL (2024) 2024–2026 | 40 |
+| Cervelo | Caledonia-5 2021–2023, R5 2022–2024, S5 (2019) 2019–2022 | 17 |
+| Colnago | C64 (2020) 2020, C68 Road (2022) 2022, C72 (2026) 2026, Concept (2019) 2019, Steelnovo (2026) 2026, V2R (2019) 2019, V3 (2019) 2019, V3Rs (2020) 2020, V4 (2026) 2026, V4Rs 2023, V5Rs (2025) 2025, Y1Rs (2024) 2024 | 84 |
+| Cube | Agree C:62 Race (2023) 2023–2025, Agree C:62 SL (2019) 2019, Attain (2021) 2021, Attain (2025) 2025, Litening Aero (2023) 2023, Litening Air (2022) 2022–2026, Litening C:68X (2021) 2021 | 44 |
+| Factor | Monza (2025) 2025, O2 (2019) 2019–2025, O2 VAM (2023) 2023–2024, One (2021) 2021, One (2026) 2026, Ostro VAM (2021) 2021–2026 | 38 |
+| Giant | Defy Advanced (2019) 2019–2023, Defy Advanced (2024) 2024–2026, Propel Advanced (2023) 2023–2026, TCR Advanced (2019) 2019–2020, TCR Advanced (2021) 2021–2024, TCR Advanced Pro 2025 | 35 |
+| Lapierre | Aircode DRS (2021) 2021–2023, Aircode SL Ultimate (2020) 2020, Pulsium (2023) 2023, Pulsium (2025) 2025, Xelius DRS (2025) 2025–2026, Xelius SL (2020) 2020, Xelius SL (2022) 2022–2023 | 36 |
+| Merida | Reacto (2019) 2019, Reacto (2020) 2020, Reacto (2021) 2021–2026, Scultura (2019) 2019–2021, Scultura (2022) 2022–2025, Scultura Endurance (2026) 2026 | 38 |
+| Orbea | Avant (2021) 2021, Orca (2019) 2019, Orca (2021) 2021, Orca Aero (2020) 2020–2021, Orca Aero (2022) 2022–2023, Orca OMX 2024–2026 | 42 |
+| Pinarello | Dogma F 2024–2026, Dogma F (2021) 2021–2023, Dogma F12 2020 | 35 |
+| Ridley | Falcn (2023) 2023, Fenix SL Disc (2019) 2019, Fenix SLA Disc (2020) 2020, Fenix SLiC (2021) 2021, Helium SL (2023) 2023, Helium SLX (2022) 2022, Noah Fast (2025) 2025–2026, Noah Fast Disc (2020) 2020 | 45 |
+| Santa Cruz | Hightower 2025 | 5 |
+| Scott | Addict (2019) 2019, Addict (2022) 2022–2024, Addict (2026) 2026, Addict RC 2025, Addict RC (2020) 2020–2023, Foil (2019) 2019, Foil RC (2023) 2023–2024, Spark RC 2025 | 51 |
+| Specialized | Aethos 2021–2023, Aethos (2026) 2026, Allez Sprint Comp 2019, Allez Sprint Disc 2021, Allez Sprint Frameset 2022–2023, Diverge Comp Carbon 2024, Roubaix (2019) 2019, Roubaix (2020) 2020–2022, Roubaix SL8 2024–2026, Stumpjumper 15 2024, Tarmac SL6 2019–2021, Tarmac SL7 2021–2023, Tarmac SL8 2024–2026, Venge 2020 | 91 |
+| Trek | Checkpoint Gen 3 2025, Domane AL (2019) 2019, Domane SL Gen 4 2024, Emonda SLR 2023, Fuel EX 2026, Madone SLR Gen 6 2020, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025 | 57 |
+| Wilier | Cento1 Air (2020) 2020, Cento10 (2020) 2020–2021, Filante ID2 (2026) 2026, Filante SL (2023) 2023–2026, Filante SLR (2021) 2021–2023, GTR Team (2025) 2025, Garda (2025) 2025, Gran Turismo SL (2024) 2024, Verticale SLR (2024) 2024, Zero SL (2021) 2021 | 58 |
+
+### Known gaps (checked 2026-12-04)
+
+- Cervélo: R5 2019–2021 and 2025–2026, S5 2023+ (source sizes did not line up), Soloist.
+- Trek: Madone 2019 and 2021, Émonda 2019–2020, Domane SL 2019.
+- Giant: Propel 2019–2021.
+- Canyon: Ultimate 2023 and 2025 (only angles and wheelbase kept for 2024–2026), Endurace 2019–2023.
+- Cannondale: SuperSix EVO 2019. Specialized: Venge 2019, Aethos 2024–2025.
+- Pinarello: Prince and X series. Orbea: Orca 2020 and 2022. Scott: Foil 2020–2021.
+- Merida: Scultura Endurance 2023–2025. BMC: Timemachine Road 2021+.
+- Ridley: Noah 2019 (sizes shifted against the Fast Disc chart), Falcn RS 2026 (reach looked wrong).
+- Colnago: Master (no head angle) and C-RS (one size only). Lapierre: Pulsium 2026 (one size), Sesnium.
+- Many older charts have no trail or fork offset; those cells are empty.
 
 ## Photos
 
