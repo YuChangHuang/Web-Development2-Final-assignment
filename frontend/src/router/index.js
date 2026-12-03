@@ -13,7 +13,7 @@ const routes = [
   { path: '/compare/:pair', name: 'model-compare', component: () => import('@/views/guides/ModelCompareView.vue') },
   { path: '/compare', name: 'compare', component: () => import('@/views/CompareView.vue'), meta: { title: 'Compare bike geometry', description: 'Put two or three bikes side by side: stack, reach, angles, and how each one fits you.' } },
   { path: '/tyre-pressure', name: 'tyre-pressure', component: () => import('@/views/TyrePressureView.vue'), meta: { title: 'Tyre pressure calculator', description: 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.' } },
-  { path: '/methodology', name: 'methodology', component: () => import('@/views/pages/MethodologyView.vue'), meta: { title: 'How we work out your bike size', description: 'The contact-point method behind Ride Lab: saddle height, hand position, stem and spacers, the sources, and the limits.' } },
+  { path: '/methodology', name: 'methodology', component: () => import('@/views/pages/MethodologyView.vue'), meta: { title: 'The Ride Lab method: how we work out your bike size', description: 'Knee-angle saddle height, reach and drop from a 2021 study of 50 cyclists, and the frame check behind every Ride Lab size, with formulas, a live model and the research.' } },
   { path: '/about', name: 'about', component: () => import('@/views/pages/AboutView.vue'), meta: { title: 'About' } },
   {
     path: '/affiliate-disclosure',
@@ -88,7 +88,9 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior() {
+  scrollBehavior(to) {
+    // Links such as /methodology#ref-holliday-2021 land on that section, below the fixed header.
+    if (to.hash) return { el: to.hash, top: 90 }
     return { top: 0 }
   },
 })

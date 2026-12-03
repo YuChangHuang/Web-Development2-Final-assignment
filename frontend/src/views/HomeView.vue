@@ -202,7 +202,8 @@
           <h2 id="why-title" class="rl-display why__title">Why Ride Lab</h2>
           <p class="why__lede">
             Every size we recommend is calculated, not guessed: published frame geometry, your measurements and
-            formulas from bike-fit research. Here is the method, and where each part comes from.
+            joint angles measured in recent bike-fit research. Here is the method in short; the full version, with every formula and a
+            live model, is on its own page.
           </p>
         </div>
         <div class="why__grid">
@@ -217,7 +218,7 @@
         <div class="science" aria-labelledby="science-title">
           <div class="science__bar">
             <h3 id="science-title" class="science__title">The method</h3>
-            <span class="science__tag">Contact-point model · 4 steps</span>
+            <span class="science__tag">Virtual-rider model · 4 steps</span>
           </div>
           <ol class="steps">
             <li v-for="st in steps" :key="st.title" class="step">
@@ -225,10 +226,7 @@
               <h4 class="step__title">{{ st.title }}</h4>
               <p class="step__formula" v-html="st.formula"></p>
               <p class="step__text">{{ st.text }}</p>
-              <p v-if="st.refs" class="step__refs">
-                Sources:
-                <a v-for="r in st.refs" :key="r" :href="'#ref-' + r" class="step__ref">[{{ r }}]</a>
-              </p>
+              <p v-if="st.source" class="step__refs">{{ st.source }}</p>
             </li>
           </ol>
 
@@ -239,18 +237,13 @@
             </div>
           </dl>
 
-          <div class="refs">
-            <h3 class="refs__title">Research we build on</h3>
-            <ol class="refs__list">
-              <li v-for="(r, i) in references" :id="'ref-' + (i + 1)" :key="r.cite" class="ref">
-                <span class="ref__num">[{{ i + 1 }}]</span>
-                <span class="ref__body">
-                  <span class="ref__cite">{{ r.cite }}</span>
-                  <span class="ref__use">{{ r.use }}</span>
-                  <a v-if="r.url" :href="r.url" class="ref__link" target="_blank" rel="noopener">{{ r.linkText }}</a>
-                </span>
+          <div class="built">
+            <span class="built__label">Built on</span>
+            <ul class="built__list">
+              <li v-for="r in references" :key="r.id">
+                <router-link :to="'/methodology#ref-' + r.id" class="built__chip">{{ r.short }}</router-link>
               </li>
-            </ol>
+            </ul>
           </div>
 
           <div class="science__foot">
@@ -258,7 +251,7 @@
               A well-founded starting point, not a replacement for a professional bike fit: saddle, shoes and how your body
               moves can change the right setup by a few millimetres.
             </p>
-            <router-link to="/methodology" class="science__link">Read the full method &rarr;</router-link>
+            <router-link to="/methodology" class="science__link">The full method &rarr;</router-link>
           </div>
         </div>
       </div>
@@ -338,21 +331,22 @@ const steps = [
   {
     id: 'A',
     title: 'Saddle height',
-    formula: '<var>H</var><sub>saddle</sub> = 0.883 &times; <var>inseam</var>',
-    text: 'Bottom bracket centre to saddle top: the LeMond method, the most widely used starting point. Research on knee angle at the bottom of the stroke shows why it is a start, not the final word.',
-    refs: [1, 2, 3, 4],
+    formula: 'θ<sub>knee</sub>(<var>H</var>) = 36° at 6 o&rsquo;clock<br>θ<sub>ankle</sub> = 116°',
+    text: 'A leg model built from your height and inseam finds the saddle height that bends your knee 36° at the bottom of the stroke, so crank length, seat angle and foot length all count.',
+    source: 'Holliday & Swart 2021 · Swart & Holliday 2019',
   },
   {
     id: 'B',
     title: 'Saddle position',
     formula: '<var>x</var> = &minus;<var>H</var> cos &theta;<sub>seat</sub><br><var>y</var> = <var>H</var> sin &theta;<sub>seat</sub>',
-    text: "On road and gravel bikes the saddle sits along the frame's own seat angle, so a steeper or slacker frame moves it forward or back. Mountain bikes use a fixed 76.5°, because brands measure their seat angles at very different saddle heights.",
+    text: "On road and gravel bikes the saddle sits along the frame's own seat angle. Mountain bikes use a fixed 76.5°, because brands measure their seat angles at very different saddle heights.",
   },
   {
     id: 'C',
     title: 'Hand position',
-    formula: '&Delta;<var>x</var> = (<var>torso</var> + <var>arm</var>) &times; <var>k</var><br>drop = <var>H</var> &times; <var>d</var><sub>style</sub>',
-    text: 'Torso = height minus inseam; arm = half the difference between arm span and shoulder width. Riding style, flexibility, experience and back, neck or hand pain shift the target higher and shorter.',
+    formula: 'reach = <var>k</var> &times; height<br>drop = <var>d</var> &times; <var>H</var>',
+    text: 'Reach as a share of your height and drop as a share of saddle height, the measures of a 2021 study of 50 trained cyclists, moved by riding style, flexibility, experience and pain.',
+    source: 'Holliday & Swart 2021',
   },
   {
     id: 'D',
@@ -367,7 +361,7 @@ const figures = [
   { label: 'Bike models', value: '20' },
   { label: 'Frame sizes', value: '122' },
   { label: 'Setups tested per size', value: 'up to 80' },
-  { label: 'Paid rankings', value: '0' },
+  { label: 'Knee angle target', value: '36°' },
 ]
 
 </script>
@@ -941,7 +935,7 @@ const figures = [
   border-bottom: 1px solid var(--rl-line-dark);
 }
 .science__title,
-.refs__title {
+.refs__title-unused {
   margin: 0;
   font-family: var(--rl-font-display);
   font-weight: 700;
@@ -1045,51 +1039,40 @@ const figures = [
   line-height: 1;
   color: var(--rl-on-dark);
 }
-.refs {
-  display: grid;
-  grid-template-columns: minmax(200px, 1fr) 3fr;
-  gap: 24px 48px;
-  padding: 48px 0 40px;
+.built {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+  padding: 32px 0;
   border-bottom: 1px solid var(--rl-line-dark);
 }
-.refs__list {
+.built__label {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rl-on-dark-muted);
+}
+.built__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.ref {
-  display: flex;
-  gap: 16px;
-  scroll-margin-top: 120px;
-}
-.ref__num {
-  flex: 0 0 32px;
-  font-family: var(--rl-font-mono);
-  font-size: 13px;
-  color: var(--rl-accent);
-}
-.ref__body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.ref__cite {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--rl-on-dark);
-}
-.ref__use {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--rl-on-dark-muted);
-}
-.ref__link {
-  align-self: flex-start;
+.built__chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--rl-line-dark);
   font-family: var(--rl-font-mono);
   font-size: 12px;
+  color: var(--rl-on-dark);
+  text-decoration: none;
+}
+.built__chip:hover {
+  border-color: var(--rl-accent);
   color: var(--rl-accent);
 }
 .science__foot {
@@ -1123,9 +1106,6 @@ const figures = [
   color: var(--rl-ink);
 }
 @media (max-width: 720px) {
-  .refs {
-    grid-template-columns: 1fr;
-  }
   .steps {
     border-left: 0;
   }

@@ -341,7 +341,7 @@ class SeoController
         '/tyre-pressure' => ['Tyre pressure calculator', 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.'],
         '/premium' => ['Personal sizing report', 'Stem length, spacers, saddle height and bar width for every bike that fits you. One report or a 6-month pass.'],
         '/sample-report' => ['Sample sizing report', 'A full Ride Lab sizing report for an example rider: best sizes, stem, spacers, saddle height, bar width and crank length for every bike.'],
-        '/methodology' => ['How we work out your bike size', 'The contact-point method behind Ride Lab: saddle height, hand position, stem and spacers, the sources, and the limits.'],
+        '/methodology' => ['The Ride Lab method: how we work out your bike size', 'Knee-angle saddle height, reach and drop from a 2021 study of 50 cyclists, and the frame check behind every Ride Lab size, with formulas, a live model and the research.'],
         '/body-measurements' => ['My measurements', 'How to measure your height and inseam for bike sizing, and save them.'],
         '/about' => ['About', 'Who makes Ride Lab, where the geometry comes from, and how the site earns money.'],
         '/affiliate-disclosure' => ['Affiliate disclosure', 'How Ride Lab earns money from shop links, and why that never changes which size we recommend.'],
