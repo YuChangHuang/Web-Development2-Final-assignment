@@ -9,7 +9,7 @@ class BikeRepository extends Repository implements IBikeRepository
 {
     public function getAll(): array
     {
-        $sql = 'SELECT id, brand, model, category, year, frame_size, stack_mm, reach_mm, head_tube_angle, 
+        $sql = 'SELECT id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
                 trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes ORDER BY brand, model, id';
         $result = $this->getConnection()->query($sql);
@@ -73,10 +73,10 @@ class BikeRepository extends Repository implements IBikeRepository
         $stmt->execute();
         $total = (int) $stmt->fetchColumn();
 
-        $selectCols = 'id, brand, model, category, year, frame_size, stack_mm, reach_mm, head_tube_angle, 
+        $selectCols = 'id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
                 trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at';
-        $selectColsB = 'b.id, b.brand, b.model, b.category, b.year, b.frame_size, b.stack_mm, b.reach_mm, b.head_tube_angle, 
+        $selectColsB = 'b.id, b.brand, b.model, b.category, b.year, b.year_to, b.frame_size, b.stack_mm, b.reach_mm, b.head_tube_angle, 
                 b.seat_tube_angle, b.chainstay_length_mm, b.wheelbase_mm, b.front_center_mm, b.bb_drop_mm, 
                 b.trail_mm, b.fork_offset_mm, b.image_url, b.wheel_size, b.source_url, b.data_note, b.checked_on, b.created_at';
         if ($uniqueModel) {
@@ -103,7 +103,7 @@ class BikeRepository extends Repository implements IBikeRepository
 
     public function findById(int $id): ?BikeModel
     {
-        $sql = 'SELECT id, brand, model, category, year, frame_size, stack_mm, reach_mm, head_tube_angle, 
+        $sql = 'SELECT id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
                 trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes WHERE id = :id';
         $stmt = $this->getConnection()->prepare($sql);
@@ -134,7 +134,7 @@ class BikeRepository extends Repository implements IBikeRepository
 
     public function findAllByBrandAndModel(string $brand, string $model): array
     {
-        $sql = 'SELECT id, brand, model, category, year, frame_size, stack_mm, reach_mm, head_tube_angle, 
+        $sql = 'SELECT id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
                 trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes 
                 WHERE brand = :brand AND model = :model ORDER BY id ASC';

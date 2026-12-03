@@ -34,11 +34,19 @@ class BikeBuildService
     {
         $year = $build['geometry_year'] ?? $build['year'];
         foreach ($this->bikes->findAllByBrandAndModel($build['brand'], $build['model']) as $b) {
-            if ((string) $b->frame_size === (string) $build['frame_size'] && ($year === null || (int) $b->year === (int) $year)) {
+            if ((string) $b->frame_size === (string) $build['frame_size'] && ($year === null || self::covers($b, (int) $year))) {
                 return $b;
             }
         }
         return null;
+    }
+
+    /** A geometry row covers every model year from year to year_to (a frame generation). */
+    private static function covers(BikeModel $b, int $year): bool
+    {
+        $from = (int) $b->year;
+        $to = (int) ($b->year_to ?: $b->year);
+        return $year >= $from && $year <= $to;
     }
 
     /** Everything the picker needs, in one response (the data set is small). */
@@ -50,30 +58,35 @@ class BikeBuildService
         foreach ($this->bikes->getAll() as $b) {
             $k = $key($b->brand, $b->model);
             $models[$k] ??= ['brand' => $b->brand, 'model' => $b->model, 'category' => $b->category, 'years' => []];
-            $y = (int) $b->year;
-            $models[$k]['years'][$y] ??= ['year' => $y, 'sizes' => [], 'builds' => []];
-            $models[$k]['years'][$y]['sizes'][] = ['frame_size' => (string) $b->frame_size, 'bike_id' => (int) $b->id];
-            $geometry[$k][$y][(string) $b->frame_size] = (int) $b->id;
+            // One frame generation is sold over several model years: offer each of them.
+            for ($y = (int) $b->year; $y <= (int) ($b->year_to ?: $b->year); $y++) {
+                $models[$k]['years'][$y] ??= ['year' => $y, 'sizes' => [], 'builds' => []];
+                if (!isset($geometry[$k][$y][(string) $b->frame_size])) {
+                    $models[$k]['years'][$y]['sizes'][] = ['frame_size' => (string) $b->frame_size, 'bike_id' => (int) $b->id];
+                    $geometry[$k][$y][(string) $b->frame_size] = (int) $b->id;
+                }
+            }
         }
         $rows = $this->builds->all();
         foreach ($rows as $r) {
             $k = $key($r['brand'], $r['model']);
             $models[$k] ??= ['brand' => $r['brand'], 'model' => $r['model'], 'category' => $r['category'], 'years' => []];
-            $y = (int) $r['year'];
-            $models[$k]['years'][$y] ??= ['year' => $y, 'sizes' => [], 'builds' => []];
-            $yr = &$models[$k]['years'][$y];
-            $bikeId = $geometry[$k][$r['geometry_year'] ?? $y][$r['frame_size']] ?? null;
-            if (!in_array($r['frame_size'], array_column($yr['sizes'], 'frame_size'), true)) {
-                $yr['sizes'][] = ['frame_size' => $r['frame_size'], 'bike_id' => $bikeId];
+            for ($y = (int) $r['year']; $y <= (int) ($r['year_to'] ?: $r['year']); $y++) {
+                $models[$k]['years'][$y] ??= ['year' => $y, 'sizes' => [], 'builds' => []];
+                $yr = &$models[$k]['years'][$y];
+                $bikeId = $geometry[$k][$r['geometry_year'] ?? $y][$r['frame_size']] ?? null;
+                if (!in_array($r['frame_size'], array_column($yr['sizes'], 'frame_size'), true)) {
+                    $yr['sizes'][] = ['frame_size' => $r['frame_size'], 'bike_id' => $bikeId];
+                }
+                $b = &$yr['builds'][$r['build_key']];
+                $b ??= [
+                    'build_key' => $r['build_key'], 'build_name' => $r['build_name'], 'year' => $r['year'], 'year_to' => $r['year_to'],
+                    'geometry_year' => $r['geometry_year'], 'source_url' => $r['source_url'], 'data_note' => $r['data_note'],
+                    'unverified' => $r['unverified'], 'checked_on' => $r['checked_on'], 'sizes' => [],
+                ];
+                $b['sizes'][$r['frame_size']] = ['parts' => $r['parts'], 'bike_id' => $bikeId];
+                unset($b, $yr);
             }
-            $b = &$yr['builds'][$r['build_key']];
-            $b ??= [
-                'build_key' => $r['build_key'], 'build_name' => $r['build_name'], 'year' => $r['year'],
-                'geometry_year' => $r['geometry_year'], 'source_url' => $r['source_url'], 'data_note' => $r['data_note'],
-                'unverified' => $r['unverified'], 'checked_on' => $r['checked_on'], 'sizes' => [],
-            ];
-            $b['sizes'][$r['frame_size']] = ['parts' => $r['parts'], 'bike_id' => $bikeId];
-            unset($b, $yr);
         }
         $out = [];
         foreach ($models as $m) {

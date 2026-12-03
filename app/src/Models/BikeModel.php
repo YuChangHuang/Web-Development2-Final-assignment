@@ -9,6 +9,8 @@ class BikeModel
     public string $model;
     public string $category = 'road';
     public ?int $year;
+    /** Last model year sold with this geometry (null = only $year). */
+    public ?int $year_to = null;
     public ?string $frame_size;
     public ?int $stack_mm;
     public ?int $reach_mm;

@@ -123,7 +123,7 @@
             <tbody>
               <template v-for="b in block.bikes" :key="b.bike_id">
                 <tr>
-                  <td>{{ b.brand }} {{ b.model }} <span v-if="b.year" class="text-secondary">({{ b.year }})</span></td>
+                  <td>{{ b.brand }} {{ b.model }} <span v-if="b.year" class="text-secondary">({{ bikeYears(b) }})</span></td>
                   <td>{{ b.frame_size }}</td>
                   <td><FitVerdict :verdict="b.verdict" /></td>
                   <td class="text-end">{{ b.setup?.stem_mm ?? '—' }} mm</td>
@@ -156,6 +156,7 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { bikeYears } from '@/utils/catalogueBikeLabel'
 import { useRoute } from 'vue-router'
 import api from '@/api/client'
 import FitVerdict from '@/components/FitVerdict.vue'

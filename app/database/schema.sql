@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS bikes (
     model VARCHAR(100) NOT NULL,
     category VARCHAR(50) NOT NULL DEFAULT 'road',
     year INT,
+    year_to INT NULL,               -- last model year with this geometry (a frame generation spans years)
     frame_size VARCHAR(20),
     stack_mm INT,
     reach_mm INT,
@@ -65,6 +66,7 @@ CREATE TABLE IF NOT EXISTS bike_builds (
     brand VARCHAR(100) NOT NULL,
     model VARCHAR(100) NOT NULL,
     year INT NULL,
+    year_to INT NULL,                -- last model year sold with these parts
     geometry_year INT NULL,          -- when the brand reuses an older geometry chart
     category VARCHAR(50) NOT NULL DEFAULT 'race',
     build_name VARCHAR(150) NOT NULL,

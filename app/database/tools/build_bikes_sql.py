@@ -50,7 +50,7 @@ ILLUSTRATION = {
 INT_COLS = ['stack_mm', 'reach_mm', 'chainstay_length_mm', 'wheelbase_mm',
             'front_center_mm', 'bb_drop_mm', 'fork_offset_mm']
 DEC_COLS = ['head_tube_angle', 'seat_tube_angle', 'trail_mm']
-COLUMNS = ['brand', 'model', 'category', 'year', 'frame_size',
+COLUMNS = ['brand', 'model', 'category', 'year', 'year_to', 'frame_size',
            'stack_mm', 'reach_mm', 'head_tube_angle', 'seat_tube_angle',
            'chainstay_length_mm', 'wheelbase_mm', 'front_center_mm', 'bb_drop_mm',
            'trail_mm', 'fork_offset_mm', 'image_url', 'wheel_size', 'source_url', 'data_note', 'checked_on']
@@ -102,8 +102,8 @@ def build_insert(rows):
                 vals.append(sql_num(r[c], True))
             elif c in DEC_COLS:
                 vals.append(sql_num(r[c], False))
-            elif c == 'year':
-                vals.append(r[c] if r[c] else 'NULL')
+            elif c in ('year', 'year_to'):
+                vals.append(r.get(c) if r.get(c) else 'NULL')
             elif c == 'image_url':
                 vals.append(sql_str(image_url(r)))
             else:

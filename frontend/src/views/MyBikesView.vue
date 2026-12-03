@@ -105,6 +105,7 @@
 
 <script setup>
 import { onMounted, reactive, ref, watch } from 'vue'
+import { bikeYears } from '@/utils/catalogueBikeLabel'
 import api from '@/api/client'
 import MyBikeSetupFields from '@/components/MyBikeSetupFields.vue'
 import MyBikesGuest from '@/components/MyBikesGuest.vue'
@@ -147,7 +148,7 @@ function bikeSpecLine(m) {
     const c = String(bk.category).replace(/_/g, ' ')
     parts.push(c.charAt(0).toUpperCase() + c.slice(1).toLowerCase())
   }
-  if (bk?.year != null) parts.push(String(bk.year))
+  if (bk?.year != null) parts.push(bikeYears(bk))
   if (bk?.frame_size) parts.push(`Frame ${bk.frame_size}`)
   const stack = m.effective_stack_mm ?? m.stack_mm ?? bk?.stack_mm
   const reach = m.effective_reach_mm ?? m.reach_mm ?? bk?.reach_mm

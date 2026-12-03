@@ -15,6 +15,7 @@ class BikeResource
             'model' => $bike->model,
             'category' => $bike->category ?? 'road',
             'year' => $bike->year,
+            'year_to' => $bike->year_to ?? null,
             'frame_size' => $bike->frame_size,
             'stack_mm' => $bike->stack_mm,
             'reach_mm' => $bike->reach_mm,

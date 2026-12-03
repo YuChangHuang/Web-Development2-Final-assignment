@@ -7,7 +7,7 @@ use App\Framework\Repository;
 /** Stock builds (data/builds.csv): the parts each model ships with, one row per frame size. */
 class BikeBuildRepository extends Repository
 {
-    private const SELECT = 'build_key, brand, model, year, geometry_year, category, build_name, frame_size, parts_json,
+    private const SELECT = 'build_key, brand, model, year, year_to, geometry_year, category, build_name, frame_size, parts_json,
         source_url, unverified, data_note, checked_on';
 
     /** @return list<array<string, mixed>> */
@@ -31,6 +31,7 @@ class BikeBuildRepository extends Repository
         $r['parts'] = json_decode((string) $r['parts_json'], true) ?: [];
         unset($r['parts_json']);
         $r['year'] = $r['year'] !== null ? (int) $r['year'] : null;
+        $r['year_to'] = isset($r['year_to']) && $r['year_to'] !== null ? (int) $r['year_to'] : null;
         $r['geometry_year'] = $r['geometry_year'] !== null ? (int) $r['geometry_year'] : null;
         $r['unverified'] = array_values(array_filter(explode(';', (string) ($r['unverified'] ?? ''))));
         return $r;

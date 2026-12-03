@@ -33,7 +33,7 @@
       <div class="col-12 col-md-3">
         <label class="form-label small" for="bp-build">Build (stock parts)</label>
         <select id="bp-build" v-model="buildKey" class="form-select form-select-sm" :disabled="disabled || !size">
-          <option value="">{{ builds.length ? 'Frame only, I\'ll enter the parts' : 'No stock build listed yet' }}</option>
+          <option value="">{{ !size ? 'Pick a size first' : builds.length ? 'Frame only, I\'ll enter the parts' : 'No stock parts for this year yet' }}</option>
           <option v-for="b in builds" :key="b.build_key" :value="b.build_key">{{ b.build_name }}</option>
         </select>
       </div>
