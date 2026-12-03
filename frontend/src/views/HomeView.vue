@@ -198,12 +198,67 @@
     <!-- Why -->
     <section class="why" aria-labelledby="why-title">
       <div class="why__inner">
-        <h2 id="why-title" class="rl-display why__title">Why Ride Lab</h2>
+        <div class="why__head">
+          <h2 id="why-title" class="rl-display why__title">Why Ride Lab</h2>
+          <p class="why__lede">
+            Every size we recommend is calculated, not guessed: published frame geometry, your measurements and
+            formulas from bike-fit research. Here is the method, and where each part comes from.
+          </p>
+        </div>
         <div class="why__grid">
           <div v-for="(w, i) in whys" :key="w.title" class="why__item">
             <span class="why__num">0{{ i + 1 }}</span>
             <h3 class="why__item-title">{{ w.title }}</h3>
             <p class="why__text">{{ w.text }}</p>
+          </div>
+        </div>
+
+        <!-- The method, step by step, with the formulas the sizing code uses -->
+        <div class="science" aria-labelledby="science-title">
+          <div class="science__bar">
+            <h3 id="science-title" class="science__title">The method</h3>
+            <span class="science__tag">Contact-point model · 4 steps</span>
+          </div>
+          <ol class="steps">
+            <li v-for="st in steps" :key="st.title" class="step">
+              <span class="step__id">{{ st.id }}</span>
+              <h4 class="step__title">{{ st.title }}</h4>
+              <p class="step__formula" v-html="st.formula"></p>
+              <p class="step__text">{{ st.text }}</p>
+              <p v-if="st.refs" class="step__refs">
+                Sources:
+                <a v-for="r in st.refs" :key="r" :href="'#ref-' + r" class="step__ref">[{{ r }}]</a>
+              </p>
+            </li>
+          </ol>
+
+          <dl class="figures">
+            <div v-for="f in figures" :key="f.label" class="figure">
+              <dt class="figure__label">{{ f.label }}</dt>
+              <dd class="figure__value">{{ f.value }}</dd>
+            </div>
+          </dl>
+
+          <div class="refs">
+            <h3 class="refs__title">Research we build on</h3>
+            <ol class="refs__list">
+              <li v-for="(r, i) in references" :id="'ref-' + (i + 1)" :key="r.cite" class="ref">
+                <span class="ref__num">[{{ i + 1 }}]</span>
+                <span class="ref__body">
+                  <span class="ref__cite">{{ r.cite }}</span>
+                  <span class="ref__use">{{ r.use }}</span>
+                  <a v-if="r.url" :href="r.url" class="ref__link" target="_blank" rel="noopener">{{ r.linkText }}</a>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="science__foot">
+            <p class="science__note">
+              A well-founded starting point, not a replacement for a professional bike fit: saddle, shoes and how your body
+              moves can change the right setup by a few millimetres.
+            </p>
+            <router-link to="/methodology" class="science__link">Read the full method &rarr;</router-link>
           </div>
         </div>
       </div>
@@ -218,6 +273,7 @@ import HeroBike from '@/components/HeroBike.vue'
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, saveGuestMeasurements } from '@/utils/measurements'
 import { track } from '@/utils/track'
+import { FIT_REFERENCES as references } from '@/utils/fitResearch'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -272,10 +328,48 @@ const cards = computed(() => {
 const sheetRows = ['Stem length', 'Spacers', 'Saddle height', 'Saddle setback', 'Bar width', 'Crank length']
 
 const whys = [
-  { title: "Brands' own numbers", text: 'Every size uses the geometry chart the manufacturer publishes.' },
-  { title: 'Stack and reach first', text: 'Not the sticker size. Size names differ between brands; geometry does not.' },
-  { title: 'No paid placement', text: 'Affiliate links never change which size we recommend.' },
+  { title: "Brands' own numbers", text: 'Every size uses the geometry chart the manufacturer publishes, with the source and the date we checked it.' },
+  { title: 'Stack and reach first', text: 'Not the sticker size. Size names differ between brands; stack and reach, measured from the bottom bracket, do not.' },
+  { title: 'No paid placement', text: 'Affiliate links never change which size we recommend. The score comes only from geometry and your body.' },
 ]
+
+// Each step matches FitAnalysisService.php. Keep the two in step when the method changes.
+const steps = [
+  {
+    id: 'A',
+    title: 'Saddle height',
+    formula: '<var>H</var><sub>saddle</sub> = 0.883 &times; <var>inseam</var>',
+    text: 'Bottom bracket centre to saddle top: the LeMond method, the most widely used starting point. Research on knee angle at the bottom of the stroke shows why it is a start, not the final word.',
+    refs: [1, 2, 3, 4],
+  },
+  {
+    id: 'B',
+    title: 'Saddle position',
+    formula: '<var>x</var> = &minus;<var>H</var> cos &theta;<sub>seat</sub><br><var>y</var> = <var>H</var> sin &theta;<sub>seat</sub>',
+    text: "The saddle sits along the frame's own seat angle, so a steeper or slacker frame moves it forward or back.",
+  },
+  {
+    id: 'C',
+    title: 'Hand position',
+    formula: '&Delta;<var>x</var> = (<var>torso</var> + <var>arm</var>) &times; <var>k</var><br>drop = <var>H</var> &times; <var>d</var><sub>style</sub>',
+    text: 'Torso = height minus inseam; arm = half of arm span minus shoulder width. Riding style, flexibility, experience and back, neck or hand pain shift the target higher and shorter.',
+  },
+  {
+    id: 'D',
+    title: 'Frame check',
+    formula: 'bar = (<var>reach</var>, <var>stack</var>)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ spacers + stem',
+    text: 'For each size we try every stem length (10 mm steps) and spacer stack (5 mm steps) along the real head angle. Good fit: hands within about 12 mm of the target with normal parts.',
+  },
+]
+
+// Counted from app/database/data/bikes.csv and the stem/spacer ranges in FitAnalysisService.php.
+const figures = [
+  { label: 'Bike models', value: '20' },
+  { label: 'Frame sizes', value: '122' },
+  { label: 'Setups tested per size', value: 'up to 80' },
+  { label: 'Paid rankings', value: '0' },
+]
+
 </script>
 
 <style scoped>
@@ -787,8 +881,23 @@ const whys = [
   margin: 0 auto;
   padding: clamp(72px, 9vw, 128px) var(--rl-gutter);
 }
+.why__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 64px;
+  margin-bottom: 56px;
+}
+.why__lede {
+  max-width: 520px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--rl-on-dark-muted);
+}
 .why__title {
-  margin: 0 0 56px;
+  margin: 0;
   font-size: clamp(48px, 6vw, 96px);
 }
 .why__grid {
@@ -817,5 +926,212 @@ const whys = [
   font-size: 16px;
   line-height: 1.55;
   color: var(--rl-on-dark-muted);
+}
+/* ---------- The method ---------- */
+.science {
+  margin-top: clamp(64px, 8vw, 104px);
+}
+.science__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rl-line-dark);
+}
+.science__title,
+.refs__title {
+  margin: 0;
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1;
+}
+.science__tag {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rl-on-dark-muted);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  border-left: 1px solid var(--rl-line-dark);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px 32px;
+  border-right: 1px solid var(--rl-line-dark);
+  border-bottom: 1px solid var(--rl-line-dark);
+}
+.step__id {
+  font-family: var(--rl-font-mono);
+  font-size: 13px;
+  color: var(--rl-accent);
+}
+.step__title {
+  margin: 0;
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 24px;
+}
+.step__formula {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--rl-night-2);
+  border-left: 2px solid var(--rl-accent);
+  font-family: var(--rl-font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rl-on-dark);
+  overflow-wrap: anywhere;
+}
+.step__formula :deep(var) {
+  font-style: italic;
+  color: var(--rl-accent);
+}
+.step__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--rl-on-dark-muted);
+}
+.step__refs {
+  margin: auto 0 0;
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  color: var(--rl-on-dark-muted);
+}
+.step__ref {
+  margin-left: 6px;
+  color: var(--rl-accent);
+  text-decoration: none;
+}
+.step__ref:hover {
+  text-decoration: underline;
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--rl-line-dark);
+}
+.figure {
+  padding: 32px 24px 28px 0;
+}
+.figure__label {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rl-on-dark-muted);
+}
+.figure__value {
+  margin: 6px 0 0;
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  color: var(--rl-on-dark);
+}
+.refs {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 3fr;
+  gap: 24px 48px;
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--rl-line-dark);
+}
+.refs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ref {
+  display: flex;
+  gap: 16px;
+  scroll-margin-top: 120px;
+}
+.ref__num {
+  flex: 0 0 32px;
+  font-family: var(--rl-font-mono);
+  font-size: 13px;
+  color: var(--rl-accent);
+}
+.ref__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ref__cite {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rl-on-dark);
+}
+.ref__use {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rl-on-dark-muted);
+}
+.ref__link {
+  align-self: flex-start;
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  color: var(--rl-accent);
+}
+.science__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 48px;
+  padding-top: 32px;
+}
+.science__note {
+  max-width: 640px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--rl-on-dark-muted);
+}
+.science__link {
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--rl-ink);
+  background: var(--rl-accent);
+  padding: 12px 22px;
+  text-decoration: none;
+}
+.science__link:hover {
+  background: var(--rl-on-dark);
+  color: var(--rl-ink);
+}
+@media (max-width: 720px) {
+  .refs {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    border-left: 0;
+  }
+  .step {
+    border-right: 0;
+    padding: 24px 0 28px;
+  }
 }
 </style>
