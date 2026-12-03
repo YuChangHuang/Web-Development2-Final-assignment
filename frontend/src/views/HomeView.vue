@@ -217,6 +217,7 @@ import { useRouter } from 'vue-router'
 import HeroBike from '@/components/HeroBike.vue'
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, saveGuestMeasurements } from '@/utils/measurements'
+import { track } from '@/utils/track'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -249,6 +250,7 @@ function onQuickFit() {
     quickErrors.inseam_cm = 'This browser blocked saving your measurements. Allow site storage, or create an account to save them.'
     return
   }
+  track('measurements_entered', { from: 'home' })
   router.push({ path: '/ranking', query: { type: quick.type } })
 }
 

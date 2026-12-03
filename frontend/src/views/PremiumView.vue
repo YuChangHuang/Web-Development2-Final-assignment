@@ -29,6 +29,17 @@
       <div v-if="makeError" class="alert alert-danger small m-3 mt-0">{{ makeError }}</div>
     </section>
 
+    <section class="sample-strip mb-4">
+      <div>
+        <span class="rl-eyebrow">See before you buy</span>
+        <p class="mb-0">
+          Open a full sample report for an example rider: best size of every bike, stem, spacers, saddle height, bar width,
+          crank length, and what to change on the bike they already own.
+        </p>
+      </div>
+      <router-link to="/sample-report" class="btn btn-outline-dark">Open the sample report →</router-link>
+    </section>
+
     <div class="row g-4 align-items-stretch mb-4">
       <div v-for="plan in plans" :key="plan.key" class="col-lg-6">
         <article class="plan h-100" :class="{ 'plan--dark': plan.key === 'pass' }">
@@ -74,6 +85,15 @@
         bike fit.</p>
     </section>
 
+    <section class="premium-faq mt-5">
+      <span class="rl-eyebrow">Questions</span>
+      <h2 class="premium-faq__title">Before you buy</h2>
+      <details v-for="q in faq" :key="q.q" class="premium-faq__item">
+        <summary>{{ q.q }}</summary>
+        <p class="mb-0">{{ q.a }}</p>
+      </details>
+    </section>
+
     <section v-if="reports.length" class="mt-4">
       <h2 class="h5">Your reports</h2>
       <ul class="list-group">
@@ -92,6 +112,7 @@ import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { SITE } from '@/siteInfo'
+import { track } from '@/utils/track'
 
 /**
  * Stripe-hosted Checkout: the server creates a Session and the browser opens session.url.
@@ -135,6 +156,29 @@ const plans = [
       'Up to 10 bikes under My bikes (instead of 3)',
       'New bikes in the catalogue included',
     ],
+  },
+]
+
+const faq = [
+  {
+    q: 'Is the free size check not enough?',
+    a: 'It tells you which size of each bike fits. The report adds how to set that bike up: stem length, spacers, saddle height and setback, bar width and crank length, and what to change on the bikes you already own.',
+  },
+  {
+    q: 'How accurate is it?',
+    a: 'It uses the brands\' published geometry and a contact-point method (saddle height from inseam, hand position from your height, flexibility and riding style). It is a strong starting point, not a replacement for a professional bike fit.',
+  },
+  {
+    q: 'What if my bike is not in the catalogue?',
+    a: 'Add it under My bikes with its stack and reach (on the brand\'s geometry chart) and the report compares it with your target position.',
+  },
+  {
+    q: 'Does it renew?',
+    a: 'No. Both are one-time payments. The pass simply stops after 6 months.',
+  },
+  {
+    q: 'What if I am not happy with it?',
+    a: 'Email us within 30 days and we refund you in full, no questions asked.',
   },
 ]
 
@@ -192,6 +236,7 @@ async function buy(product) {
   if (!agreed.value) return
   loading.value = product
   error.value = ''
+  track('checkout_start', { product })
   try {
     const { data } = await api.post('/api/premium/checkout-session', { product }, { timeout: 45000 })
     const url = typeof data?.url === 'string' ? data.url : ''
@@ -213,6 +258,7 @@ async function makeReport() {
   makeError.value = ''
   try {
     const { data } = await api.post('/api/reports')
+    track('report_made')
     await auth.fetchMe()
     router.push('/reports/' + data.id)
   } catch (e) {
@@ -224,6 +270,39 @@ async function makeReport() {
 </script>
 
 <style scoped>
+.sample-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--rl-mist);
+  border-left: 3px solid var(--rl-accent);
+}
+.sample-strip > div {
+  flex: 1 1 320px;
+}
+.premium-faq__title {
+  margin: 6px 0 12px;
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+.premium-faq__item {
+  border-top: 1px solid var(--rl-line);
+  padding: 12px 0;
+}
+.premium-faq__item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.premium-faq__item p {
+  margin-top: 8px;
+  color: var(--rl-muted);
+}
 .premium-page {
   max-width: 1040px;
   margin-left: auto;

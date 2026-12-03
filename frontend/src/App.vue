@@ -41,7 +41,7 @@
                   <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
                 </li>
                 <li v-if="auth.isAdmin" class="nav-item">
-                  <router-link class="nav-link" to="/admin/bikes">Admin</router-link>
+                  <router-link class="nav-link" to="/admin/stats">Admin</router-link>
                 </li>
               </template>
             </ul>
@@ -93,6 +93,7 @@
               <li><router-link to="/compare">Compare bikes</router-link></li>
               <li><router-link to="/tyre-pressure">Tyre pressure</router-link></li>
               <li><router-link to="/bikes">Bike catalogue</router-link></li>
+              <li><router-link to="/size-guide">Size guides</router-link></li>
               <li><router-link to="/premium">Sizing report</router-link></li>
               <li v-if="auth.user"><router-link to="/my-bikes">My bikes</router-link></li>
             </ul>
@@ -101,6 +102,7 @@
             <h2>About</h2>
             <ul>
               <li><router-link to="/about">About Ride Lab</router-link></li>
+              <li><router-link to="/methodology">How we size bikes</router-link></li>
               <li><router-link to="/affiliate-disclosure">Affiliate disclosure</router-link></li>
               <li><router-link to="/privacy">Privacy policy</router-link></li>
               <li><router-link to="/terms">Terms of use</router-link></li>

@@ -52,19 +52,26 @@
           <div class="card comparison-card h-100 overflow-hidden">
             <div class="ratio ratio-4x3 bg-white border-bottom overflow-hidden">
               <div v-if="bike.image_url" class="compare-thumb-frame">
-                <img :src="bike.image_url" :alt="bike.brand + ' ' + bike.model" class="compare-thumb" />
+                <img :src="bike.image_url" :alt="bike.brand + ' ' + bike.model" class="compare-thumb" loading="lazy" decoding="async" />
               </div>
             </div>
             <div class="card-body">
               <p class="small text-secondary text-uppercase mb-1">{{ bike.category }}</p>
               <h2 class="h5 card-title">{{ bike.brand }} {{ bike.model }}</h2>
               <p class="small text-secondary mb-1">Size {{ bike.frame_size ?? 'N/A' }}</p>
-              <ShopLinks v-if="bike.offers?.length" :offers="bike.offers" class="mb-2" />
+              <ShopLinks v-if="bike.offers?.length" :offers="bike.offers" source="compare" class="mb-2" />
               <router-link :to="bikePath(bike)" class="small">View details →</router-link>
             </div>
           </div>
         </div>
       </div>
+
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase text-secondary mb-2">Overlay</h2>
+        <GeometryOverlay
+          :bikes="result.bikes.map((b) => ({ ...b, label: `${b.brand} ${b.model} ${b.frame_size ?? ''}`.trim() }))"
+        />
+      </section>
 
       <div class="table-responsive border mb-4">
         <table class="table table-bordered mb-0">
@@ -145,14 +152,17 @@
 <script setup>
 import { bikePath } from '@/utils/seo'
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
+import GeometryOverlay from '@/components/GeometryOverlay.vue'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 
 const auth = useAuthStore()
+const route = useRoute()
 
 const SPEC_KEYS = [
   { key: 'stack_mm', label: 'Stack (mm)' },
@@ -178,6 +188,25 @@ function bikeLabel(id) {
 onMounted(async () => {
   const { data } = await api.get('/api/bikes', { params: { per_page: 24, unique_model: 1 } })
   catalogue.value = data.data
+  // /compare?ids=12,34 (links from the size guides): pick those sizes and compare straight away.
+  const ids = String(route.query.ids ?? '')
+    .split(',')
+    .map((x) => parseInt(x, 10))
+    .filter((x) => Number.isFinite(x) && x > 0)
+    .slice(0, 3)
+  if (ids.length < 2) return
+  for (const id of ids) {
+    try {
+      const { data: b } = await api.get(`/api/bikes/${id}`)
+      const key = modelKey(b)
+      if (selected.value.some((x) => x.key === key)) continue
+      selected.value.push({ key, brand: b.brand, model: b.model, id: b.id, sizes: [] })
+      loadSizes(key)
+    } catch {
+      /* skip unknown ids */
+    }
+  }
+  if (selected.value.length >= 2) runCompare()
 })
 
 const modelKey = (b) => `${b.brand}|${b.model}`

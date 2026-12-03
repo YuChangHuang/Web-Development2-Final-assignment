@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Config;
 use App\Models\UserModel;
+use App\Repositories\EventRepository;
 use App\Repositories\PremiumRepository;
 use Stripe\Checkout\Session;
 use Stripe\HttpClient\CurlClient;
@@ -198,7 +199,7 @@ class StripePremiumService
         if (is_array($pi)) {
             $pi = $pi['id'] ?? null;
         }
-        return $this->premium->recordAndGrant(
+        $granted = $this->premium->recordAndGrant(
             $userId,
             (string) $session['id'],
             $product,
@@ -207,5 +208,14 @@ class StripePremiumService
             $pi !== null ? (string) $pi : null,
             self::PASS_MONTHS
         );
+        if ($granted) {
+            // Counted here, not in the browser, so a buyer who closes the tab on Stripe still counts.
+            try {
+                (new EventRepository())->add('purchase', '/premium', $product, null);
+            } catch (\Throwable $e) {
+                error_log('Purchase event not stored: ' . $e->getMessage());
+            }
+        }
+        return $granted;
     }
 }

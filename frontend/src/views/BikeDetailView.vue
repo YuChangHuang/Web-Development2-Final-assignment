@@ -19,7 +19,7 @@
         <div class="col-lg-7 min-w-0">
           <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
             <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
-            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" />
+            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" fetchpriority="high" decoding="async" />
           </div>
         </div>
         <div class="col-lg-5">
@@ -48,17 +48,73 @@
               Tap a size to update the geometry below.
             </p>
           </div>
+          <section class="bd-fit" aria-live="polite">
+            <span class="bd-label">Your size</span>
+            <p v-if="fitLoading" class="small text-secondary mt-2 mb-0">Working out your size…</p>
+            <template v-else-if="fit && fit.best_id">
+              <div class="bd-fit__result">
+                <span class="bd-fit__size">{{ fit.best_size }}</span>
+                <FitVerdict :verdict="fit.best_verdict" />
+              </div>
+              <p class="small mb-2">
+                <template v-if="isSizeActive(fit.best_id)">This is the size that fits you best.</template>
+                <template v-else>
+                  You are looking at size {{ bike.frame_size }}.
+                  <button type="button" class="btn-link-inline" @click="selectSize(fit.best_id)">
+                    Show size {{ fit.best_size }}
+                  </button>
+                </template>
+              </p>
+              <ul v-if="bestReasons.length" class="bd-fit__reasons small text-secondary">
+                <li v-for="r in bestReasons" :key="r">{{ r }}</li>
+              </ul>
+              <p class="small mb-0">
+                <router-link :to="{ path: '/premium' }">Get the stem, spacers and saddle height for this bike</router-link>
+                · <button type="button" class="btn-link-inline" @click="editMeasurements">Change my measurements</button>
+              </p>
+            </template>
+            <template v-else-if="fit">
+              <p class="small mt-2 mb-0">This model has no size we can score for you. Try the <router-link to="/ranking">size finder</router-link>.</p>
+            </template>
+            <form v-else class="bd-fit__form" @submit.prevent="submitQuickFit">
+              <p class="small text-secondary mt-1 mb-2">Enter your height and inseam to see which size of this bike fits you. Free, no account.</p>
+              <div class="d-flex gap-2 align-items-end flex-wrap">
+                <label class="bd-fit__field">
+                  <span>Height (cm)</span>
+                  <input v-model.number="quick.height_cm" type="number" inputmode="decimal" min="120" max="220" required class="form-control" />
+                </label>
+                <label class="bd-fit__field">
+                  <span>Inseam (cm)</span>
+                  <input v-model.number="quick.inseam_cm" type="number" inputmode="decimal" min="50" max="110" required class="form-control" />
+                </label>
+                <button type="submit" class="btn btn-accent">Show my size</button>
+              </div>
+              <p v-if="quickError" class="small text-danger mt-2 mb-0">{{ quickError }}</p>
+              <p class="small text-secondary mt-2 mb-0">
+                Not sure how to measure your inseam? <router-link to="/body-measurements">See the guide</router-link>.
+              </p>
+            </form>
+          </section>
+          <div v-if="offers.length" class="bd-buy">
+            <h2 class="bd-label mb-2">Where to buy</h2>
+            <ShopLinks :offers="offers" source="detail" />
+          </div>
           <dl class="bd-specs">
             <div v-for="row in specs" :key="row.label" class="bd-specs__row">
               <dt>{{ row.label }}</dt>
               <dd>{{ row.value }}</dd>
             </div>
           </dl>
-          <router-link to="/ranking" class="btn btn-accent w-100 mt-3">Does this size fit me? →</router-link>
-          <div v-if="offers.length" class="mt-4">
-            <h2 class="bd-label mb-2">Where to buy</h2>
-            <ShopLinks :offers="offers" />
-          </div>
+          <router-link :to="{ path: '/ranking', query: { type: discipline } }" class="btn btn-outline-dark w-100 mt-3">
+            Compare your size across all {{ disciplineLabel }} bikes →
+          </router-link>
+          <FitFeedback
+            v-if="sizeOptions.length"
+            :key="bike.brand + bike.model"
+            :model="bike.model"
+            :sizes="sizeOptions"
+            :predicted-id="fit?.best_id ?? null"
+          />
           <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
           <p class="small text-secondary mt-2 mb-0">
             N/A means the manufacturer does not publish this value.
@@ -74,8 +130,8 @@
       <section v-if="variants.length > 1" class="bd-all">
         <span class="rl-eyebrow">Geometry chart</span>
         <h2 class="bd-all__title">{{ title }}, all sizes</h2>
-        <div class="table-responsive">
-          <table class="table table-sm small align-middle">
+        <div class="table-responsive bd-table-wrap">
+          <table class="table table-sm small align-middle bd-table">
             <thead>
               <tr>
                 <th scope="col">Size</th>
@@ -87,8 +143,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="v in variants" :key="v.id" :class="{ 'table-active': isSizeActive(v.id) }">
-                <th scope="row"><router-link :to="bikePath(v)">{{ v.frame_size ?? '—' }}</router-link></th>
+              <tr
+                v-for="v in variants"
+                :key="v.id"
+                :class="{ 'table-active': isSizeActive(v.id), 'bd-row--yours': fit && Number(fit.best_id) === Number(v.id) }"
+              >
+                <th scope="row">
+                  <router-link :to="bikePath(v)">{{ v.frame_size ?? '—' }}</router-link>
+                  <span v-if="fit && Number(fit.best_id) === Number(v.id)" class="bd-yours">Your size</span>
+                </th>
                 <td class="text-end">{{ v.stack_mm ?? NA }}</td>
                 <td class="text-end">{{ v.reach_mm ?? NA }}</td>
                 <td class="text-end">{{ v.head_tube_angle ?? NA }}</td>
@@ -99,7 +162,8 @@
           </table>
         </div>
         <p class="small text-secondary mb-0">
-          Not sure which size? <router-link to="/ranking">Find my size</router-link> compares your body with every size.
+          Not sure which size? See the <router-link :to="`/size-guide/${slugify(bike.brand + ' ' + bike.model)}`">{{ title }} size guide by height</router-link>,
+          or <router-link to="/ranking">find my size</router-link> to compare your body with every size.
         </p>
       </section>
     </article>
@@ -108,10 +172,15 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { bikePath, setPageMeta } from '@/utils/seo'
+import { bikePath, setPageMeta, slugify } from '@/utils/seo'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
+import FitVerdict from '@/components/FitVerdict.vue'
+import FitFeedback from '@/components/FitFeedback.vue'
+import { useAuthStore } from '@/stores/auth'
+import { checkMeasurements, loadGuestMeasurements, measurementParams, saveGuestMeasurements } from '@/utils/measurements'
+import { track } from '@/utils/track'
 
 const route = useRoute()
 const router = useRouter()
@@ -124,6 +193,77 @@ const loading = ref(true)
 const error = ref('')
 /** Avoid full-page "Loading…" when switching size in-place (router.replace). */
 const skipLoadingOnce = ref(false)
+
+const auth = useAuthStore()
+/** Which size of this model fits the visitor: {best_id, best_size, best_verdict, sizes}. */
+const fit = ref(null)
+const fitLoading = ref(false)
+const quick = ref({ height_cm: null, inseam_cm: null })
+const quickError = ref('')
+
+const discipline = computed(() => {
+  const c = bike.value?.category
+  return c === 'gravel' || c === 'mtb' ? c : 'road'
+})
+const disciplineLabel = computed(() => ({ road: 'road', gravel: 'gravel', mtb: 'mountain' })[discipline.value])
+
+const bestReasons = computed(() => {
+  const best = fit.value?.sizes?.find((s) => Number(s.id) === Number(fit.value.best_id))
+  return (best?.reasons ?? []).slice(0, 2)
+})
+
+/** Saved measurements when logged in, else the ones kept in this browser. Quietly does nothing without either. */
+async function loadFit(entered = null) {
+  const id = bike.value?.id
+  if (!id) return
+  const local = entered ?? loadGuestMeasurements()
+  if (!auth.user && !local) {
+    fit.value = null
+    return
+  }
+  fitLoading.value = true
+  try {
+    let data
+    try {
+      if (!auth.user) throw Object.assign(new Error('guest'), { response: { status: 404 } })
+      ;({ data } = await api.get(`/api/fit/bike/${id}`))
+    } catch (e) {
+      if (e.response?.status !== 404 || !local) throw e
+      ;({ data } = await api.post(`/api/fit/bike/${id}`, measurementParams(local)))
+    }
+    fit.value = data.data ?? null
+    if (fit.value?.best_id) track('fit_result', { page: 'detail', bike: id })
+  } catch {
+    fit.value = null
+  } finally {
+    fitLoading.value = false
+  }
+}
+
+async function submitQuickFit() {
+  quickError.value = ''
+  const m = { ...(loadGuestMeasurements() ?? {}), height_cm: quick.value.height_cm, inseam_cm: quick.value.inseam_cm }
+  const { errors } = checkMeasurements(m)
+  const first = errors.height_cm || errors.inseam_cm
+  if (first) {
+    quickError.value = first
+    return
+  }
+  // Use what was typed even when the browser refuses to store it (private mode, full storage).
+  saveGuestMeasurements(m)
+  track('measurements_entered', { page: 'detail' })
+  await loadFit(auth.user ? null : m)
+}
+
+function editMeasurements() {
+  const local = loadGuestMeasurements()
+  quick.value = { height_cm: local?.height_cm ?? null, inseam_cm: local?.inseam_cm ?? null }
+  if (auth.user) {
+    router.push('/body-measurements')
+    return
+  }
+  fit.value = null
+}
 
 const hasMultipleSizes = computed(() => sizeOptions.value.length > 1)
 
@@ -259,6 +399,14 @@ function selectSize(id) {
 const bikeId = computed(() => parseInt(String(route.params.id), 10))
 
 watch(bikeId, loadBike, { immediate: true })
+
+// The fit covers every size of the model, so it only reloads when the model changes.
+watch(
+  () => (bike.value ? `${bike.value.brand}|${bike.value.model}` : ''),
+  (key) => {
+    if (key) loadFit()
+  },
+)
 
 // Readable URL, title and description once the bike is known. Every size of a model points
 // search engines at the model's first size, so the model is listed once.
@@ -410,6 +558,70 @@ watch([bike, sizeOptions], ([b]) => {
   font-family: var(--rl-font-mono);
   font-size: 15px;
   font-weight: 700;
+}
+.bd-fit {
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: var(--rl-mist);
+  border-left: 3px solid var(--rl-accent);
+}
+.bd-fit__result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 6px;
+}
+.bd-fit__size {
+  font-family: var(--rl-font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1;
+}
+.bd-fit__reasons {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+.bd-fit__field {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: var(--rl-muted);
+  width: 110px;
+}
+.btn-link-inline {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.bd-buy {
+  margin-top: 20px;
+}
+.bd-yours {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--rl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--rl-accent);
+  color: var(--rl-ink);
+  padding: 1px 6px;
+}
+.bd-row--yours > * {
+  background: color-mix(in srgb, var(--rl-accent) 22%, #fff) !important;
+}
+/* On phones the size column stays in view while the table scrolls sideways. */
+.bd-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  white-space: nowrap;
 }
 .bd-all {
   margin-top: clamp(48px, 6vw, 80px);

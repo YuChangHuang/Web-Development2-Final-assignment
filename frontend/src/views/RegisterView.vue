@@ -13,7 +13,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Password</label>
-            <input v-model="password" type="password" required minlength="6" class="form-control" autocomplete="new-password" />
+            <input v-model="password" type="password" required minlength="8" class="form-control" autocomplete="new-password" />
           </div>
           <div v-if="auth.error" class="alert alert-danger py-2">{{ auth.error }}</div>
           <button type="submit" class="btn btn-primary w-100" :disabled="auth.loading">

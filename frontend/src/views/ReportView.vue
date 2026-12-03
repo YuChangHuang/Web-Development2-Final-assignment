@@ -2,8 +2,8 @@
   <PageHeader
     class="d-print-none"
     compact
-    eyebrow="Premium · Sizing report"
-    title="Your sizing report"
+    :eyebrow="isSample ? 'Premium · Sample report' : 'Premium · Sizing report'"
+    :title="isSample ? 'Sample sizing report' : 'Your sizing report'"
     :lead="report ? 'Made on ' + formatDate(report.created_at) + ' · Ride Lab' : ''"
   >
     <template #aside>
@@ -14,6 +14,13 @@
     <p v-if="loading" class="text-secondary">Loading…</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <template v-else-if="report">
+      <div v-if="isSample" class="sample-banner d-print-none mb-4">
+        <p class="mb-2">
+          <strong>This is a real report for an example rider</strong> (178 cm, inseam 83 cm, sporty riding, some lower back
+          pain), worked out live from today's catalogue. Yours uses your own measurements and the bikes you own.
+        </p>
+        <router-link to="/premium" class="btn btn-accent btn-sm">Get my own report</router-link>
+      </div>
       <div class="d-none d-print-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
         <div>
           <h1 class="h2 mb-1">Personal sizing report</h1>
@@ -131,6 +138,7 @@ import FitVerdict from '@/components/FitVerdict.vue'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
 
 const route = useRoute()
+const isSample = computed(() => route.name === 'sample-report')
 const report = ref(null)
 const loading = ref(true)
 const error = ref('')
@@ -175,7 +183,7 @@ function print() {
 
 onMounted(async () => {
   try {
-    report.value = (await api.get('/api/reports/' + Number(route.params.id))).data
+    report.value = (await api.get(isSample.value ? '/api/reports/sample' : '/api/reports/' + Number(route.params.id))).data
   } catch (e) {
     error.value = e.response?.status === 404 ? 'Report not found.' : 'Could not load the report.'
   } finally {
@@ -185,6 +193,11 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.sample-banner {
+  padding: 16px 18px;
+  background: var(--rl-mist);
+  border-left: 3px solid var(--rl-accent);
+}
 .report-reasons td {
   border-top: 0;
   font-size: 0.8rem;

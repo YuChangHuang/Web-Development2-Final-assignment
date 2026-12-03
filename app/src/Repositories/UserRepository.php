@@ -57,4 +57,12 @@ class UserRepository extends Repository implements IUserRepository
         $stmt->bindValue(':premium_until', $premiumUntilIso);
         $stmt->execute();
     }
+
+    public function updatePasswordHash(int $userId, string $hash): void
+    {
+        $stmt = $this->getConnection()->prepare('UPDATE users SET password_hash = :h WHERE id = :id');
+        $stmt->bindValue(':id', $userId, \PDO::PARAM_INT);
+        $stmt->bindValue(':h', $hash);
+        $stmt->execute();
+    }
 }

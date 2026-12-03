@@ -79,10 +79,12 @@
         </button>
       </div>
     </div>
+    <BikeRequestForm />
   </div>
 </template>
 
 <script setup>
+import BikeRequestForm from '@/components/BikeRequestForm.vue'
 import { bikePath } from '@/utils/seo'
 import { onMounted, ref } from 'vue'
 import api from '@/api/client'

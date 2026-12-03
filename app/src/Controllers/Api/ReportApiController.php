@@ -59,6 +59,71 @@ class ReportApiController extends ApiController
         $this->jsonResponse((new FitReportRepository())->findForUser($id, (int) $user->id), 201);
     }
 
+    /** Example rider for the public sample report. */
+    private const SAMPLE_RIDER = [
+        'height_cm' => 178, 'inseam_cm' => 83, 'arm_span_cm' => 180, 'shoulder_width_cm' => 42,
+        'weight_kg' => null, 'riding_style' => 'sport', 'flexibility' => 'medium', 'experience' => 'some', 'pain' => ['back'],
+    ];
+
+    /**
+     * GET /api/reports/sample  (no login) A real report, worked out live from the current catalogue,
+     * for an example rider, with an example own bike. Shown on the Premium page so buyers see what they get.
+     * Only the road block is complete; the others show their first two bikes.
+     */
+    public function sample($vars = []): void
+    {
+        $rider = FitAnalysisService::rider(self::SAMPLE_RIDER);
+        $blocks = $this->results($rider);
+        foreach ($blocks as $i => $block) {
+            if ($block['discipline'] !== 'road') {
+                $blocks[$i]['bikes'] = array_slice($block['bikes'], 0, 2);
+            }
+        }
+
+        // Their current bike: a 56 cm endurance frame with a 110 mm stem and 44 cm bars.
+        $own = [];
+        $b = new BikeModel();
+        $b->id = 0;
+        $b->category = 'endurance';
+        $b->stack_mm = 590;
+        $b->reach_mm = 383;
+        $b->head_tube_angle = 72.5;
+        $b->seat_tube_angle = 73.5;
+        $f = (new FitAnalysisService())->evaluate($b, $rider);
+        $changes = [];
+        if (abs(110 - $f['stem_mm']) >= 10) {
+            $changes[] = sprintf('Swap your 110 mm stem for a %d mm one.', $f['stem_mm']);
+        }
+        if (abs(440 - $f['bar_width_mm']) >= 20) {
+            $changes[] = sprintf('Your bars are 440 mm wide; %d mm suits your shoulders better.', $f['bar_width_mm']);
+        }
+        $own[] = [
+            'my_bike_id' => 0,
+            'name' => 'Example: my current endurance bike (56)',
+            'verdict' => $f['verdict'],
+            'fit_score' => $f['score'],
+            'reasons' => $f['reasons'],
+            'setup' => RankingApiController::setup($f),
+            'changes' => $changes,
+        ];
+
+        header('Cache-Control: public, max-age=3600');
+        $this->jsonResponse([
+            'id' => 'sample',
+            'sample' => true,
+            'created_at' => date('Y-m-d H:i:s'),
+            'measurements' => [
+                'height_cm' => 178, 'inseam_cm' => 83, 'arm_span_cm' => 180, 'shoulder_width_cm' => 42,
+                'riding_style' => 'sport', 'flexibility' => 'medium', 'experience' => 'some', 'pain' => ['back'],
+            ],
+            'results' => [
+                'blocks' => $blocks,
+                'tips' => FitAnalysisService::riderTips($rider),
+                'own_bikes' => $own,
+            ],
+        ]);
+    }
+
     /** GET /api/reports */
     public function index($vars = []): void
     {

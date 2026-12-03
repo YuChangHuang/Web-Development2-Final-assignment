@@ -14,7 +14,7 @@ use App\Repositories\BikeRepository;
 class AffiliateService
 {
     /** Pages allowed in the ?from= value of an outbound link, so the click log stays clean. */
-    public const SOURCE_PAGES = ['detail', 'compare', 'ranking'];
+    public const SOURCE_PAGES = ['detail', 'compare', 'ranking', 'guide'];
 
     private BikeOfferRepository $offers;
 

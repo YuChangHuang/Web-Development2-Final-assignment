@@ -66,7 +66,7 @@
             <div v-if="r.setup.saddle_setback_mm != null"><dt>Setback</dt><dd>{{ r.setup.saddle_setback_mm }} mm</dd></div>
             <div><dt>Crank</dt><dd>{{ r.setup.crank_length_mm }} mm</dd></div>
           </dl>
-          <ShopLinks v-if="r.offers?.length" :offers="r.offers" compact class="mt-3" />
+          <ShopLinks v-if="r.offers?.length" :offers="r.offers" source="ranking" compact class="mt-3" />
         </div>
       </li>
     </ol>
@@ -99,6 +99,7 @@ import FitVerdict from '@/components/FitVerdict.vue'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
+import { track } from '@/utils/track'
 
 const DISCIPLINES = [
   { value: 'road', label: 'Road' },
@@ -142,6 +143,7 @@ async function load() {
       guest.value = true
     }
     rows.value = Array.isArray(data.data) ? data.data : []
+    if (rows.value.length) track('fit_result', { from: 'ranking' })
     metaPremium.value = Boolean(data.meta?.premium)
     tips.value = Array.isArray(data.meta?.tips) ? data.meta.tips : []
   } catch (e) {

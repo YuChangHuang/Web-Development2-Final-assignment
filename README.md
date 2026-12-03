@@ -71,6 +71,13 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - `GET /api/compare?ids=1,2,3`
 - `GET /api/ranking?discipline=road|gravel|mtb` (saved measurements) or `POST /api/ranking` with measurements in the body (guests): best one or two sizes per model
 - `GET|POST /api/tyre-pressure/calculate` (no login): rider_weight_kg, tyre_width_mm, bike_type, surface, rim_internal_mm, tubeless, hookless, wet. Checks: `php app/tests/TyrePressureTest.php`
+- Account recovery: `POST /api/auth/forgot` `{email}` (mails a one-hour link; needs `SMTP_*` settings), `POST /api/auth/reset` `{token, password}`.
+  Login, sign-up, reset and the anonymous forms are rate limited per visitor (`App\Services\RateLimiter`).
+- Fit for one model: `GET|POST /api/fit/bike/{id}` (saved or sent measurements) — every size's verdict and the best size
+- Search pages (server-rendered, JSON for the app): `/size-guide`, `/size-guide/{model}` (`GET /api/size-guides[/{slug}]`),
+  `/compare/{a}-vs-{b}` (`GET /api/model-compare/{pair}`); sample report `GET /api/reports/sample`
+- Cookie-free counting: `POST /api/events`; admin numbers `GET /api/admin/stats`, `GET /api/admin/feedback` (page `/admin/stats`)
+- Anonymous forms: `POST /api/feedback/fit`, `POST /api/bike-requests`
 - `GET /api/health` (no login): 200 `{"status":"ok"}` when PHP and the database work, 503 otherwise. For uptime monitoring.
 - Sizing report (what the site sells): `GET /api/premium/status` (prices, pass end date, unused reports),
   `POST /api/premium/checkout-session` with `{"product": "single"|"pass"}`, `POST /api/premium/verify-session` after the
@@ -123,7 +130,7 @@ mounts over it. The production PHP image builds the frontend itself to get that 
 
 New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once
 each, in this order: `update_bike_catalogue.sql`, `update_add_affiliate_links.sql`, `update_body_measurements.sql`,
-`update_privacy.sql`, `update_sizing_report.sql`, `update_rider_profile.sql`.
+`update_privacy.sql`, `update_sizing_report.sql`, `update_rider_profile.sql`, `update_next_level.sql`.
 
 ## Privacy
 

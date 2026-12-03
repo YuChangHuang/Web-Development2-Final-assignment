@@ -10,6 +10,7 @@
           <div class="mb-3">
             <label class="form-label">Password</label>
             <input v-model="password" type="password" required class="form-control" autocomplete="current-password" />
+            <router-link to="/forgot-password" class="small d-inline-block mt-1">Forgot your password?</router-link>
           </div>
           <div v-if="auth.error" class="alert alert-danger py-2">{{ auth.error }}</div>
           <button type="submit" class="btn btn-primary w-100" :disabled="auth.loading">
