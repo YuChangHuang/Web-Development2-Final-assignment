@@ -20,7 +20,7 @@
       </li>
       <li>
         <strong>Hand position</strong>: how far forward of the saddle comes from your torso and arm length
-        (height − inseam, plus half of arm span minus shoulder width); how far below the saddle comes from your saddle
+        (height − inseam, plus half the difference between arm span and shoulder width); how far below the saddle comes from your saddle
         height and riding style. Racing riders sit longer and lower, comfort riders shorter and higher.
       </li>
       <li>

@@ -346,13 +346,13 @@ const steps = [
     id: 'B',
     title: 'Saddle position',
     formula: '<var>x</var> = &minus;<var>H</var> cos &theta;<sub>seat</sub><br><var>y</var> = <var>H</var> sin &theta;<sub>seat</sub>',
-    text: "The saddle sits along the frame's own seat angle, so a steeper or slacker frame moves it forward or back.",
+    text: "On road and gravel bikes the saddle sits along the frame's own seat angle, so a steeper or slacker frame moves it forward or back. Mountain bikes use a fixed 76.5°, because brands measure their seat angles at very different saddle heights.",
   },
   {
     id: 'C',
     title: 'Hand position',
     formula: '&Delta;<var>x</var> = (<var>torso</var> + <var>arm</var>) &times; <var>k</var><br>drop = <var>H</var> &times; <var>d</var><sub>style</sub>',
-    text: 'Torso = height minus inseam; arm = half of arm span minus shoulder width. Riding style, flexibility, experience and back, neck or hand pain shift the target higher and shorter.',
+    text: 'Torso = height minus inseam; arm = half the difference between arm span and shoulder width. Riding style, flexibility, experience and back, neck or hand pain shift the target higher and shorter.',
   },
   {
     id: 'D',
