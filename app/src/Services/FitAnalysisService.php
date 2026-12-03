@@ -9,10 +9,13 @@ use App\Models\BodyMeasurementModel;
  * Bike fit by contact points, the way fitters and sizing tools work:
  *
  * 1. From the rider's body, work out where the saddle and the handlebar should be,
- *    relative to the bottom bracket (BB): saddle height from inseam (LeMond: 0.883 x inseam),
- *    and the bike's own seat angle, then a target saddle-to-bar distance and drop from
- *    torso + arm length, riding style, flexibility, riding experience and any pain the
- *    rider reports (newer riders and riders with back, neck or hand pain sit more upright).
+ *    relative to the bottom bracket (BB). Saddle height comes from a two-dimensional leg model
+ *    (RiderModel): the height at which the knee is bent 36° at the bottom of the stroke, the mean
+ *    of 50 trained cyclists in Holliday & Swart (2021), so crank length, seat angle and foot length
+ *    count. The bar clamp follows the same study's measures: reach as a share of stature from a 74°
+ *    line through the BB, and drop as a share of saddle height. Riding style, flexibility, riding
+ *    experience and pain move that target (newer riders and riders with back, neck or hand pain sit
+ *    more upright; less flexible riders also get a lower saddle).
  * 2. For each frame size, find the stem length and spacer stack that put the bar closest to
  *    that target, within normal ranges. A size that needs a normal stem and spacers fits;
  *    one that needs an extreme stem, or cannot reach the target at all, does not.
@@ -47,8 +50,12 @@ class FitAnalysisService
      *            or not plausible (deg); mountain bikes always use this one, because their
      *            published angles are measured at very different saddle heights
      * hta        head angle when the source does not publish one (deg)
-     * reachK     saddle-to-bar horizontal distance as a share of torso + arm length
-     * drop       saddle-to-bar drop as a share of saddle height, per riding style
+     * reachK     bar clamp ahead of a 74° line through the BB, as a share of stature. Holliday & Swart
+     *            (2021) measured 35.9 ± 1.2% on trained road riders; the road value is set to match the
+     *            brands' size charts, which ask for a slightly longer reach. Gravel and mountain values
+     *            are scaled from it, because no comparable study exists for them.
+     * drop       saddle-to-bar drop as a share of saddle height, per riding style. Road 'sport' is the
+     *            study's mean of 13.0% (± 3.6%).
      * stem       [min, max] stem length that counts as normal (mm)
      * stemLimit  [min, max] stem lengths that exist at all (mm)
      * spacers    [min, max] normal spacer stack under the stem (mm)
@@ -59,27 +66,30 @@ class FitAnalysisService
      */
     private const SETUP = [
         'road' => [
-            'sta' => 73.5, 'hta' => 72.5, 'reachK' => 0.435,
-            'drop' => ['race' => 0.14, 'sport' => 0.115, 'comfort' => 0.085],
+            'sta' => 73.5, 'hta' => 72.5, 'reachK' => 0.381,
+            'drop' => ['race' => 0.155, 'sport' => 0.13, 'comfort' => 0.10],
             'stem' => [90, 120], 'stemLimit' => [70, 140],
             'spacers' => [5, 35], 'spacerLimit' => [0, 45],
             'stemAngle' => -6.0, 'capStack' => 35, 'barRise' => 0,
         ],
         'gravel' => [
-            'sta' => 73.5, 'hta' => 71.0, 'reachK' => 0.413,
-            'drop' => ['race' => 0.075, 'sport' => 0.05, 'comfort' => 0.025],
+            'sta' => 73.5, 'hta' => 71.0, 'reachK' => 0.366,
+            'drop' => ['race' => 0.095, 'sport' => 0.07, 'comfort' => 0.045],
             'stem' => [70, 110], 'stemLimit' => [60, 130],
             'spacers' => [5, 35], 'spacerLimit' => [0, 45],
             'stemAngle' => -6.0, 'capStack' => 35, 'barRise' => 0,
         ],
         'mtb' => [
-            'sta' => 76.5, 'hta' => 65.0, 'reachK' => 0.409,
-            'drop' => ['race' => 0.03, 'sport' => 0.0, 'comfort' => -0.03],
+            'sta' => 76.5, 'hta' => 65.0, 'reachK' => 0.391,
+            'drop' => ['race' => 0.048, 'sport' => 0.018, 'comfort' => -0.012],
             'stem' => [35, 60], 'stemLimit' => [30, 80],
             'spacers' => [0, 25], 'spacerLimit' => [0, 35],
             'stemAngle' => 0.0, 'capStack' => 35, 'barRise' => 20,
         ],
     ];
+
+    /** Reach is measured from a line through the BB at this angle (Holliday & Swart 2021). */
+    private const REACH_LINE_DEG = 74.0;
 
     /** Flexibility shifts the drop (share of saddle height) and the reach. */
     private const FLEX = [
@@ -206,17 +216,27 @@ class FitAnalysisService
         $dropShift += $painDrop;
         $reachFactor *= $painReach;
 
-        $saddleHeight = 0.883 * $rider['inseam_cm'] * 10; // BB centre to saddle top, mm
         // The frame's own seat angle puts the saddle further forward or back; use it when it is plausible.
         $staDeg = $discipline !== 'mtb' && $seatAngle !== null && $seatAngle >= 70 && $seatAngle <= 77 ? $seatAngle : $s['sta'];
         $sta = deg2rad($staDeg);
+        // Saddle height from the knee angle at the bottom of the stroke (see RiderModel), so crank length,
+        // seat angle and foot length count. BB centre to saddle top, mm.
+        $crank = self::crankLength($rider, $discipline);
+        $leg = self::legModel($rider, $crank, $staDeg);
+        $saddleHeight = $leg['saddle_height_mm'];
         $saddleX = -$saddleHeight * cos($sta);
         $saddleY = $saddleHeight * sin($sta);
 
-        $torso = max(0.0, $rider['height_cm'] - $rider['inseam_cm']);
-        $arm = max(0.0, ($rider['arm_span_cm'] - $rider['shoulder_width_cm']) / 2);
-        $horizontal = ($torso + $arm) * 10 * $s['reachK'] * self::STYLE_REACH[$rider['riding_style']] * $reachFactor;
-        $drop = $saddleHeight * max(-0.06, $s['drop'][$rider['riding_style']] + $dropShift);
+        // Bar clamp: drop as a share of saddle height, and reach as a share of stature, measured
+        // horizontally from a 74° line through the BB, as in Holliday & Swart (2021): trained road riders
+        // averaged 35.9 ± 1.2% of stature and a drop of 13.0 ± 3.6% of saddle height.
+        $drop = $saddleHeight * max(-0.06, $s['drop'][$rider['riding_style']] + $dropShift + self::smallRiderDrop($rider['height_cm']));
+        $barY = $saddleY - $drop;
+        $reach = $rider['height_cm'] * 10 * $s['reachK'] * self::STYLE_REACH[$rider['riding_style']] * $reachFactor;
+        // Saddle-to-bar distance is the rider's own; worked out on the discipline's usual seat angle and then
+        // carried to where this frame puts the saddle, so a steeper frame also moves the bar target forward.
+        $horizontal = -$barY / tan(deg2rad(self::REACH_LINE_DEG)) + $reach + $saddleHeight * cos(deg2rad($s['sta']));
+        $barX = $saddleX + $horizontal;
 
         // Setback: how far the saddle nose sits behind the BB, horizontally. Saddle height is measured to
         // where the sit bones rest, about 140 mm behind the nose. Uses the discipline's usual seat angle,
@@ -228,8 +248,10 @@ class FitAnalysisService
             'saddle_setback_mm' => $discipline === 'mtb' ? null : (int) (round($setback / 5) * 5),
             'saddle_x_mm' => $saddleX,
             'saddle_y_mm' => $saddleY,
-            'bar_x_mm' => $saddleX + $horizontal,
-            'bar_y_mm' => $saddleY - $drop,
+            'bar_x_mm' => $barX,
+            'bar_y_mm' => $barY,
+            'knee_flexion_deg' => round($leg['knee_flexion_deg'], 1),
+            'crank_mm' => $crank,
             'saddle_to_bar_mm' => round($horizontal),
             'drop_mm' => round($drop),
         ];
@@ -330,7 +352,7 @@ class FitAnalysisService
 
         $out = [];
         foreach ($byModel as $rows) {
-            usort($rows, static fn ($a, $b) => $b['fit']['score'] <=> $a['fit']['score']);
+            usort($rows, static fn ($a, $b) => [$b['fit']['score'], $a['fit']['miss_mm']] <=> [$a['fit']['score'], $b['fit']['miss_mm']]);
             $out[] = $rows[0];
             // A second size only when it is a real alternative.
             if ($sizesPerModel > 1 && isset($rows[1]) && $rows[1]['fit']['verdict'] !== self::VERDICT_NOT_RECOMMENDED
@@ -343,12 +365,13 @@ class FitAnalysisService
     }
 
     /**
-     * Sort order for fit results: verdict first (a good fit always lists above one that needs changes), then score.
+     * Sort order for fit results: verdict first (a good fit always lists above one that needs changes), then score,
+     * then the smaller miss (two sizes that are both far off still differ in how far).
      */
     public static function compareFits(array $a, array $b): int
     {
         $tier = [self::VERDICT_RECOMMENDED => 0, self::VERDICT_ADJUST => 1, self::VERDICT_NOT_RECOMMENDED => 2, self::VERDICT_UNKNOWN => 3];
-        return [$tier[$a['verdict']] ?? 3, -($a['score'] ?? -1)] <=> [$tier[$b['verdict']] ?? 3, -($b['score'] ?? -1)];
+        return [$tier[$a['verdict']] ?? 3, -($a['score'] ?? -1), $a['miss_mm'] ?? 0] <=> [$tier[$b['verdict']] ?? 3, -($b['score'] ?? -1), $b['miss_mm'] ?? 0];
     }
 
     /** Best size of one model for this rider, or null when no size can be scored. */
@@ -386,6 +409,26 @@ class FitAnalysisService
             return $v - $range[1];
         }
         return 0.0;
+    }
+
+    /**
+     * Small frames cannot go as low relative to their rider: wheel size and the shortest head tube set a
+     * minimum stack. Below 175 cm the drop target eases by 0.06% of saddle height per cm.
+     */
+    private static function smallRiderDrop(float $heightCm): float
+    {
+        return min(0.0, ($heightCm - 175) * 0.0006);
+    }
+
+    /** @var array<string, array<string, float>> saddle-height solutions, keyed by rider and frame */
+    private static array $legCache = [];
+
+    /** RiderModel::saddleHeight with a cache: a ranking asks the same question for many sizes. */
+    private static function legModel(array $rider, float $crank, float $staDeg): array
+    {
+        $knee = RiderModel::kneeTarget($rider);
+        $key = implode('|', [$rider['height_cm'], $rider['inseam_cm'], $crank, round($staDeg, 2), $knee]);
+        return self::$legCache[$key] ??= RiderModel::saddleHeight($rider, $crank, $staDeg, $knee);
     }
 
     /**

@@ -7,6 +7,7 @@
 require __DIR__ . '/bootstrap.php';
 
 use App\Services\FitAnalysisService;
+use App\Services\RiderModel;
 
 $svc = new FitAnalysisService();
 $catalogue = load_catalogue();
@@ -126,6 +127,26 @@ $check(FitAnalysisService::crankLength(rider_for_height(195), 'mtb') <= 170, 'mo
 $blank = clone $tarmac[0];
 $blank->stack_mm = null;
 $check($svc->evaluate($blank, $rider180)['verdict'] === FitAnalysisService::VERDICT_UNKNOWN, 'missing geometry is scored');
+
+// 10. Saddle height from the knee-angle model.
+$hs = ['height_cm' => 180.7, 'inseam_cm' => round(0.47 * 180.7, 1), 'flexibility' => 'medium', 'experience' => 'some'];
+$leg = RiderModel::saddleHeight($hs, 172.5, 74.0);
+// Holliday & Swart (2021): saddle height + crank 942.8 mm for their average rider at 36° knee flexion.
+$check(abs($leg['saddle_height_mm'] + 172.5 - 942.8) <= 5, 'leg model is off the study average (' . round($leg['saddle_height_mm']) . ' mm)');
+$check(abs($leg['knee_flexion_deg'] - 36) < 0.5 && abs($leg['ankle_deg'] - 116) < 1, 'leg model misses its target angles');
+// Longer cranks lower the saddle by about the same amount; a stiffer rider gets a lower saddle.
+$short = RiderModel::saddleHeight($hs, 165.0, 74.0)['saddle_height_mm'];
+$long = RiderModel::saddleHeight($hs, 175.0, 74.0)['saddle_height_mm'];
+$check($short - $long > 6 && $short - $long < 14, 'crank length does not move the saddle as expected');
+$stiff = RiderModel::saddleHeight(['flexibility' => 'low'] + $hs, 172.5, 74.0)['saddle_height_mm'];
+$check($stiff < $leg['saddle_height_mm'], 'low flexibility does not lower the saddle');
+// Stays close to the established inseam methods for average proportions (LeMond 0.883, 109% to the pedal).
+foreach ([160, 175, 190] as $h) {
+    $r = rider_for_height($h);
+    $sh = $svc->target($r, 'road')['saddle_height_mm'];
+    $ratio = $sh / ($r['inseam_cm'] * 10);
+    $check($ratio > 0.86 && $ratio < 0.94, "saddle height for {$h} cm is far from the inseam methods ({$ratio})");
+}
 
 if ($failures) {
     echo "FAILED:\n - " . implode("\n - ", $failures) . "\n";
