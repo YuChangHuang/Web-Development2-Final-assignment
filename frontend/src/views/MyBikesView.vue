@@ -1,12 +1,13 @@
 <template>
   <PageHeader eyebrow="Garage" title="My bikes">
-    <template #lead>Record geometry, components, purchase and service dates — everything in one place. Link a catalogue bike as a
-        baseline, or fill measurements yourself.
+    <template #lead>Your bikes as they really are: the stock parts they came with, plus every part you changed. The sizing
+        report checks them part by part.
         <span v-if="auth.user" class="d-block mt-1">
           {{ auth.isPremium ? 'With your pass: up to 10 saved setups.' : 'Free: up to 3 setups. The 6-month pass allows 10.' }}
         </span></template>
   </PageHeader>
-  <div class="row">
+  <MyBikesGuest v-if="!auth.user" />
+  <div v-else class="row">
     <div class="col-lg-8">
 
       <div class="mb-4">
@@ -106,6 +107,7 @@
 import { onMounted, reactive, ref, watch } from 'vue'
 import api from '@/api/client'
 import MyBikeSetupFields from '@/components/MyBikeSetupFields.vue'
+import MyBikesGuest from '@/components/MyBikesGuest.vue'
 import { useAuthStore } from '@/stores/auth'
 import { emptyMyBikeForm, myBikeFormToPayload } from '@/utils/myBikeForm'
 
@@ -168,6 +170,7 @@ function bikeDateLine(m) {
 }
 
 async function load() {
+  if (!auth.user) return // visitors see the intro instead
   error.value = ''
   loading.value = true
   try {
@@ -200,6 +203,7 @@ async function del(id) {
 }
 
 onMounted(load)
+watch(() => auth.user?.id, (id) => id && load())
 </script>
 
 <style scoped>
