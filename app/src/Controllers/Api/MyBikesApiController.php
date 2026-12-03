@@ -5,6 +5,8 @@ namespace App\Controllers\Api;
 use App\Config;
 use App\Framework\JsonInput;
 use App\Models\MyBikeModel;
+use App\Services\BikeBuildService;
+use App\Services\BikeParts;
 use App\Services\BikeService;
 use App\Services\MyBikeService;
 use App\Services\PremiumHelper;
@@ -182,6 +184,7 @@ class MyBikesApiController extends ApiController
         $m->handlebar_width_mm = $this->intOrNull($body['handlebar_width_mm'] ?? null);
         $this->applySetup($body, $m, false);
         $m->image_url = $this->safeImageUrl($body['image_url'] ?? null);
+        $this->applyParts($body, $m, false);
     }
 
     private function applyPatchBody(array $body, MyBikeModel $m): void
@@ -239,6 +242,40 @@ class MyBikesApiController extends ApiController
             $v = $body['image_url'];
             $m->image_url = $this->safeImageUrl($v);
         }
+        $this->applyParts($body, $m, true);
+    }
+
+    /**
+     * Stock build and the rider's changes to it. build_key + build_size pick the stock parts (and the
+     * frame geometry they come on); parts holds only what the rider changed, so "reset to stock" is
+     * simply leaving a field out. The older one-number columns are then filled from the result.
+     */
+    private function applyParts(array $body, MyBikeModel $m, bool $patch): void
+    {
+        $hasBuild = array_key_exists('build_key', $body);
+        $hasParts = array_key_exists('parts', $body);
+        if (!$hasBuild && !$hasParts) {
+            return;
+        }
+        $builds = new BikeBuildService();
+        if ($hasBuild) {
+            $build = $builds->find($this->trimOrNull($body['build_key']), $this->trimOrNull($body['build_size'] ?? null));
+            $m->build_key = $build['build_key'] ?? null;
+            $m->build_size = $build['frame_size'] ?? null;
+            if ($build !== null) {
+                $geometry = $builds->geometryFor($build);
+                if ($geometry !== null) {
+                    $m->bike_id = (int) $geometry->id;
+                }
+            }
+        }
+        if ($hasParts) {
+            $m->parts_json = json_encode(BikeParts::clean($body['parts']), JSON_UNESCAPED_UNICODE);
+        } elseif ($m->parts_json === null) {
+            $m->parts_json = '{}';
+        }
+        $state = $this->service->partsOf($m, $builds);
+        MyBikeService::syncLegacyColumns($m, $state['effective']);
     }
 
     /** Fit setup fields used by the sizing report, each kept within values that exist on real bikes. */
@@ -366,6 +403,15 @@ class MyBikesApiController extends ApiController
             'updated_at' => $m->updated_at,
         ];
         $out['bike'] = $bike ? BikeResource::toArray($bike) : null;
+
+        $parts = $this->service->partsOf($m);
+        $build = $parts['build'];
+        $out['build_key'] = $m->build_key;
+        $out['build_size'] = $m->build_size;
+        $out['build'] = $build === null ? null : array_diff_key($build, ['parts' => true]);
+        $out['parts'] = $parts['parts'];
+        $out['parts_overrides'] = $m->parts_json !== null ? (json_decode($m->parts_json, true) ?: new \stdClass()) : null;
+        $out['modified_count'] = $parts['modified_count'];
 
         return $out;
     }

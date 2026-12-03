@@ -7,6 +7,7 @@ use App\Models\BodyMeasurementModel;
 use App\Repositories\FitReportRepository;
 use App\Repositories\PremiumRepository;
 use App\Services\BikeService;
+use App\Services\BikeParts;
 use App\Services\BikeSetupAudit;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
@@ -205,7 +206,8 @@ class ReportApiController extends ApiController
         $bikes = new BikeService();
         $audit = new BikeSetupAudit();
         $out = [];
-        foreach ((new MyBikeService())->getByUserId($userId) as $mine) {
+        $myBikes = new MyBikeService();
+        foreach ($myBikes->getByUserId($userId) as $mine) {
             $catalogue = $mine->bike_id ? $bikes->findById((int) $mine->bike_id) : null;
             $b = new BikeModel();
             $b->id = 0;
@@ -217,17 +219,15 @@ class ReportApiController extends ApiController
             $b->reach_mm = $mine->reach_mm ?: ($catalogue->reach_mm ?? null);
             $b->head_tube_angle = $mine->head_tube_angle ?: ($catalogue->head_tube_angle ?? null);
             $b->seat_tube_angle = $mine->seat_tube_angle ?: ($catalogue->seat_tube_angle ?? null);
-            $setup = [
-                'stem_mm' => $mine->stem_length_mm,
-                'stem_angle_deg' => $mine->stem_angle_deg,
-                'spacers_mm' => $mine->spacers_mm,
-                'bar_width_mm' => $mine->handlebar_width_mm,
-                'bar_reach_mm' => $mine->bar_reach_mm,
-                'crank_mm' => $mine->crank_length_mm,
-                'saddle_height_mm' => $mine->saddle_height_mm,
-                'saddle_setback_mm' => $mine->saddle_setback_mm,
-                'cockpit' => $mine->cockpit ?? 'separate',
-            ];
+            // The parts on the bike today: the stock build with the rider's changes on top.
+            $parts = $myBikes->partsOf($mine);
+            $setup = BikeParts::auditSetup($parts['effective']);
+            if ($catalogue === null && $parts['build'] !== null) {
+                $b->brand = $parts['build']['brand'];
+                $b->model = $parts['build']['model'];
+                $b->category = $parts['build']['category'];
+                $b->frame_size = $parts['build']['frame_size'];
+            }
             $sizes = $catalogue ? $this->sizesOf($catalogue->brand, $catalogue->model) : [];
             $result = $audit->audit($b, $setup, $rider, $sizes);
             if ($result === null) {

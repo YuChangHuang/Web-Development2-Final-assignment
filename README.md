@@ -67,7 +67,11 @@ This writes `index.html` and `assets/` next to `app/public/index.php`. Nginx ser
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` (logout is client-side token discard; endpoint confirms)
 - `GET /api/bikes` (search, brand, category, sort, pagination), `GET/POST/PUT/DELETE /api/bikes/{id}` (admin for mutations)
 - Body measurements: `GET /api/body-measurements/me`, `POST /api/body-measurements`, `PUT`/`DELETE` on `/me` or `/{id}`
-- My bikes: `GET/POST/PUT/DELETE /api/my-bikes` (free: max 3 setups, premium: max 10)
+- My bikes: `GET/POST/PUT/DELETE /api/my-bikes` (free: max 3 setups, premium: max 10). A bike can name a stock build
+  (`build_key`, `build_size`) and send `parts` with only the fields the rider changed; responses list every part field
+  with its stock value and status (stock / modified / own / empty).
+- Stock builds: `GET /api/bike-builds` — brand → model → year → size → build, the parts list and the parts library
+  (data in `app/database/data/builds.csv`, checks: `php app/tests/BikePartsTest.php`)
 - `GET /api/compare?ids=1,2,3`
 - `GET /api/ranking?discipline=road|gravel|mtb` (saved measurements) or `POST /api/ranking` with measurements in the body (guests): best one or two sizes per model
 - `GET|POST /api/tyre-pressure/calculate` (no login): rider_weight_kg, tyre_width_mm, bike_type, surface, rim_internal_mm, tubeless, hookless, wet. Checks: `php app/tests/TyrePressureTest.php`
@@ -131,7 +135,7 @@ mounts over it. The production PHP image builds the frontend itself to get that 
 New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once
 each, in this order: `update_bike_catalogue.sql`, `update_add_affiliate_links.sql`, `update_body_measurements.sql`,
 `update_privacy.sql`, `update_sizing_report.sql`, `update_rider_profile.sql`, `update_next_level.sql`,
-`update_bike_setup.sql`.
+`update_bike_setup.sql`, `update_bike_builds.sql`. Run `update_bike_catalogue.sql` again too: it adds the BMC Gen 5 sizes and the checked Giant and Specialized numbers.
 
 ## Privacy
 

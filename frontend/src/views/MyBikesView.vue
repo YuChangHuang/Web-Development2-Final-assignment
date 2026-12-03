@@ -24,7 +24,7 @@
           </p>
           <MyBikeSetupFields
             v-model="form"
-            :catalogue-bikes="catalogueBikes"
+            :catalogue="catalogue"
             :catalogue-loading="catalogueLoading"
             :disabled="false"
           />
@@ -74,6 +74,11 @@
                     <h2 class="h6 mb-2">{{ m.nickname || 'Untitled' }}</h2>
                   </router-link>
                   <p v-if="m.bike" class="small text-secondary mb-1 fw-medium">{{ m.bike.brand }} {{ m.bike.model }}</p>
+                  <p v-if="m.build" class="small mb-1">
+                    {{ m.build.build_name }}
+                    <span v-if="m.modified_count" class="badge ms-1" style="background:#d9480f">{{ m.modified_count }} changed</span>
+                    <span v-else class="badge text-bg-light ms-1">Stock</span>
+                  </p>
                   <p v-if="bikeSpecLine(m)" class="small text-secondary mb-1">{{ bikeSpecLine(m) }}</p>
                   <p v-else-if="!m.bike" class="small text-secondary mb-1">
                     Standalone — add geometry or link a catalogue bike for full context.
@@ -110,20 +115,18 @@ const loading = ref(true)
 const error = ref('')
 const showForm = ref(false)
 const formError = ref('')
-const catalogueBikes = ref([])
+const catalogue = ref(null)
 const catalogueLoading = ref(false)
 const form = reactive(emptyMyBikeForm())
 
 async function loadCatalogueForForm() {
-  if (catalogueBikes.value.length > 0) return
+  if (catalogue.value) return
   catalogueLoading.value = true
   try {
-    const { data } = await api.get('/api/bikes', {
-      params: { per_page: 100, sort: 'brand', order: 'ASC', page: 1, unique_model: 1 },
-    })
-    catalogueBikes.value = Array.isArray(data.data) ? data.data : []
+    const { data } = await api.get('/api/bike-builds')
+    catalogue.value = data
   } catch {
-    catalogueBikes.value = []
+    catalogue.value = null
   } finally {
     catalogueLoading.value = false
   }

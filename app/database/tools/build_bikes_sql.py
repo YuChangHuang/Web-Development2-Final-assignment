@@ -39,6 +39,7 @@ PHOTOS = {
     ('Cervelo', 'R5'): 'Cervelo R5.webp',
     ('Scott', 'Addict RC'): 'Scott Addict RC.webp',
     ('BMC', 'Teammachine SLR01'): 'BMC Teammachine SLR.webp',
+    ('BMC', 'Teammachine SLR01 Gen 5'): 'BMC Teammachine SLR.webp',
     ('Colnago', 'V4Rs'): 'Colnago V4Rs.webp',
 }
 ILLUSTRATION = {

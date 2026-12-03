@@ -56,6 +56,29 @@ CREATE TABLE IF NOT EXISTS bikes (
     INDEX idx_bikes_category (category)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Stock builds: the parts each model ships with, per frame size (data/builds.csv, tools/build_builds_sql.py).
+-- Linked to bikes (geometry) by brand + model + (geometry_year or year) + frame_size, never by id,
+-- so the link survives a catalogue reload.
+CREATE TABLE IF NOT EXISTS bike_builds (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    build_key VARCHAR(120) NOT NULL,
+    brand VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    year INT NULL,
+    geometry_year INT NULL,          -- when the brand reuses an older geometry chart
+    category VARCHAR(50) NOT NULL DEFAULT 'race',
+    build_name VARCHAR(150) NOT NULL,
+    frame_size VARCHAR(20) NOT NULL,
+    parts_json TEXT NOT NULL,        -- {"stem": {"length_mm": 100, ...}, ...}, see App\Services\BikeParts
+    sort_order INT NOT NULL DEFAULT 0,
+    source_url VARCHAR(500) NOT NULL,
+    unverified VARCHAR(500) NULL,    -- part.field names the source did not state clearly, ; separated
+    data_note VARCHAR(1000) NULL,
+    checked_on DATE NULL,
+    UNIQUE KEY uq_build_size (build_key, frame_size),
+    INDEX idx_builds_model (brand, model)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS my_bikes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -81,6 +104,9 @@ CREATE TABLE IF NOT EXISTS my_bikes (
     saddle_setback_mm INT NULL,
     bar_reach_mm INT NULL,
     cockpit VARCHAR(20) NULL,
+    build_key VARCHAR(120) NULL,   -- stock build the rider picked (bike_builds.build_key)
+    build_size VARCHAR(20) NULL,   -- frame size of that build
+    parts_json TEXT NULL,          -- only what the rider changed from stock; NULL = saved before parts existed
     image_url VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

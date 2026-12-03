@@ -41,7 +41,7 @@ class BikeSetupAudit
     /**
      * @param BikeModel $bike geometry of the rider's frame (stack and reach are required)
      * @param array<string, mixed> $setup stem_mm, stem_angle_deg, spacers_mm, bar_width_mm, bar_reach_mm,
-     *        crank_mm, saddle_height_mm, saddle_setback_mm, cockpit ('separate'|'integrated'); any may be null
+     *        crank_mm, saddle_height_mm, saddle_setback_mm, bar_rise_mm, cockpit ('separate'|'integrated'); any may be null
      * @param array<string, mixed> $rider from FitAnalysisService::rider()
      * @param BikeModel[] $sizes every size of the same model, when it is in the catalogue
      * @return array<string, mixed>|null null when the frame has no stack and reach
@@ -66,6 +66,11 @@ class BikeSetupAudit
         $saddle = $num('saddle_height_mm');
         $setback = $num('saddle_setback_mm');
         $integrated = ($setup['cockpit'] ?? 'separate') === 'integrated';
+        // A riser bar (or one with a raised top) lifts the hands by its rise; drop bars are usually 0.
+        $barRise = $num('bar_rise_mm');
+        if ($barRise !== null) {
+            $limits['barRise'] = $barRise;
+        }
 
         $assumed = [];
         $crankForMaths = $crank ?? self::DEFAULT_CRANK;

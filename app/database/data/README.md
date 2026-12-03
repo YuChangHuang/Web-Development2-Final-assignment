@@ -53,3 +53,41 @@ photos in the repo showed a different model. The mapping is in `tools/build_bike
 
 Before launch, make sure you are allowed to use each photo commercially. Brand press kits, or asking the
 brand or shop (affiliate programs often provide images), are the safe options.
+
+# Stock builds (`builds.csv`)
+
+The parts each model ships with, per frame size. In **My bikes** a rider picks brand → model → year → size →
+build; these parts load as the default, and the rider can change any field. Only their changes are saved
+(`my_bikes.parts_json`), so the site can show what is stock and what was changed, and "reset to stock" works.
+
+After editing it, run `python3 app/database/tools/build_builds_sql.py` from the repo root. On a running database,
+run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Check with `php app/tests/BikePartsTest.php`.
+
+## Rules
+
+- One row per build per frame size. `build_key` is a stable id (lower case, `-`): saved bikes refer to it.
+- `brand`, `model` and `frame_size` must match `bikes.csv` for the geometry to link. If the brand sells the build on
+  an older chart, put that chart's year in `geometry_year`. A build without a geometry chart still works; the rider
+  types stack and reach.
+- Part columns are `<part>.<field>`, as defined in `app/src/Services/BikeParts.php` (stem, spacers, handlebar,
+  crankset, groupset, saddle, seatpost, wheels, tyres). To add a field, add it there first.
+- Copy only what the **brand's own page** states. Leave a cell empty when it is not published.
+- When the page is ambiguous (no model year, a stem "6-degree" without a sign), still record it, list the field in
+  `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
+- The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
+
+## Coverage (checked 2026-12-03)
+
+The numbers were copied from the pages below by an automated page reader. Spot-check a few against the live page
+before launch.
+
+| Build | Sizes | Per-size parts | Gaps |
+|---|---|---|---|
+| [Specialized Tarmac SL8 Expert](https://www.specialized.com/gr/en/tarmac-sl8-expert/p/216955) | 44–61 | stem, bar width, crank, saddle width | Page has no model year (geometry = 2024 chart); stem angle sign; spacers |
+| [Giant TCR Advanced Pro 1 Di2 2025](https://www.giant-bicycles.com/us/tcr-advanced-pro-1-di2-2025) | XS–XL | stem, bar width, crank | Stem angle, bar reach/drop, seatpost offset (reversible clamp), spacers |
+| [BMC Teammachine SLR 01 FOUR 2026](https://bmc-switzerland.com/products/teammachine-slr-01-four-bikes-bmc-26a-000066) | 47–61 | stem, crank (bar, reach, drop, flare, offset all listed) | Spacers, rim width |
+| [Canyon Aeroad CF SLX 7 AXS NSW](https://www.canyon.com/en-gb/aeroad-cf-slx-7-axs-nsw/4495.html) | 2XS–2XL | none published | Stem, bar width and crank per size not on the page; year from image names |
+| [Cannondale SuperSix EVO 2 (Gen 5)](https://www.cannondale.com/en/bikes/road/race/supersix-evo/supersix-evo-2) | 44–61 | stem, bar width, crank, seatpost offset | Geometry chart is an image, not yet copied; year from image names |
+
+Not yet added: Trek, Scott and Cervélo publish their parts lists through JavaScript that the page reader could not
+see; they need a browser-rendered read.
