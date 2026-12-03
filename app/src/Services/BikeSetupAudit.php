@@ -142,6 +142,28 @@ class BikeSetupAudit
             $shopping[] = $buy;
         }
 
+        // What each part does for the rider, and the evidence behind the verdict.
+        $ctx = [
+            'pain' => $rider['pain'],
+            'saddle_diff' => $saddle !== null ? $t['saddle_height_mm'] - $saddle : null,
+            'bar_diff' => $barWidth !== null ? $barWidth - FitAnalysisService::barWidth($rider, $discipline) : null,
+            'crank_diff' => $crank !== null ? $crank - FitAnalysisService::crankLength($rider, $discipline) : null,
+            'dx' => null,
+            'dy' => null,
+            'discipline' => $discipline,
+        ];
+        foreach ($items as $i => $it) {
+            if (isset($it['hands'])) {
+                $ctx['dx'] = $it['hands']['dx'];
+                $ctx['dy'] = $it['hands']['dy'];
+                unset($items[$i]['hands']);
+            }
+        }
+        foreach ($items as $i => $it) {
+            $items[$i] += self::explain($it['key'], $it['status'], $ctx);
+        }
+        $frame += self::explain('frame', $frame['status'], $ctx);
+
         // The order to make the changes in: saddle first, then reach, then contact parts.
         $count = [self::KEEP => 0, self::ADJUST => 0, self::REPLACE => 0, self::LATER => 0, self::CHECK => 0];
         foreach ($items as $i) {
@@ -434,6 +456,7 @@ class BikeSetupAudit
                     'compact handlebar short reach', 'Combine with the bar width below so you only buy one bar.');
             }
         }
+        $item['hands'] = ['dx' => (int) round($dx0), 'dy' => (int) round($dy0)];
         return [$item, $buy, ['bar_reach_item' => $barReachItem, 'bar_reach_buy' => $barReachBuy,
             'plan' => ['miss' => $plan['m'], 'stem' => $plan['len'], 'angle' => $plan['ang'], 'spacers' => $plan['sp'], // "Ordinary": a stem of normal length, no steeper than ±10°, and some spacers left under it.
             'normal' => self::outside($plan['len'], $s['stem']) == 0 && abs($plan['ang']) <= 10 && $plan['sp'] >= $s['spacers'][0]]]];
@@ -543,6 +566,88 @@ class BikeSetupAudit
             return $lead . ' Nothing to change beyond what is listed.';
         }
         return $lead . ' ' . ucfirst(implode(' and ', $parts)) . ' to get it dialled in.';
+    }
+
+    /**
+     * What a part changes for the rider (effects) and the evidence for the verdict. Every study line says what
+     * that study found, in plain words; rules of thumb and plain geometry are labelled as such, never as research.
+     *
+     * @param array<string, mixed> $c context from audit()
+     * @return array{effects: list<string>, evidence: list<array{kind: string, text: string, ref: ?string}>}
+     */
+    private static function explain(string $key, string $status, array $c): array
+    {
+        $study = static fn (string $ref, string $text) => ['kind' => 'study', 'text' => $text, 'ref' => $ref];
+        $rule = static fn (string $text) => ['kind' => 'rule', 'text' => $text, 'ref' => null];
+        $geo = static fn (string $text) => ['kind' => 'geometry', 'text' => $text, 'ref' => null];
+        $pain = $c['pain'];
+        $e = [];
+        $effects = [];
+
+        switch ($key) {
+            case 'frame':
+                $effects = ['Comfort', 'Handling'];
+                $e[] = $geo('The frame sets where the stem starts (its stack and reach). Stems and spacers can only move your hands a few centimetres from there, which is why a frame that is far off cannot be fixed with parts.');
+                $e[] = $study('holliday-2021', 'Your hand target uses the reach (35.9% of stature) and drop (13% of saddle height) that 50 trained road cyclists rode in.');
+                $e[] = $rule('Very long or very short stems change how the bike steers, so fitters prefer a frame that needs an ordinary stem.');
+                break;
+
+            case 'saddle_height':
+                $effects = ['Knees', 'Power', 'Hips and back'];
+                $e[] = $study('holliday-2021', '50 trained road cyclists sat with the knee bent 36 ± 7° at the bottom of the stroke. Your target is set inside that range by our leg model.');
+                $e[] = $study('bini-2011', 'Review of saddle-height research: saddle height changes the forces in the knee and is linked to both knee injury risk and performance; setting it by knee angle is better than by an inseam percentage.');
+                if ($c['saddle_diff'] === null || $c['saddle_diff'] >= 0) {
+                    $e[] = $study('wang-2019', 'In 20 recreational cyclists, the lowest saddle gave the largest knee flexion (58.5°) and the highest knee adduction moment (11.9 Nm) of four heights; higher saddles reduced both. A lower saddle is not automatically gentler on the knee.');
+                }
+                if ($c['saddle_diff'] !== null && $c['saddle_diff'] < -5) {
+                    $e[] = $rule('A saddle that is too high makes riders rock their hips and point their toes to reach the pedal: a common sign fitters look for, rather than a measured study result.');
+                }
+                if (in_array('knees', $pain, true)) {
+                    $e[] = $rule('With knee pain, get the saddle height right before anything else; pain at the front of the knee often goes with a low saddle, at the back with a high one.');
+                }
+                break;
+
+            case 'saddle_setback':
+                $effects = ['Weight on hands', 'Knees', 'Balance'];
+                $e[] = $geo('Moving the saddle back shifts your weight from your hands to the saddle and moves the knee behind the pedal axle; forward does the opposite.');
+                $e[] = $rule('There is no study that found an optimal setback. Our target comes from saddle height and a 73.5° seat angle, the way fitters start; treat it as a starting point.');
+                break;
+
+            case 'stem':
+                $effects = ['Back and neck', 'Hands', 'Speed and power', 'Handling'];
+                $e[] = $study('holliday-2021', 'Trained road cyclists rode with reach at 35.9 ± 1.2% of stature and drop at 13.0 ± 3.6% of saddle height; less flexible riders rode lower saddles and less drop. Your target uses these measures, adjusted for your answers.');
+                $e[] = $study('fintelman-2014', 'A lower torso cuts air drag but costs power. Models built from 19 time-trial cyclists found a more upright position better below about 30 km/h, and aerodynamics winning only above about 46 km/h. A very low front end only pays off at high speed.');
+                if (in_array('back', $pain, true) || ($c['dy'] !== null && $c['dy'] < -10) || ($c['dx'] !== null && $c['dx'] > 10)) {
+                    $e[] = $study('van-hoof-2012', 'Cyclists with low back pain rode with more flexion in the lower back than pain-free cyclists. A reach that stretches you, or bars that are too low, increases that flexion.');
+                }
+                if (in_array('hands', $pain, true) || ($c['dx'] !== null && $c['dx'] > 10) || ($c['dy'] !== null && $c['dy'] < -10)) {
+                    $e[] = $study('slane-2011', 'Pressure over the ulnar nerve in the palm reached 134–165 kPa without gloves in 36 cyclists, highest in the drops; the authors warn this can damage the nerve if held. More weight on your hands means more of this pressure.');
+                }
+                $e[] = $rule('A shorter stem makes steering quicker, a longer one slower. Fitters keep road stems around 90–120 mm for that reason; this is experience, not a study.');
+                break;
+
+            case 'bar_reach':
+                $effects = ['Back and neck', 'Hands'];
+                $e[] = $geo('Bar reach is how far the hoods sit in front of the bar clamp. 10 mm less reach moves your hands 10 mm closer without changing how the bike steers.');
+                break;
+
+            case 'bar_width':
+                $effects = ['Shoulders and neck', 'Air drag', 'Steering'];
+                $e[] = $rule('Matching bar width to shoulder width keeps the arms straight in front of the shoulders. It is the fitters\' standard starting point, but we know of no controlled study on bar width and comfort, so read it as experience, not research.');
+                $e[] = $geo('A wider bar gives more steering leverage (calmer off-road); a narrower one makes your frontal area smaller.');
+                if (in_array('neck', $pain, true) && ($c['bar_diff'] ?? 0) > 0) {
+                    $e[] = $rule('With neck or shoulder pain, a bar wider than your shoulders spreads the arms and loads the upper back; a narrower bar is the usual first try.');
+                }
+                break;
+
+            case 'crank':
+                $effects = ['Knees and hips', 'Power'];
+                $e[] = $study('barratt-2011', 'Crank lengths from 150 to 190 mm did not change how power was shared between hip, knee and ankle in maximal cycling.');
+                $e[] = $study('martin-2007', 'Over the cranks you can buy (165–180 mm), crank length was not a significant factor in maximal power; only 50 mm differences gave small changes. Choosing crank length for comfort therefore costs little or no power.');
+                $e[] = $geo('A crank 5 mm shorter lifts your foot 5 mm less at the top of the stroke, so the hip and knee close a little less; that is the comfort reason to change.');
+                break;
+        }
+        return ['effects' => $effects, 'evidence' => $e];
     }
 
     private static function item(string $key, string $part, string $status, string $current, string $target, string $headline,

@@ -278,6 +278,18 @@
         report says so next to each of them. Missing numbers are replaced by common values (172.5 mm cranks, a −6° stem,
         20 mm of spacers) and the report lists every assumption it made.
       </p>
+      <h3 class="m-h3">Evidence the report cites for what each part does</h3>
+      <p class="m-small">
+        These studies set no number in the method. The report uses them to explain why a verdict matters for comfort,
+        injury risk, power or drag, and marks everything else as a rule of thumb or plain geometry.
+      </p>
+      <ol class="m-refs">
+        <li v-for="r in reportEvidence" :id="'ref-' + r.id" :key="r.id" class="m-ref">
+          <p class="m-ref__cite">{{ r.cite }}</p>
+          <p class="m-ref__use">{{ r.use }}</p>
+          <a v-if="r.url" :href="r.url" class="m-ref__link" target="_blank" rel="noopener">{{ r.linkText }}</a>
+        </li>
+      </ol>
     </section>
 
     <!-- 7. Geometry data -->
@@ -338,7 +350,7 @@
 
 <script setup>
 import { computed, reactive } from 'vue'
-import { FIT_REFERENCES as references } from '@/utils/fitResearch'
+import { FIT_REFERENCES as references, REPORT_EVIDENCE as reportEvidence } from '@/utils/fitResearch'
 import { HIP_ABOVE_SADDLE_MM, PEDAL_STACK_MM, saddleHeight } from '@/utils/riderModel'
 
 const figures = [

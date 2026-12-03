@@ -21,9 +21,7 @@
           <StatusTag :status="bike.frame.status" frame />
         </div>
         <p class="part__headline">{{ bike.frame.headline }}</p>
-        <ul class="part__why">
-          <li v-for="(w, i) in bike.frame.why" :key="i">{{ w }}</li>
-        </ul>
+        <PartDetail :item="bike.frame" />
         <p class="part__src">
           <router-link to="/methodology#frame">How we check the frame</router-link>
           <template v-if="bike.frame.better_size_bike_id">
@@ -52,13 +50,8 @@
             <strong>{{ item.target }}</strong>
           </div>
         </div>
-        <ul class="part__why">
-          <li v-for="(w, j) in item.why" :key="j">{{ w }}</li>
-        </ul>
+        <PartDetail :item="item" />
         <p class="part__src">
-          <template v-if="item.source && REF[item.source]">
-            Source: <router-link :to="'/methodology#ref-' + item.source">{{ REF[item.source] }}</router-link> ·
-          </template>
           <router-link :to="'/methodology#' + (ANCHOR[item.key] || 'own-bike')">How we work it out</router-link>
         </p>
       </div>
@@ -102,13 +95,14 @@
 
 <script setup>
 import { computed, defineComponent, h } from 'vue'
-import { FIT_REFERENCES } from '@/utils/fitResearch'
+import { RouterLink } from 'vue-router'
+import { FIT_REFERENCES, REPORT_EVIDENCE } from '@/utils/fitResearch'
 
 const props = defineProps({
   bike: { type: Object, required: true },
 })
 
-const REF = Object.fromEntries(FIT_REFERENCES.map((r) => [r.id, r.short]))
+const REF = Object.fromEntries([...FIT_REFERENCES, ...REPORT_EVIDENCE].map((r) => [r.id, r.short]))
 const ANCHOR = { saddle_height: 'saddle', saddle_setback: 'own-bike', stem: 'bar', bar_reach: 'own-bike', bar_width: 'parts', crank: 'parts' }
 
 const LABELS = {
@@ -125,6 +119,43 @@ const StatusTag = defineComponent({
   setup(p) {
     return () =>
       h('span', { class: ['status-tag', 'status-tag--' + p.status] }, (p.frame && FRAME_LABELS[p.status]) || LABELS[p.status] || p.status)
+  },
+})
+
+const WHY_TITLE = { keep: 'Why it is good', adjust: 'Why change it', replace: 'Why change it', later: 'Why change it later', check: 'Why it matters' }
+const KIND = { study: 'Study', rule: 'Rule of thumb', geometry: 'Geometry' }
+
+// Reasons for this rider, what the part changes, and the evidence behind it.
+const PartDetail = defineComponent({
+  props: { item: { type: Object, required: true } },
+  setup(p) {
+    return () => {
+      const it = p.item
+      const out = [
+        h('div', { class: 'detail__title' }, WHY_TITLE[it.status] || 'Why'),
+        h('ul', { class: 'part__why' }, (it.why || []).map((w) => h('li', w))),
+      ]
+      if (it.effects?.length) {
+        out.push(h('div', { class: 'detail__effects' }, [
+          h('span', { class: 'detail__title detail__title--inline' }, 'What it changes for you'),
+          ...it.effects.map((e) => h('span', { class: 'effect' }, e)),
+        ]))
+      }
+      if (it.evidence?.length) {
+        out.push(h('div', { class: 'detail__title' }, 'Evidence'))
+        out.push(h('ul', { class: 'evidence' }, it.evidence.map((ev) =>
+          h('li', { class: 'evidence__item' }, [
+            h('span', { class: ['evidence__kind', 'evidence__kind--' + ev.kind] }, KIND[ev.kind] || ev.kind),
+            h('span', { class: 'evidence__text' }, [
+              ev.text,
+              ev.ref && REF[ev.ref]
+                ? [' ', h(RouterLink, { to: '/methodology#ref-' + ev.ref, class: 'evidence__ref' }, () => '[' + REF[ev.ref] + ']')]
+                : null,
+            ]),
+          ]))))
+      }
+      return h('div', { class: 'detail' }, out)
+    }
   },
 })
 
@@ -261,6 +292,73 @@ const givenText = computed(() => {
 }
 .part__why li {
   margin-bottom: 3px;
+}
+:deep(.detail__title) {
+  font-family: var(--rl-font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rl-muted-2);
+  margin: 10px 0 4px;
+}
+:deep(.detail__title--inline) {
+  display: inline-block;
+  margin: 0 8px 0 0;
+}
+:deep(.detail__effects) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 2px;
+}
+:deep(.effect) {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  background: var(--rl-mist);
+}
+:deep(.evidence) {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+:deep(.evidence__item) {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px dashed var(--rl-line);
+}
+:deep(.evidence__kind) {
+  font-family: var(--rl-font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  align-self: start;
+  padding: 2px 6px;
+  border: 1px solid var(--rl-line);
+  text-align: center;
+}
+:deep(.evidence__kind--study) {
+  background: var(--rl-ink);
+  color: #fff;
+  border-color: var(--rl-ink);
+}
+:deep(.evidence__kind--geometry) {
+  background: var(--rl-mist);
+}
+:deep(.evidence__ref) {
+  white-space: nowrap;
+}
+@media (max-width: 575.98px) {
+  :deep(.evidence__item) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  :deep(.evidence__kind) {
+    justify-self: start;
+  }
 }
 .part__src {
   font-size: 0.78rem;
