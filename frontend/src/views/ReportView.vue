@@ -16,8 +16,9 @@
     <template v-else-if="report">
       <div v-if="isSample" class="sample-banner d-print-none mb-4">
         <p class="mb-2">
-          <strong>This is a real report for an example rider</strong> (178 cm, inseam 83 cm, sporty riding, some lower back
-          pain), worked out live from today's catalogue. Yours uses your own measurements and the bikes you own.
+          <strong>This is a real report for an example rider</strong> (178 cm, inseam 83 cm, shoulders 39 cm, sporty riding,
+          some lower back pain) on the bike they ride today: a Trek Domane SL Gen 4 in size 56, set up the way it came from the
+          shop. Yours is worked out for your body and your own bike.
         </p>
         <router-link to="/premium" class="btn btn-accent btn-sm">Get my own report</router-link>
       </div>
@@ -45,6 +46,27 @@
         </ul>
       </section>
 
+      <template v-if="isV2">
+        <BikeAudit v-for="b in auditBikes" :key="b.my_bike_id" :bike="b" />
+
+        <section v-if="alternatives.length" class="mb-5 report-block">
+          <span class="rl-eyebrow">Appendix</span>
+          <h2 class="h4 mb-1">If you ever replace the frame</h2>
+          <p class="small text-secondary">
+            Not a reason to buy a new bike. These three fit your body best of the bikes we have geometry for, each in its best
+            size.
+          </p>
+          <ol class="alt-list small">
+            <li v-for="a in alternatives" :key="a.bike_id">
+              <router-link :to="'/bikes/' + a.bike_id">{{ a.brand }} {{ a.model }}</router-link>, size {{ a.frame_size }}
+              <FitVerdict :verdict="a.verdict" class="ms-1" />
+              <span v-if="a.setup" class="text-secondary"> · {{ a.setup.stem_mm }} mm stem, {{ a.setup.spacers_mm }} mm spacers</span>
+            </li>
+          </ol>
+        </section>
+      </template>
+
+      <template v-else>
       <section v-if="ownBikes.length" class="mb-5 report-block">
         <h2 class="h4 mb-1">Your own bikes</h2>
         <p class="small text-secondary">From <router-link to="/my-bikes">My bikes</router-link>: how each one compares with your target position.</p>
@@ -117,12 +139,14 @@
         </div>
       </section>
 
+      </template>
+
       <section class="small text-secondary border-top pt-3">
         <p class="mb-2">
-          <strong class="text-body">How to use this.</strong> Bikes are listed best fit first. Stem and spacers are the
-          setup that puts your hands where your body needs them; shops can swap a stem when you buy. Spacers are measured
-          under the stem. Bar width is centre to centre for drop bars, end to end for flat bars. Make one change at a time and ride a
-          few times before the next.
+          <strong class="text-body">How to use this.</strong> Work down the list in order: saddle first, then the stem, then
+          contact parts. Make one change at a time and ride a few times before the next. Spacers are measured under the
+          stem. Bar width is centre to centre for drop bars, end to end for flat bars. How each target is worked out:
+          <router-link to="/methodology">our method</router-link>.
         </p>
         <FitDisclaimer />
       </section>
@@ -136,6 +160,7 @@ import { useRoute } from 'vue-router'
 import api from '@/api/client'
 import FitVerdict from '@/components/FitVerdict.vue'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
+import BikeAudit from '@/components/BikeAudit.vue'
 
 const route = useRoute()
 const isSample = computed(() => route.name === 'sample-report')
@@ -154,7 +179,6 @@ const measurementRows = computed(() => {
   return [
     { label: 'Height', value: cm(m.height_cm) },
     { label: 'Inseam', value: cm(m.inseam_cm) },
-    { label: 'Arm span', value: cm(m.arm_span_cm) },
     { label: 'Shoulder width', value: cm(m.shoulder_width_cm) },
     { label: 'Riding style', value: STYLE[m.riding_style] ?? m.riding_style },
     { label: 'Flexibility', value: FLEX[m.flexibility] ?? m.flexibility },
@@ -171,6 +195,10 @@ const results = computed(() => {
 const blocks = computed(() => results.value.blocks || [])
 const tips = computed(() => results.value.tips || [])
 const ownBikes = computed(() => results.value.own_bikes || [])
+// Version 2 reports check the rider's own bike part by part; older ones list catalogue bikes.
+const isV2 = computed(() => results.value.version >= 2)
+const auditBikes = computed(() => results.value.bikes || [])
+const alternatives = computed(() => results.value.alternatives || [])
 
 function formatDate(v) {
   const d = new Date(String(v).replace(' ', 'T'))
@@ -197,6 +225,12 @@ onMounted(async () => {
   padding: 16px 18px;
   background: var(--rl-mist);
   border-left: 3px solid var(--rl-accent);
+}
+.alt-list {
+  padding-left: 1.2rem;
+}
+.alt-list li {
+  margin-bottom: 6px;
 }
 .report-reasons td {
   border-top: 0;

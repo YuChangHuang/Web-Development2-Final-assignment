@@ -1,0 +1,345 @@
+<template>
+  <section class="audit report-block mb-5">
+    <header class="audit__head">
+      <span class="rl-eyebrow">Your bike, part by part</span>
+      <h2 class="audit__title">{{ bike.name }}</h2>
+      <p class="audit__headline">{{ bike.headline }}</p>
+      <ul class="audit__counts">
+        <li v-for="c in countChips" :key="c.status"><StatusTag :status="c.status" /> × {{ c.n }}</li>
+      </ul>
+    </header>
+
+    <p v-if="givenText" class="audit__given small">
+      <strong>What you told us:</strong> {{ givenText }}.
+    </p>
+
+    <article class="part part--frame" :class="'part--' + bike.frame.status">
+      <div class="part__num">00</div>
+      <div class="part__main">
+        <div class="part__top">
+          <h3 class="part__name">{{ bike.frame.part }}</h3>
+          <StatusTag :status="bike.frame.status" frame />
+        </div>
+        <p class="part__headline">{{ bike.frame.headline }}</p>
+        <ul class="part__why">
+          <li v-for="(w, i) in bike.frame.why" :key="i">{{ w }}</li>
+        </ul>
+        <p class="part__src">
+          <router-link to="/methodology#frame">How we check the frame</router-link>
+          <template v-if="bike.frame.better_size_bike_id">
+            · <router-link :to="'/bikes/' + bike.frame.better_size_bike_id">See size {{ bike.frame.better_size }} of this model</router-link>
+          </template>
+        </p>
+      </div>
+    </article>
+
+    <article v-for="(item, i) in bike.items" :key="item.key" class="part" :class="'part--' + item.status">
+      <div class="part__num">{{ String(i + 1).padStart(2, '0') }}</div>
+      <div class="part__main">
+        <div class="part__top">
+          <h3 class="part__name">{{ item.part }}</h3>
+          <StatusTag :status="item.status" />
+        </div>
+        <p class="part__headline">{{ item.headline }}</p>
+        <div class="part__values">
+          <div>
+            <span class="part__label">Now</span>
+            <strong>{{ item.current }}</strong>
+          </div>
+          <span class="part__arrow" aria-hidden="true">→</span>
+          <div>
+            <span class="part__label">Target</span>
+            <strong>{{ item.target }}</strong>
+          </div>
+        </div>
+        <ul class="part__why">
+          <li v-for="(w, j) in item.why" :key="j">{{ w }}</li>
+        </ul>
+        <p class="part__src">
+          <template v-if="item.source && REF[item.source]">
+            Source: <router-link :to="'/methodology#ref-' + item.source">{{ REF[item.source] }}</router-link> ·
+          </template>
+          <router-link :to="'/methodology#' + (ANCHOR[item.key] || 'own-bike')">How we work it out</router-link>
+        </p>
+      </div>
+    </article>
+
+    <section v-if="shopNow.length || shopLater.length" class="shopping">
+      <h3 class="shopping__title">Parts list</h3>
+      <p class="small text-secondary mb-3">
+        Only what the checks above call for. Take the specs to any shop; the buttons search one we work with.
+      </p>
+      <template v-for="group in shopGroups" :key="group.label">
+        <h4 v-if="group.items.length" class="shopping__group">{{ group.label }}</h4>
+        <div v-for="p in group.items" :key="p.key" class="shopping__row">
+          <div>
+            <strong>{{ p.part }}</strong>
+            <div>{{ p.spec }}</div>
+            <div v-if="p.note" class="small text-secondary">{{ p.note }}</div>
+          </div>
+          <a
+            v-if="isPartLink(p.url)"
+            :href="p.url"
+            class="btn btn-sm btn-outline-dark shopping__btn d-print-none"
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            :aria-label="`Find a ${p.part.toLowerCase()} (affiliate link, opens the shop in a new tab)`"
+          >Find this part</a>
+        </div>
+      </template>
+      <p class="shop-tag mt-2 mb-0 d-print-none">
+        Affiliate links · we may earn a commission. It costs you nothing extra and never changes what we recommend.
+        <router-link to="/affiliate-disclosure">How this works</router-link>.
+      </p>
+    </section>
+
+    <p v-if="bike.assumptions?.length" class="small text-secondary mt-3 mb-0">
+      <strong class="text-body">Assumed:</strong> {{ bike.assumptions.join(' ') }} Add the real number under
+      <router-link to="/my-bikes">My bikes</router-link> for a sharper report.
+    </p>
+  </section>
+</template>
+
+<script setup>
+import { computed, defineComponent, h } from 'vue'
+import { FIT_REFERENCES } from '@/utils/fitResearch'
+
+const props = defineProps({
+  bike: { type: Object, required: true },
+})
+
+const REF = Object.fromEntries(FIT_REFERENCES.map((r) => [r.id, r.short]))
+const ANCHOR = { saddle_height: 'saddle', saddle_setback: 'own-bike', stem: 'bar', bar_reach: 'own-bike', bar_width: 'parts', crank: 'parts' }
+
+const LABELS = {
+  keep: 'Keep',
+  adjust: 'Adjust, free',
+  replace: 'Replace',
+  later: 'Next upgrade',
+  check: 'Measure it',
+}
+const FRAME_LABELS = { keep: 'Keep the frame', replace: 'Wrong size' }
+
+const StatusTag = defineComponent({
+  props: { status: { type: String, required: true }, frame: { type: Boolean, default: false } },
+  setup(p) {
+    return () =>
+      h('span', { class: ['status-tag', 'status-tag--' + p.status] }, (p.frame && FRAME_LABELS[p.status]) || LABELS[p.status] || p.status)
+  },
+})
+
+const countChips = computed(() =>
+  ['replace', 'adjust', 'later', 'check', 'keep']
+    .map((status) => ({ status, n: props.bike.counts?.[status] || 0 }))
+    .filter((c) => c.n > 0),
+)
+
+const statusOfShop = (key) => props.bike.items.find((i) => i.shop === key)?.status
+const shopNow = computed(() => (props.bike.shopping || []).filter((p) => statusOfShop(p.key) !== 'later'))
+const shopLater = computed(() => (props.bike.shopping || []).filter((p) => statusOfShop(p.key) === 'later'))
+const shopGroups = computed(() => [
+  { label: 'Now', items: shopNow.value },
+  { label: 'At your next upgrade', items: shopLater.value },
+])
+
+// Only our own /go/part redirect, never a URL from anywhere else.
+const isPartLink = (url) => typeof url === 'string' && /^\/go\/part\?[\w=%&.+-]*$/.test(url)
+
+const givenText = computed(() => {
+  const g = props.bike.setup_given || {}
+  const parts = []
+  if (props.bike.model && props.bike.frame_size) parts.push(`${props.bike.model}, size ${props.bike.frame_size}`)
+  if (g.stem_mm) parts.push(`${g.stem_mm} mm stem${g.stem_angle_deg != null ? ` at ${g.stem_angle_deg > 0 ? '+' : ''}${Number(g.stem_angle_deg)}°` : ''}`)
+  if (g.spacers_mm != null) parts.push(`${g.spacers_mm} mm spacers`)
+  if (g.bar_width_mm) parts.push(`${g.bar_width_mm / 10} cm bar`)
+  if (g.bar_reach_mm) parts.push(`${g.bar_reach_mm} mm bar reach`)
+  if (g.crank_mm) parts.push(`${Number(g.crank_mm)} mm cranks`)
+  if (g.saddle_height_mm) parts.push(`saddle ${g.saddle_height_mm} mm high`)
+  if (g.saddle_setback_mm != null) parts.push(`${g.saddle_setback_mm} mm setback`)
+  if (g.cockpit === 'integrated') parts.push('one-piece cockpit')
+  return parts.join(', ')
+})
+</script>
+
+<style scoped>
+.audit__head {
+  border-top: 3px solid var(--rl-ink);
+  padding-top: 14px;
+  margin-bottom: 12px;
+}
+.audit__title {
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1;
+  margin: 6px 0 8px;
+}
+.audit__headline {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+.audit__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.audit__given {
+  background: var(--rl-mist);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.part {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  border-top: 1px solid var(--rl-line);
+  padding: 16px 0;
+}
+.part--frame {
+  border-top: 0;
+}
+.part__num {
+  font-family: var(--rl-font-mono);
+  font-size: 0.8rem;
+  color: var(--rl-muted-2);
+  padding-top: 4px;
+}
+.part__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.part__name {
+  font-family: var(--rl-font-display);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.part__headline {
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+.part__values {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.part__values strong {
+  font-family: var(--rl-font-mono);
+  font-size: 0.95rem;
+}
+.part__label {
+  display: block;
+  font-family: var(--rl-font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rl-muted-2);
+}
+.part__arrow {
+  font-size: 1.2rem;
+  color: var(--rl-muted-2);
+}
+.part--keep .part__values {
+  opacity: 0.75;
+}
+.part__why {
+  padding-left: 1.1rem;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  color: var(--rl-muted);
+}
+.part__why li {
+  margin-bottom: 3px;
+}
+.part__src {
+  font-size: 0.78rem;
+  color: var(--rl-muted-2);
+  margin: 0;
+}
+:deep(.status-tag) {
+  display: inline-block;
+  font-family: var(--rl-font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border: 1px solid var(--rl-ink);
+  white-space: nowrap;
+}
+:deep(.status-tag--keep) {
+  border-color: var(--rl-line);
+  background: var(--rl-mist);
+}
+:deep(.status-tag--adjust) {
+  background: var(--rl-accent);
+  border-color: var(--rl-accent);
+}
+:deep(.status-tag--replace) {
+  background: var(--rl-ink);
+  color: #fff;
+}
+:deep(.status-tag--later) {
+  background: transparent;
+}
+:deep(.status-tag--check) {
+  border-style: dashed;
+}
+.shopping {
+  border: 1px solid var(--rl-line);
+  padding: 16px 18px;
+  margin-top: 8px;
+}
+.shopping__title {
+  font-family: var(--rl-font-display);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+.shopping__group {
+  font-family: var(--rl-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rl-muted-2);
+  margin: 12px 0 4px;
+}
+.shopping__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rl-line);
+  font-size: 0.9rem;
+}
+.shopping__btn {
+  flex-shrink: 0;
+}
+.shop-tag {
+  font-size: 0.75rem;
+  color: var(--rl-muted-2);
+}
+@media (max-width: 575.98px) {
+  .part {
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+  }
+}
+@media print {
+  .part {
+    break-inside: avoid;
+  }
+}
+</style>

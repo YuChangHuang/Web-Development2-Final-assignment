@@ -23,6 +23,14 @@ class MyBikeModel
     public ?float $crank_length_mm;
     public ?int $stem_length_mm;
     public ?int $handlebar_width_mm;
+    /** Fit setup used by the sizing report (all optional). */
+    public ?float $stem_angle_deg = null;
+    public ?int $spacers_mm = null;
+    public ?int $saddle_height_mm = null;
+    public ?int $saddle_setback_mm = null;
+    public ?int $bar_reach_mm = null;
+    /** 'separate' (stem + bar) or 'integrated' (one-piece cockpit). */
+    public ?string $cockpit = null;
     public ?string $image_url;
     public ?string $created_at;
     public ?string $updated_at;

@@ -7,15 +7,18 @@ use App\Models\BodyMeasurementModel;
 use App\Repositories\FitReportRepository;
 use App\Repositories\PremiumRepository;
 use App\Services\BikeService;
+use App\Services\BikeSetupAudit;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
 use App\Services\MyBikeService;
 use App\Services\PremiumHelper;
 
 /**
- * The personal sizing report (what Premium sells). A report is a saved snapshot: the rider's
- * measurements, advice from their answers, for every bike model the best sizes with the full setup,
- * and how the bikes they already own (My bikes) compare with their target position.
+ * The personal sizing report (what Premium sells). A report is a saved snapshot of the rider's
+ * measurements and, for the bike they ride today (My bikes), a part-by-part verdict: frame size,
+ * saddle height and setback, stem, bar width and reach, crank length, with what to keep, adjust or
+ * replace and why (BikeSetupAudit). A short appendix lists the best-fitting bikes if they ever
+ * replace the frame. Reports saved before version 2 hold the old catalogue list and still display.
  */
 class ReportApiController extends ApiController
 {
@@ -29,6 +32,12 @@ class ReportApiController extends ApiController
         if ($measurement === null) {
             $this->jsonError('Save your body measurements first.', 404);
         }
+        $rider = FitAnalysisService::rider($measurement);
+        // The report is about the rider's own bike: check that one exists before a credit is used.
+        $audits = $this->ownBikes((int) $user->id, $rider);
+        if ($audits === []) {
+            $this->jsonError('Add your current bike under My bikes first: pick the model and size, or type its stack and reach.', 422);
+        }
 
         $premium = new PremiumRepository();
         $usedCredit = false;
@@ -40,14 +49,14 @@ class ReportApiController extends ApiController
         }
 
         try {
-            $rider = FitAnalysisService::rider($measurement);
             $id = (new FitReportRepository())->create(
                 (int) $user->id,
                 self::measurementSnapshot($measurement),
                 [
-                    'blocks' => $this->results($rider),
+                    'version' => 2,
+                    'bikes' => $audits,
                     'tips' => FitAnalysisService::riderTips($rider),
-                    'own_bikes' => $this->ownBikes((int) $user->id, $rider),
+                    'alternatives' => $this->alternatives($rider, $audits[0]['discipline']),
                 ]
             );
         } catch (\Throwable $e) {
@@ -61,51 +70,39 @@ class ReportApiController extends ApiController
 
     /** Example rider for the public sample report. */
     private const SAMPLE_RIDER = [
-        'height_cm' => 178, 'inseam_cm' => 83, 'arm_span_cm' => 180, 'shoulder_width_cm' => 42,
+        'height_cm' => 178, 'inseam_cm' => 83, 'shoulder_width_cm' => 39,
         'weight_kg' => null, 'riding_style' => 'sport', 'flexibility' => 'medium', 'experience' => 'some', 'pain' => ['back'],
     ];
 
+    /** The sample rider's current bike: a size 56 endurance bike, set up the way it came from the shop. */
+    private const SAMPLE_BIKE = ['brand' => 'Trek', 'model' => 'Domane SL Gen 4', 'frame_size' => '56'];
+    private const SAMPLE_SETUP = [
+        'stem_mm' => 110, 'stem_angle_deg' => -6, 'spacers_mm' => 25, 'bar_width_mm' => 420, 'bar_reach_mm' => 80,
+        'crank_mm' => 175, 'saddle_height_mm' => 735, 'saddle_setback_mm' => 55, 'cockpit' => 'separate',
+    ];
+
     /**
-     * GET /api/reports/sample  (no login) A real report, worked out live from the current catalogue,
-     * for an example rider, with an example own bike. Shown on the Premium page so buyers see what they get.
-     * Only the road block is complete; the others show their first two bikes.
+     * GET /api/reports/sample  (no login) A real report, worked out live, for an example rider and the bike
+     * they ride today. Shown on the Premium page so buyers see what they get.
      */
     public function sample($vars = []): void
     {
         $rider = FitAnalysisService::rider(self::SAMPLE_RIDER);
-        $blocks = $this->results($rider);
-        foreach ($blocks as $i => $block) {
-            if ($block['discipline'] !== 'road') {
-                $blocks[$i]['bikes'] = array_slice($block['bikes'], 0, 2);
+        $sizes = $this->sizesOf(self::SAMPLE_BIKE['brand'], self::SAMPLE_BIKE['model']);
+        $bike = null;
+        foreach ($sizes as $b) {
+            if ((string) $b->frame_size === self::SAMPLE_BIKE['frame_size']) {
+                $bike = $b;
             }
         }
-
-        // Their current bike: a 56 cm endurance frame with a 110 mm stem and 44 cm bars.
-        $own = [];
-        $b = new BikeModel();
-        $b->id = 0;
-        $b->category = 'endurance';
-        $b->stack_mm = 590;
-        $b->reach_mm = 383;
-        $b->head_tube_angle = 72.5;
-        $b->seat_tube_angle = 73.5;
-        $f = (new FitAnalysisService())->evaluate($b, $rider);
-        $changes = [];
-        if (abs(110 - $f['stem_mm']) >= 10) {
-            $changes[] = sprintf('Swap your 110 mm stem for a %d mm one.', $f['stem_mm']);
+        $bikes = [];
+        if ($bike !== null) {
+            $audit = (new BikeSetupAudit())->audit($bike, self::SAMPLE_SETUP, $rider, $sizes);
+            if ($audit !== null) {
+                $bikes[] = $this->withBike($audit, 0, sprintf('%s %s, size %s', $bike->brand, $bike->model, $bike->frame_size),
+                    $bike, self::SAMPLE_SETUP);
+            }
         }
-        if (abs(440 - $f['bar_width_mm']) >= 20) {
-            $changes[] = sprintf('Your bars are 440 mm wide; %d mm suits your shoulders better.', $f['bar_width_mm']);
-        }
-        $own[] = [
-            'my_bike_id' => 0,
-            'name' => 'Example: my current endurance bike (56)',
-            'verdict' => $f['verdict'],
-            'fit_score' => $f['score'],
-            'reasons' => $f['reasons'],
-            'setup' => RankingApiController::setup($f),
-            'changes' => $changes,
-        ];
 
         header('Cache-Control: public, max-age=3600');
         $this->jsonResponse([
@@ -113,13 +110,14 @@ class ReportApiController extends ApiController
             'sample' => true,
             'created_at' => date('Y-m-d H:i:s'),
             'measurements' => [
-                'height_cm' => 178, 'inseam_cm' => 83, 'arm_span_cm' => 180, 'shoulder_width_cm' => 42,
+                'height_cm' => 178, 'inseam_cm' => 83, 'shoulder_width_cm' => 39,
                 'riding_style' => 'sport', 'flexibility' => 'medium', 'experience' => 'some', 'pain' => ['back'],
             ],
             'results' => [
-                'blocks' => $blocks,
+                'version' => 2,
+                'bikes' => $bikes,
                 'tips' => FitAnalysisService::riderTips($rider),
-                'own_bikes' => $own,
+                'alternatives' => $this->alternatives($rider, 'road'),
             ],
         ]);
     }
@@ -149,7 +147,6 @@ class ReportApiController extends ApiController
         return [
             'height_cm' => $rider['height_cm'],
             'inseam_cm' => $rider['inseam_cm'],
-            'arm_span_cm' => $m->arm_span_cm !== null ? (float) $m->arm_span_cm : null,
             'shoulder_width_cm' => $m->shoulder_width_cm !== null ? (float) $m->shoulder_width_cm : null,
             'riding_style' => $rider['riding_style'],
             'flexibility' => $rider['flexibility'],
@@ -158,55 +155,55 @@ class ReportApiController extends ApiController
         ];
     }
 
-    /** @return array<int, array<string, mixed>> one block per discipline */
-    private function results(array $rider): array
+    /**
+     * If the rider ever replaces the frame: the three best-fitting catalogue bikes of the same discipline,
+     * each in its best size. A short appendix, not the main report.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function alternatives(array $rider, string $discipline): array
     {
-        $fit = new FitAnalysisService();
-        $all = (new BikeService())->getAll();
+        $bikes = array_values(array_filter(
+            (new BikeService())->getAll(),
+            static fn ($b) => FitAnalysisService::discipline($b->category ?? 'road') === $discipline
+        ));
         $out = [];
-        foreach (self::DISCIPLINES as $discipline => $label) {
-            $bikes = array_values(array_filter(
-                $all,
-                static fn ($b) => FitAnalysisService::discipline($b->category ?? 'road') === $discipline
-            ));
-            $rows = [];
-            foreach ($fit->rankModels($bikes, $rider) as $row) {
-                $b = $row['bike'];
-                $f = $row['fit'];
-                $rows[] = [
-                    'bike_id' => (int) $b->id,
-                    'brand' => $b->brand,
-                    'model' => $b->model,
-                    'year' => $b->year,
-                    'frame_size' => $b->frame_size,
-                    'verdict' => $f['verdict'],
-                    'fit_score' => $f['score'],
-                    'reasons' => $f['reasons'],
-                    'setup' => RankingApiController::setup($f),
-                ];
-            }
+        foreach ((new FitAnalysisService())->rankModels($bikes, $rider, 1) as $row) {
+            $b = $row['bike'];
             $out[] = [
-                'discipline' => $discipline,
-                'label' => $label,
-                'saddle_height_mm' => $rows[0]['setup']['saddle_height_mm'] ?? null,
-                'saddle_setback_mm' => $rows[0]['setup']['saddle_setback_mm'] ?? null,
-                'crank_length_mm' => FitAnalysisService::crankLength($rider, $discipline),
-                'bikes' => $rows,
+                'bike_id' => (int) $b->id,
+                'brand' => $b->brand,
+                'model' => $b->model,
+                'frame_size' => $b->frame_size,
+                'verdict' => $row['fit']['verdict'],
+                'setup' => RankingApiController::setup($row['fit']),
             ];
+            if (count($out) === 3) {
+                break;
+            }
         }
         return $out;
     }
 
+    /** @return BikeModel[] every size of one catalogue model */
+    private function sizesOf(string $brand, string $model): array
+    {
+        return array_values(array_filter(
+            (new BikeService())->getAll(),
+            static fn ($b) => $b->brand === $brand && $b->model === $model
+        ));
+    }
+
     /**
-     * The rider's own bikes with known geometry (typed in, or from the catalogue bike they picked):
-     * what to change on each to reach the target position.
+     * The rider's own bikes with known geometry (from the catalogue bike they picked, or typed in),
+     * each checked part by part against their target position.
      *
      * @return list<array<string, mixed>>
      */
     private function ownBikes(int $userId, array $rider): array
     {
-        $fit = new FitAnalysisService();
         $bikes = new BikeService();
+        $audit = new BikeSetupAudit();
         $out = [];
         foreach ((new MyBikeService())->getByUserId($userId) as $mine) {
             $catalogue = $mine->bike_id ? $bikes->findById((int) $mine->bike_id) : null;
@@ -220,32 +217,39 @@ class ReportApiController extends ApiController
             $b->reach_mm = $mine->reach_mm ?: ($catalogue->reach_mm ?? null);
             $b->head_tube_angle = $mine->head_tube_angle ?: ($catalogue->head_tube_angle ?? null);
             $b->seat_tube_angle = $mine->seat_tube_angle ?: ($catalogue->seat_tube_angle ?? null);
-            if (!$b->stack_mm || !$b->reach_mm) {
+            $setup = [
+                'stem_mm' => $mine->stem_length_mm,
+                'stem_angle_deg' => $mine->stem_angle_deg,
+                'spacers_mm' => $mine->spacers_mm,
+                'bar_width_mm' => $mine->handlebar_width_mm,
+                'bar_reach_mm' => $mine->bar_reach_mm,
+                'crank_mm' => $mine->crank_length_mm,
+                'saddle_height_mm' => $mine->saddle_height_mm,
+                'saddle_setback_mm' => $mine->saddle_setback_mm,
+                'cockpit' => $mine->cockpit ?? 'separate',
+            ];
+            $sizes = $catalogue ? $this->sizesOf($catalogue->brand, $catalogue->model) : [];
+            $result = $audit->audit($b, $setup, $rider, $sizes);
+            if ($result === null) {
                 continue;
             }
-            $f = $fit->evaluate($b, $rider);
-            $name = trim((string) ($mine->nickname ?? '')) ?: trim($b->brand . ' ' . $b->model . ' ' . $b->frame_size);
-            $changes = [];
-            if ($mine->stem_length_mm && abs($mine->stem_length_mm - $f['stem_mm']) >= 10) {
-                $changes[] = sprintf('Swap your %d mm stem for a %d mm one.', $mine->stem_length_mm, $f['stem_mm']);
-            }
-            if ($mine->handlebar_width_mm && abs($mine->handlebar_width_mm - $f['bar_width_mm']) >= 20) {
-                $changes[] = sprintf('Your bars are %d mm wide; %d mm suits your shoulders better.', $mine->handlebar_width_mm, $f['bar_width_mm']);
-            }
-            if ($mine->crank_length_mm && abs((float) $mine->crank_length_mm - $f['crank_length_mm']) >= 5) {
-                $changes[] = sprintf('Your cranks are %s mm; %s mm would suit your leg length, next time you replace them.',
-                    rtrim(rtrim(number_format((float) $mine->crank_length_mm, 1), '0'), '.'), rtrim(rtrim(number_format($f['crank_length_mm'], 1), '0'), '.'));
-            }
-            $out[] = [
-                'my_bike_id' => (int) $mine->id,
-                'name' => $name !== '' ? $name : 'My bike',
-                'verdict' => $f['verdict'],
-                'fit_score' => $f['score'],
-                'reasons' => $f['reasons'],
-                'setup' => RankingApiController::setup($f),
-                'changes' => $changes,
-            ];
+            $label = trim($b->brand . ' ' . $b->model . ($b->frame_size !== '' ? ', size ' . $b->frame_size : ''));
+            $name = trim((string) ($mine->nickname ?? '')) ?: ($label !== '' ? $label : 'My bike');
+            $out[] = $this->withBike($result, (int) $mine->id, $name, $catalogue, $setup);
         }
         return $out;
+    }
+
+    /** Adds the bike's name and the numbers the rider typed in, so the report shows what it was based on. */
+    private function withBike(array $audit, int $myBikeId, string $name, ?BikeModel $catalogue, array $setup): array
+    {
+        return [
+            'my_bike_id' => $myBikeId,
+            'name' => $name,
+            'catalogue_bike_id' => $catalogue ? (int) $catalogue->id : null,
+            'model' => $catalogue ? trim($catalogue->brand . ' ' . $catalogue->model) : null,
+            'frame_size' => $catalogue->frame_size ?? null,
+            'setup_given' => $setup,
+        ] + $audit;
     }
 }

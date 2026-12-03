@@ -16,6 +16,12 @@ export function emptyMyBikeForm() {
     crank_length_mm: '',
     stem_length_mm: '',
     handlebar_width_mm: '',
+    stem_angle_deg: '',
+    spacers_mm: '',
+    saddle_height_mm: '',
+    saddle_setback_mm: '',
+    bar_reach_mm: '',
+    cockpit: 'separate',
   }
 }
 
@@ -38,6 +44,10 @@ export function syncMyBikeFormFromApi(form, item) {
   form.crank_length_mm = item.crank_length_mm != null ? String(item.crank_length_mm) : ''
   form.stem_length_mm = item.stem_length_mm != null ? String(item.stem_length_mm) : ''
   form.handlebar_width_mm = item.handlebar_width_mm != null ? String(item.handlebar_width_mm) : ''
+  for (const k of ['stem_angle_deg', 'spacers_mm', 'saddle_height_mm', 'saddle_setback_mm', 'bar_reach_mm']) {
+    form[k] = item[k] != null ? String(Number(item[k])) : ''
+  }
+  form.cockpit = item.cockpit || 'separate'
 }
 
 export function myBikeFormToPayload(form) {
@@ -60,5 +70,11 @@ export function myBikeFormToPayload(form) {
     crank_length_mm: float(form.crank_length_mm),
     stem_length_mm: num(form.stem_length_mm),
     handlebar_width_mm: num(form.handlebar_width_mm),
+    stem_angle_deg: float(form.stem_angle_deg),
+    spacers_mm: num(form.spacers_mm),
+    saddle_height_mm: num(form.saddle_height_mm),
+    saddle_setback_mm: num(form.saddle_setback_mm),
+    bar_reach_mm: num(form.bar_reach_mm),
+    cockpit: form.cockpit || 'separate',
   }
 }

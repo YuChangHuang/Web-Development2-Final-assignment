@@ -84,6 +84,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
 
     // Affiliate "Check price" redirect (a normal link, not JSON)
     $r->addRoute('GET', '/go/{id:\d+}', ['App\Controllers\OutboundController', 'go']);
+    $r->addRoute('GET', '/go/part', ['App\Controllers\OutboundController', 'part']);
 });
 
 $httpMethod = $_SERVER['REQUEST_METHOD'];
