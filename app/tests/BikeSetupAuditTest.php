@@ -67,6 +67,17 @@ $a = $audit->audit($size('54'), ['stem_mm' => 100, 'stem_angle_deg' => -6, 'spac
 preg_match('/(\d+) mm spacers$/', $byKey($a)['stem']['target'], $m);
 $check((int) ($m[1] ?? 99) === 0, 'with 0 mm of spacers the target cannot add spacers');
 
+// 5b. Spacers not given: a free move never uses more than the assumed 20 mm.
+foreach (['54', '56', '58', '60', '62'] as $sz) {
+    foreach ([70, 90, 110, 130] as $len) {
+        $a = $audit->audit($size($sz), ['stem_mm' => $len], $rider, $sizes);
+        $stem = $byKey($a)['stem'];
+        preg_match('/(\d+) mm spacers$/', $stem['target'], $m);
+        $check(!str_contains($stem['headline'], '-') && (int) ($m[1] ?? 0) <= 20,
+            "unknown spacers on $sz with $len mm stem: {$stem['headline']} / {$stem['target']}");
+    }
+}
+
 // 6. Knee pain and long cranks: change now, and the saddle goes up with shorter cranks.
 $knees = FitAnalysisService::rider(['height_cm' => 178, 'inseam_cm' => 83, 'pain' => ['knees']]);
 $a = $audit->audit($size('56'), ['crank_mm' => 175], $knees, $sizes);

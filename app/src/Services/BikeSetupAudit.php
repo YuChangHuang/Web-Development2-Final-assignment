@@ -337,7 +337,8 @@ class BikeSetupAudit
 
         [$miss0, $dx0, $dy0] = $missOf($pos($stem, $angle, $spacers));
         // The steerer is cut above the stem: spacers can move from under the stem to above it, not the other way.
-        $maxSpacers = $spacersKnown ? $spacers : (float) $s['spacerLimit'][1];
+        // When the rider did not give spacers, the assumed stack is also the most a free move can use.
+        $maxSpacers = $spacers;
 
         $best = null;
         $bestFree = null;
