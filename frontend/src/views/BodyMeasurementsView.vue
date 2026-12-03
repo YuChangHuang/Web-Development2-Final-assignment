@@ -31,7 +31,6 @@
                 'is-active': active === f.key,
                 'is-filled': isFilled(f.key),
                 'is-invalid': shownErrors[f.key],
-                'bm-field--wide': f.wide,
               }"
               @focusin="active = f.key"
             >
@@ -165,9 +164,8 @@ const auth = useAuthStore()
 const fields = [
   { key: 'height_cm', label: 'Height', unit: 'cm', help: 'Barefoot, standing against a wall.' },
   { key: 'inseam_cm', label: 'Inseam', unit: 'cm', help: 'Floor to the top of a book pulled up between your legs.' },
-  { key: 'arm_span_cm', label: 'Arm span', unit: 'cm', optional: true, help: 'Fingertip to fingertip. We use your height if empty.' },
   { key: 'shoulder_width_cm', label: 'Shoulder width', unit: 'cm', optional: true, help: 'Across the bony points on top of both shoulders. Sets the bar width.' },
-  { key: 'weight_kg', label: 'Weight', unit: 'kg', optional: true, help: 'Only used for tyre pressure.', wide: true },
+  { key: 'weight_kg', label: 'Weight', unit: 'kg', optional: true, help: 'Only used for tyre pressure.' },
 ]
 
 const choices = [
@@ -263,14 +261,6 @@ const TIPS = {
       'Mark the top of the spine on the wall and measure from the floor to the mark.',
     ],
   },
-  arm_span_cm: {
-    title: 'Arm span',
-    steps: [
-      'Stand with your back to a wall, arms straight out at shoulder height, palms forward.',
-      'Ask someone to mark the tips of your middle fingers.',
-      'Measure fingertip to fingertip. Leave it empty and we use your height.',
-    ],
-  },
   shoulder_width_cm: {
     title: 'Shoulder width',
     steps: [
@@ -309,6 +299,8 @@ const shownErrors = computed(() => {
 function fill(data) {
   const empty = emptyMeasurementsForm()
   for (const k of Object.keys(empty)) form[k] = data?.[k] ?? empty[k]
+  // Arm span is no longer asked for; drop any old value so the next save clears it.
+  form.arm_span_cm = null
   // Older saves keep pain as a comma-separated string.
   if (typeof form.pain === 'string') form.pain = form.pain.split(',').filter(Boolean)
   if (!Array.isArray(form.pain)) form.pain = []
@@ -450,7 +442,6 @@ onMounted(load)
 }
 @media (min-width: 576px) {
   .bm-grid { grid-template-columns: 1fr 1fr; }
-  .bm-field--wide { grid-column: 1 / -1; }
 }
 
 .bm-field {

@@ -47,7 +47,7 @@
         </svg>
 
         <svg v-else key="span" viewBox="0 0 360 260" role="img" aria-labelledby="mg-span-title" class="mg-plate">
-          <title id="mg-span-title">Measuring arm span (arms straight out, fingertip to fingertip) and shoulder width (across the bony points at the top of the shoulders).</title>
+          <title id="mg-span-title">Measuring shoulder width: across the bony points at the top of the shoulders, arms held out.</title>
           <defs>
             <pattern id="mg-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="mg-grid" /></pattern>
             <linearGradient id="mg-fade-g" x1="0" y1="0" x2="0" y2="1">
@@ -71,13 +71,6 @@
             <g mask="url(#mg-fade)">
               <use href="#mg-tpose" class="mg-body-edge" />
               <use href="#mg-tpose" class="mg-body" />
-            </g>
-
-            <g :key="'a-' + active" class="mg-set" :class="state('arm_span_cm')">
-              <line x1="12" y1="120.5" x2="12" y2="50" class="mg-ext" />
-              <line x1="348" y1="120.5" x2="348" y2="50" class="mg-ext" />
-              <line x1="12" y1="56" x2="348" y2="56" pathLength="1" class="mg-dim mg-draw" /><path d="M12 50v12M348 50v12M8.5 59.5l7 -7M344.5 59.5l7 -7" class="mg-dim" />
-              <text x="180" y="46" class="mg-label" text-anchor="middle">ARM SPAN<tspan v-if="shown('arm_span_cm')" class="mg-value" dx="10">{{ shown('arm_span_cm') }}</tspan></text>
             </g>
 
             <g :key="'s-' + active" class="mg-set" :class="state('shoulder_width_cm')">
@@ -117,23 +110,21 @@ const props = defineProps({
   values: { type: Object, default: () => ({}) },
 })
 
-const DIMS = ['height_cm', 'inseam_cm', 'arm_span_cm', 'shoulder_width_cm']
+const DIMS = ['height_cm', 'inseam_cm', 'shoulder_width_cm']
 const READOUT = [
   { key: 'height_cm', label: 'Height', unit: 'cm' },
   { key: 'inseam_cm', label: 'Inseam', unit: 'cm' },
-  { key: 'arm_span_cm', label: 'Arm span', unit: 'cm' },
   { key: 'shoulder_width_cm', label: 'Shoulders', unit: 'cm' },
   { key: 'weight_kg', label: 'Weight', unit: 'kg' },
 ]
 const KICKERS = {
   height_cm: '01 / HEIGHT',
   inseam_cm: '02 / INSEAM',
-  arm_span_cm: '03 / ARM SPAN',
-  shoulder_width_cm: '04 / SHOULDER WIDTH',
+  shoulder_width_cm: '03 / SHOULDER WIDTH',
 }
 
-const pose = computed(() => (['arm_span_cm', 'shoulder_width_cm'].includes(props.active) ? 'span' : 'stand'))
-const kicker = computed(() => KICKERS[props.active] ?? (pose.value === 'span' ? 'ARM SPAN + SHOULDERS' : 'INSEAM + HEIGHT'))
+const pose = computed(() => (props.active === 'shoulder_width_cm' ? 'span' : 'stand'))
+const kicker = computed(() => KICKERS[props.active] ?? (pose.value === 'span' ? 'SHOULDER WIDTH' : 'INSEAM + HEIGHT'))
 
 function valid(key) {
   const v = props.values?.[key]
@@ -217,7 +208,7 @@ function state(key) {
 /* live readout strip under the plate */
 .mg-readout {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   margin: 0;
   border-top: 1px solid var(--rl-line-dark);
 }
