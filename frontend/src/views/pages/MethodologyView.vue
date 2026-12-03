@@ -80,6 +80,18 @@
       your own measurements can move you a size.
     </p>
 
+    <h2 class="h5 mt-4">Research and sources</h2>
+    <p>
+      The saddle-height step uses the LeMond formula. The other studies below explain why it is a starting point: knee angle
+      at the bottom of the pedal stroke is the better final check, and crank length matters less for power than for comfort.
+    </p>
+    <ol class="method__refs">
+      <li v-for="r in references" :key="r.cite">
+        {{ r.cite }} <span class="text-secondary">{{ r.use }}</span>{{ " " }}
+        <a v-if="r.url" :href="r.url" target="_blank" rel="noopener">{{ r.linkText }}</a>
+      </li>
+    </ol>
+
     <h2 class="h5 mt-4">Independence</h2>
     <p>
       Shop links never change which size or bike we recommend: the fit comes only from the geometry and your measurements.
@@ -91,3 +103,13 @@
     </p>
   </article>
 </template>
+
+<script setup>
+import { FIT_REFERENCES as references } from '@/utils/fitResearch'
+</script>
+
+<style scoped>
+.method__refs li {
+  margin-bottom: 10px;
+}
+</style>
