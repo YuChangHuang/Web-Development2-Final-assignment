@@ -180,6 +180,7 @@ class MyBikesApiController extends ApiController
         $m->crank_length_mm = $this->floatOrNull($body['crank_length_mm'] ?? null);
         $m->stem_length_mm = $this->intOrNull($body['stem_length_mm'] ?? null);
         $m->handlebar_width_mm = $this->intOrNull($body['handlebar_width_mm'] ?? null);
+        $this->applySetup($body, $m, false);
         $m->image_url = $this->safeImageUrl($body['image_url'] ?? null);
     }
 
@@ -233,9 +234,34 @@ class MyBikesApiController extends ApiController
         if (array_key_exists('handlebar_width_mm', $body)) {
             $m->handlebar_width_mm = $this->intOrNull($body['handlebar_width_mm']);
         }
+        $this->applySetup($body, $m, true);
         if (array_key_exists('image_url', $body)) {
             $v = $body['image_url'];
             $m->image_url = $this->safeImageUrl($v);
+        }
+    }
+
+    /** Fit setup fields used by the sizing report, each kept within values that exist on real bikes. */
+    private const SETUP_RANGES = [
+        'stem_angle_deg' => [-25, 25],
+        'spacers_mm' => [0, 80],
+        'saddle_height_mm' => [450, 1000],
+        'saddle_setback_mm' => [-40, 150],
+        'bar_reach_mm' => [50, 120],
+    ];
+
+    private function applySetup(array $body, MyBikeModel $m, bool $patch): void
+    {
+        foreach (self::SETUP_RANGES as $k => [$lo, $hi]) {
+            if ($patch && !array_key_exists($k, $body)) {
+                continue;
+            }
+            $v = $k === 'stem_angle_deg' ? $this->floatOrNull($body[$k] ?? null) : $this->intOrNull($body[$k] ?? null);
+            $m->$k = $v === null || $v < $lo || $v > $hi ? null : $v;
+        }
+        if (!$patch || array_key_exists('cockpit', $body)) {
+            $c = $body['cockpit'] ?? null;
+            $m->cockpit = in_array($c, ['separate', 'integrated'], true) ? $c : null;
         }
     }
 
@@ -324,6 +350,12 @@ class MyBikesApiController extends ApiController
             'crank_length_mm' => $m->crank_length_mm,
             'stem_length_mm' => $m->stem_length_mm,
             'handlebar_width_mm' => $m->handlebar_width_mm,
+            'stem_angle_deg' => $m->stem_angle_deg,
+            'spacers_mm' => $m->spacers_mm,
+            'saddle_height_mm' => $m->saddle_height_mm,
+            'saddle_setback_mm' => $m->saddle_setback_mm,
+            'bar_reach_mm' => $m->bar_reach_mm,
+            'cockpit' => $m->cockpit,
             'image_url' => $m->image_url,
             'display_image_url' => $display,
             'effective_stack_mm' => $effStack,

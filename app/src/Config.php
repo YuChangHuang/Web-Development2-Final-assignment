@@ -171,6 +171,17 @@ class Config
         ];
     }
 
+    /**
+     * Where "Shop this part" buttons in the sizing report go: a search at one parts shop, wrapped in that
+     * shop's affiliate template from AFFILIATE_RETAILERS when the program is enabled. Check the search
+     * address once your affiliate account is approved; {q} is replaced by the part, e.g. "road stem 90mm 6 degree".
+     */
+    public const PARTS_SHOP = [
+        'retailer_key' => 'bike-discount',
+        'name' => 'Bike-Discount',
+        'search_url' => 'https://www.bike-discount.de/en/search?sSearch={q}',
+    ];
+
     public const AFFILIATE_RETAILERS = [
         // Bike-Discount (Germany, ships across the EU). Program on AWIN.
         'bike-discount' => [

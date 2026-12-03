@@ -253,6 +253,45 @@
       </p>
     </section>
 
+    <!-- 6b. The rider's own bike -->
+    <section id="own-bike" class="m-section">
+      <span class="m-eyebrow">06 · Step F</span>
+      <h2 class="m-h2">Checking the bike you already ride</h2>
+      <p>
+        The sizing report starts from your current bike and the numbers you give us: stem length and angle, spacers, bar
+        width and reach, crank length, saddle height and setback. We place your hands with the same geometry as in step D,
+        then compare every part with your target.
+      </p>
+      <table class="m-table">
+        <caption>When we say keep, adjust or replace</caption>
+        <tbody>
+          <tr><th>Frame size</th><td>right size if your hands reach within 12 mm of the target with a normal-length stem of at most ±10° and spacers left under it; works if any setup gets within 25 mm; wrong size beyond that, and we name the size of the same model that fits better</td></tr>
+          <tr><th>Saddle height</th><td>keep within 5 mm of the leg-model height for the crank you have; we also show the knee angle your current height gives</td></tr>
+          <tr><th>Saddle setback</th><td>keep within 10 mm; beyond 20 mm a different seatpost may be needed</td></tr>
+          <tr><th>Stem and spacers</th><td>keep if your hands are within 10 mm of the target; otherwise first try what is free (moving spacers, which can only go from under the stem to above it once the steerer is cut, or flipping the stem); a new stem only when it gets clearly closer</td></tr>
+          <tr><th>Bar width</th><td>keep within one 2 cm size of shoulder width</td></tr>
+          <tr><th>Crank length</th><td>keep within one size (2.5 mm); otherwise change at the next upgrade, or now if you have knee pain</td></tr>
+        </tbody>
+      </table>
+      <p class="m-small">
+        Setback, bar width and crank length follow rules of thumb rather than a study that found an optimum, and the
+        report says so next to each of them. Missing numbers are replaced by common values (172.5 mm cranks, a −6° stem,
+        20 mm of spacers) and the report lists every assumption it made.
+      </p>
+      <h3 class="m-h3">Evidence the report cites for what each part does</h3>
+      <p class="m-small">
+        These studies set no number in the method. The report uses them to explain why a verdict matters for comfort,
+        injury risk, power or drag, and marks everything else as a rule of thumb or plain geometry.
+      </p>
+      <ol class="m-refs">
+        <li v-for="r in reportEvidence" :id="'ref-' + r.id" :key="r.id" class="m-ref">
+          <p class="m-ref__cite">{{ r.cite }}</p>
+          <p class="m-ref__use">{{ r.use }}</p>
+          <a v-if="r.url" :href="r.url" class="m-ref__link" target="_blank" rel="noopener">{{ r.linkText }}</a>
+        </li>
+      </ol>
+    </section>
+
     <!-- 7. Geometry data -->
     <section id="data" class="m-section">
       <span class="m-eyebrow">07 · Data</span>
@@ -311,7 +350,7 @@
 
 <script setup>
 import { computed, reactive } from 'vue'
-import { FIT_REFERENCES as references } from '@/utils/fitResearch'
+import { FIT_REFERENCES as references, REPORT_EVIDENCE as reportEvidence } from '@/utils/fitResearch'
 import { HIP_ABOVE_SADDLE_MM, PEDAL_STACK_MM, saddleHeight } from '@/utils/riderModel'
 
 const figures = [

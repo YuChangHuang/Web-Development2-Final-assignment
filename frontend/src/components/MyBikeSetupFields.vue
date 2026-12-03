@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-3">
-      <label class="form-label">Linked catalogue bike</label>
+      <label class="form-label">Model and frame size</label>
       <select v-model="form.bike_id" class="form-select" :disabled="disabled || catalogueLoading">
         <option value="">Standalone — no catalogue geometry</option>
         <option v-for="b in catalogueBikes" :key="b.id" :value="b.id">
@@ -10,7 +10,8 @@
       </select>
       <div v-if="catalogueLoading" class="form-text">Loading catalogue…</div>
       <div v-else class="form-text">
-        Optional baseline. Your own geometry below overrides catalogue values for this setup.
+        Pick your bike and size and we use its published geometry. Not listed? Leave this empty and type its stack and reach
+        below (from the brand's geometry chart).
       </div>
     </div>
 
@@ -36,6 +37,70 @@
       </div>
     </fieldset>
 
+    <fieldset class="border rounded px-3 pt-2 pb-3 mb-3 fit-setup">
+      <legend class="float-none w-auto px-1 small text-secondary mb-2">Your fit setup (used by the sizing report)</legend>
+      <p class="small text-secondary mb-2">
+        Measure what is on the bike today. Every number is optional, but each one you add makes the part-by-part advice
+        sharper. Use a tape measure in mm.
+      </p>
+      <div class="row g-2 mb-2">
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-stem">Stem length (mm)</label>
+          <input id="fs-stem" v-model="form.stem_length_mm" type="number" class="form-control form-control-sm" min="30" max="160" step="5" placeholder="e.g. 100" />
+          <div class="form-text">Printed on the stem, or steerer centre to bar centre.</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-angle">Stem angle (°)</label>
+          <select id="fs-angle" v-model="form.stem_angle_deg" class="form-select form-select-sm">
+            <option value="">Not sure</option>
+            <option v-for="a in STEM_ANGLES" :key="a" :value="String(a)">{{ a > 0 ? '+' + a : a }}°{{ a < 0 ? ' (points down)' : a > 0 ? ' (points up)' : '' }}</option>
+          </select>
+          <div class="form-text">Printed on the stem; most road stems are −6°.</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-spacers">Spacers under stem (mm)</label>
+          <input id="fs-spacers" v-model="form.spacers_mm" type="number" class="form-control form-control-sm" min="0" max="80" step="5" placeholder="e.g. 20" />
+          <div class="form-text">Total height of the rings under the stem.</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-cockpit">Cockpit</label>
+          <select id="fs-cockpit" v-model="form.cockpit" class="form-select form-select-sm">
+            <option value="separate">Separate stem and bar</option>
+            <option value="integrated">One-piece (integrated)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-bar">Bar width (mm)</label>
+          <input id="fs-bar" v-model="form.handlebar_width_mm" type="number" class="form-control form-control-sm" min="300" max="820" step="10" placeholder="e.g. 420" />
+          <div class="form-text">Drop bars: centre to centre at the hoods.</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-bar-reach">Bar reach (mm)</label>
+          <input id="fs-bar-reach" v-model="form.bar_reach_mm" type="number" class="form-control form-control-sm" min="50" max="120" step="1" placeholder="e.g. 80" />
+          <div class="form-text">On the bar's spec sheet; optional.</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-crank">Crank length (mm)</label>
+          <input id="fs-crank" v-model="form.crank_length_mm" type="number" class="form-control form-control-sm" min="150" max="180" step="2.5" placeholder="e.g. 172.5" />
+          <div class="form-text">Stamped on the inside of the crank arm.</div>
+        </div>
+      </div>
+      <div class="row g-2">
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-saddle">Saddle height (mm)</label>
+          <input id="fs-saddle" v-model="form.saddle_height_mm" type="number" class="form-control form-control-sm" min="450" max="1000" step="1" placeholder="e.g. 740" />
+          <div class="form-text">Bottom bracket centre to saddle top, along the seat tube.</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small" for="fs-setback">Saddle setback (mm)</label>
+          <input id="fs-setback" v-model="form.saddle_setback_mm" type="number" class="form-control form-control-sm" min="-40" max="150" step="1" placeholder="e.g. 60" />
+          <div class="form-text">Saddle nose behind the bottom bracket, measured level (plumb line).</div>
+        </div>
+      </div>
+    </fieldset>
+
     <fieldset class="border rounded px-3 pt-2 pb-3 mb-3">
       <legend class="float-none w-auto px-1 small text-secondary mb-2">Dates</legend>
       <div class="row g-2">
@@ -51,27 +116,15 @@
     </fieldset>
 
     <fieldset class="border rounded px-3 pt-2 pb-3 mb-3">
-      <legend class="float-none w-auto px-1 small text-secondary mb-2">Components &amp; fit</legend>
+      <legend class="float-none w-auto px-1 small text-secondary mb-2">Components</legend>
       <div class="row g-2 mb-2">
         <div class="col-md-4">
           <label class="form-label small">Weight (kg)</label>
           <input v-model="form.weight_kg" type="number" class="form-control form-control-sm" min="0" step="0.01" placeholder="—" />
         </div>
-        <div class="col-md-4">
-          <label class="form-label small">Crank length (mm)</label>
-          <input v-model="form.crank_length_mm" type="number" class="form-control form-control-sm" step="0.5" placeholder="e.g. 172.5" />
-        </div>
-        <div class="col-md-4">
-          <label class="form-label small">Stem (mm)</label>
-          <input v-model="form.stem_length_mm" type="number" class="form-control form-control-sm" min="0" step="5" placeholder="—" />
-        </div>
       </div>
       <div class="row g-2 mb-2">
-        <div class="col-md-4">
-          <label class="form-label small">Bar width (mm)</label>
-          <input v-model="form.handlebar_width_mm" type="number" class="form-control form-control-sm" min="0" step="1" placeholder="—" />
-        </div>
-        <div class="col-md-8">
+        <div class="col-12">
           <label class="form-label small">Tyres</label>
           <input v-model="form.tires" type="text" class="form-control form-control-sm" placeholder="e.g. 700×28C" />
         </div>
@@ -106,6 +159,8 @@
 
 <script setup>
 import { catalogueBikeOptionLabel } from '@/utils/catalogueBikeLabel'
+
+const STEM_ANGLES = [-17, -10, -6, 0, 6, 10, 17]
 
 defineProps({
   disabled: { type: Boolean, default: false },

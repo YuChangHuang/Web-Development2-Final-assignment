@@ -53,11 +53,17 @@ class FitReportRepository extends Repository
         ];
     }
 
-    /** @return array{blocks: array, tips: array, own_bikes: array} */
+    /**
+     * Version 2 reports (the rider's own bike, part by part) are returned as saved. Older reports listed
+     * catalogue bikes and are brought into one shape so they still display.
+     */
     private static function normalise(mixed $results): array
     {
         if (is_array($results) && array_is_list($results)) {
             return ['blocks' => $results, 'tips' => [], 'own_bikes' => []];
+        }
+        if (is_array($results) && ($results['version'] ?? 1) >= 2) {
+            return $results;
         }
         return [
             'blocks' => $results['blocks'] ?? [],

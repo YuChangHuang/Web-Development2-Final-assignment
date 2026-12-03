@@ -1,9 +1,9 @@
 <template>
   <PageHeader eyebrow="Sizing report · Premium" title="Dial it in">
     <template #lead>
-      The free size check tells you which size fits. The report tells you how to set it up: for every bike and size that
-      fits you, the stem length, spacer stack, saddle height and setback, bar width and crank length, in one page you can
-      print or take to the shop.
+      The free size check tells you which size fits. The report is about the bike you ride today: part by part, what to
+      keep, what to adjust for free and what to replace, with the exact target and the reason. Saddle height and setback,
+      stem, spacers, bar width and crank length, and whether the frame itself is the right size.
     </template>
   </PageHeader>
   <div class="premium-page">
@@ -19,7 +19,8 @@
           <p class="small text-secondary mb-0">
             <template v-if="status?.premium">Your pass runs until {{ formatDate(status.premium_until) }}: make as many as you like.</template>
             <template v-else>You have {{ status?.report_credits }} report{{ status?.report_credits === 1 ? '' : 's' }} to use.</template>
-            It uses the measurements saved in <router-link to="/body-measurements">your profile</router-link>.
+            It uses the measurements saved in <router-link to="/body-measurements">your profile</router-link> and your bike
+            under <router-link to="/my-bikes">My bikes</router-link> (model, size, and the stem, bar, crank and saddle setup).
           </p>
         </div>
         <button type="button" class="btn btn-primary" :disabled="making" @click="makeReport">
@@ -33,8 +34,8 @@
       <div>
         <span class="rl-eyebrow">See before you buy</span>
         <p class="mb-0">
-          Open a full sample report for an example rider: best size of every bike, stem, spacers, saddle height, bar width,
-          crank length, and what to change on the bike they already own.
+          Open a full sample report for an example rider on their own Trek Domane: frame size, saddle height and setback, stem,
+          bar width and crank length, each with keep, adjust or replace, the target and why.
         </p>
       </div>
       <router-link to="/sample-report" class="btn btn-outline-dark">Open the sample report →</router-link>
@@ -139,10 +140,10 @@ const plans = [
     short: 'one report',
     sub: 'One-time payment.',
     features: [
-      'Your best size of all 20 road, gravel and mountain bikes',
-      'Stem, spacers, saddle height and setback, bar width and crank length',
-      'Why each size fits or not, and what to change on the bikes you own',
-      'Saved in your account, ready to print',
+      'A part-by-part check of the bike you ride today',
+      'Keep, adjust or replace for frame size, saddle, stem, bar and cranks',
+      'Exact targets, e.g. stem 110 → 90 mm, bar 42 → 40 cm, and why',
+      'A parts list in the order to make the changes; ready to print',
     ],
   },
   {
@@ -151,7 +152,7 @@ const plans = [
     short: 'the pass',
     sub: 'One-time payment for 6 months. Does not renew.',
     features: [
-      'As many reports as you like, e.g. after a bike fit or for a friend',
+      'As many reports as you like, e.g. for each of your bikes or after changing parts',
       'Setup numbers on every Find my size and Compare result',
       'Up to 10 bikes under My bikes (instead of 3)',
       'New bikes in the catalogue included',
@@ -162,7 +163,7 @@ const plans = [
 const faq = [
   {
     q: 'Is the free size check not enough?',
-    a: 'It tells you which size of each bike fits. The report adds how to set that bike up: stem length, spacers, saddle height and setback, bar width and crank length, and what to change on the bikes you already own.',
+    a: 'It tells you which size of each bike fits. The report looks at the bike you already own, part by part: what to keep, what to adjust for free, what to replace and with what, and whether the frame itself is the right size.',
   },
   {
     q: 'How accurate is it?',
@@ -170,7 +171,7 @@ const faq = [
   },
   {
     q: 'What if my bike is not in the catalogue?',
-    a: 'Add it under My bikes with its stack and reach (on the brand\'s geometry chart) and the report compares it with your target position.',
+    a: 'Add it under My bikes with its stack and reach (on the brand\'s geometry chart) and your stem, bar, crank and saddle numbers. The report then checks it the same way.',
   },
   {
     q: 'Does it renew?',

@@ -146,6 +146,8 @@ class FitAnalysisService
             // Arm span is close to height for most people; use that when it is missing.
             'arm_span_cm' => $arm !== null && (float) $arm > 0 ? (float) $arm : $height,
             'shoulder_width_cm' => $shoulder !== null && (float) $shoulder > 0 ? (float) $shoulder : round($height * 0.23, 1),
+            // False when shoulder width was estimated from height; the bar-width advice then says so.
+            'shoulder_measured' => $shoulder !== null && (float) $shoulder > 0,
             'riding_style' => in_array($style, self::STYLES, true) ? $style : 'sport',
             'flexibility' => in_array($flex, self::FLEXIBILITY, true) ? $flex : 'medium',
             'experience' => in_array($exp, self::EXPERIENCE, true) ? $exp : 'some',
@@ -197,7 +199,7 @@ class FitAnalysisService
      * @param array<string, mixed> $rider from rider()
      * @return array<string, float>
      */
-    public function target(array $rider, string $discipline, ?float $seatAngle = null): array
+    public function target(array $rider, string $discipline, ?float $seatAngle = null, ?float $crankMm = null): array
     {
         $s = self::SETUP[$discipline] ?? self::SETUP['road'];
         $flex = self::FLEX[$rider['flexibility']];
@@ -221,7 +223,8 @@ class FitAnalysisService
         $sta = deg2rad($staDeg);
         // Saddle height from the knee angle at the bottom of the stroke (see RiderModel), so crank length,
         // seat angle and foot length count. BB centre to saddle top, mm.
-        $crank = self::crankLength($rider, $discipline);
+        // The crank fitted to the bike when one is known (current-bike report), else the length we advise.
+        $crank = $crankMm ?? self::crankLength($rider, $discipline);
         $leg = self::legModel($rider, $crank, $staDeg);
         $saddleHeight = $leg['saddle_height_mm'];
         $saddleX = -$saddleHeight * cos($sta);
@@ -395,6 +398,26 @@ class FitAnalysisService
         return $s;
     }
 
+    /** Normal and possible stem and spacer ranges, stem angle and cap stack for this rider and discipline. */
+    public static function setupFor(string $discipline, float $heightCm): array
+    {
+        return self::scaledStems(self::SETUP[$discipline] ?? self::SETUP['road'], $discipline, $heightCm);
+    }
+
+    /** Saddle height (BB centre to saddle top, mm) for this rider with a given crank and seat angle. */
+    public static function saddleHeightFor(array $rider, float $crankMm, float $seatAngleDeg): float
+    {
+        return self::legModel($rider, $crankMm, $seatAngleDeg)['saddle_height_mm'];
+    }
+
+    /** Seat angle the method uses for this frame: its own when plausible, else the discipline's usual one. */
+    public static function seatAngleFor(BikeModel $bike): float
+    {
+        $discipline = self::discipline($bike->category ?? 'road');
+        $sta = $bike->seat_tube_angle !== null ? (float) $bike->seat_tube_angle : null;
+        return $discipline !== 'mtb' && $sta !== null && $sta >= 70 && $sta <= 77 ? $sta : self::SETUP[$discipline]['sta'];
+    }
+
     public static function normalStems(string $discipline, float $heightCm): array
     {
         return self::scaledStems(self::SETUP[$discipline] ?? self::SETUP['road'], $discipline, $heightCm)['stem'];
@@ -455,7 +478,7 @@ class FitAnalysisService
         return max(155.0, $mm);
     }
 
-    private static function barWidth(array $rider, string $discipline): int
+    public static function barWidth(array $rider, string $discipline): int
     {
         if ($discipline === 'mtb') {
             return $rider['height_cm'] < 170 ? 760 : 780;

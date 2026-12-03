@@ -65,3 +65,49 @@ export const FIT_REFERENCES = [
     use: 'Standard body-segment proportions (thigh, shank, ankle height, foot length) used to build the leg model from your height and inseam.',
   },
 ]
+
+// Studies the sizing report cites for what a part does to the rider (comfort, injury risk, power, drag).
+// They do not set any number in the method; they explain why a verdict matters. Keep each `use` to what the
+// study found. Shown on /methodology (own-bike section) and linked from each part in the report.
+export const REPORT_EVIDENCE = [
+  {
+    id: 'wang-2019',
+    short: 'Wang et al. 2019',
+    cite: 'Wang, Y., Liang, L., Wang, D., Tang, Y., Wu, X., Li, L. & Liu, Y. (2019). Cycling with low saddle height is related to increased knee adduction moments in healthy recreational cyclists. European Journal of Sport Science, 20(4), 461–467.',
+    use: '20 recreational cyclists at four saddle heights: the lowest gave the largest knee flexion (58.5°) and the highest knee adduction moment (11.9 Nm); higher saddles reduced both.',
+    url: 'https://doi.org/10.1080/17461391.2019.1635651',
+    linkText: 'doi:10.1080/17461391.2019.1635651',
+  },
+  {
+    id: 'fintelman-2014',
+    short: 'Fintelman et al. 2014',
+    cite: 'Fintelman, D. M., Sterling, M., Hemida, H. & Li, F. X. (2014). Optimal cycling time trial position models: aerodynamics versus power output and metabolic energy. Journal of Biomechanics, 47(8), 1894–1898.',
+    use: 'Data from 19 time-trial cyclists at torso angles of 0–24°: a lower torso cuts drag but costs power. Below about 30 km/h a more upright position is better; aerodynamics outweigh power losses only above about 46 km/h.',
+    url: 'https://doi.org/10.1016/j.jbiomech.2014.02.029',
+    linkText: 'doi:10.1016/j.jbiomech.2014.02.029',
+  },
+  {
+    id: 'van-hoof-2012',
+    short: 'Van Hoof et al. 2012',
+    cite: 'Van Hoof, W., Volkaerts, K., O’Sullivan, K., Verschueren, S. & Dankaerts, W. (2012). Comparing lower lumbar kinematics in cyclists with low back pain (flexion pattern) versus asymptomatic controls: field study using a wireless posture monitoring system. Manual Therapy, 17(4), 312–317.',
+    use: 'Cyclists with low back pain rode with more lower-back flexion than pain-free cyclists.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/22436688/',
+    linkText: 'PubMed',
+  },
+  {
+    id: 'slane-2011',
+    short: 'Slane et al. 2011',
+    cite: 'Slane, J., Timmerman, M., Ploeg, H. L. & Thelen, D. G. (2011). The influence of glove and hand position on pressure over the ulnar nerve during cycling. Clinical Biomechanics, 26(6), 642–648.',
+    use: '36 cyclists: pressure over the ulnar nerve reached 134–165 kPa without gloves, highest in the drops; padded gloves cut it by 10–28%. The authors warn this load can damage the nerve if held.',
+    url: 'https://doi.org/10.1016/j.clinbiomech.2011.03.003',
+    linkText: 'doi:10.1016/j.clinbiomech.2011.03.003',
+  },
+  {
+    id: 'martin-2007',
+    short: 'Martin et al. 2007',
+    cite: 'Martin, J. C., Davidson, C. J. & Pardyjak, E. R. (2007). Understanding sprint-cycling performance: the integration of muscle power, resistance, and modeling. International Journal of Sports Physiology and Performance, 2(1), 5–21.',
+    use: 'Review: over commercially available cranks (165–180 mm) crank length was not a significant factor in maximal power; only 50 mm differences gave small changes.',
+    url: 'https://doi.org/10.1123/ijspp.2.1.5',
+    linkText: 'doi:10.1123/ijspp.2.1.5',
+  },
+]

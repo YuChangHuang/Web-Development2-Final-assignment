@@ -106,6 +106,16 @@ final class RiderModel
     }
 
     /**
+     * Knee flexion at 6 o'clock (static, natural ankle) for a saddle height the rider already rides,
+     * so a report can say how far it is from the target. Null when the leg cannot reach the pedal.
+     */
+    public static function kneeFlexionAt(array $rider, float $crankMm, float $seatAngleDeg, float $saddleHeight): ?float
+    {
+        $state = self::legAt($rider, $crankMm, $seatAngleDeg, $saddleHeight);
+        return $state === null ? null : $state['knee'];
+    }
+
+    /**
      * Leg posture at 6 o'clock for one saddle height: the foot angle is solved so that the ankle holds
      * ANKLE_DEG, then the knee angle follows. Null when the leg cannot reach the pedal.
      *
