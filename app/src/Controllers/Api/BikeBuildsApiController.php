@@ -9,7 +9,6 @@ class BikeBuildsApiController extends ApiController
 {
     public function index($vars = []): void
     {
-        header('Cache-Control: public, max-age=300');
-        $this->jsonResponse((new BikeBuildService())->catalogue());
+        $this->jsonRevalidated((new BikeBuildService())->catalogue());
     }
 }
