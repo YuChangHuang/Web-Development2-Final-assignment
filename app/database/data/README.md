@@ -94,7 +94,7 @@ run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Che
   `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
 - The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
 
-## Coverage (checked 2026-12-03, Specialized 2026-12-04)
+## Coverage (checked 2026-12-03, Specialized and Trek 2026-12-04)
 
 The numbers were copied from the pages below by an automated page reader. Spot-check a few against the live page
 before launch.
@@ -110,6 +110,9 @@ before launch.
 | Specialized Tarmac SL9, 2026: all 8 complete bikes ([S-Works RED](https://www.specialized.com/us/en/s-works-tarmac-sl9-sram-red-axs/p/4293533), S-Works Dura-Ace, S-Level RED / Dura-Ace, Expert Force / Ultegra, Comp Rival / 105 Di2) | 44–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; stem angle on one-piece cockpits |
 | Specialized Aethos 2, 2026: all 6 complete bikes (S-Works RED / Dura-Ace, Pro Force / Ultegra, Expert Force / Ultegra) | 49–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; seatpost offset |
 | Specialized Roubaix SL8, current range on the 2024–2026 chart: all 7 complete bikes (S-Works RED / Dura-Ace, Pro, Expert, Comp, Sport, Tiagra) | 44–61 (Sport and Comp also 64) | stem, bar width, crank, saddle width | Page has no model year; Future Stem angle; spacers. S-Works RED stem says "6-degree rise" (stored +6°, marked unverified) |
+| Trek Madone Gen 8, current range: all 9 complete bikes (SLR 9 AXS / 9 AXS 1x / 9 Di2 / 7 AXS / 7 Di2, SL 7 / 6 AXS / 5 Pro / 5) | XS–XL | stem, bar width, crank, saddle width, bar reach/drop | Page has no model year; Trek lists two crank lengths for some sizes (most size-specific stored, marked unverified); spacers |
+| Trek Domane Gen 5, current range: all 9 complete bikes (SLR 9 AXS / 9 AXS 1x / 9 Di2 / 7 AXS / 7 Di2, SL 7 AXS 1x / 6 AXS / 5 / 4) | XS–XL | stem, bar width and rise, crank | Page has no model year; SLR linked to the SL Gen 5 chart (Trek's chart is not text; same-geometry assumption); spacers |
+| Trek Checkpoint SL Gen 3, current range: 4 complete bikes (SL 7 AXS, SL 6 AXS Pro, SL 6 AXS, SL 5 AXS) | XS–XL | stem, bar width, crank | Page has no model year; stem angle sign (stored −7°, unverified); ALR (alloy) versions not added |
 
-Not yet added: Trek, Scott and Cervélo publish their parts lists through JavaScript that the page reader could not
+Not yet added: Scott (other than Foil RC) and Cervélo publish their parts lists through JavaScript that the page reader could not
 see; they need a browser-rendered read.
