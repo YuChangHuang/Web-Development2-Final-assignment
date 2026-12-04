@@ -116,6 +116,7 @@ before launch.
 | Giant 2027 range: TCR Advanced Pro 0-AXS / Dura-Ace, TCR Advanced SL 0 RED / Dura-Ace, Propel Advanced Pro 0-AXS / Pro-DA / 1 / 2, Defy Advanced Pro 0-AXS / 2 / 4 (11 bikes) | XS–XL | stem, bar width (hoods; drops in the note), crank | Stem angle, spacers, seatpost offset (reversible clamp). The 2027 Propel has a new chart, added as `Propel Advanced (2027)` from Giant's page |
 | Canyon current range: Ultimate CF 7 / CF 7 Di2 / CF SLX 8 Di2 / CFR Di2 / CFR AXS, Aeroad CF SLX 7 AXS / 7 Di2 / 8 AXS / 8 Di2 / CFR AXS / CFR Di2 (two listings), Endurace CF 6 / 7 / 7 Di2 / 7 AXS (16 bikes) | 2XS–2XL | crank on all; stem and bar width where the bike has a separate stem and bar | Page has no model year. One-piece cockpits (Aeroad, Ultimate CF SLX and CFR) have no per-size stem or bar width. Endurace CF SLX and Endurace AllRoad not added: their charts are not in the catalogue yet |
 | Scott current range: Foil RC Ultimate / Team Replica / Pro / Team / 10 / 20, Addict RC Ultimate / Pro / Team / 10 / 20 / 25 (12 bikes) | XXS–XXL (47–61) | stem, bar width; crank on Addict RC | Page has no model year; Foil RC pages list no crank length, Foil RC Pro no bar width; stem angle, spacers, saddle width |
+| Cervélo 2027 range: R5 (5 bikes), S5 (5), Caledonia-5 (5), Soloist (5) — 20 bikes | 48–61 | stem length, bar width, crank, seatpost offset (from Cervélo's spec list) | One-piece HB18/HB19 cockpits; bar width is given in cm with no measuring point; stem angle, bar reach/drop and spacers not listed. Caledonia (non-5), Rouvida, P-Series and P5 not added (charts not in the catalogue) |
 
-Not yet added: Scott (other than Foil RC) and Cervélo publish their parts lists through JavaScript that the page reader could not
-see; they need a browser-rendered read.
+Not yet added: Pinarello, Bianchi, Colnago, Cube, Factor, Lapierre, Merida, Orbea, Ridley, Wilier, and model years before each brand's current range.
+
