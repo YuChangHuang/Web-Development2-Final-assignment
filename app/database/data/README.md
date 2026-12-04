@@ -55,7 +55,7 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 
 - Cervélo: R5 2019–2021, Caledonia-5 2024+. Trek: Domane SL 2019–2020, Madone 2019 size 47 front center.
 - Giant: Propel 2019 (no source page). Canyon: Ultimate 2023, Endurace 2019–2023 and 2025.
-- Specialized: Venge 2019, Aethos 2024–2025 (no source page). Cannondale: SuperSix EVO 2019.
+- Cannondale: SuperSix EVO 2019.
 - Pinarello: the Prince ended after 2022 (replaced by the F series in 2023); Prince 2020 and 2022 charts not found. X series other than X9, F series 2026.
 - Orbea: Orca 2020 and 2022. Scott: Foil 2020–2022. Merida: Scultura Endurance 2023–2025.
 - BMC: Timemachine Road 2021+, Teammachine R 2025–2026.
@@ -101,12 +101,12 @@ before launch.
 
 | Build | Sizes | Per-size parts | Gaps |
 |---|---|---|---|
-| [Specialized Tarmac SL8 Expert](https://www.specialized.com/gr/en/tarmac-sl8-expert/p/216955) | 44–61 | stem, bar width, crank, saddle width | Page has no model year (geometry = 2024 chart); stem angle sign; spacers |
 | [Giant TCR Advanced Pro 1 Di2 2025](https://www.giant-bicycles.com/us/tcr-advanced-pro-1-di2-2025) | XS–XL | stem, bar width, crank | Stem angle, bar reach/drop, seatpost offset (reversible clamp), spacers |
 | [BMC Teammachine SLR 01 FOUR 2026](https://bmc-switzerland.com/products/teammachine-slr-01-four-bikes-bmc-26a-000066) | 47–61 | stem, crank (bar, reach, drop, flare, offset all listed) | Spacers, rim width |
 | BMC 2027 range: Teammachine SLR 01 ONE–SEVEN, Teammachine R 01 ONE–FIVE, Roadmachine 01 ONE–THREE (16 bikes) | 47–61 | stem length and angle, bar width (hoods), crank, seatpost offset, all from BMC's geometry table | Page has no model year (product codes say 27A); bar reach/drop differ between spec line and geometry table on some bars (marked unverified); Speedmachine (triathlon) not included; spacers |
 | [Canyon Aeroad CF SLX 7 AXS NSW](https://www.canyon.com/en-gb/aeroad-cf-slx-7-axs-nsw/4495.html) | 2XS–2XL | none published | Stem, bar width and crank per size not on the page; year from image names |
 | Cannondale current range: SuperSix EVO Gen 5 LAB71 / LAB71 SL / 1 / 1 SL / 2 / 3 / 4 / 5 (two versions of 4 and 5), SuperSix EVO 6 and LAB71 Team (Gen 4 frame), Synapse LAB71 / Carbon 1 / 2 / 3 / 4 / 5 (19 bikes) | 44–61 | stem, bar width (or one-piece bar size), crank, seatpost offset | Page has no model year; Gen 4 bikes linked to the 2023 SuperSix EVO chart and Synapse to the 2025 chart; LAB71 Team lists no per-size parts; spacers not listed |
+| Specialized bike archive (specialized.com/us/en/bike-archive), model years 2019–2026: Tarmac SL6 / SL7 / SL8, Roubaix (2019), Roubaix (2020–2022), Roubaix SL8, Aethos, Venge, Allez Sprint (141 complete bikes incl. S-Works, LTD and team editions) | every size on the page that is in the catalogue chart | per size: stem length, bar width, crank length, saddle width; groupset, chainrings, cassette, cockpit, saddle, seatpost and offset, wheels, tyres | Matched to a catalogue chart by model name, then checked by stack and reach. 2019 and some 2020 archive pages list no components, so only the per-size cockpit, crank and saddle width are filled. Skipped: 3 pages whose parts list contradicts their title (2021 S-Works Aethos Dura-Ace, 2021 S-Works Tarmac SL7 Sagan, 2020 S-Works Tarmac SL6 Disc Dura-Ace) and 4 2026 Roubaix SL8 pages already stored from the current range. Catalogue years widened where the archive shows the same frame: Aethos to 2025, Tarmac SL7 to 2025, Tarmac SL6 to 2022, Venge from 2019, Allez Sprint Disc from 2019, Allez Sprint Frameset 2021–2025 |
 | Specialized Tarmac SL9, 2026: all 8 complete bikes ([S-Works RED](https://www.specialized.com/us/en/s-works-tarmac-sl9-sram-red-axs/p/4293533), S-Works Dura-Ace, S-Level RED / Dura-Ace, Expert Force / Ultegra, Comp Rival / 105 Di2) | 44–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; stem angle on one-piece cockpits |
 | Specialized Aethos 2, 2026: all 6 complete bikes (S-Works RED / Dura-Ace, Pro Force / Ultegra, Expert Force / Ultegra) | 49–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; seatpost offset |
 | Specialized Roubaix SL8, current range on the 2024–2026 chart: all 7 complete bikes (S-Works RED / Dura-Ace, Pro, Expert, Comp, Sport, Tiagra) | 44–61 (Sport and Comp also 64) | stem, bar width, crank, saddle width | Page has no model year; Future Stem angle; spacers. S-Works RED stem says "6-degree rise" (stored +6°, marked unverified) |
