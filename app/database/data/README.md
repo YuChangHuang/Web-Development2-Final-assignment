@@ -46,7 +46,7 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 | Pinarello | Dogma F (2021–2023), Dogma F (2024–2026), Dogma F12 2020, Dogma X 2023–2025, F 2023–2025, Prince 2021, X9 2025 | 73 |
 | Ridley | Falcn 2023, Fenix SL Disc 2019, Fenix SLA Disc 2020, Fenix SLiC 2021, Helium SL 2023, Helium SLX 2022, Noah Fast 2025–2026, Noah Fast Disc 2020 | 45 |
 | Santa Cruz | Hightower 2025 | 5 |
-| Scott | Addict (2019), Addict (2022–2024), Addict (2026), Addict RC (2020–2023), Addict RC (2025), Foil 2019, Foil RC 2023–2026, Spark RC 2025 | 51 |
+| Scott | Addict (2019), Addict (2022–2024), Addict (2026), Addict RC (2020–2023), Addict RC (2025–2026), Foil 2019, Foil RC 2023–2026, Spark RC 2025 | 51 |
 | Specialized | Aethos 2021–2023, Aethos 2 2026, Allez Sprint Comp 2019, Allez Sprint Disc 2021, Allez Sprint Frameset 2022–2023, Diverge Comp Carbon 2024, Roubaix (2019), Roubaix (2020–2022), Roubaix SL8 2024–2026, Stumpjumper 15 2024, Tarmac SL6 2019–2021, Tarmac SL7 2021–2023, Tarmac SL8 2024–2026, Tarmac SL9 2026, Venge 2020 | 98 |
 | Trek | Checkpoint Gen 3 2025–2026, Domane AL 2019, Domane SL Gen 3-4 2021–2025, Domane SL Gen 5 2026, Emonda SLR (2019–2020), Emonda SLR (2021–2023), Fuel EX 2026, Madone SLR Gen 6 2019–2022, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025–2026 | 72 |
 | Wilier | Cento1 Air 2020, Cento10 2020–2021, Filante ID2 2026, Filante SL 2023–2026, Filante SLR 2021–2023, GTR Team 2025, Garda 2025, Gran Turismo SL 2024, Verticale SLR 2024, Zero SL 2021 | 58 |
@@ -94,7 +94,7 @@ run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Che
   `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
 - The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
 
-## Coverage (checked 2026-12-03, Specialized, Trek, Giant and Canyon 2026-12-04)
+## Coverage (checked 2026-12-03, Specialized, Trek, Giant, Canyon and Scott 2026-12-04)
 
 The numbers were copied from the pages below by an automated page reader. Spot-check a few against the live page
 before launch.
@@ -105,7 +105,6 @@ before launch.
 | [Giant TCR Advanced Pro 1 Di2 2025](https://www.giant-bicycles.com/us/tcr-advanced-pro-1-di2-2025) | XS–XL | stem, bar width, crank | Stem angle, bar reach/drop, seatpost offset (reversible clamp), spacers |
 | [BMC Teammachine SLR 01 FOUR 2026](https://bmc-switzerland.com/products/teammachine-slr-01-four-bikes-bmc-26a-000066) | 47–61 | stem, crank (bar, reach, drop, flare, offset all listed) | Spacers, rim width |
 | [Canyon Aeroad CF SLX 7 AXS NSW](https://www.canyon.com/en-gb/aeroad-cf-slx-7-axs-nsw/4495.html) | 2XS–2XL | none published | Stem, bar width and crank per size not on the page; year from image names |
-| [Scott Foil RC Ultimate](https://www.scott-sports.com/za/en/product/scott-foil-rc-ultimate-bike) | 47–61 | stem, bar width | Crank length, stem angle, spacers; page shows no model year |
 | [Cannondale SuperSix EVO 2 (Gen 5)](https://www.cannondale.com/en/bikes/road/race/supersix-evo/supersix-evo-2) | 44–61 | stem, bar width, crank, seatpost offset | Geometry chart is an image, not yet copied; year from image names |
 | Specialized Tarmac SL9, 2026: all 8 complete bikes ([S-Works RED](https://www.specialized.com/us/en/s-works-tarmac-sl9-sram-red-axs/p/4293533), S-Works Dura-Ace, S-Level RED / Dura-Ace, Expert Force / Ultegra, Comp Rival / 105 Di2) | 44–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; stem angle on one-piece cockpits |
 | Specialized Aethos 2, 2026: all 6 complete bikes (S-Works RED / Dura-Ace, Pro Force / Ultegra, Expert Force / Ultegra) | 49–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; seatpost offset |
@@ -115,6 +114,7 @@ before launch.
 | Trek Checkpoint SL Gen 3, current range: 4 complete bikes (SL 7 AXS, SL 6 AXS Pro, SL 6 AXS, SL 5 AXS) | XS–XL | stem, bar width, crank | Page has no model year; stem angle sign (stored −7°, unverified); ALR (alloy) versions not added |
 | Giant 2027 range: TCR Advanced Pro 0-AXS / Dura-Ace, TCR Advanced SL 0 RED / Dura-Ace, Propel Advanced Pro 0-AXS / Pro-DA / 1 / 2, Defy Advanced Pro 0-AXS / 2 / 4 (11 bikes) | XS–XL | stem, bar width (hoods; drops in the note), crank | Stem angle, spacers, seatpost offset (reversible clamp). The 2027 Propel has a new chart, added as `Propel Advanced (2027)` from Giant's page |
 | Canyon current range: Ultimate CF 7 / CF 7 Di2 / CF SLX 8 Di2 / CFR Di2 / CFR AXS, Aeroad CF SLX 7 AXS / 7 Di2 / 8 AXS / 8 Di2 / CFR AXS / CFR Di2 (two listings), Endurace CF 6 / 7 / 7 Di2 / 7 AXS (16 bikes) | 2XS–2XL | crank on all; stem and bar width where the bike has a separate stem and bar | Page has no model year. One-piece cockpits (Aeroad, Ultimate CF SLX and CFR) have no per-size stem or bar width. Endurace CF SLX and Endurace AllRoad not added: their charts are not in the catalogue yet |
+| Scott current range: Foil RC Ultimate / Team Replica / Pro / Team / 10 / 20, Addict RC Ultimate / Pro / Team / 10 / 20 / 25 (12 bikes) | XXS–XXL (47–61) | stem, bar width; crank on Addict RC | Page has no model year; Foil RC pages list no crank length, Foil RC Pro no bar width; stem angle, spacers, saddle width |
 
 Not yet added: Scott (other than Foil RC) and Cervélo publish their parts lists through JavaScript that the page reader could not
 see; they need a browser-rendered read.

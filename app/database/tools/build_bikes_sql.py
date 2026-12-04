@@ -37,7 +37,7 @@ PHOTOS = {
     ('Canyon', 'Aeroad CF SLX (2021–2026)'): 'Canyon Aeroad CF SLX.webp',
     ('Pinarello', 'Dogma F (2024–2026)'): 'Pinarello Dogma F.webp',
     ('Cervelo', 'R5 (2022–2024)'): 'Cervelo R5.webp',
-    ('Scott', 'Addict RC (2025)'): 'Scott Addict RC.webp',
+    ('Scott', 'Addict RC (2025–2026)'): 'Scott Addict RC.webp',
     ('BMC', 'Teammachine SLR01'): 'BMC Teammachine SLR.webp',
     ('BMC', 'Teammachine SLR01 Gen 5'): 'BMC Teammachine SLR.webp',
     ('Colnago', 'V4Rs'): 'Colnago V4Rs.webp',
