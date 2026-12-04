@@ -1,9 +1,12 @@
 brand,model,file,source_url
 BMC,Roadmachine (2024–2026),bikes/bmc-roadmachine-2024-2026.webp,https://bmc-switzerland.com/collections/road-bikes/products/roadmachine-01-three-bikes-bmc-27a-000014
 BMC,Teammachine R 01,bikes/bmc-teammachine-r-01.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-r-01-five-bikes-bmc-27a-000043
+Bianchi,Infinito (2026),bikes/bianchi-infinito-2026.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/infinito/infinito/infinito/
 Bianchi,Oltre,bikes/bianchi-oltre.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-comp-6/
+Bianchi,Oltre RC,bikes/bianchi-oltre-rc.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-rc-3/
 Bianchi,Oltre Race,bikes/bianchi-oltre-race.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-race-2/
 Bianchi,Specialissima (2024–2026),bikes/bianchi-specialissima-2024-2026.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-rc-new/specialissima-rc-2027-2/
+Bianchi,Sprint,bikes/bianchi-sprint.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/sprint/sprint/sprint-icr/
 Cannondale,CAAD13,bikes/cannondale-caad13.webp,"Cannondale 2021 Collection dealer book (CY21), CAAD13 Disc page"
 Cannondale,SuperSix EVO Gen 3,bikes/cannondale-supersix-evo-gen-3.webp,"Cannondale 2021 Collection dealer book (CY21), SuperSix EVO Carbon Disc page"
 Cannondale,SuperSix EVO Gen 5,bikes/cannondale-supersix-evo-gen-5.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-5
@@ -14,19 +17,25 @@ Cannondale,Synapse Carbon (2022),bikes/cannondale-synapse-carbon-2022.webp,https
 Cannondale,Synapse Carbon (2025),bikes/cannondale-synapse-carbon-2025.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-5
 Cannondale,SystemSix,bikes/cannondale-systemsix.webp,"Cannondale 2021 Collection dealer book (CY21), SystemSix page"
 Cannondale,Topstone Carbon,bikes/cannondale-topstone-carbon.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na (p.31)
+Canyon,Endurace CF (2024),bikes/canyon-endurace-cf-2024.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4627.html
 Canyon,Endurace CF (2026),bikes/canyon-endurace-cf-2026.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7-axs/4422.html
 Canyon,Grizl CF SL,bikes/canyon-grizl-cf-sl.webp,https://www.canyon.com/en-us/outlet-bikes/gravel-bikes/grizl-cf-6/4141.html
+Canyon,Ultimate CF SL (2019–2022),bikes/canyon-ultimate-cf-sl-2019-2022.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-7/4612.html
 Canyon,Ultimate CF SL (2024–2026),bikes/canyon-ultimate-cf-sl-2024-2026.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-7/4612.html
 Canyon,Ultimate CFR,bikes/canyon-ultimate-cfr.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cfr/ultimate-cfr-axs/4071.html
 Cervelo,Caledonia-5,bikes/cervelo-caledonia-5.webp,https://www.cervelo.com/products/caledonia-5-force-axs-2027
 Cervelo,R5 (2025–2026),bikes/cervelo-r5-2025-2026.webp,https://www.cervelo.com/products/r5-dura-ace-di2-2027
 Cervelo,S5 (2023–2026),bikes/cervelo-s5-2023-2026.webp,https://www.cervelo.com/products/s5-force-axs-2027
+Cervelo,Soloist (2023–2025),bikes/cervelo-soloist-2023-2025.webp,https://www.cervelo.com/collections/soloist
 Cervelo,Soloist (2026),bikes/cervelo-soloist-2026.webp,https://www.cervelo.com/products/soloist-red-axs-2027
 Cube,Agree C:62 Race,bikes/cube-agree-c-62-race.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-one-midnightteal-n-sea/1132000
 Cube,Attain (2021),bikes/cube-attain-2021.webp,https://www.cube.eu/nl-nl/cube-attain-c-62-race-carbon-n-coalchrome/1131300
 Cube,Attain (2025),bikes/cube-attain-2025.webp,https://www.cube.eu/nl-nl/cube-attain-pro-surfblue-n-black/1130200
 Cube,Litening Aero,bikes/cube-litening-aero.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-pro-chalky-n-black/1133200
 Cube,Litening Air,bikes/cube-litening-air.webp,https://www.cube.eu/nl-nl/cube-litening-air-c-68x-pro-chalkyfibre-n-gold/1134200
+Factor,Monza,bikes/factor-monza.webp,https://factorbikes.com/bikes/monza
+Factor,O2 VAM,bikes/factor-o2-vam.webp,https://factorbikes.com/bikes/o2-vam
+Factor,One (2026),bikes/factor-one-2026.webp,https://factorbikes.com/bikes/one
 Factor,Ostro VAM,bikes/factor-ostro-vam.webp,https://factorbikes.com/bikes/ostro-vam
 Giant,Defy Advanced (2019–2023),bikes/giant-defy-advanced-2019-2023.webp,https://www.giant-bicycles.com/us/defy-advanced-3-2019
 Giant,Defy Advanced (2024–2027),bikes/giant-defy-advanced-2024-2027.webp,https://www.giant-bicycles.com/us/defy-advanced-2-2024
@@ -35,6 +44,7 @@ Giant,Propel Advanced (2023–2026),bikes/giant-propel-advanced-2023-2026.webp,h
 Giant,Propel Advanced (2027),bikes/giant-propel-advanced-2027.webp,https://www.giant-bicycles.com/us/propel-advanced-2-2027
 Giant,TCR Advanced (2019–2020),bikes/giant-tcr-advanced-2019-2020.webp,https://www.giant-bicycles.com/us/tcr-advanced-1-disc-kom-2019
 Giant,TCR Advanced (2021–2024),bikes/giant-tcr-advanced-2021-2024.webp,https://www.giant-bicycles.com/us/tcr-advanced-disc-2-pc-2021
+Lapierre,Pulsium (2023),bikes/lapierre-pulsium-2023.webp,https://lapierrebikes.com/en-int/products/pulsium-50-lpnta
 Lapierre,Pulsium (2025),bikes/lapierre-pulsium-2025.webp,https://lapierrebikes.com/en-int/products/pulsium-40-lpsua
 Lapierre,Xelius DRS,bikes/lapierre-xelius-drs.webp,https://lapierrebikes.com/en-int/products/xelius-drs-60-lxbta
 Merida,Reacto (2019–2020),bikes/merida-reacto-2019-2020.webp,https://www.merida-bikes.com/en/bike/archive/596/reacto-8000-e
@@ -43,7 +53,11 @@ Merida,Reacto Lite (2019–2020),bikes/merida-reacto-lite-2019-2020.webp,https:/
 Merida,Scultura (2019–2021),bikes/merida-scultura-2019-2021.webp,https://www.merida-bikes.com/en/bike/archive/2037/scultura-200
 Merida,Scultura (2022–2026),bikes/merida-scultura-2022-2026.webp,https://www.merida-bikes.com/en/bike/archive/5645/scultura-4000
 Merida,Scultura Endurance,bikes/merida-scultura-endurance.webp,https://www.merida-bikes.com/en/bike/archive/5651/scultura-endurance-4000
+Orbea,Avant,bikes/orbea-avant.webp,https://www.orbea.com/en-gb/avant-h30
+Orbea,Orca Aero (2022–2023),bikes/orbea-orca-aero-2022-2023.webp,https://www.orbea.com/en-gb/orca-aero-m30ltd
 Orbea,Orca OMX,bikes/orbea-orca-omx.webp,https://www.orbea.com/en-gb/orca-m30
+Pinarello,Dogma X,bikes/pinarello-dogma-x.webp,https://pinarello.com/global/en/bikes/road/endurance/dogma-x/dogma-x-dura-ace-di2
+Pinarello,X9,bikes/pinarello-x9.webp,https://pinarello.com/global/en/bikes/road/endurance/pinarello-x/pinarello-x9-dura-ace-di2
 Santa Cruz,Hightower,bikes/santa-cruz-hightower.webp,https://www.santacruzbicycles.com/collections/hightower/products/hightower-gx-axs-2026
 Scott,Addict (2026),bikes/scott-addict-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-20-bike
 Scott,Foil RC,bikes/scott-foil-rc.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-20-bike
@@ -73,6 +87,7 @@ Trek,Madone SLR Gen 7,bikes/trek-madone-slr-gen-7.webp,https://www.trekbikes.com
 Trek,Madone SLR Gen 8,bikes/trek-madone-slr-gen-8.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/madone/madone-slr/madone-slr-7-gen-8/p/46687/
 Wilier,Cento10,bikes/wilier-cento10.webp,https://www.wilier.com/en/bikes-archive/2024/cento10-sl
 Wilier,Filante ID2,bikes/wilier-filante-id2.webp,https://www.wilier.com/en/bikes-archive/2026/filante-slr-id2-my2026
+Wilier,Filante SL,bikes/wilier-filante-sl.webp,https://www.wilier.com/en/bikes-archive/2024/filante-sl
 Wilier,Filante SLR,bikes/wilier-filante-slr.webp,https://www.wilier.com/en/bikes-archive/2024/filante-slr-my2024
 Wilier,GTR Team,bikes/wilier-gtr-team.webp,https://www.wilier.com/en/bikes-archive/2024/gtr-team
 Wilier,Garda,bikes/wilier-garda.webp,https://www.wilier.com/en/bikes-archive/2024/garda-my2024
