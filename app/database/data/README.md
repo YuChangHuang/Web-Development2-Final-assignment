@@ -119,5 +119,5 @@ before launch.
 | Cervélo 2027 range: R5 (5 bikes), S5 (5), Caledonia-5 (5), Soloist (5) — 20 bikes | 48–61 | stem length, bar width, crank, seatpost offset (from Cervélo's spec list) | One-piece HB18/HB19 cockpits; bar width is given in cm with no measuring point; stem angle, bar reach/drop and spacers not listed. Caledonia (non-5), Rouvida, P-Series and P5 not added (charts not in the catalogue) |
 | Orbea Orca, current range: M11e / M21e / M20i / M30i / M22 LTD PWR, M22 / M21e / M20i TEAM, M35i, M30i, M30 (11 bikes) | 47–60 | stem, bar width (or one-piece bar size), crank: the defaults Orbea's configurator picks per size | M30/M30i labelled 2026/2027 by Orbea; others show no year (marked unverified). M10i LTD PWR page did not load its size data. Orca Aero (no geometry on the page) and Avant 2027 (reach differs from the 2021 chart) not added; bar reach/drop, spacers |
 
-Not yet added: Pinarello (its pages name the cockpit but list no per-size stem, bar or crank), Bianchi, Colnago, Cube, Factor, Lapierre, Merida, Ridley, Wilier, and model years before each brand's current range.
+Not yet added: Pinarello and Merida (their pages name the cockpit but list no per-size stem, bar or crank), Bianchi, Colnago, Cube, Factor, Lapierre, Ridley, Wilier, and model years before each brand's current range.
 
