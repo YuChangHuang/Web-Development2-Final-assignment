@@ -76,7 +76,7 @@ class ReportApiController extends ApiController
     ];
 
     /** The sample rider's current bike: a size 56 endurance bike, set up the way it came from the shop. */
-    private const SAMPLE_BIKE = ['brand' => 'Trek', 'model' => 'Domane SL Gen 4', 'frame_size' => '56'];
+    private const SAMPLE_BIKE = ['brand' => 'Trek', 'model' => 'Domane SL Gen 3-4', 'frame_size' => '56'];
     private const SAMPLE_SETUP = [
         'stem_mm' => 110, 'stem_angle_deg' => -6, 'spacers_mm' => 25, 'bar_width_mm' => 420, 'bar_reach_mm' => 80,
         'crank_mm' => 175, 'saddle_height_mm' => 735, 'saddle_setback_mm' => 55, 'cockpit' => 'separate',

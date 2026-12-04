@@ -31,7 +31,7 @@ CATEGORIES = ('race', 'aero', 'endurance', 'gravel', 'mtb')
 # that exact bike get a neutral illustration instead of a photo of a different bike.
 PHOTOS = {
     ('Specialized', 'Tarmac SL8'): 'Specialized Tarmac SL8.webp',
-    ('Trek', 'Domane SL Gen 4'): 'Trek Domane SL 7.webp',
+    ('Trek', 'Domane SL Gen 3-4'): 'Trek Domane SL 7.webp',
     ('Cannondale', 'SuperSix EVO'): 'Cannondale SuperSix EVO.webp',
     ('Giant', 'TCR Advanced Pro'): 'Giant TCR Advanced Pro.webp',
     ('Canyon', 'Aeroad CF SLX (2021–2026)'): 'Canyon Aeroad CF SLX.webp',
