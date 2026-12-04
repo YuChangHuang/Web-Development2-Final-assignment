@@ -21,7 +21,7 @@ The current numbers were copied from two geometry databases, [Bike Insights](htt
 They have not yet been checked against each manufacturer's own website. Do that before the site launches,
 and switch `source_url` to the manufacturer page when you do.
 
-## Coverage (1024 frame sizes, 155 models, 19 brands, model years 2019–2026)
+## Coverage (1024 frame sizes, 156 models, 19 brands, model years 2019–2027)
 
 Road bikes from 2019 to 2026 for the main brands. When later years keep the same chart, one row covers them
 through `year_to` (`data_note` says which year pages were compared). When a brand sold several generations under
@@ -39,7 +39,7 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 | Colnago | C64 2020, C68 Road 2022, C72 2026, Concept 2019, Steelnovo 2026, V2R 2019, V3 2019, V3Rs 2020, V4 2026, V4Rs 2023, V5Rs 2025, Y1Rs 2024 | 84 |
 | Cube | Agree C:62 Race 2023–2025, Agree C:62 SL 2019, Attain (2021), Attain (2025), Litening Aero 2023, Litening Air 2022–2026, Litening C:68X 2021 | 44 |
 | Factor | Monza 2025, O2 2019–2025, O2 VAM 2023–2024, One (2021), One (2026), Ostro VAM 2021–2026 | 38 |
-| Giant | Defy Advanced (2019–2023), Defy Advanced (2024–2026), Propel Advanced (2020–2022), Propel Advanced (2023–2026), TCR Advanced (2019–2020), TCR Advanced (2021–2024), TCR Advanced Pro 2025 | 41 |
+| Giant | Defy Advanced (2019–2023), Defy Advanced (2024–2027), Propel Advanced (2020–2022), Propel Advanced (2023–2026), Propel Advanced (2027), TCR Advanced (2019–2020), TCR Advanced (2021–2024), TCR Advanced Pro 2025–2027 | 47 |
 | Lapierre | Aircode DRS 2021–2023, Aircode SL Ultimate 2020, Pulsium (2023), Pulsium (2025), Xelius DRS 2025–2026, Xelius SL (2020), Xelius SL (2022–2023) | 36 |
 | Merida | Reacto (2019), Reacto (2020), Reacto (2021–2026), Scultura (2019–2021), Scultura (2022–2025), Scultura Endurance 2026 | 38 |
 | Orbea | Avant 2021, Orca (2019), Orca (2021), Orca Aero (2020–2021), Orca Aero (2022–2023), Orca OMX 2024–2026 | 42 |
@@ -47,8 +47,8 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 | Ridley | Falcn 2023, Fenix SL Disc 2019, Fenix SLA Disc 2020, Fenix SLiC 2021, Helium SL 2023, Helium SLX 2022, Noah Fast 2025–2026, Noah Fast Disc 2020 | 45 |
 | Santa Cruz | Hightower 2025 | 5 |
 | Scott | Addict (2019), Addict (2022–2024), Addict (2026), Addict RC (2020–2023), Addict RC (2025), Foil 2019, Foil RC 2023–2026, Spark RC 2025 | 51 |
-| Specialized | Aethos 2021–2023, Aethos 2 2026, Allez Sprint Comp 2019, Allez Sprint Disc 2021, Allez Sprint Frameset 2022–2023, Diverge Comp Carbon 2024, Roubaix (2019), Roubaix (2020–2022), Roubaix SL8 2024–2026, Stumpjumper 15 2024, Tarmac SL6 2019–2021, Tarmac SL7 2021–2023, Tarmac SL8 2024–2026, Tarmac SL9 2026, Venge 2020 | 104 |
-| Trek | Checkpoint Gen 3 2025, Domane AL 2019, Domane SL Gen 3-4 2021–2025, Domane SL Gen 5 2026, Emonda SLR (2019–2020), Emonda SLR (2021–2023), Fuel EX 2026, Madone SLR Gen 6 2019–2022, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025 | 72 |
+| Specialized | Aethos 2021–2023, Aethos 2 2026, Allez Sprint Comp 2019, Allez Sprint Disc 2021, Allez Sprint Frameset 2022–2023, Diverge Comp Carbon 2024, Roubaix (2019), Roubaix (2020–2022), Roubaix SL8 2024–2026, Stumpjumper 15 2024, Tarmac SL6 2019–2021, Tarmac SL7 2021–2023, Tarmac SL8 2024–2026, Tarmac SL9 2026, Venge 2020 | 98 |
+| Trek | Checkpoint Gen 3 2025–2026, Domane AL 2019, Domane SL Gen 3-4 2021–2025, Domane SL Gen 5 2026, Emonda SLR (2019–2020), Emonda SLR (2021–2023), Fuel EX 2026, Madone SLR Gen 6 2019–2022, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025–2026 | 72 |
 | Wilier | Cento1 Air 2020, Cento10 2020–2021, Filante ID2 2026, Filante SL 2023–2026, Filante SLR 2021–2023, GTR Team 2025, Garda 2025, Gran Turismo SL 2024, Verticale SLR 2024, Zero SL 2021 | 58 |
 
 ### Known gaps (checked 2026-12-04)
@@ -94,7 +94,7 @@ run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Che
   `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
 - The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
 
-## Coverage (checked 2026-12-03, Specialized and Trek 2026-12-04)
+## Coverage (checked 2026-12-03, Specialized, Trek and Giant 2026-12-04)
 
 The numbers were copied from the pages below by an automated page reader. Spot-check a few against the live page
 before launch.
@@ -113,6 +113,7 @@ before launch.
 | Trek Madone Gen 8, current range: all 9 complete bikes (SLR 9 AXS / 9 AXS 1x / 9 Di2 / 7 AXS / 7 Di2, SL 7 / 6 AXS / 5 Pro / 5) | XS–XL | stem, bar width, crank, saddle width, bar reach/drop | Page has no model year; Trek lists two crank lengths for some sizes (most size-specific stored, marked unverified); spacers |
 | Trek Domane Gen 5, current range: all 9 complete bikes (SLR 9 AXS / 9 AXS 1x / 9 Di2 / 7 AXS / 7 Di2, SL 7 AXS 1x / 6 AXS / 5 / 4) | XS–XL | stem, bar width and rise, crank | Page has no model year; SLR linked to the SL Gen 5 chart (Trek's chart is not text; same-geometry assumption); spacers |
 | Trek Checkpoint SL Gen 3, current range: 4 complete bikes (SL 7 AXS, SL 6 AXS Pro, SL 6 AXS, SL 5 AXS) | XS–XL | stem, bar width, crank | Page has no model year; stem angle sign (stored −7°, unverified); ALR (alloy) versions not added |
+| Giant 2027 range: TCR Advanced Pro 0-AXS / Dura-Ace, TCR Advanced SL 0 RED / Dura-Ace, Propel Advanced Pro 0-AXS / Pro-DA / 1 / 2, Defy Advanced Pro 0-AXS / 2 / 4 (11 bikes) | XS–XL | stem, bar width (hoods; drops in the note), crank | Stem angle, spacers, seatpost offset (reversible clamp). The 2027 Propel has a new chart, added as `Propel Advanced (2027)` from Giant's page |
 
 Not yet added: Scott (other than Foil RC) and Cervélo publish their parts lists through JavaScript that the page reader could not
 see; they need a browser-rendered read.
