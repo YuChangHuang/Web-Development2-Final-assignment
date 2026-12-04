@@ -12,6 +12,10 @@
     <p v-if="givenText" class="audit__given small">
       <strong>What you told us:</strong> {{ givenText }}.
     </p>
+    <p v-if="estimatedText" class="audit__given small audit__estimated">
+      <strong>Estimated:</strong> the brand does not publish the {{ estimatedText }} for this size, so the report uses a
+      typical value for the size. Measure it on your bike and enter it in My bikes to make this check exact.
+    </p>
 
     <article class="part part--frame" :class="'part--' + bike.frame.status">
       <div class="part__num">00</div>
@@ -176,6 +180,12 @@ const shopGroups = computed(() => [
 // Only our own /go/part redirect, never a URL from anywhere else.
 const isPartLink = (url) => typeof url === 'string' && /^\/go\/part\?[\w=%&.+-]*$/.test(url)
 
+const ESTIMATE_LABELS = { stem_mm: 'stem length', bar_width_mm: 'bar width', crank_mm: 'crank length' }
+const estimatedText = computed(() => {
+  const names = (props.bike.setup_estimated || []).map((k) => ESTIMATE_LABELS[k]).filter(Boolean)
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0] || ''
+})
+
 const givenText = computed(() => {
   const g = props.bike.setup_given || {}
   const parts = []
@@ -223,6 +233,9 @@ const givenText = computed(() => {
   background: var(--rl-mist);
   padding: 10px 14px;
   margin-bottom: 16px;
+}
+.audit__estimated {
+  border-left: 3px solid #6f42c1;
 }
 .part {
   display: grid;

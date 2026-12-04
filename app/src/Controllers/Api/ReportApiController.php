@@ -7,6 +7,7 @@ use App\Models\BodyMeasurementModel;
 use App\Repositories\FitReportRepository;
 use App\Repositories\PremiumRepository;
 use App\Services\BikeService;
+use App\Services\BikeParts;
 use App\Services\BikeSetupAudit;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
@@ -75,7 +76,7 @@ class ReportApiController extends ApiController
     ];
 
     /** The sample rider's current bike: a size 56 endurance bike, set up the way it came from the shop. */
-    private const SAMPLE_BIKE = ['brand' => 'Trek', 'model' => 'Domane SL Gen 4', 'frame_size' => '56'];
+    private const SAMPLE_BIKE = ['brand' => 'Trek', 'model' => 'Domane SL Gen 3-4', 'frame_size' => '56'];
     private const SAMPLE_SETUP = [
         'stem_mm' => 110, 'stem_angle_deg' => -6, 'spacers_mm' => 25, 'bar_width_mm' => 420, 'bar_reach_mm' => 80,
         'crank_mm' => 175, 'saddle_height_mm' => 735, 'saddle_setback_mm' => 55, 'cockpit' => 'separate',
@@ -205,7 +206,8 @@ class ReportApiController extends ApiController
         $bikes = new BikeService();
         $audit = new BikeSetupAudit();
         $out = [];
-        foreach ((new MyBikeService())->getByUserId($userId) as $mine) {
+        $myBikes = new MyBikeService();
+        foreach ($myBikes->getByUserId($userId) as $mine) {
             $catalogue = $mine->bike_id ? $bikes->findById((int) $mine->bike_id) : null;
             $b = new BikeModel();
             $b->id = 0;
@@ -217,17 +219,15 @@ class ReportApiController extends ApiController
             $b->reach_mm = $mine->reach_mm ?: ($catalogue->reach_mm ?? null);
             $b->head_tube_angle = $mine->head_tube_angle ?: ($catalogue->head_tube_angle ?? null);
             $b->seat_tube_angle = $mine->seat_tube_angle ?: ($catalogue->seat_tube_angle ?? null);
-            $setup = [
-                'stem_mm' => $mine->stem_length_mm,
-                'stem_angle_deg' => $mine->stem_angle_deg,
-                'spacers_mm' => $mine->spacers_mm,
-                'bar_width_mm' => $mine->handlebar_width_mm,
-                'bar_reach_mm' => $mine->bar_reach_mm,
-                'crank_mm' => $mine->crank_length_mm,
-                'saddle_height_mm' => $mine->saddle_height_mm,
-                'saddle_setback_mm' => $mine->saddle_setback_mm,
-                'cockpit' => $mine->cockpit ?? 'separate',
-            ];
+            // The parts on the bike today: the stock build with the rider's changes on top.
+            $parts = $myBikes->partsOf($mine);
+            $setup = BikeParts::auditSetup($parts['effective']);
+            if ($catalogue === null && $parts['build'] !== null) {
+                $b->brand = $parts['build']['brand'];
+                $b->model = $parts['build']['model'];
+                $b->category = $parts['build']['category'];
+                $b->frame_size = $parts['build']['frame_size'];
+            }
             $sizes = $catalogue ? $this->sizesOf($catalogue->brand, $catalogue->model) : [];
             $result = $audit->audit($b, $setup, $rider, $sizes);
             if ($result === null) {
@@ -235,7 +235,8 @@ class ReportApiController extends ApiController
             }
             $label = trim($b->brand . ' ' . $b->model . ($b->frame_size !== '' ? ', size ' . $b->frame_size : ''));
             $name = trim((string) ($mine->nickname ?? '')) ?: ($label !== '' ? $label : 'My bike');
-            $out[] = $this->withBike($result, (int) $mine->id, $name, $catalogue, $setup);
+            $out[] = $this->withBike($result, (int) $mine->id, $name, $catalogue, $setup)
+                + ['setup_estimated' => BikeParts::estimatedSetupKeys($parts['parts'])];
         }
         return $out;
     }

@@ -1,12 +1,13 @@
 <template>
   <PageHeader eyebrow="Garage" title="My bikes">
-    <template #lead>Record geometry, components, purchase and service dates — everything in one place. Link a catalogue bike as a
-        baseline, or fill measurements yourself.
+    <template #lead>Your bikes as they really are: the stock parts they came with, plus every part you changed. The sizing
+        report checks them part by part.
         <span v-if="auth.user" class="d-block mt-1">
           {{ auth.isPremium ? 'With your pass: up to 10 saved setups.' : 'Free: up to 3 setups. The 6-month pass allows 10.' }}
         </span></template>
   </PageHeader>
-  <div class="row">
+  <MyBikesGuest v-if="!auth.user" />
+  <div v-else class="row">
     <div class="col-lg-8">
 
       <div class="mb-4">
@@ -24,7 +25,7 @@
           </p>
           <MyBikeSetupFields
             v-model="form"
-            :catalogue-bikes="catalogueBikes"
+            :catalogue="catalogue"
             :catalogue-loading="catalogueLoading"
             :disabled="false"
           />
@@ -74,6 +75,11 @@
                     <h2 class="h6 mb-2">{{ m.nickname || 'Untitled' }}</h2>
                   </router-link>
                   <p v-if="m.bike" class="small text-secondary mb-1 fw-medium">{{ m.bike.brand }} {{ m.bike.model }}</p>
+                  <p v-if="m.build" class="small mb-1">
+                    {{ m.build.build_name }}
+                    <span v-if="m.modified_count" class="badge ms-1" style="background:#d9480f">{{ m.modified_count }} changed</span>
+                    <span v-else class="badge text-bg-light ms-1">Stock</span>
+                  </p>
                   <p v-if="bikeSpecLine(m)" class="small text-secondary mb-1">{{ bikeSpecLine(m) }}</p>
                   <p v-else-if="!m.bike" class="small text-secondary mb-1">
                     Standalone — add geometry or link a catalogue bike for full context.
@@ -99,8 +105,10 @@
 
 <script setup>
 import { onMounted, reactive, ref, watch } from 'vue'
+import { bikeYears } from '@/utils/catalogueBikeLabel'
 import api from '@/api/client'
 import MyBikeSetupFields from '@/components/MyBikeSetupFields.vue'
+import MyBikesGuest from '@/components/MyBikesGuest.vue'
 import { useAuthStore } from '@/stores/auth'
 import { emptyMyBikeForm, myBikeFormToPayload } from '@/utils/myBikeForm'
 
@@ -110,20 +118,18 @@ const loading = ref(true)
 const error = ref('')
 const showForm = ref(false)
 const formError = ref('')
-const catalogueBikes = ref([])
+const catalogue = ref(null)
 const catalogueLoading = ref(false)
 const form = reactive(emptyMyBikeForm())
 
 async function loadCatalogueForForm() {
-  if (catalogueBikes.value.length > 0) return
+  if (catalogue.value) return
   catalogueLoading.value = true
   try {
-    const { data } = await api.get('/api/bikes', {
-      params: { per_page: 100, sort: 'brand', order: 'ASC', page: 1, unique_model: 1 },
-    })
-    catalogueBikes.value = Array.isArray(data.data) ? data.data : []
+    const { data } = await api.get('/api/bike-builds')
+    catalogue.value = data
   } catch {
-    catalogueBikes.value = []
+    catalogue.value = null
   } finally {
     catalogueLoading.value = false
   }
@@ -142,7 +148,7 @@ function bikeSpecLine(m) {
     const c = String(bk.category).replace(/_/g, ' ')
     parts.push(c.charAt(0).toUpperCase() + c.slice(1).toLowerCase())
   }
-  if (bk?.year != null) parts.push(String(bk.year))
+  if (bk?.year != null) parts.push(bikeYears(bk))
   if (bk?.frame_size) parts.push(`Frame ${bk.frame_size}`)
   const stack = m.effective_stack_mm ?? m.stack_mm ?? bk?.stack_mm
   const reach = m.effective_reach_mm ?? m.reach_mm ?? bk?.reach_mm
@@ -165,6 +171,7 @@ function bikeDateLine(m) {
 }
 
 async function load() {
+  if (!auth.user) return // visitors see the intro instead
   error.value = ''
   loading.value = true
   try {
@@ -197,6 +204,7 @@ async function del(id) {
 }
 
 onMounted(load)
+watch(() => auth.user?.id, (id) => id && load())
 </script>
 
 <style scoped>

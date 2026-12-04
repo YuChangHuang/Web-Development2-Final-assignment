@@ -1,7 +1,7 @@
 <template>
   <PageHeader
     v-if="bike"
-    :eyebrow="`${bike.category} · ${bike.year ?? 'year n/a'} · ${bike.wheel_size || 'geometry'}`"
+    :eyebrow="`${bike.category} · ${bikeYears(bike) || 'year n/a'} · ${bike.wheel_size || 'geometry'}`"
   >
     <template #title>
       <span class="bd-brand">{{ bike.brand }}</span>
@@ -172,6 +172,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { bikeYears } from '@/utils/catalogueBikeLabel'
 import { bikePath, setPageMeta, slugify } from '@/utils/seo'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
@@ -419,7 +420,7 @@ watch([bike, sizeOptions], ([b]) => {
   const sizes = sizeOptions.value.map((s) => s.frame_size).filter(Boolean)
   setPageMeta({
     title: `${b.brand} ${b.model} geometry${b.frame_size ? ', size ' + b.frame_size : ''}`,
-    description: `${b.brand} ${b.model}${b.year ? ' (' + b.year + ')' : ''} geometry: stack, reach and angles${
+    description: `${b.brand} ${b.model}${b.year ? ' (' + bikeYears(b) + ')' : ''} geometry: stack, reach and angles${
       sizes.length > 1 ? ' for sizes ' + sizes.join(', ') : ''
     }. Check which size fits you.`,
     path: canonical,

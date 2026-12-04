@@ -37,7 +37,8 @@ const routes = [
     path: '/my-bikes',
     name: 'my-bikes',
     component: () => import('@/views/MyBikesView.vue'),
-    meta: { noindex: true, requiresAuth: true },
+    // Open to visitors: they see what My bikes does and a log-in / sign-up prompt.
+    meta: { title: 'My bikes', noindex: true },
   },
   {
     path: '/my-bikes/:id',

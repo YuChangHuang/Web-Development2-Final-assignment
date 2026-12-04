@@ -31,14 +31,15 @@ CATEGORIES = ('race', 'aero', 'endurance', 'gravel', 'mtb')
 # that exact bike get a neutral illustration instead of a photo of a different bike.
 PHOTOS = {
     ('Specialized', 'Tarmac SL8'): 'Specialized Tarmac SL8.webp',
-    ('Trek', 'Domane SL Gen 4'): 'Trek Domane SL 7.webp',
+    ('Trek', 'Domane SL Gen 3-4'): 'Trek Domane SL 7.webp',
     ('Cannondale', 'SuperSix EVO'): 'Cannondale SuperSix EVO.webp',
     ('Giant', 'TCR Advanced Pro'): 'Giant TCR Advanced Pro.webp',
-    ('Canyon', 'Aeroad CF SLX'): 'Canyon Aeroad CF SLX.webp',
-    ('Pinarello', 'Dogma F'): 'Pinarello Dogma F.webp',
-    ('Cervelo', 'R5'): 'Cervelo R5.webp',
-    ('Scott', 'Addict RC'): 'Scott Addict RC.webp',
+    ('Canyon', 'Aeroad CF SLX (2021–2026)'): 'Canyon Aeroad CF SLX.webp',
+    ('Pinarello', 'Dogma F (2024–2026)'): 'Pinarello Dogma F.webp',
+    ('Cervelo', 'R5 (2022–2024)'): 'Cervelo R5.webp',
+    ('Scott', 'Addict RC (2025–2026)'): 'Scott Addict RC.webp',
     ('BMC', 'Teammachine SLR01'): 'BMC Teammachine SLR.webp',
+    ('BMC', 'Teammachine SLR01 Gen 5'): 'BMC Teammachine SLR.webp',
     ('Colnago', 'V4Rs'): 'Colnago V4Rs.webp',
 }
 ILLUSTRATION = {
@@ -49,7 +50,7 @@ ILLUSTRATION = {
 INT_COLS = ['stack_mm', 'reach_mm', 'chainstay_length_mm', 'wheelbase_mm',
             'front_center_mm', 'bb_drop_mm', 'fork_offset_mm']
 DEC_COLS = ['head_tube_angle', 'seat_tube_angle', 'trail_mm']
-COLUMNS = ['brand', 'model', 'category', 'year', 'frame_size',
+COLUMNS = ['brand', 'model', 'category', 'year', 'year_to', 'frame_size',
            'stack_mm', 'reach_mm', 'head_tube_angle', 'seat_tube_angle',
            'chainstay_length_mm', 'wheelbase_mm', 'front_center_mm', 'bb_drop_mm',
            'trail_mm', 'fork_offset_mm', 'image_url', 'wheel_size', 'source_url', 'data_note', 'checked_on']
@@ -101,8 +102,8 @@ def build_insert(rows):
                 vals.append(sql_num(r[c], True))
             elif c in DEC_COLS:
                 vals.append(sql_num(r[c], False))
-            elif c == 'year':
-                vals.append(r[c] if r[c] else 'NULL')
+            elif c in ('year', 'year_to'):
+                vals.append(r.get(c) if r.get(c) else 'NULL')
             elif c == 'image_url':
                 vals.append(sql_str(image_url(r)))
             else:

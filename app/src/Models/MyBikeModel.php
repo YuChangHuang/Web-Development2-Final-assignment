@@ -31,6 +31,11 @@ class MyBikeModel
     public ?int $bar_reach_mm = null;
     /** 'separate' (stem + bar) or 'integrated' (one-piece cockpit). */
     public ?string $cockpit = null;
+    /** Stock build the rider picked (bike_builds.build_key + frame size), if any. */
+    public ?string $build_key = null;
+    public ?string $build_size = null;
+    /** JSON of what the rider changed from stock (App\Services\BikeParts); null = saved before parts existed. */
+    public ?string $parts_json = null;
     public ?string $image_url;
     public ?string $created_at;
     public ?string $updated_at;

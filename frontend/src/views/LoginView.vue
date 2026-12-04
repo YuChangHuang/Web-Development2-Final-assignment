@@ -1,6 +1,6 @@
 <template>
   <AuthLayout eyebrow="Welcome back" title="Log in">
-    <template #foot>New here? <router-link to="/register">Create an account</router-link>. It is free.</template>
+    <template #foot>New here? <router-link :to="{ path: '/register', query: back ? { redirect: back } : {} }">Create an account</router-link>. It is free.</template>
       <form @submit.prevent="submit">
         <div>
           <div class="mb-3">
@@ -30,11 +30,13 @@ import { useAuthStore } from '@/stores/auth'
 const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
+/** Back to the page that sent the visitor here (own pages only). */
+const back = typeof route.query.redirect === 'string' && /^\/(?!\/)/.test(route.query.redirect) ? route.query.redirect : null
 const username = ref('')
 const password = ref('')
 
 async function submit() {
   const ok = await auth.login(username.value, password.value)
-  if (ok) router.push(route.query.redirect || '/')
+  if (ok) router.push(back || '/')
 }
 </script>

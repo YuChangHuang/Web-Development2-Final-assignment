@@ -15,7 +15,7 @@ $check = static function (bool $ok, string $msg) use (&$failures): void {
     }
 };
 $catalogue = load_catalogue();
-$sizes = array_values(array_filter($catalogue, static fn ($b) => $b->model === 'Domane SL Gen 4'));
+$sizes = array_values(array_filter($catalogue, static fn ($b) => $b->model === 'Domane SL Gen 3-4'));
 $size = static fn (string $s) => array_values(array_filter($sizes, static fn ($b) => $b->frame_size === $s))[0];
 $byKey = static fn (array $a) => array_column(array_merge([$a['frame']], $a['items']), null, 'key');
 $audit = new BikeSetupAudit();

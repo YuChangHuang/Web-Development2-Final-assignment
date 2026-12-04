@@ -36,14 +36,12 @@
               <li class="nav-item">
                 <router-link class="nav-link" to="/premium">Sizing report</router-link>
               </li>
-              <template v-if="auth.user">
-                <li class="nav-item">
-                  <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
-                </li>
-                <li v-if="auth.isAdmin" class="nav-item">
-                  <router-link class="nav-link" to="/admin/stats">Admin</router-link>
-                </li>
-              </template>
+              <li class="nav-item">
+                <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
+              </li>
+              <li v-if="auth.user && auth.isAdmin" class="nav-item">
+                <router-link class="nav-link" to="/admin/stats">Admin</router-link>
+              </li>
             </ul>
             <ul class="navbar-nav ms-auto align-items-lg-center">
               <template v-if="!auth.user">
@@ -95,7 +93,7 @@
               <li><router-link to="/bikes">Bike catalogue</router-link></li>
               <li><router-link to="/size-guide">Size guides</router-link></li>
               <li><router-link to="/premium">Sizing report</router-link></li>
-              <li v-if="auth.user"><router-link to="/my-bikes">My bikes</router-link></li>
+              <li><router-link to="/my-bikes">My bikes</router-link></li>
             </ul>
           </div>
           <div>

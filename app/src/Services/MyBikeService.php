@@ -71,4 +71,34 @@ class MyBikeService implements IMyBikeService
     {
         $this->myBikeRepository->delete($id);
     }
+
+    /**
+     * The parts on a saved bike: its stock build (if the rider picked one) with their changes on top.
+     *
+     * @return array{build: ?array, parts: list<array>, effective: array, modified_count: int}
+     */
+    public function partsOf(MyBikeModel $m, ?BikeBuildService $builds = null): array
+    {
+        $build = ($builds ?? new BikeBuildService())->find($m->build_key, $m->build_size);
+        $overrides = $m->parts_json !== null ? (json_decode($m->parts_json, true) ?: []) : BikeParts::fromLegacy($m);
+        $state = BikeParts::resolve($build['parts'] ?? [], BikeParts::clean($overrides), $build['unverified'] ?? [], $build['estimated'] ?? []);
+        return ['build' => $build] + $state;
+    }
+
+    /** Writes the parts on the bike into the older one-number-per-column fields, which other pages still read. */
+    public static function syncLegacyColumns(MyBikeModel $m, array $effective): void
+    {
+        foreach (BikeParts::LEGACY_COLUMNS as $path => $col) {
+            [$p, $f] = explode('.', $path);
+            $v = $effective[$p][$f] ?? null;
+            $m->$col = match ($col) {
+                'stem_angle_deg', 'crank_length_mm' => $v === null ? null : (float) $v,
+                'groupset', 'wheelset', 'cockpit' => $v === null ? null : (string) $v,
+                default => $v === null ? null : (int) round((float) $v),
+            };
+        }
+        $t = $effective['tyres'] ?? [];
+        $tyre = trim(($t['model'] ?? '') . (isset($t['width_mm']) ? ', ' . $t['width_mm'] . ' mm' : ''), ' ,');
+        $m->tires = $tyre !== '' ? mb_substr($tyre, 0, 120) : null;
+    }
 }

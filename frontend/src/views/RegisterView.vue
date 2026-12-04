@@ -1,6 +1,6 @@
 <template>
   <AuthLayout eyebrow="Free account" title="Join Ride Lab">
-    <template #foot>Already have an account? <router-link to="/login">Log in</router-link>.</template>
+    <template #foot>Already have an account? <router-link :to="{ path: '/login', query: back ? { redirect: back } : {} }">Log in</router-link>.</template>
       <form @submit.prevent="submit">
         <div>
           <div class="mb-3">
@@ -27,17 +27,20 @@
 <script setup>
 import AuthLayout from '@/components/AuthLayout.vue'
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 const router = useRouter()
+const route = useRoute()
+/** Back to the page that sent the visitor here (own pages only). */
+const back = typeof route.query.redirect === 'string' && /^\/(?!\/)/.test(route.query.redirect) ? route.query.redirect : null
 const username = ref('')
 const email = ref('')
 const password = ref('')
 
 async function submit() {
   const ok = await auth.register(username.value, email.value, password.value)
-  if (ok) router.push('/')
+  if (ok) router.push(back || '/')
 }
 </script>

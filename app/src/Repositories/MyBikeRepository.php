@@ -10,7 +10,7 @@ class MyBikeRepository extends Repository implements IMyBikeRepository
     private const SELECT = 'id, user_id, bike_id, nickname, notes, stack_mm, reach_mm, head_tube_angle, seat_tube_angle,
         purchased_on, last_service_on, weight_kg, groupset, wheelset, tires, crank_length_mm, stem_length_mm, handlebar_width_mm,
         stem_angle_deg, spacers_mm, saddle_height_mm, saddle_setback_mm, bar_reach_mm, cockpit,
-        image_url, created_at, updated_at';
+        build_key, build_size, parts_json, image_url, created_at, updated_at';
 
     public function findByUserId(int $userId): array
     {
@@ -35,10 +35,10 @@ class MyBikeRepository extends Repository implements IMyBikeRepository
     {
         $sql = 'INSERT INTO my_bikes (user_id, bike_id, nickname, notes, stack_mm, reach_mm, head_tube_angle, seat_tube_angle,
             purchased_on, last_service_on, weight_kg, groupset, wheelset, tires, crank_length_mm, stem_length_mm, handlebar_width_mm,
-            stem_angle_deg, spacers_mm, saddle_height_mm, saddle_setback_mm, bar_reach_mm, cockpit, image_url)
+            stem_angle_deg, spacers_mm, saddle_height_mm, saddle_setback_mm, bar_reach_mm, cockpit, build_key, build_size, parts_json, image_url)
             VALUES (:user_id, :bike_id, :nickname, :notes, :stack_mm, :reach_mm, :head_tube_angle, :seat_tube_angle,
             :purchased_on, :last_service_on, :weight_kg, :groupset, :wheelset, :tires, :crank_length_mm, :stem_length_mm, :handlebar_width_mm,
-            :stem_angle_deg, :spacers_mm, :saddle_height_mm, :saddle_setback_mm, :bar_reach_mm, :cockpit, :image_url)';
+            :stem_angle_deg, :spacers_mm, :saddle_height_mm, :saddle_setback_mm, :bar_reach_mm, :cockpit, :build_key, :build_size, :parts_json, :image_url)';
         $stmt = $this->getConnection()->prepare($sql);
         $this->bindCommon($stmt, $myBike, true);
         $stmt->execute();
@@ -62,7 +62,8 @@ class MyBikeRepository extends Repository implements IMyBikeRepository
             groupset = :groupset, wheelset = :wheelset, tires = :tires, crank_length_mm = :crank_length_mm,
             stem_length_mm = :stem_length_mm, handlebar_width_mm = :handlebar_width_mm,
             stem_angle_deg = :stem_angle_deg, spacers_mm = :spacers_mm, saddle_height_mm = :saddle_height_mm,
-            saddle_setback_mm = :saddle_setback_mm, bar_reach_mm = :bar_reach_mm, cockpit = :cockpit, image_url = :image_url
+            saddle_setback_mm = :saddle_setback_mm, bar_reach_mm = :bar_reach_mm, cockpit = :cockpit,
+            build_key = :build_key, build_size = :build_size, parts_json = :parts_json, image_url = :image_url
             WHERE id = :id';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':id', $myBike->id, \PDO::PARAM_INT);
@@ -101,6 +102,9 @@ class MyBikeRepository extends Repository implements IMyBikeRepository
         $this->bindNullableInt($stmt, ':saddle_setback_mm', $m->saddle_setback_mm ?? null);
         $this->bindNullableInt($stmt, ':bar_reach_mm', $m->bar_reach_mm ?? null);
         $stmt->bindValue(':cockpit', $m->cockpit, $m->cockpit === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
+        foreach (['build_key', 'build_size', 'parts_json'] as $k) {
+            $stmt->bindValue(':' . $k, $m->$k, $m->$k === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
+        }
         $stmt->bindValue(':image_url', $m->image_url, $m->image_url === null ? \PDO::PARAM_NULL : \PDO::PARAM_STR);
 
         if ($forInsert) {

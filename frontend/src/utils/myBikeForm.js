@@ -22,6 +22,9 @@ export function emptyMyBikeForm() {
     saddle_setback_mm: '',
     bar_reach_mm: '',
     cockpit: 'separate',
+    build_key: '',
+    build_size: '',
+    parts: {},
   }
 }
 
@@ -48,6 +51,20 @@ export function syncMyBikeFormFromApi(form, item) {
     form[k] = item[k] != null ? String(Number(item[k])) : ''
   }
   form.cockpit = item.cockpit || 'separate'
+  form.build_key = item.build_key || ''
+  form.build_size = item.build_size || ''
+  form.parts = item.parts_overrides ? JSON.parse(JSON.stringify(item.parts_overrides)) : legacyOverrides(item)
+}
+
+/** A bike saved before parts existed: every value it has is the rider's own. */
+function legacyOverrides(item) {
+  const out = {}
+  for (const p of item.parts || []) {
+    for (const [f, v] of Object.entries(p.fields)) {
+      if (v.status !== 'empty') (out[p.key] ||= {})[f] = v.value
+    }
+  }
+  return out
 }
 
 export function myBikeFormToPayload(form) {
@@ -64,17 +81,10 @@ export function myBikeFormToPayload(form) {
     purchased_on: form.purchased_on || null,
     last_service_on: form.last_service_on || null,
     weight_kg: float(form.weight_kg),
-    groupset: form.groupset.trim() || null,
-    wheelset: form.wheelset.trim() || null,
-    tires: form.tires.trim() || null,
-    crank_length_mm: float(form.crank_length_mm),
-    stem_length_mm: num(form.stem_length_mm),
-    handlebar_width_mm: num(form.handlebar_width_mm),
-    stem_angle_deg: float(form.stem_angle_deg),
-    spacers_mm: num(form.spacers_mm),
-    saddle_height_mm: num(form.saddle_height_mm),
-    saddle_setback_mm: num(form.saddle_setback_mm),
-    bar_reach_mm: num(form.bar_reach_mm),
-    cockpit: form.cockpit || 'separate',
+    // The parts (stem, bar, cranks...) travel as the stock build plus the rider's changes; the server
+    // fills the older one-number columns from them.
+    build_key: form.build_key || null,
+    build_size: form.build_size || null,
+    parts: form.parts || {},
   }
 }

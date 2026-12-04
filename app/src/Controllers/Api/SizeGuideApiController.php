@@ -23,8 +23,7 @@ class SizeGuideApiController extends ApiController
                 'sizes' => count($m['sizes']),
             ];
         }
-        header('Cache-Control: public, max-age=600');
-        $this->jsonResponse(['data' => $out]);
+        $this->jsonRevalidated(['data' => $out]);
     }
 
     /** GET /api/size-guides/{slug} */
@@ -35,8 +34,7 @@ class SizeGuideApiController extends ApiController
             $this->jsonError('Size guide not found', 404);
         }
         $guide['offers'] = (new AffiliateService())->offersForModel($guide['brand'], $guide['model'], $guide['bike_id'], 'guide');
-        header('Cache-Control: public, max-age=600');
-        $this->jsonResponse(['data' => $guide]);
+        $this->jsonRevalidated(['data' => $guide]);
     }
 
     /** GET /api/model-compare/{pair} */
@@ -46,7 +44,6 @@ class SizeGuideApiController extends ApiController
         if ($c === null) {
             $this->jsonError('Comparison not found', 404);
         }
-        header('Cache-Control: public, max-age=600');
-        $this->jsonResponse(['data' => $c]);
+        $this->jsonRevalidated(['data' => $c]);
     }
 }

@@ -22,6 +22,15 @@
           <div class="card-body">
             <h2 class="h6 mb-3">Your bike at a glance</h2>
             <dl class="row small mb-0">
+              <dt class="col-sm-4 text-secondary">Build</dt>
+              <dd class="col-sm-8 mb-2">
+                <template v-if="item.build">
+                  {{ item.build.build_name }}, size {{ item.build.frame_size }}
+                  <span v-if="item.modified_count" class="badge ms-1" style="background:#d9480f">{{ item.modified_count }} part{{ item.modified_count > 1 ? 's' : '' }} changed</span>
+                  <span v-else class="badge text-bg-light ms-1">All stock</span>
+                </template>
+                <template v-else>Parts entered by you</template>
+              </dd>
               <dt class="col-sm-4 text-secondary">Effective stack</dt>
               <dd class="col-sm-8 mb-2">{{ fmtMm(item.effective_stack_mm) }}</dd>
               <dt class="col-sm-4 text-secondary">Effective reach</dt>
@@ -82,7 +91,7 @@
             </p>
             <MyBikeSetupFields
               v-model="form"
-              :catalogue-bikes="catalogueBikes"
+              :catalogue="catalogue"
               :catalogue-loading="catalogueLoading"
               :disabled="saving"
             />
@@ -117,7 +126,7 @@ const uploading = ref(false)
 const uploadErr = ref('')
 const saving = ref(false)
 const saveErr = ref('')
-const catalogueBikes = ref([])
+const catalogue = ref(null)
 const catalogueLoading = ref(false)
 const form = reactive(emptyMyBikeForm())
 
@@ -160,15 +169,13 @@ function fmtFit(it) {
 }
 
 async function loadCatalogue() {
-  if (catalogueBikes.value.length > 0) return
+  if (catalogue.value) return
   catalogueLoading.value = true
   try {
-    const { data } = await api.get('/api/bikes', {
-      params: { per_page: 100, sort: 'brand', order: 'ASC', page: 1, unique_model: 1 },
-    })
-    catalogueBikes.value = Array.isArray(data.data) ? data.data : []
+    const { data } = await api.get('/api/bike-builds')
+    catalogue.value = data
   } catch {
-    catalogueBikes.value = []
+    catalogue.value = null
   } finally {
     catalogueLoading.value = false
   }
