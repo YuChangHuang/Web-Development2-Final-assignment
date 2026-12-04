@@ -94,7 +94,7 @@ run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Che
   `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
 - The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
 
-## Coverage (checked 2026-12-03)
+## Coverage (checked 2026-12-03, Specialized 2026-12-04)
 
 The numbers were copied from the pages below by an automated page reader. Spot-check a few against the live page
 before launch.
@@ -107,6 +107,9 @@ before launch.
 | [Canyon Aeroad CF SLX 7 AXS NSW](https://www.canyon.com/en-gb/aeroad-cf-slx-7-axs-nsw/4495.html) | 2XS–2XL | none published | Stem, bar width and crank per size not on the page; year from image names |
 | [Scott Foil RC Ultimate](https://www.scott-sports.com/za/en/product/scott-foil-rc-ultimate-bike) | 47–61 | stem, bar width | Crank length, stem angle, spacers; page shows no model year |
 | [Cannondale SuperSix EVO 2 (Gen 5)](https://www.cannondale.com/en/bikes/road/race/supersix-evo/supersix-evo-2) | 44–61 | stem, bar width, crank, seatpost offset | Geometry chart is an image, not yet copied; year from image names |
+| Specialized Tarmac SL9, 2026: all 8 complete bikes ([S-Works RED](https://www.specialized.com/us/en/s-works-tarmac-sl9-sram-red-axs/p/4293533), S-Works Dura-Ace, S-Level RED / Dura-Ace, Expert Force / Ultegra, Comp Rival / 105 Di2) | 44–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; stem angle on one-piece cockpits |
+| Specialized Aethos 2, 2026: all 6 complete bikes (S-Works RED / Dura-Ace, Pro Force / Ultegra, Expert Force / Ultegra) | 49–61 | stem, bar width, crank, saddle width | Page has no model year; spacers; seatpost offset |
+| Specialized Roubaix SL8, current range on the 2024–2026 chart: all 7 complete bikes (S-Works RED / Dura-Ace, Pro, Expert, Comp, Sport, Tiagra) | 44–61 (Sport and Comp also 64) | stem, bar width, crank, saddle width | Page has no model year; Future Stem angle; spacers. S-Works RED stem says "6-degree rise" (stored +6°, marked unverified) |
 
 Not yet added: Trek, Scott and Cervélo publish their parts lists through JavaScript that the page reader could not
 see; they need a browser-rendered read.
