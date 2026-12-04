@@ -47,13 +47,13 @@ guessed (see Known gaps).
 | Santa Cruz | Hightower 2025 | 5 |
 | Scott | Addict (2019) 2019, Addict (2022) 2022–2024, Addict (2026) 2026, Addict RC 2025, Addict RC (2020) 2020–2023, Foil (2019) 2019, Foil RC (2023) 2023–2024, Spark RC 2025 | 51 |
 | Specialized | Aethos 2021–2023, Aethos (2026) 2026, Allez Sprint Comp 2019, Allez Sprint Disc 2021, Allez Sprint Frameset 2022–2023, Diverge Comp Carbon 2024, Roubaix (2019) 2019, Roubaix (2020) 2020–2022, Roubaix SL8 2024–2026, Stumpjumper 15 2024, Tarmac SL6 2019–2021, Tarmac SL7 2021–2023, Tarmac SL8 2024–2026, Venge 2020 | 91 |
-| Trek | Checkpoint Gen 3 2025, Domane AL (2019) 2019, Domane SL Gen 4 2024, Emonda SLR 2023, Fuel EX 2026, Madone SLR Gen 6 2020, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025 | 57 |
+| Trek | Checkpoint Gen 3 2025, Domane AL (2019) 2019, Domane SL Gen 4 2024, Emonda SLR 2023, Fuel EX 2026, Madone SLR Gen 6 2019–2020, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025 | 57 |
 | Wilier | Cento1 Air (2020) 2020, Cento10 (2020) 2020–2021, Filante ID2 (2026) 2026, Filante SL (2023) 2023–2026, Filante SLR (2021) 2021–2023, GTR Team (2025) 2025, Garda (2025) 2025, Gran Turismo SL (2024) 2024, Verticale SLR (2024) 2024, Zero SL (2021) 2021 | 58 |
 
 ### Known gaps (checked 2026-12-04)
 
 - Cervélo: R5 2019–2021 and 2025–2026, S5 2023+ (source sizes did not line up), Soloist.
-- Trek: Madone 2019 and 2021, Émonda 2019–2020, Domane SL 2019.
+- Trek: Madone Gen 6 2021–2022 (the source lists no page for those years), Émonda 2019–2020, Domane SL 2019.
 - Giant: Propel 2019–2021.
 - Canyon: Ultimate 2023 and 2025 (only angles and wheelbase kept for 2024–2026), Endurace 2019–2023.
 - Cannondale: SuperSix EVO 2019. Specialized: Venge 2019, Aethos 2024–2025.
