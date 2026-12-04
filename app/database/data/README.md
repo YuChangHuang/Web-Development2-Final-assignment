@@ -94,7 +94,7 @@ run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Che
   `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
 - The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
 
-## Coverage (checked 2026-12-03, Specialized, Trek and Giant 2026-12-04)
+## Coverage (checked 2026-12-03, Specialized, Trek, Giant and Canyon 2026-12-04)
 
 The numbers were copied from the pages below by an automated page reader. Spot-check a few against the live page
 before launch.
@@ -114,6 +114,7 @@ before launch.
 | Trek Domane Gen 5, current range: all 9 complete bikes (SLR 9 AXS / 9 AXS 1x / 9 Di2 / 7 AXS / 7 Di2, SL 7 AXS 1x / 6 AXS / 5 / 4) | XS–XL | stem, bar width and rise, crank | Page has no model year; SLR linked to the SL Gen 5 chart (Trek's chart is not text; same-geometry assumption); spacers |
 | Trek Checkpoint SL Gen 3, current range: 4 complete bikes (SL 7 AXS, SL 6 AXS Pro, SL 6 AXS, SL 5 AXS) | XS–XL | stem, bar width, crank | Page has no model year; stem angle sign (stored −7°, unverified); ALR (alloy) versions not added |
 | Giant 2027 range: TCR Advanced Pro 0-AXS / Dura-Ace, TCR Advanced SL 0 RED / Dura-Ace, Propel Advanced Pro 0-AXS / Pro-DA / 1 / 2, Defy Advanced Pro 0-AXS / 2 / 4 (11 bikes) | XS–XL | stem, bar width (hoods; drops in the note), crank | Stem angle, spacers, seatpost offset (reversible clamp). The 2027 Propel has a new chart, added as `Propel Advanced (2027)` from Giant's page |
+| Canyon current range: Ultimate CF 7 / CF 7 Di2 / CF SLX 8 Di2 / CFR Di2 / CFR AXS, Aeroad CF SLX 7 AXS / 7 Di2 / 8 AXS / 8 Di2 / CFR AXS / CFR Di2 (two listings), Endurace CF 6 / 7 / 7 Di2 / 7 AXS (16 bikes) | 2XS–2XL | crank on all; stem and bar width where the bike has a separate stem and bar | Page has no model year. One-piece cockpits (Aeroad, Ultimate CF SLX and CFR) have no per-size stem or bar width. Endurace CF SLX and Endurace AllRoad not added: their charts are not in the catalogue yet |
 
 Not yet added: Scott (other than Foil RC) and Cervélo publish their parts lists through JavaScript that the page reader could not
 see; they need a browser-rendered read.
