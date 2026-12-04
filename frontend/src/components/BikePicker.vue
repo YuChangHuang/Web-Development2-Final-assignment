@@ -16,25 +16,18 @@
           <option v-for="m in models" :key="m.model" :value="m.model">{{ m.model }}</option>
         </select>
       </div>
-      <div class="col-4 col-md-2">
+      <div class="col-6 col-md">
         <label class="form-label small" for="bp-year">Year</label>
         <select id="bp-year" v-model="year" class="form-select form-select-sm" :disabled="disabled || !years.length">
           <option value="">Choose</option>
           <option v-for="y in years" :key="y.year" :value="String(y.year)">{{ y.year }}</option>
         </select>
       </div>
-      <div class="col-4 col-md-2">
+      <div class="col-6 col-md">
         <label class="form-label small" for="bp-size">Size</label>
         <select id="bp-size" v-model="size" class="form-select form-select-sm" :disabled="disabled || !sizes.length">
           <option value="">Choose</option>
           <option v-for="s in sizes" :key="s.frame_size" :value="s.frame_size">{{ s.frame_size }}</option>
-        </select>
-      </div>
-      <div class="col-12 col-md-3">
-        <label class="form-label small" for="bp-build">Build (stock parts)</label>
-        <select id="bp-build" v-model="buildKey" class="form-select form-select-sm" :disabled="disabled || !size">
-          <option value="">{{ !size ? 'Pick a size first' : builds.length ? 'Frame only, I\'ll enter the parts' : 'No stock parts for this year yet' }}</option>
-          <option v-for="b in builds" :key="b.build_key" :value="b.build_key">{{ b.build_name }}</option>
         </select>
       </div>
     </div>
@@ -43,16 +36,58 @@
       Type your frame's stack and reach below (from the brand's geometry chart) and enter each part yourself.
       You can also <router-link to="/bikes">ask us to add your bike</router-link>.
     </p>
-    <div v-else-if="selectedBuild" class="build-source small mt-2">
-      <span class="badge text-bg-dark me-1">Stock build loaded</span>
-      Parts for size {{ size }} from the
-      <a :href="selectedBuild.source_url" target="_blank" rel="noopener nofollow">{{ brand }} spec page</a>,
-      checked {{ selectedBuild.checked_on }}.
-      <span v-if="selectedBuild.data_note" class="d-block text-secondary mt-1">{{ selectedBuild.data_note }}</span>
-    </div>
-    <p v-else-if="size && !geometryKnown" class="form-text mb-0 mt-2">
-      We have the parts for this size but not its geometry chart yet: type the stack and reach below.
-    </p>
+
+    <!-- Which version of the bike: it decides the stock parts (stem, bar, cranks…). Shown once a size is picked. -->
+    <section v-else-if="size" class="bp-version mt-3" aria-labelledby="bp-version-title">
+      <h3 id="bp-version-title" class="bp-version__title">Version you bought</h3>
+      <p class="bp-version__hint">
+        Brands sell each model in several versions (for example Comp, Expert, Pro, S-Works) with different parts.
+        Pick yours and we fill in the parts it came with, in size {{ size }}.
+      </p>
+
+      <div v-if="builds.length" class="bp-versions" role="radiogroup" aria-labelledby="bp-version-title">
+        <button
+          v-for="b in builds"
+          :key="b.build_key"
+          type="button"
+          role="radio"
+          class="bp-chip"
+          :class="{ 'bp-chip--on': buildKey === b.build_key }"
+          :aria-checked="buildKey === b.build_key"
+          :disabled="disabled"
+          @click="buildKey = b.build_key"
+        >
+          {{ b.build_name }}
+        </button>
+        <button
+          type="button"
+          role="radio"
+          class="bp-chip bp-chip--plain"
+          :class="{ 'bp-chip--on': !buildKey }"
+          :aria-checked="!buildKey"
+          :disabled="disabled"
+          @click="buildKey = ''"
+        >
+          Frameset or my own build
+        </button>
+      </div>
+      <div v-else class="bp-empty">
+        <strong>We don't have the stock parts for the {{ model }} {{ year }} yet.</strong>
+        Enter the parts on your bike in the list below (stem length, bar width and crank length matter most for the
+        sizing report). Your geometry is already filled in.
+      </div>
+
+      <div v-if="selectedBuild" class="build-source small mt-2">
+        <span class="badge text-bg-dark me-1">Stock parts loaded</span>
+        {{ selectedBuild.build_name }}, size {{ size }}, from the
+        <a :href="selectedBuild.source_url" target="_blank" rel="noopener nofollow">{{ brand }} spec page</a>
+        (checked {{ selectedBuild.checked_on }}). Change any part below if yours differs.
+        <span v-if="selectedBuild.data_note" class="d-block text-secondary mt-1">{{ selectedBuild.data_note }}</span>
+      </div>
+      <p v-if="!geometryKnown" class="form-text mb-0 mt-2">
+        We have the parts for this size but not its geometry chart yet: type the stack and reach below.
+      </p>
+    </section>
   </div>
 </template>
 
@@ -149,6 +184,53 @@ watch([sizeRow, buildKey, brand], () => {
 </script>
 
 <style scoped>
+.bp-version {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 0.75rem;
+}
+.bp-version__title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.25rem;
+}
+.bp-version__hint {
+  font-size: 0.85rem;
+  color: var(--rl-muted, #555);
+  margin: 0 0 0.5rem;
+}
+.bp-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bp-chip {
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+.bp-chip--plain {
+  border-style: dashed;
+  color: #555;
+}
+.bp-chip--on {
+  background: #111;
+  color: #fff;
+  border-style: solid;
+}
+.bp-chip:focus-visible {
+  outline: 2px solid #d9480f;
+  outline-offset: 2px;
+}
+.bp-empty {
+  font-size: 0.85rem;
+  border-left: 3px solid #d9480f;
+  background: #fff4ec;
+  padding: 0.5rem 0.75rem;
+}
 .build-source {
   border-left: 3px solid var(--bs-dark, #111);
   padding: 0.35rem 0.6rem;

@@ -31,7 +31,7 @@
     <fieldset class="border rounded px-3 pt-2 pb-3 mb-3 fit-setup">
       <legend class="float-none w-auto px-1 small text-secondary mb-2">Parts on your bike (used by the sizing report)</legend>
       <p class="small text-secondary mb-2">
-        Picking a build fills in what the bike came with. Changed something? Edit that field: we mark it as changed and
+        Picking the version you bought fills in what the bike came with. Changed something? Edit that field: we mark it as changed and
         the report uses your value. "Reset to stock" puts the original part back.
       </p>
       <PartsEditor
