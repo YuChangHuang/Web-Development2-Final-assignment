@@ -8,7 +8,7 @@ use App\Framework\Repository;
 class BikeBuildRepository extends Repository
 {
     private const SELECT = 'build_key, brand, model, year, year_to, geometry_year, category, build_name, frame_size, parts_json,
-        source_url, unverified, data_note, checked_on';
+        source_url, unverified, estimated, data_note, checked_on';
 
     /** @return list<array<string, mixed>> */
     public function all(): array
@@ -34,6 +34,7 @@ class BikeBuildRepository extends Repository
         $r['year_to'] = isset($r['year_to']) && $r['year_to'] !== null ? (int) $r['year_to'] : null;
         $r['geometry_year'] = $r['geometry_year'] !== null ? (int) $r['geometry_year'] : null;
         $r['unverified'] = array_values(array_filter(explode(';', (string) ($r['unverified'] ?? ''))));
+        $r['estimated'] = array_values(array_filter(explode(';', (string) ($r['estimated'] ?? ''))));
         return $r;
     }
 }

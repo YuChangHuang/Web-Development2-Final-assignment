@@ -235,7 +235,8 @@ class ReportApiController extends ApiController
             }
             $label = trim($b->brand . ' ' . $b->model . ($b->frame_size !== '' ? ', size ' . $b->frame_size : ''));
             $name = trim((string) ($mine->nickname ?? '')) ?: ($label !== '' ? $label : 'My bike');
-            $out[] = $this->withBike($result, (int) $mine->id, $name, $catalogue, $setup);
+            $out[] = $this->withBike($result, (int) $mine->id, $name, $catalogue, $setup)
+                + ['setup_estimated' => BikeParts::estimatedSetupKeys($parts['parts'])];
         }
         return $out;
     }

@@ -39,6 +39,7 @@
         :schema="catalogue?.parts_schema || []"
         :stock="stock.parts"
         :unverified="stock.unverified"
+        :estimated="stock.estimated"
         :library="catalogue?.library || []"
         :disabled="disabled"
       />
@@ -101,9 +102,9 @@ const stock = computed(() => {
   for (const m of props.catalogue?.models || []) {
     for (const y of m.years) {
       const b = y.builds.find((b) => b.build_key === form.value.build_key)
-      if (b && b.sizes[form.value.build_size]) return { parts: b.sizes[form.value.build_size].parts, unverified: b.unverified }
+      if (b && b.sizes[form.value.build_size]) return { parts: b.sizes[form.value.build_size].parts, unverified: b.unverified, estimated: b.sizes[form.value.build_size].estimated || [] }
     }
   }
-  return { parts: {}, unverified: [] }
+  return { parts: {}, unverified: [], estimated: [] }
 })
 </script>

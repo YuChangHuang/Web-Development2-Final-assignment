@@ -44,6 +44,11 @@
             {{ f.label }}<template v-if="f.unit"> ({{ f.unit }})</template>
             <span v-if="f.used_by_report" class="pe-report" title="Used by the sizing report">R</span>
             <span v-if="isUnverified(part.key, f.key)" class="pe-unverified" title="The brand's page does not state this clearly: check it on your bike">unverified</span>
+            <span
+              v-if="isEstimated(part.key, f.key)"
+              class="pe-estimated"
+              title="The brand does not publish this for your size. This is a typical value for the size: measure it on your bike and correct it if it differs."
+            >estimate · check</span>
           </label>
           <select
             v-if="f.type === 'select'"
@@ -94,6 +99,7 @@ const props = defineProps({
   schema: { type: Array, default: () => [] }, // parts_schema from GET /api/bike-builds
   stock: { type: Object, default: () => ({}) }, // { stem: { length_mm: 100, ... }, ... }
   unverified: { type: Array, default: () => [] }, // ['stem.angle_deg', ...]
+  estimated: { type: Array, default: () => [] }, // ['stem.length_mm', ...]: not published, typical value for the size
   library: { type: Array, default: () => [] },
   disabled: { type: Boolean, default: false },
 })
@@ -121,6 +127,8 @@ const partModified = (part) => changes(part) > 0
 const partHasStock = (part) => part.fields.some((f) => stockOf(part.key, f.key) !== null)
 const partHasValues = (part) => part.fields.some((f) => !f.position && value(part.key, f.key) !== null)
 const isUnverified = (p, f) => props.unverified.includes(`${p}.${f}`)
+// Only while the rider still has the stock value: once they type their own, it is theirs.
+const isEstimated = (p, f) => props.estimated.includes(`${p}.${f}`) && status(p, f) === 'stock'
 
 /** Changes one field on a copy of the overrides (several changes can share one copy). */
 function apply(next, p, f, raw) {
@@ -235,6 +243,14 @@ function fmt(v, f) {
   border-radius: 2px;
   padding: 1px 3px;
   color: #495057;
+}
+.pe-estimated {
+  font-size: 0.65rem;
+  color: #6f42c1;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 3px;
+  white-space: nowrap;
 }
 .pe-unverified {
   font-size: 0.65rem;

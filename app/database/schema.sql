@@ -75,6 +75,7 @@ CREATE TABLE IF NOT EXISTS bike_builds (
     sort_order INT NOT NULL DEFAULT 0,
     source_url VARCHAR(500) NOT NULL,
     unverified VARCHAR(500) NULL,    -- part.field names the source did not state clearly, ; separated
+    estimated VARCHAR(500) NULL,     -- part.field names the brand does not publish, filled with a typical value for the size
     data_note VARCHAR(1000) NULL,
     checked_on DATE NULL,
     UNIQUE KEY uq_build_size (build_key, frame_size),

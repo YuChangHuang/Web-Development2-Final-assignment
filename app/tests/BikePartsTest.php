@@ -31,7 +31,13 @@ while (($row = fgetcsv($fh, escape: '')) !== false) {
         }
     }
     $rows[] = ['build_key' => $r['build_key'], 'brand' => $r['brand'], 'build_name' => $r['build_name'], 'frame_size' => $r['frame_size'],
-        'parts' => $parts, 'source_url' => $r['source_url'], 'unverified' => array_values(array_filter(explode(';', $r['unverified'])))];
+        'parts' => $parts, 'source_url' => $r['source_url'], 'unverified' => array_values(array_filter(explode(';', $r['unverified']))),
+        'estimated' => array_values(array_filter(explode(';', $r['estimated'] ?? '')))];
+    // Only stem length, bar width and crank length may be estimated, and the note must say so.
+    foreach (array_filter(explode(';', $r['estimated'] ?? '')) as $e) {
+        $check(in_array($e, ['stem.length_mm', 'handlebar.width_mm', 'crankset.length_mm'], true), $r['build_key'] . ': ' . $e . ' cannot be estimated');
+    }
+    $check(($r['estimated'] ?? '') === '' || str_contains($r['data_note'], 'Estimated (not published'), $r['build_key'] . ': estimated values need a note');
     // Every column must be a known part field, every value inside the field's range.
     $check(BikeParts::clean($parts) == $parts, $r['build_key'] . ' ' . $r['frame_size'] . ': a stock value is out of range or unknown');
     $check(str_starts_with($r['source_url'], 'https://'), $r['build_key'] . ': needs a source');
@@ -77,7 +83,16 @@ $riser = $audit->audit($tcrM, BikeParts::auditSetup(BikeParts::resolve($stock, [
 $stemOf = static fn ($a) => array_column($a['items'], null, 'key')['stem'] ?? null;
 $check($flat !== null && $riser !== null && $stemOf($flat) != $stemOf($riser), 'a 30 mm bar rise changes the stem advice');
 
-// 5. Parts library.
+// 5. Estimated stock values: flagged while untouched, the rider's own value once they type one.
+$est = BikeParts::resolve($stock, ['handlebar' => ['width_mm' => 400]], [], ['stem.length_mm', 'handlebar.width_mm']);
+$ef = array_column($est['parts'], 'fields', 'key');
+$check($ef['stem']['length_mm']['estimated'] === true, 'an untouched estimated stock value is flagged');
+$check($ef['handlebar']['width_mm']['estimated'] === false, 'a value the rider typed is not an estimate');
+$check(BikeParts::estimatedSetupKeys($est['parts']) === ['stem_mm'], 'the report learns which numbers are estimates');
+$cdale = array_values(array_filter($rows, static fn ($r) => $r['brand'] === 'Cannondale' && $r['estimated'] !== []));
+$check(count($cdale) > 100, 'Cannondale builds without published stem/bar/crank sizes get typical values');
+
+// 6. Parts library.
 $lib = BikeBuildService::library($rows);
 $bmcBar = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'handlebar' && str_starts_with($e['model'], 'ICS Carbon Evo')))[0] ?? null;
 $check($bmcBar !== null && $bmcBar['fixed']['reach_mm'] === 70 && $bmcBar['fixed']['drop_mm'] === 127, 'BMC ICS bar is in the library with its reach and drop');
@@ -85,6 +100,8 @@ $specBar = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'han
 $check($specBar !== null && $specBar['options']['width_mm'] === [360, 380, 400, 420, 440], 'Specialized bar lists every stock width');
 $specStem = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'stem' && $e['model'] === 'Tarmac integrated stem'))[0] ?? null;
 $check($specStem !== null && !isset($specStem['fixed']['angle_deg']), 'unverified values stay out of the library');
+$wilierEst = array_filter($lib, static fn ($e) => isset($e['stock_on']) && $e['part'] === 'handlebar' && array_filter(array_keys($e['stock_on']), static fn ($k) => str_starts_with($k, 'Wilier')) && !empty($e['options']['width_mm']));
+$check($wilierEst === [], 'estimated bar widths stay out of the library');
 
 if ($failures) {
     fwrite(STDERR, "FAILED:\n - " . implode("\n - ", $failures) . "\n");

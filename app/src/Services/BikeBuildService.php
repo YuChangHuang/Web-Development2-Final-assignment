@@ -84,7 +84,7 @@ class BikeBuildService
                     'geometry_year' => $r['geometry_year'], 'source_url' => $r['source_url'], 'data_note' => $r['data_note'],
                     'unverified' => $r['unverified'], 'checked_on' => $r['checked_on'], 'sizes' => [],
                 ];
-                $b['sizes'][$r['frame_size']] = ['parts' => $r['parts'], 'bike_id' => $bikeId];
+                $b['sizes'][$r['frame_size']] = ['parts' => $r['parts'], 'bike_id' => $bikeId, 'estimated' => $r['estimated'] ?? []];
                 unset($b, $yr);
             }
         }
@@ -121,7 +121,7 @@ class BikeBuildService
                 $e = &$seen[$part][$name];
                 $e ??= ['part' => $part, 'model' => $name, 'values' => [], 'sources' => [], 'stock_on' => []];
                 foreach ($fields as $f => $v) {
-                    if ($f !== 'model' && !in_array($part . '.' . $f, $r['unverified'], true)) {
+                    if ($f !== 'model' && !in_array($part . '.' . $f, $r['unverified'], true) && !in_array($part . '.' . $f, $r['estimated'] ?? [], true)) {
                         $e['values'][$f][] = $v;
                     }
                 }

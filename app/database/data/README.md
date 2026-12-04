@@ -78,7 +78,8 @@ The parts each model ships with, per frame size. In **My bikes** a rider picks b
 build; these parts load as the default, and the rider can change any field. Only their changes are saved
 (`my_bikes.parts_json`), so the site can show what is stock and what was changed, and "reset to stock" works.
 
-After editing it, run `python3 app/database/tools/build_builds_sql.py` from the repo root. On a running database,
+After editing it, run `python3 app/database/tools/estimate_builds.py` and then
+`python3 app/database/tools/build_builds_sql.py` from the repo root. On a running database,
 run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Check with `php app/tests/BikePartsTest.php`.
 
 ## Rules
@@ -93,6 +94,15 @@ run `update_bike_builds.sql` once (it also adds the new `my_bikes` columns). Che
 - When the page is ambiguous (no model year, a stem "6-degree" without a sign), still record it, list the field in
   `unverified` (`;` separated, e.g. `year;stem.angle_deg`) and explain in `data_note`. The site marks those fields.
 - The parts library ("Swap for…") is built from these rows: every named part with the values that never change.
+- Estimates (decided 2026-12-04): riders need stem length, bar width and crank length for the sizing report, and
+  many brands do not publish them per size (Cannondale before 2025, Wilier, Cube, Lapierre, some older Trek and
+  Merida sizes). `tools/estimate_builds.py` fills those three cells, and only those, with a typical value for the
+  size: first the same brand, model and size in the nearest year the brand did publish, then the same brand's bikes
+  with stack and reach within 10 mm, then bikes of the same category from all brands within 12 mm (25 mm at the ends
+  of the range). Values go up with frame size. The field is listed in `estimated` and `data_note` ends with
+  "Estimated (not published by …)" and the basis. The site shows "estimate · check", the sizing report says which
+  numbers were estimates, and estimates never enter the parts library. Never type an estimate by hand: leave the
+  cell empty and rerun the script.
 
 ## Coverage (checked 2026-12-03, Specialized, Trek, Giant, Canyon and Scott 2026-12-04)
 

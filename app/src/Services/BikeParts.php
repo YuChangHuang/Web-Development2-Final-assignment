@@ -174,9 +174,10 @@ final class BikeParts
      * @param array<string, array<string, mixed>> $stock from the build (may be empty)
      * @param array<string, array<string, mixed>> $overrides the rider's changes
      * @param string[] $unverified "part.field" names the source did not state clearly
+     * @param string[] $estimated "part.field" names the brand does not publish; the stock value is a typical one for the size
      * @return array{parts: list<array>, effective: array<string, array<string, mixed>>, modified_count: int}
      */
-    public static function resolve(array $stock, array $overrides, array $unverified = []): array
+    public static function resolve(array $stock, array $overrides, array $unverified = [], array $estimated = []): array
     {
         $parts = [];
         $effective = [];
@@ -207,6 +208,7 @@ final class BikeParts
                     'stock' => $s,
                     'status' => $status,
                     'unverified' => in_array($key . '.' . $f, $unverified, true),
+                    'estimated' => $status === 'stock' && in_array($key . '.' . $f, $estimated, true),
                 ];
             }
             if ($partModified) {
@@ -220,6 +222,27 @@ final class BikeParts
     private static function same($a, $b): bool
     {
         return is_numeric($a) && is_numeric($b) ? abs((float) $a - (float) $b) < 0.01 : (string) $a === (string) $b;
+    }
+
+    /**
+     * The setup keys (as in auditSetup) whose value is a typical one for the size, because the brand does not
+     * publish it and the rider has not entered their own.
+     *
+     * @param list<array> $parts the 'parts' list from resolve()
+     * @return list<string>
+     */
+    public static function estimatedSetupKeys(array $parts): array
+    {
+        $out = [];
+        foreach ($parts as $p) {
+            foreach ($p['fields'] as $f => $state) {
+                $k = self::AUDIT_KEYS[$p['key'] . '.' . $f] ?? null;
+                if ($k !== null && !empty($state['estimated'])) {
+                    $out[] = $k;
+                }
+            }
+        }
+        return $out;
     }
 
     /** The setup array BikeSetupAudit takes, from the parts on the bike. */

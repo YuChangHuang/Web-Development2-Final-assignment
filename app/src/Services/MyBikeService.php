@@ -81,7 +81,7 @@ class MyBikeService implements IMyBikeService
     {
         $build = ($builds ?? new BikeBuildService())->find($m->build_key, $m->build_size);
         $overrides = $m->parts_json !== null ? (json_decode($m->parts_json, true) ?: []) : BikeParts::fromLegacy($m);
-        $state = BikeParts::resolve($build['parts'] ?? [], BikeParts::clean($overrides), $build['unverified'] ?? []);
+        $state = BikeParts::resolve($build['parts'] ?? [], BikeParts::clean($overrides), $build['unverified'] ?? [], $build['estimated'] ?? []);
         return ['build' => $build] + $state;
     }
 
