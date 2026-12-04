@@ -42,6 +42,14 @@ PHOTOS = {
     ('BMC', 'Teammachine SLR01 Gen 5'): 'BMC Teammachine SLR.webp',
     ('Colnago', 'V4Rs'): 'Colnago V4Rs.webp',
 }
+# More product photos (white background, drive side), one per model, with the page each came from:
+# data/bike_photos.csv. Files live in app/public/images/bikes.
+PHOTOS_CSV = os.path.join(DB_DIR, 'data', 'bike_photos.csv')
+if os.path.exists(PHOTOS_CSV):
+    with open(PHOTOS_CSV, newline='', encoding='utf-8') as _f:
+        for _r in csv.DictReader(_f):
+            PHOTOS.setdefault((_r['brand'], _r['model']), _r['file'])
+
 ILLUSTRATION = {
     'race': 'road.svg', 'aero': 'road.svg', 'endurance': 'road.svg',
     'gravel': 'gravel.svg', 'mtb': 'mtb.svg',
