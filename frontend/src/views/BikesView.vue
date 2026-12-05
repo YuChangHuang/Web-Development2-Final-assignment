@@ -96,7 +96,7 @@
     </div>
   </PageHeader>
 
-  <div>
+  <div ref="catTop" class="cat-list">
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <p v-else-if="loading" class="text-secondary">Loading…</p>
     <template v-else>
@@ -131,25 +131,42 @@
       </div>
     </template>
 
-    <div
+    <nav
       v-if="meta && meta.total > 0 && meta.total_pages > 1"
       class="cat-pager"
+      aria-label="Catalogue pages"
     >
-      <span>Page {{ meta.page }} / {{ meta.total_pages }} · {{ meta.total }} bikes</span>
-      <div class="d-flex gap-2">
-        <button type="button" class="btn btn-outline-dark btn-sm" :disabled="meta.page <= 1" @click="pagePrev">
-          Previous
+      <span class="cat-pager__info">Page {{ meta.page }} / {{ meta.total_pages }} · {{ meta.total }} bikes</span>
+      <div class="cat-pager__controls">
+        <button type="button" class="cat-pager__step" :disabled="meta.page <= 1" @click="goToPage(meta.page - 1)">
+          <span aria-hidden="true">←</span><span class="cat-pager__label">Previous</span>
         </button>
+        <ol class="cat-pager__pages">
+          <li v-for="(p, i) in pageList" :key="p === '…' ? 'gap' + i : p">
+            <span v-if="p === '…'" class="cat-pager__gap" aria-hidden="true">…</span>
+            <button
+              v-else
+              type="button"
+              class="cat-pager__num"
+              :class="{ 'is-current': p === meta.page }"
+              :aria-current="p === meta.page ? 'page' : undefined"
+              :aria-label="'Page ' + p"
+              @click="goToPage(p)"
+            >
+              {{ p }}
+            </button>
+          </li>
+        </ol>
         <button
           type="button"
-          class="btn btn-outline-dark btn-sm"
+          class="cat-pager__step"
           :disabled="meta.page >= meta.total_pages"
-          @click="pageNext"
+          @click="goToPage(meta.page + 1)"
         >
-          Next
+          <span class="cat-pager__label">Next</span><span aria-hidden="true">→</span>
         </button>
       </div>
-    </div>
+    </nav>
     <BikeRequestForm />
   </div>
 </template>
@@ -351,15 +368,42 @@ function refresh() {
   load()
 }
 
-function pagePrev() {
-  if (catalog.page > 1) {
-    catalog.page--
-    load()
-  }
+/**
+ * Page numbers to show: all of them up to 9 pages (7 on a phone), otherwise the first,
+ * the last and the current page with its neighbours, with "…" for the gaps.
+ */
+const narrowQuery = typeof window !== 'undefined' ? window.matchMedia('(max-width: 640px)') : null
+const narrow = ref(narrowQuery?.matches ?? false)
+function onNarrowChange(e) {
+  narrow.value = e.matches
 }
-function pageNext() {
-  catalog.page++
+const pageList = computed(() => {
+  const total = meta.value?.total_pages ?? 0
+  const cur = meta.value?.page ?? 1
+  if (total <= (narrow.value ? 7 : 9)) return Array.from({ length: total }, (_, i) => i + 1)
+  const start = Math.max(2, Math.min(cur - 1, total - 4))
+  const end = Math.min(total - 1, Math.max(cur + 1, 5))
+  const out = [1]
+  if (start > 2) out.push('…')
+  for (let n = start; n <= end; n++) out.push(n)
+  if (end < total - 1) out.push('…')
+  out.push(total)
+  return out
+})
+
+const catTop = ref(null)
+
+function goToPage(n) {
+  const total = meta.value?.total_pages ?? 1
+  const next = Math.min(Math.max(1, n), total)
+  if (next === catalog.page) return
+  catalog.page = next
   load()
+  // Bring the reader back to the first bike of the new page.
+  const el = catTop.value
+  if (el && el.getBoundingClientRect().top < 0) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 }
 
 function onDocClick(e) {
@@ -368,6 +412,7 @@ function onDocClick(e) {
 
 onMounted(async () => {
   document.addEventListener('click', onDocClick)
+  narrowQuery?.addEventListener('change', onNarrowChange)
   readUrl()
   if (!allBrands.value.length && catalog.activeCount) {
     // Fetch the full brand list once, so brands ruled out by a shared link's filters still show (with 0).
@@ -377,7 +422,10 @@ onMounted(async () => {
   }
   load()
 })
-onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocClick)
+  narrowQuery?.removeEventListener('change', onNarrowChange)
+})
 </script>
 
 <style scoped>
@@ -769,5 +817,111 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   font-family: var(--rl-font-mono);
   font-size: 13px;
   color: var(--rl-muted-2);
+}
+.cat-list {
+  scroll-margin-top: 96px;
+}
+.cat-pager__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pager__pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cat-pager__num,
+.cat-pager__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--rl-ink);
+  border: 1px solid var(--rl-line);
+  border-radius: 0;
+  font-family: var(--rl-font-mono);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.cat-pager__step {
+  padding: 0 14px;
+  font-family: var(--rl-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cat-pager__num:hover,
+.cat-pager__step:hover:not(:disabled) {
+  border-color: var(--rl-ink);
+}
+.cat-pager__num:focus-visible,
+.cat-pager__step:focus-visible {
+  outline: 2px solid var(--rl-ink);
+  outline-offset: 2px;
+}
+.cat-pager__num.is-current {
+  background: var(--rl-ink);
+  border-color: var(--rl-ink);
+  color: #fff;
+  cursor: default;
+}
+.cat-pager__step:disabled {
+  color: var(--rl-line);
+  cursor: default;
+}
+.cat-pager__gap {
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+  color: var(--rl-muted-2);
+}
+@media (max-width: 640px) {
+  .cat-pager {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    text-align: center;
+  }
+  .cat-pager__controls {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .cat-pager__pages {
+    gap: 4px;
+  }
+  .cat-pager__label {
+    display: none;
+  }
+  .cat-pager__num,
+  .cat-pager__step {
+    min-width: 34px;
+    height: 40px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 380px) {
+  .cat-pager__controls,
+  .cat-pager__pages {
+    gap: 2px;
+  }
+  .cat-pager__num,
+  .cat-pager__step {
+    min-width: 30px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .cat-pager__gap {
+    min-width: 12px;
+  }
 }
 </style>
