@@ -98,7 +98,7 @@ Newly added models (2026-12-05) have geometry only: no product photo yet (the li
 
 Every photo is a studio product shot: whole bike, drive side, plain white background. Most come from the
 brand's own site or bike archive; where the brand no longer shows an older model, the photo comes from a
-retailer's product page (Bike24, Excel Sports, Tredz, Mantel, Velodrom, BikeTiresDirect) and `bike_photos.csv`
+retailer's product page (Bike24, Excel Sports, Tredz, Mantel, Velodrom, BikeTiresDirect, Bikeinn, UK and US brand dealers) and `bike_photos.csv`
 names that page.
 
 - `app/public/images/*.webp`: the first ten photos (mapped in `tools/build_bikes_sql.py`, `PHOTOS`).
