@@ -27,24 +27,30 @@
         <circle :cx="g.rear.x" :cy="Y(g.rear.y)" :r="g.rimR" class="gd__rim" />
         <circle :cx="g.front.x" :cy="Y(g.front.y)" :r="g.rimR" class="gd__rim" />
       </g>
-      <!-- frame -->
+      <!-- frame: tubes first, head tube and fork on top so the joints stay clean -->
       <g class="gd__frame">
         <line v-bind="seg(g.bb, g.rear)" />
-        <line v-bind="seg(g.ttRear, g.rear)" />
+        <line v-bind="seg(g.ssTop, g.rear)" class="gd__stay" />
         <line v-bind="seg(g.bb, g.seatTop)" :class="{ 'gd__assumed': !g.has.stl }" />
         <line v-bind="seg(g.ttRear, g.ttFront)" />
         <line v-bind="seg(g.bb, g.dtFront)" />
-        <line v-bind="seg(g.htTop, g.htBot)" class="gd__headtube" :class="{ 'gd__assumed': !g.has.htl }" />
-        <line v-bind="seg(g.htBot, g.crown)" :class="{ 'gd__assumed': !g.has.fork }" />
-        <line v-bind="seg(g.crown, g.bladeTop)" :class="{ 'gd__assumed': !g.has.fork }" />
-        <line v-bind="seg(g.bladeTop, g.front)" :class="{ 'gd__assumed': !g.has.fork }" />
-        <line v-bind="seg(g.seatTop, g.saddle)" class="gd__post" />
-        <line v-bind="seg(g.htTop, g.stemEnd)" class="gd__post" />
+        <polygon :points="pts(g.blade)" class="gd__fork" :class="{ 'gd__assumed': !g.has.fork }" />
+        <polygon :points="pts(g.crownBlock)" class="gd__fork" :class="{ 'gd__assumed': !g.has.fork }" />
+        <polygon :points="pts(g.headTube)" class="gd__headtube" :class="{ 'gd__assumed': !g.has.htl }" />
+      </g>
+      <!-- parts: typical stem, bar and saddle, so the cockpit reads as a bike -->
+      <g class="gd__parts">
+        <line v-bind="seg(g.seatTop, g.postTop)" class="gd__post" />
+        <path :d="path(g.saddleShape)" class="gd__saddle" />
+        <polygon :points="pts(g.spacers)" class="gd__spacer" />
+        <line v-bind="seg(g.stemStart, g.stemEnd)" class="gd__stem" />
+        <path :d="path(g.barShape)" class="gd__bar" />
+        <line v-if="g.hoodA" v-bind="seg(g.hoodA, g.hoodB)" class="gd__hood" />
       </g>
       <!-- steering axis, only for handling numbers -->
       <line v-if="['hta', 'trail', 'offset'].includes(dim)" v-bind="seg(g.htTop, g.axisGround)" class="gd__axis" />
       <circle :cx="g.bb.x" :cy="Y(g.bb.y)" r="13" class="gd__bb" />
-      <circle :cx="g.htTop.x" :cy="Y(g.htTop.y)" r="7" class="gd__node" />
+      <circle :cx="g.htTop.x" :cy="Y(g.htTop.y)" r="9" class="gd__node" />
 
       <!-- the highlighted dimension -->
       <g v-if="dims" class="gd__hl">
@@ -62,8 +68,8 @@
       </g>
     </svg>
     <p class="gd__foot">
-      <span v-if="assumedAny">Dashed tubes: length not published, drawn from typical values.</span>
-      <span v-else>Every tube drawn from the published numbers.</span>
+      <span v-if="assumedAny">Dashed tubes: length not published, drawn from typical values. Stem, bar and saddle are typical parts.</span>
+      <span v-else>Every tube drawn from the published numbers. Stem, bar and saddle are typical parts.</span>
     </p>
   </figure>
 </template>
@@ -88,6 +94,10 @@ const props = defineProps({
 
 const ROWS = GEOMETRY_GROUPS.flatMap((grp) => grp.rows)
 const Y = (y) => -y
+const unit = (a, b) => {
+  const l = Math.hypot(b.x - a.x, b.y - a.y) || 1
+  return { x: (b.x - a.x) / l, y: (b.y - a.y) / l }
+}
 
 const g = computed(() => {
   const b = props.bike
@@ -133,36 +143,98 @@ const g = computed(() => {
   const ttRear = { x: seatDir.x * ttRearLen, y: seatDir.y * ttRearLen }
   const ttFront = { x: htTop.x + 22 * down.x, y: htTop.y + 22 * down.y }
   const dtFront = { x: htBot.x - 30 * down.x, y: htBot.y - 30 * down.y }
-  // Fork: the crown sits on the steering axis, the blade runs parallel to it, `offset` mm in front.
-  const fwd = { x: Math.sin(hta), y: Math.cos(hta) }
+  // Fork: crown on the steering axis below the head tube, tapered blade to the axle (`offset` mm ahead of the axis).
   const crown = { x: htBot.x + 18 * down.x, y: htBot.y + 18 * down.y }
-  const bladeTop = { x: crown.x + offset * fwd.x, y: crown.y + offset * fwd.y }
-  const saddle = { x: seatDir.x * (seatLen + 170), y: seatDir.y * (seatLen + 170) }
-  const stemEnd = { x: htTop.x + 100, y: htTop.y + 40 }
+  const nrm = (d) => ({ x: -d.y, y: d.x })
+  const quad = (a, b, wa, wb) => {
+    const d = unit(a, b)
+    const n = nrm(d)
+    return [
+      { x: a.x + n.x * wa / 2, y: a.y + n.y * wa / 2 }, { x: b.x + n.x * wb / 2, y: b.y + n.y * wb / 2 },
+      { x: b.x - n.x * wb / 2, y: b.y - n.y * wb / 2 }, { x: a.x - n.x * wa / 2, y: a.y - n.y * wa / 2 },
+    ]
+  }
+  const headTube = quad(htTop, htBot, 40, 46)
+  const bladeDir = unit(crown, front)
+  const blade = quad(crown, { x: front.x + bladeDir.x * 6, y: front.y + bladeDir.y * 6 }, 30, 14)
+  const crownBlock = quad(htBot, crown, 50, 44)
+  // Seat stays meet the seat tube a little below the top tube, as on most current frames.
+  const ssLen = ttRearLen - 35
+  const ssTop = { x: seatDir.x * ssLen, y: seatDir.y * ssLen }
+  // Typical parts (not in the chart): 25 mm spacers, -6° stem sized from reach, 80/125 drop bar, saddle 170 mm above the frame.
+  const up = { x: -down.x, y: -down.y }
+  const at = (p, d, l) => ({ x: p.x + d.x * l, y: p.y + d.y * l })
+  const spacers = quad(htTop, at(htTop, up, 25), 34, 34)
+  const stemStart = at(htTop, up, 45)
+  const mtb = b.category === 'mtb'
+  const stemLen = mtb ? 50 : Math.max(70, Math.min(130, Math.round((90 + (reach - 375) * 0.8) / 10) * 10))
+  const perp = { x: Math.sin(hta), y: Math.cos(hta) }
+  const s6 = rad(mtb ? 0 : 6)
+  const stemDir = { x: perp.x * Math.cos(s6) + perp.y * Math.sin(s6), y: perp.y * Math.cos(s6) - perp.x * Math.sin(s6) }
+  const stemEnd = at(stemStart, stemDir, stemLen)
+  const S = stemEnd
+  const o = (dx, dy) => ({ x: S.x + dx, y: S.y + dy })
+  // Flat bars on mountain bikes (20 mm rise, swept back), drop bars with hoods on the rest.
+  const barShape = mtb
+    ? [['M', S], ['Q', o(0, 18), o(-20, 22)], ['L', o(-45, 25)]]
+    : [['M', S], ['C', o(55, 3), o(80, -12), o(80, -55)], ['C', o(80, -110), o(45, -125), o(-15, -120)]]
+  const hoodA = mtb ? null : o(68, -20)
+  const hoodB = mtb ? null : o(110, -2)
+  const postTop = { x: seatDir.x * (seatLen + 170), y: seatDir.y * (seatLen + 170) }
+  const P = postTop
+  const q = (dx, dy) => ({ x: P.x + dx, y: P.y + dy })
+  const saddleShape = [['M', q(-135, 40)], ['Q', q(-142, 58), q(-110, 58)], ['Q', q(-40, 60), q(20, 49)], ['L', q(122, 42)], ['Q', q(140, 38), q(124, 29)], ['Q', q(0, 22), q(-118, 26)], ['Q', q(-134, 28), q(-135, 40)], ['Z']]
+  const saddle = q(0, 58)
   return {
     stack, reach, hta, sta, drop, cs, offset, R, rimR, htTop, htBot, front, rear, groundY, axisGround, axisAtAxle,
-    seatTop, seatMeasureTop, crown, bladeTop, ttRear, ttFront, dtFront, saddle, stemEnd, bb: { x: 0, y: 0 }, seatDir,
+    seatTop, seatMeasureTop, crown, ttRear, ttFront, dtFront, saddle, stemEnd, bb: { x: 0, y: 0 }, seatDir,
+    headTube, blade, crownBlock, ssTop, spacers, stemStart, barShape, hoodA, hoodB, postTop, saddleShape,
+    barPts: [o(110, 8), o(-15, -125), q(-140, 60), q(135, 60)],
     has: { stl: !!stl, htl: !!htl, fork: !!(htl || forkLen) },
   }
 })
 
 const assumedAny = computed(() => g.value && (!g.value.has.stl || !g.value.has.htl || !g.value.has.fork))
 
+const DIM_KEYS = ['stack', 'reach', 'str', 'ett', 'stl', 'sta', 'htl', 'standover', 'hta', 'offset', 'trail', 'wb', 'fc', 'cs', 'drop', 'bbh', 'fork', 'tyre']
+// Label size is fixed per drawing (from the frame width), so the picture does not rescale between buttons.
+const fs = computed(() => {
+  const f = g.value
+  return Math.round((f.front.x + f.R - (f.rear.x - f.R) + 60) / 34)
+})
+const labelW = (s) => fs.value * (0.8 + String(s).length * 0.64)
+
+/** One box for every dimension of this size: the frame plus every line and label any button can draw. */
 const box = computed(() => {
   const f = g.value
-  const x0 = f.rear.x - f.R - 30
-  const x1 = f.front.x + f.R + 30
-  const yTop = Math.max(f.saddle.y, f.stemEnd.y, f.stack) + 70
-  const yBot = f.groundY - 130
+  let x0 = f.rear.x - f.R - 30
+  let x1 = f.front.x + f.R + 30
+  let yTop = Math.max(f.saddle.y, f.stemEnd.y, f.stack) + 30
+  f.barPts.forEach((p) => { x0 = Math.min(x0, p.x - 30); x1 = Math.max(x1, p.x + 30); yTop = Math.max(yTop, p.y + 30) })
+  let yBot = f.groundY - 30
+  const take = (p, padX = 12, padY = 12) => {
+    x0 = Math.min(x0, p.x - padX)
+    x1 = Math.max(x1, p.x + padX)
+    yTop = Math.max(yTop, p.y + padY)
+    yBot = Math.min(yBot, p.y - padY)
+  }
+  for (const k of DIM_KEYS) {
+    for (const d of dimsFor(k, f, '000.0°') || []) {
+      for (const pair of [d.ext1, d.ext2, d.line, ...(d.ends || [])]) if (pair) pair.forEach((p) => take(p))
+      if (d.arcBox) d.arcBox.forEach((p) => take(p))
+      // Label: centred on text.x, baseline at text.y; tag rect spans 0.92 fs above to 0.38 fs below.
+      if (d.text) take({ x: d.text.x, y: d.text.y + fs.value * 0.27 }, labelW('000.0°') / 2 + 10, fs.value * 0.65 + 14)
+    }
+  }
   return { x0, y0: -yTop, w: x1 - x0, h: yTop - yBot }
 })
 const viewBox = computed(() => `${box.value.x0} ${box.value.y0} ${box.value.w} ${box.value.h}`)
 
+const pts = (ps) => ps.map((p) => `${p.x},${Y(p.y)}`).join(' ')
+const path = (cmds) => cmds.map(([c, ...ps]) => c + ps.map((p) => ` ${p.x} ${Y(p.y)}`).join('')).join(' ')
 function seg(a, b) {
   return { x1: a.x, y1: Y(a.y), x2: b.x, y2: Y(b.y) }
 }
-const fs = computed(() => Math.round(box.value.w / 34))
-const labelW = (s) => fs.value * (0.8 + String(s).length * 0.64)
 
 const active = computed(() => {
   if (!props.dim || !props.bike) return null
@@ -199,6 +271,7 @@ function arcAt(c, r, a0, a1, label) {
   const sweep = a1 > a0 ? 0 : 1
   const mid = p((a0 + a1) / 2)
   return {
+    arcBox: [s, e, mid, c],
     arc: `M ${s.x} ${Y(s.y)} A ${r} ${r} 0 ${large} ${sweep} ${e.x} ${Y(e.y)}`,
     text: label ? { x: mid.x + (mid.x - c.x) * 0.45, y: mid.y + (mid.y - c.y) * 0.45, s: label } : null,
   }
@@ -209,15 +282,22 @@ const dims = computed(() => {
   const a = active.value
   if (!f || !a) return null
   const v = a.raw === null ? '—' : formatValue(a.raw, a.row) + (a.row.unit === '°' ? '°' : '')
+  return dimsFor(props.dim, f, v)
+})
+
+/** The dimension drawing for one button: lines in frame millimetres, label `v`. */
+function dimsFor(dim, f, v) {
   const up = { x: 0, y: 1 }
   const right = { x: 1, y: 0 }
-  switch (props.dim) {
+  switch (dim) {
     case 'stack':
       return [lin({ x: 0, y: 0 }, { x: 0, y: f.stack }, { x: 1, y: 0 }, f.reach + 90, v)].map((d) => ({
         ...d,
         ext1: [{ x: 0, y: 0 }, { x: f.reach + 98, y: 0 }],
         ext2: [f.htTop, { x: f.reach + 98, y: f.stack }],
         line: [{ x: f.reach + 90, y: 0 }, { x: f.reach + 90, y: f.stack }],
+        // Label beside the line, not on it, so it never sits on the fork.
+        text: d.text && { ...d.text, x: f.reach + 90 + 16 + labelW(v ?? '') / 2 },
       }))
     case 'reach':
       return [lin({ x: 0, y: f.stack }, { x: f.reach, y: f.stack }, up, 70, v)].map((d) => ({
@@ -286,7 +366,7 @@ const dims = computed(() => {
     default:
       return null
   }
-})
+}
 
 const ariaLabel = computed(() => {
   const b = props.bike
@@ -361,22 +441,64 @@ const ariaLabel = computed(() => {
 .gd__hl-wheel .gd__tyre {
   stroke: var(--rl-accent);
 }
+.gd__svg line,
+.gd__svg polygon,
+.gd__svg path {
+  shape-rendering: geometricPrecision;
+}
 .gd__frame line {
   stroke: #e9ebe6;
   stroke-width: 16;
   stroke-linecap: round;
 }
-.gd__frame .gd__headtube {
-  stroke-width: 26;
+.gd__frame .gd__stay {
+  stroke-width: 12;
 }
-.gd__frame .gd__post {
-  stroke: rgba(255, 255, 255, 0.28);
-  stroke-width: 10;
+.gd__frame polygon {
+  fill: #e9ebe6;
+  stroke: #e9ebe6;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
-.gd__frame .gd__assumed {
+.gd__frame line.gd__assumed {
   stroke: rgba(233, 235, 230, 0.5);
   stroke-dasharray: 22 14;
   stroke-linecap: butt;
+}
+.gd__frame polygon.gd__assumed {
+  fill: none;
+  stroke: rgba(233, 235, 230, 0.6);
+  stroke-width: 4;
+  stroke-dasharray: 12 8;
+}
+.gd__parts {
+  --part: #8d918a;
+}
+.gd__post {
+  stroke: var(--part);
+  stroke-width: 11;
+}
+.gd__saddle {
+  fill: var(--part);
+}
+.gd__spacer {
+  fill: #5e625c;
+}
+.gd__stem {
+  stroke: var(--part);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.gd__bar {
+  fill: none;
+  stroke: var(--part);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.gd__hood {
+  stroke: var(--part);
+  stroke-width: 20;
+  stroke-linecap: round;
 }
 .gd__axis {
   stroke: var(--rl-accent);
@@ -391,6 +513,8 @@ const ariaLabel = computed(() => {
 }
 .gd__node {
   fill: var(--rl-accent);
+  stroke: var(--rl-ink);
+  stroke-width: 3;
 }
 .gd__ext {
   stroke: rgba(200, 245, 60, 0.45);
