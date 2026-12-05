@@ -11,7 +11,7 @@ class BikeRepository extends Repository implements IBikeRepository
     {
         $sql = 'SELECT id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
-                trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes ORDER BY brand, model, id';
+                trail_mm, fork_offset_mm, seat_tube_mm, seat_tube_measure, top_tube_eff_mm, head_tube_mm, bb_height_mm, standover_mm, fork_length_mm, tyre_mm, tyre_max_mm, detail_source_url, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes ORDER BY brand, model, id';
         $result = $this->getConnection()->query($sql);
         return $result->fetchAll(\PDO::FETCH_CLASS, BikeModel::class);
     }
@@ -53,10 +53,10 @@ class BikeRepository extends Repository implements IBikeRepository
 
         $selectCols = 'id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
-                trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at';
+                trail_mm, fork_offset_mm, seat_tube_mm, seat_tube_measure, top_tube_eff_mm, head_tube_mm, bb_height_mm, standover_mm, fork_length_mm, tyre_mm, tyre_max_mm, detail_source_url, image_url, wheel_size, source_url, data_note, checked_on, created_at';
         $selectColsB = 'b.id, b.brand, b.model, b.category, b.year, b.year_to, b.frame_size, b.stack_mm, b.reach_mm, b.head_tube_angle, 
                 b.seat_tube_angle, b.chainstay_length_mm, b.wheelbase_mm, b.front_center_mm, b.bb_drop_mm, 
-                b.trail_mm, b.fork_offset_mm, b.image_url, b.wheel_size, b.source_url, b.data_note, b.checked_on, b.created_at';
+                b.trail_mm, b.fork_offset_mm, b.seat_tube_mm, b.seat_tube_measure, b.top_tube_eff_mm, b.head_tube_mm, b.bb_height_mm, b.standover_mm, b.fork_length_mm, b.tyre_mm, b.tyre_max_mm, b.detail_source_url, b.image_url, b.wheel_size, b.source_url, b.data_note, b.checked_on, b.created_at';
         if ($uniqueModel) {
             $sql = "SELECT $selectColsB FROM bikes b
                 INNER JOIN (
@@ -184,7 +184,7 @@ class BikeRepository extends Repository implements IBikeRepository
     {
         $sql = 'SELECT id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
-                trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes WHERE id = :id';
+                trail_mm, fork_offset_mm, seat_tube_mm, seat_tube_measure, top_tube_eff_mm, head_tube_mm, bb_height_mm, standover_mm, fork_length_mm, tyre_mm, tyre_max_mm, detail_source_url, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes WHERE id = :id';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
         $stmt->execute();
@@ -215,7 +215,7 @@ class BikeRepository extends Repository implements IBikeRepository
     {
         $sql = 'SELECT id, brand, model, category, year, year_to, frame_size, stack_mm, reach_mm, head_tube_angle, 
                 seat_tube_angle, chainstay_length_mm, wheelbase_mm, front_center_mm, bb_drop_mm, 
-                trail_mm, fork_offset_mm, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes 
+                trail_mm, fork_offset_mm, seat_tube_mm, seat_tube_measure, top_tube_eff_mm, head_tube_mm, bb_height_mm, standover_mm, fork_length_mm, tyre_mm, tyre_max_mm, detail_source_url, image_url, wheel_size, source_url, data_note, checked_on, created_at FROM bikes 
                 WHERE brand = :brand AND model = :model ORDER BY id ASC';
         $stmt = $this->getConnection()->prepare($sql);
         $stmt->bindValue(':brand', $brand);

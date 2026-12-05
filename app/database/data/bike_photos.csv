@@ -1,4 +1,7 @@
 brand,model,file,source_url
+Argon 18,Krypton,bikes/argon-18-krypton.webp,https://www.argon18.com/en/bikes/all-road/krypton/shimano-105-di2
+Argon 18,Nitrogen,bikes/argon-18-nitrogen.webp,https://www.argon18.com/en/bikes/road/nitrogen/nitrogen-shimano-105-di2
+Argon 18,Sum,bikes/argon-18-sum.webp,https://www.argon18.com/en/bikes/road/sum/shimano-105-di2
 BMC,Roadmachine (2019),bikes/bmc-roadmachine-2019.webp,https://bmc-switzerland.com/collections/bike-archive-road/products/roadmachine-01-one-bikes-bmc-19a-000154
 BMC,Roadmachine (2020–2023),bikes/bmc-roadmachine-2020-2023.webp,https://bmc-switzerland.com/collections/bike-archive-road/products/roadmachine-01-one-bikes-bmc-22-10604-011
 BMC,Roadmachine (2024–2026),bikes/bmc-roadmachine-2024-2026.webp,https://bmc-switzerland.com/collections/road-bikes/products/roadmachine-01-three-bikes-bmc-27a-000014
@@ -7,13 +10,16 @@ BMC,Teammachine R 01,bikes/bmc-teammachine-r-01.webp,https://bmc-switzerland.com
 BMC,Timemachine Road 01,bikes/bmc-timemachine-road-01.webp,https://bmc-switzerland.com/collections/bike-archive-road/products/timemachine-road-01-one-bikes-bmc-22-10616-005
 Bianchi,Infinito (2019),bikes/bianchi-infinito-2019.webp,https://www.tredz.co.uk/.Bianchi-Infinito-CV-Disc-Ultegra-2019-Road-Bike_129744.htm
 Bianchi,Infinito (2026),bikes/bianchi-infinito-2026.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/infinito/infinito/infinito/
+Bianchi,Infinito CV,bikes/bianchi-infinito-cv.webp,https://www.arrowbicycle.com/product/bianchi-infinito-cv-disc-ultegra-405908-1.htm
 Bianchi,Oltre,bikes/bianchi-oltre.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-comp-6/
 Bianchi,Oltre RC,bikes/bianchi-oltre-rc.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-rc-3/
 Bianchi,Oltre Race,bikes/bianchi-oltre-race.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-race-2/
 Bianchi,Oltre XR4 Disc,bikes/bianchi-oltre-xr4-disc.webp,https://www.tredz.co.uk/.Bianchi-Oltre-XR-4-CV-Disc-Ultegra-Di2-2019-Road-Bike_129781.htm
 Bianchi,Oltre XR4 rim brake,bikes/bianchi-oltre-xr4-rim-brake.webp,https://www.tredz.co.uk/.Bianchi-Oltre-XR4-Dura-Ace-Fulcrum-Racing-418-2020-Road-Bike_217744.htm
+Bianchi,Specialissima (2021),bikes/bianchi-specialissima-2021.webp,https://www.thebikestation.ie/bikes/road-bikes/2021-bianchi-specialissima--ultegra__1094
 Bianchi,Specialissima (2024–2026),bikes/bianchi-specialissima-2024-2026.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-rc-new/specialissima-rc-2027-2/
 Bianchi,Sprint,bikes/bianchi-sprint.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/sprint/sprint/sprint-icr/
+Cannondale,CAAD Optimo (2022–2023),bikes/cannondale-caad-optimo-2022-2023.webp,https://www.pedalonline.com/product/cannondale-caad-optimo-3-383525-1.htm
 Cannondale,CAAD13,bikes/cannondale-caad13.webp,"Cannondale 2021 Collection dealer book (CY21), CAAD13 Disc page"
 Cannondale,SuperSix EVO Gen 3,bikes/cannondale-supersix-evo-gen-3.webp,"Cannondale 2021 Collection dealer book (CY21), SuperSix EVO Carbon Disc page"
 Cannondale,SuperSix EVO Gen 5,bikes/cannondale-supersix-evo-gen-5.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-5
@@ -23,14 +29,23 @@ Cannondale,Synapse Carbon (2019–2021),bikes/cannondale-synapse-carbon-2019-202
 Cannondale,Synapse Carbon (2022),bikes/cannondale-synapse-carbon-2022.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa (p.12)
 Cannondale,Synapse Carbon (2025),bikes/cannondale-synapse-carbon-2025.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-5
 Cannondale,SystemSix,bikes/cannondale-systemsix.webp,"Cannondale 2021 Collection dealer book (CY21), SystemSix page"
+Cannondale,Topstone Alloy,bikes/cannondale-topstone-alloy.webp,https://www.bigshark.com/product/cannondale-topstone-sora-345738-1.htm
 Cannondale,Topstone Carbon,bikes/cannondale-topstone-carbon.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na (p.31)
+Canyon,Aeroad CF SLX (2020),bikes/canyon-aeroad-cf-slx-2020.webp,https://www.canyon.com/de-ch/outlet/road-bikes/aeroad-cf-slx-8.0/50002791.html
+Canyon,Endurace AL (2019–2021),bikes/canyon-endurace-al-2019-2021.webp,https://www.canyon.com/cs-cz/road-bikes/endurance-bikes/endurace/al/endurace-al-7.0/2392.html
+Canyon,Endurace AL (2024–2025),bikes/canyon-endurace-al-2024-2025.webp,https://www.canyon.com/en-gb/road-bikes/endurance-bikes/endurace/al/endurace-7-raw/3705.html
+Canyon,Endurace CF (2019–2020),bikes/canyon-endurace-cf-2019-2020.webp,https://www.canyon.com/en-gr/outlet/road-bikes/endurace-cf-7.0/50009175.html
 Canyon,Endurace CF (2024),bikes/canyon-endurace-cf-2024.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4627.html
 Canyon,Endurace CF (2026),bikes/canyon-endurace-cf-2026.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7-axs/4422.html
+Canyon,Grail AL (2019–2022),bikes/canyon-grail-al-2019-2022.webp,https://www.canyon.com/en-us/gravel/all-road/grail/grail-al/grail-al-7.0/2370.html
+Canyon,Grail CF (2023–2025),bikes/canyon-grail-cf-2023-2025.webp,https://www.canyon.com/en-gb/gravel-bikes/all-road/grail/cf-sl/grail-cf-sl-7/3095.html
 Canyon,Grizl CF SL,bikes/canyon-grizl-cf-sl.webp,https://www.canyon.com/en-us/outlet-bikes/gravel-bikes/grizl-cf-6/4141.html
 Canyon,Ultimate CF SL (2019–2022),bikes/canyon-ultimate-cf-sl-2019-2022.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-7/4612.html
 Canyon,Ultimate CF SL (2024–2026),bikes/canyon-ultimate-cf-sl-2024-2026.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-7/4612.html
 Canyon,Ultimate CFR,bikes/canyon-ultimate-cfr.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cfr/ultimate-cfr-axs/4071.html
+Cervelo,Aspero,bikes/cervelo-aspero.webp,https://www.wheelworks.com/product/cervelo-aspero-grx-rx810-401695-1.htm
 Cervelo,Caledonia-5,bikes/cervelo-caledonia-5.webp,https://www.cervelo.com/products/caledonia-5-force-axs-2027
+Cervelo,R5 (2020),bikes/cervelo-r5-2020.webp,https://www.excelsports.com/cervelo-r5-ultegra-r8000-bicycle-2019
 Cervelo,R5 (2025–2026),bikes/cervelo-r5-2025-2026.webp,https://www.cervelo.com/products/r5-dura-ace-di2-2027
 Cervelo,S5 (2019–2022),bikes/cervelo-s5-2019-2022.webp,https://excelsports.com/cervelo-s5-ultegra-di2-bicycle-2022
 Cervelo,S5 (2023–2026),bikes/cervelo-s5-2023-2026.webp,https://www.cervelo.com/products/s5-force-axs-2027
@@ -44,6 +59,7 @@ Colnago,V4,bikes/colnago-v4.webp,https://www.bike24.com/p21072721.html
 Colnago,V5Rs,bikes/colnago-v5rs.webp,https://www.bike24.com/p2928317.html
 Colnago,Y1Rs,bikes/colnago-y1rs.webp,https://www.bike24.com/p21065082.html
 Cube,Agree C:62 Race,bikes/cube-agree-c-62-race.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-one-midnightteal-n-sea/1132000
+Cube,Agree C:62 SL,bikes/cube-agree-c-62-sl.webp,https://www.certini.co.uk/bikes/road-bikes/2019-cube-agree-c62-sl-mens-road-bike--greyflash-yellow__56962
 Cube,Attain (2021),bikes/cube-attain-2021.webp,https://www.cube.eu/nl-nl/cube-attain-c-62-race-carbon-n-coalchrome/1131300
 Cube,Attain (2025),bikes/cube-attain-2025.webp,https://www.cube.eu/nl-nl/cube-attain-pro-surfblue-n-black/1130200
 Cube,Litening Aero,bikes/cube-litening-aero.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-pro-chalky-n-black/1133200
@@ -54,11 +70,23 @@ Factor,O2,bikes/factor-o2.webp,https://www.excelsports.com/factor-o2-force-axs-d
 Factor,O2 VAM,bikes/factor-o2-vam.webp,https://factorbikes.com/bikes/o2-vam
 Factor,One (2026),bikes/factor-one-2026.webp,https://factorbikes.com/bikes/one
 Factor,Ostro VAM,bikes/factor-ostro-vam.webp,https://factorbikes.com/bikes/ostro-vam
+Felt,AR (2021–2023),bikes/felt-ar-2021-2023.webp,https://www.bikeconnection.net/product/felt-bicycles-ar-advanced-105-384505-1.htm
+Felt,Breed (2019–2024),bikes/felt-breed-2019-2024.webp,https://www.altamontcyclery.com/product/felt-bicycles-breed-30-350793-1.htm
+Felt,FR (2020–2023),bikes/felt-fr-2020-2023.webp,https://www.citybikesonline.com/product/felt-bicycles-felt-fr-advanced-105-di2-90537.htm
+Felt,FR (2024),bikes/felt-fr-2024.webp,https://www.bikeconnection.net/product/felt-bicycles-fr-advanced-ultegra-di2-657474-1.htm
+Felt,VR (2021–2025),bikes/felt-vr-2021-2025.webp,https://www.machineryrowbicycles.com/product/felt-bicycles-vr-advanced-105-384484-1.htm
+Focus,Izalco Max (2020),bikes/focus-izalco-max-2020.webp,https://www.prologuecycling.co.uk/bikes/road-bikes/2020-focus-izalco-max-disc-97-shimano-ultegra-di2-carbon-road-bike__15416
+Focus,Izalco Max (2024–2025),bikes/focus-izalco-max-2024-2025.webp,https://www.focus-bikes.com/int/izalco-max-8-7
+Giant,Contend (2020),bikes/giant-contend-2020.webp,https://www.giant-bicycles.com/us/contend-1-2020
+Giant,Contend (2021–2027),bikes/giant-contend-2021-2027.webp,https://www.giant-bicycles.com/us/contend-3-2022
 Giant,Defy Advanced (2019–2023),bikes/giant-defy-advanced-2019-2023.webp,https://www.giant-bicycles.com/us/defy-advanced-3-2019
 Giant,Defy Advanced (2024–2027),bikes/giant-defy-advanced-2024-2027.webp,https://www.giant-bicycles.com/us/defy-advanced-2-2024
 Giant,Propel Advanced (2019–2022),bikes/giant-propel-advanced-2019-2022.webp,https://www.giant-bicycles.com/us/propel-advanced-1-disc-2019
 Giant,Propel Advanced (2023–2026),bikes/giant-propel-advanced-2023-2026.webp,https://www.giant-bicycles.com/us/propel-advanced-1-2023
 Giant,Propel Advanced (2027),bikes/giant-propel-advanced-2027.webp,https://www.giant-bicycles.com/us/propel-advanced-2-2027
+Giant,Revolt (2020–2021),bikes/giant-revolt-2020-2021.webp,https://www.giant-bicycles.com/us/revolt-2-2020
+Giant,Revolt (2022–2025),bikes/giant-revolt-2022-2025.webp,https://www.giant-bicycles.com/us/revolt-2-2022
+Giant,Revolt Advanced (2023–2024),bikes/giant-revolt-advanced-2023-2024.webp,https://www.giant-bicycles.com/us/revolt-advanced-1-2023
 Giant,TCR Advanced (2019–2020),bikes/giant-tcr-advanced-2019-2020.webp,https://www.giant-bicycles.com/us/tcr-advanced-1-disc-kom-2019
 Giant,TCR Advanced (2021–2024),bikes/giant-tcr-advanced-2021-2024.webp,https://www.giant-bicycles.com/us/tcr-advanced-disc-2-pc-2021
 Lapierre,Aircode DRS,bikes/lapierre-aircode-drs.webp,https://www.tredz.co.uk/.Lapierre-Aircode-DRS-8-0-2021-Road-Bike_236850.htm
@@ -68,6 +96,10 @@ Lapierre,Pulsium (2025),bikes/lapierre-pulsium-2025.webp,https://lapierrebikes.c
 Lapierre,Xelius DRS,bikes/lapierre-xelius-drs.webp,https://lapierrebikes.com/en-int/products/xelius-drs-60-lxbta
 Lapierre,Xelius SL (2020),bikes/lapierre-xelius-sl-2020.webp,https://www.tredz.co.uk/.Lapierre-Xelius-SL-5-0-Disc-2021-Road-Bike_236866.htm
 Lapierre,Xelius SL (2022–2023),bikes/lapierre-xelius-sl-2022-2023.webp,https://www.tredz.co.uk/.Lapierre-Xelius-SL-9-0-2022-Road-Bike_248798.htm
+Look,765 Optimum,bikes/look-765-optimum.webp,https://www.lookcycle.com/us-en/products/bikes/road-bikes/endurance/765-optimum-105-shimano-rs171
+Look,785 Huez (2019–2020),bikes/look-785-huez-2019-2020.webp,https://www.tradeinn.com/bikeinn/en/look-785-huez-rs-ultegra-ksyrium-road-bike/137097582/p
+Look,785 Huez (2024–2026),bikes/look-785-huez-2024-2026.webp,https://www.lookcycle.com/us-en/products/bikes/road-bikes/altitude/785-huez-proteam-white
+Look,795 Blade (2025–2026),bikes/look-795-blade-2025-2026.webp,https://www.lookcycle.com/us-en/products/bikes/road-bikes/aero/795-blade-rs
 Merida,Reacto (2019–2020),bikes/merida-reacto-2019-2020.webp,https://www.merida-bikes.com/en/bike/archive/596/reacto-8000-e
 Merida,Reacto (2021–2026),bikes/merida-reacto-2021-2026.webp,https://www.merida-bikes.com/en/bike/archive/5636/reacto-4000
 Merida,Reacto Lite (2019–2020),bikes/merida-reacto-lite-2019-2020.webp,https://www.merida-bikes.com/en/bike/archive/599/reacto-400
@@ -80,42 +112,71 @@ Orbea,Orca (2021),bikes/orbea-orca-2021.webp,https://www.tredz.co.uk/.Orbea-ORCA
 Orbea,Orca Aero (2020–2021),bikes/orbea-orca-aero-2020-2021.webp,https://www.tredz.co.uk/.Orbea-Orca-Aero-M20-Team-D-2020-Road-Bike_219467.htm
 Orbea,Orca Aero (2022–2023),bikes/orbea-orca-aero-2022-2023.webp,https://www.orbea.com/en-gb/orca-aero-m30ltd
 Orbea,Orca OMX,bikes/orbea-orca-omx.webp,https://www.orbea.com/en-gb/orca-m30
+Orbea,Terra (2022–2024),bikes/orbea-terra-2022-2024.webp,https://www.wheelworks.com/product/orbea-terra-h30-399433-1.htm
+Orbea,Terra (2025–2026),bikes/orbea-terra-2025-2026.webp,https://www.orbea.com/en-gb/terra-m30team
 Pinarello,Dogma F (2021–2023),bikes/pinarello-dogma-f-2021-2023.webp,https://www.excelsports.com/pinarello-dogma-f-disk-dura-ace-di2-bicycle
 Pinarello,Dogma F12,bikes/pinarello-dogma-f12.webp,https://www.excelsports.com/pinarello-dogma-f12-dura-ace-di2-disk-bicycle
 Pinarello,Dogma X,bikes/pinarello-dogma-x.webp,https://pinarello.com/global/en/bikes/road/endurance/dogma-x/dogma-x-dura-ace-di2
 Pinarello,F,bikes/pinarello-f.webp,https://excelsports.com/pinarello-f7-ultegra-r8170-di2-bicycle
 Pinarello,Prince,bikes/pinarello-prince.webp,https://www.excelsports.com/pinarello-prince-ultegra-r8070-di2-disc-bicycle
 Pinarello,X9,bikes/pinarello-x9.webp,https://pinarello.com/global/en/bikes/road/endurance/pinarello-x/pinarello-x9-dura-ace-di2
+Ridley,Fenix SLA Disc,bikes/ridley-fenix-sla-disc.webp,https://www.tradeinn.com/bikeinn/en/ridley-fenix-sla-disc-105-mix-road-bike/138347936/p
+Ridley,Fenix SLiC,bikes/ridley-fenix-slic.webp,https://www.tradeinn.com/bikeinn/en/ridley-fenix-slic-105-di2-2024-road-bike/140251853/p
+Ridley,Helium SLX,bikes/ridley-helium-slx.webp,https://www.tradeinn.com/bikeinn/en/ridley-helium-slx-disc-carbon-ultegra-2021-road-bike/137893533/p
+Ridley,Noah Fast Disc,bikes/ridley-noah-fast-disc.webp,https://www.tradeinn.com/bikeinn/en/ridley-noah-fast-disc-carbon-ultegra-di2-2020-road-bike/137893568/p
+Rose,Backroad (2025–2026),bikes/rose-backroad-2025-2026.webp,https://www.rosebikes.com/p/rose-backroad-force-axs-2725747
 Santa Cruz,Hightower,bikes/santa-cruz-hightower.webp,https://www.santacruzbicycles.com/collections/hightower/products/hightower-gx-axs-2026
 Scott,Addict (2019),bikes/scott-addict-2019.webp,https://www.scott-sports.com/us/en/product/scott-addict-20-disc-pearl-white-bike
+Scott,Addict (2022–2024),bikes/scott-addict-2022-2024.webp,https://www.echeloncyclesnyc.com/product/scott-addict-20-396089-1.htm
 Scott,Addict (2026),bikes/scott-addict-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-20-bike
+Scott,Addict Gravel (2022–2025),bikes/scott-addict-gravel-2022-2025.webp,https://www.hangar15bicycles.com/product/scott-addict-gravel-20-396296-1.htm
+Scott,Addict Gravel (2026–2027),bikes/scott-addict-gravel-2026-2027.webp,https://www.scott-sports.com/us/en/product/scott-addict-gravel-30-bike
 Scott,Addict RC (2020–2023),bikes/scott-addict-rc-2020-2023.webp,https://www.scott-sports.com/us/en/product/scott-addict-rc-20-bike-2021
 Scott,Foil,bikes/scott-foil.webp,https://www.tredz.co.uk/.Scott-Foil-20-2019-Road-Bike_200988.htm
 Scott,Foil RC,bikes/scott-foil-rc.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-20-bike
 Scott,Spark RC,bikes/scott-spark-rc.webp,https://www.scott-sports.com/za/en/product/scott-spark-rc-team-issue-bike
+Scott,Speedster (2022–2023),bikes/scott-speedster-2022-2023.webp,https://www.atlantacycling.com/product/scott-speedster-20-396114-1.htm
 Specialized,Aethos,bikes/specialized-aethos.webp,https://www.specialized.com/us/en/s-works-aethos-sram-red-axs/p/4221535
 Specialized,Aethos 2,bikes/specialized-aethos-2.webp,https://www.specialized.com/us/en/aethos-2-expert-sram-force-axs/p/4263244
+Specialized,Allez (2019–2020),bikes/specialized-allez-2019-2020.webp,https://www.specialized.com/ca/en/allez-sport/p/171312
+Specialized,Allez (2023–2026),bikes/specialized-allez-2023-2026.webp,https://www.specialized.com/us/en/allez-comp-shimano-105/p/4221810
 Specialized,Allez Sprint Comp,bikes/specialized-allez-sprint-comp.webp,https://www.specialized.com/us/en/allez-sprint-comp/p/154234
 Specialized,Allez Sprint Disc,bikes/specialized-allez-sprint-disc.webp,https://www.specialized.com/us/en/allez-sprint-comp-disc/p/184442
 Specialized,Allez Sprint Frameset,bikes/specialized-allez-sprint-frameset.webp,https://www.specialized.com/us/en/allez-sprint-comp-shimano-105/p/216918
+Specialized,Crux (2020),bikes/specialized-crux-2020.webp,https://www.specialized.com/ca/en/crux-elite/p/171344
+Specialized,Crux (2022–2025),bikes/specialized-crux-2022-2025.webp,https://www.specialized.com/us/en/s-works-crux-sram-red-xplr/p/4223487
+Specialized,Crux 5,bikes/specialized-crux-5.webp,https://www.specialized.com/us/en/crux-5-expert-sram-force-xplr/p/4294830
+Specialized,Crux DSW,bikes/specialized-crux-dsw.webp,https://www.specialized.com/us/en/crux-dsw-comp-sram-apex-xplr/p/4295562
+Specialized,Diverge (2019–2020),bikes/specialized-diverge-2019-2020.webp,https://www.specialized.com/us/en/diverge-comp/p/171307
+Specialized,Diverge 4,bikes/specialized-diverge-4.webp,https://www.specialized.com/us/en/diverge-4-pro-sram-force-xplr/p/4296445
 Specialized,Diverge Comp Carbon,bikes/specialized-diverge-comp-carbon.webp,https://www.specialized.com/us/en/diverge-4-comp-carbon-sram-apex-axss1000/p/4223513
+Specialized,Diverge E5 (2022–2026),bikes/specialized-diverge-e5-2022-2026.webp,https://www.specialized.com/us/en/diverge-comp-e5-sram-apex/p/199975
+Specialized,Diverge STR,bikes/specialized-diverge-str.webp,https://www.specialized.com/us/en/diverge-str-expert/p/200578
 Specialized,Roubaix (2019),bikes/specialized-roubaix-2019.webp,https://www.specialized.com/us/en/roubaix-expert/p/154667
 Specialized,Roubaix (2020–2022),bikes/specialized-roubaix-2020-2022.webp,https://www.specialized.com/us/en/roubaix-expert-shimano-ultegra-di2/p/199908
 Specialized,Roubaix SL8,bikes/specialized-roubaix-sl8.webp,https://www.specialized.com/us/en/roubaix-sl8-expert-sram-force-axs/p/4263266
+Specialized,Ruby (women's),bikes/specialized-ruby-women-s.webp,https://www.specialized.com/ca/en/ruby-comp/p/154486
 Specialized,Stumpjumper 15,bikes/specialized-stumpjumper-15.webp,https://www.specialized.com/us/en/stumpjumper-15-evo-comp-sram-s-1000-axs-fox-rhythm/p/4221472
 Specialized,Tarmac SL6,bikes/specialized-tarmac-sl6.webp,https://www.specialized.com/us/en/tarmac-sl6-comp/p/175298
 Specialized,Tarmac SL7,bikes/specialized-tarmac-sl7.webp,https://www.specialized.com/us/en/tarmac-sl7-expert-sram-rival-axs/p/216926
 Specialized,Tarmac SL9,bikes/specialized-tarmac-sl9.webp,https://www.specialized.com/us/en/tarmac-sl9-expert-sram-force-axs/p/4293530
 Specialized,Venge,bikes/specialized-venge.webp,https://www.specialized.com/us/en/venge-pro/p/171339
+Trek,Checkpoint Gen 1,bikes/trek-checkpoint-gen-1.webp,https://www.dannyscycles.com/product/trek-checkpoint-alr-5-345561-1.htm
+Trek,Checkpoint Gen 2,bikes/trek-checkpoint-gen-2.webp,https://www.schellers.com/product/trek-checkpoint-sl-5-398324-1.htm
 Trek,Checkpoint Gen 3,bikes/trek-checkpoint-gen-3.webp,https://www.trekbikes.com/us/en_US/bikes/bikepacking-touring-bikes/checkpoint/checkpoint-sl/checkpoint-sl-5-axs-gen-3/p/47071/
+Trek,Domane AL,bikes/trek-domane-al.webp,https://www.trekofclt.com/product/trek-domane-al-2-rim-379121-1.htm
+Trek,Domane AL Gen 4,bikes/trek-domane-al-gen-4.webp,https://www.bicyclehabitat.com/product/trek-domane-al-2-gen-4-551489-1.htm
 Trek,Domane SL Gen 3-4,bikes/trek-domane-sl-gen-3-4.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/domane/domane-sl/domane-sl-6-disc/p/23389/
 Trek,Domane SL Gen 5,bikes/trek-domane-sl-gen-5.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/domane/domane-slr/domane-slr-7-gen-5/p/79925/
+Trek,Emonda ALR (2019–2022),bikes/trek-emonda-alr-2019-2022.webp,https://www.paloaltobicycles.com/product/trek-emonda-alr-5-disc-345301-1.htm
+Trek,Emonda ALR (2023),bikes/trek-emonda-alr-2023.webp,https://www.trekofclt.com/product/trek-emonda-alr-5-713307-1.htm
 Trek,Emonda SLR (2019–2020),bikes/trek-emonda-slr-2019-2020.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/%C3%A9monda/%C3%A9monda-slr/%C3%A9monda-slr-7-disc/p/23183/
 Trek,Emonda SLR (2021–2023),bikes/trek-emonda-slr-2021-2023.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/%C3%A9monda/%C3%A9monda-slr/%C3%A9monda-slr-7/p/32565/
 Trek,Fuel EX,bikes/trek-fuel-ex.webp,https://www.trekbikes.com/us/en_US/bikes/mountain-bikes/trail-mountain-bikes/fuel-ex/c/B511/
 Trek,Madone SLR Gen 6,bikes/trek-madone-slr-gen-6.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/madone/madone-slr/madone-slr-7-disc/p/29893/
 Trek,Madone SLR Gen 7,bikes/trek-madone-slr-gen-7.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/madone/madone-slr/madone-slr-7-gen-7/p/37025/
 Trek,Madone SLR Gen 8,bikes/trek-madone-slr-gen-8.webp,https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/madone/madone-slr/madone-slr-7-gen-8/p/46687/
+Wilier,Cento1 Air,bikes/wilier-cento1-air.webp,https://www.kingstoncyclery.com/product/wilier-triestina-cento1-air-ultegra-322040-1.htm
 Wilier,Cento10,bikes/wilier-cento10.webp,https://www.wilier.com/en/bikes-archive/2024/cento10-sl
 Wilier,Filante ID2,bikes/wilier-filante-id2.webp,https://www.wilier.com/en/bikes-archive/2026/filante-slr-id2-my2026
 Wilier,Filante SL,bikes/wilier-filante-sl.webp,https://www.wilier.com/en/bikes-archive/2024/filante-sl
