@@ -35,7 +35,9 @@
         <line v-bind="seg(g.ttRear, g.ttFront)" />
         <line v-bind="seg(g.bb, g.dtFront)" />
         <line v-bind="seg(g.htTop, g.htBot)" class="gd__headtube" :class="{ 'gd__assumed': !g.has.htl }" />
-        <line v-bind="seg(g.htBot, g.front)" :class="{ 'gd__assumed': !g.has.fork }" />
+        <line v-bind="seg(g.htBot, g.crown)" :class="{ 'gd__assumed': !g.has.fork }" />
+        <line v-bind="seg(g.crown, g.bladeTop)" :class="{ 'gd__assumed': !g.has.fork }" />
+        <line v-bind="seg(g.bladeTop, g.front)" :class="{ 'gd__assumed': !g.has.fork }" />
         <line v-bind="seg(g.seatTop, g.saddle)" class="gd__post" />
         <line v-bind="seg(g.htTop, g.stemEnd)" class="gd__post" />
       </g>
@@ -97,10 +99,12 @@ const g = computed(() => {
   const sta = rad(num(b.seat_tube_angle) ?? 73.5)
   const drop = num(b.bb_drop_mm) ?? 70
   const cs = num(b.chainstay_length_mm) ?? 410
-  const offset = num(b.fork_offset_mm) ?? 45
   const tyre = num(b.tyre_mm) ?? (gravel ? 40 : 28)
   const rimR = rimBsd(b) / 2
   const R = rimR + tyre
+  // Fork offset: published, else worked back from the published trail so the drawing shows that trail exactly.
+  const trailPub = num(b.trail_mm)
+  const offset = num(b.fork_offset_mm) ?? (trailPub !== null ? R * Math.cos(hta) - trailPub * Math.sin(hta) : 45)
   const down = { x: Math.cos(hta), y: -Math.sin(hta) }
   const htTop = { x: reach, y: stack }
   const htl = num(b.head_tube_mm)
@@ -129,11 +133,15 @@ const g = computed(() => {
   const ttRear = { x: seatDir.x * ttRearLen, y: seatDir.y * ttRearLen }
   const ttFront = { x: htTop.x + 22 * down.x, y: htTop.y + 22 * down.y }
   const dtFront = { x: htBot.x - 30 * down.x, y: htBot.y - 30 * down.y }
+  // Fork: the crown sits on the steering axis, the blade runs parallel to it, `offset` mm in front.
+  const fwd = { x: Math.sin(hta), y: Math.cos(hta) }
+  const crown = { x: htBot.x + 18 * down.x, y: htBot.y + 18 * down.y }
+  const bladeTop = { x: crown.x + offset * fwd.x, y: crown.y + offset * fwd.y }
   const saddle = { x: seatDir.x * (seatLen + 170), y: seatDir.y * (seatLen + 170) }
   const stemEnd = { x: htTop.x + 100, y: htTop.y + 40 }
   return {
     stack, reach, hta, sta, drop, cs, offset, R, rimR, htTop, htBot, front, rear, groundY, axisGround, axisAtAxle,
-    seatTop, seatMeasureTop, ttRear, ttFront, dtFront, saddle, stemEnd, bb: { x: 0, y: 0 }, seatDir,
+    seatTop, seatMeasureTop, crown, bladeTop, ttRear, ttFront, dtFront, saddle, stemEnd, bb: { x: 0, y: 0 }, seatDir,
     has: { stl: !!stl, htl: !!htl, fork: !!(htl || forkLen) },
   }
 })
@@ -145,7 +153,7 @@ const box = computed(() => {
   const x0 = f.rear.x - f.R - 30
   const x1 = f.front.x + f.R + 30
   const yTop = Math.max(f.saddle.y, f.stemEnd.y, f.stack) + 70
-  const yBot = f.groundY - 40
+  const yBot = f.groundY - 130
   return { x0, y0: -yTop, w: x1 - x0, h: yTop - yBot }
 })
 const viewBox = computed(() => `${box.value.x0} ${box.value.y0} ${box.value.w} ${box.value.h}`)
@@ -252,7 +260,8 @@ const dims = computed(() => {
     }
     case 'trail': {
       const c = { x: f.front.x, y: f.groundY }
-      return [lin(c, f.axisGround, { x: 0, y: -1 }, 26, v)]
+      const d = lin(c, f.axisGround, { x: 0, y: -1 }, 30, null)
+      return [{ ...d, text: { x: (c.x + f.axisGround.x) / 2, y: f.groundY - 30 - fs.value * 1.4, s: v } }]
     }
     case 'wb':
       return [lin(f.rear, f.front, { x: 0, y: -1 }, f.R * 0.55, v)]

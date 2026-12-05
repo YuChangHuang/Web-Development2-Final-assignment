@@ -147,6 +147,58 @@ def norm_size(s):
     return s.split('/')[0] if '/' in s and not s.split('/')[0].isdigit() else s
 
 
+def fill_group(group, sizes, url):
+    """Fill empty detail and base cells of one model's rows from a chart, matching sizes by label + stack/reach."""
+    filled = 0
+    for r in group:
+        match = [d for d in sizes if norm_size(d['size']) == norm_size(r['frame_size'])
+                 and close(d['stack'], r['stack_mm'], 1.5) and close(d['reach'], r['reach_mm'], 1.5)]
+        if not match:
+            # Labels differ ("S" vs "SM", "50" vs "500"): fall back to the one size with the same stack and reach.
+            match = [d for d in sizes if close(d['stack'], r['stack_mm'], 0.6) and close(d['reach'], r['reach_mm'], 0.6)]
+            if len({(d['stack'], d['reach'], norm_size(d['size'])) for d in match}) != 1:
+                continue
+        d = max(match, key=lambda x: sum(1 for v in x.values() if v not in ('', None)))
+        for c, v in details_from(d, url).items():
+            if not r.get(c):
+                r[c] = v
+        for c, dc in BASE_FROM_DETAIL.items():
+            if not r.get(c) and d.get(dc) not in ('', None):
+                # A seat angle equal to the head angle is a copy slip on the source page.
+                if c == 'seat_tube_angle' and close(d[dc], d.get('hta'), 0.01):
+                    continue
+                r[c] = fmt(d[dc])
+        filled += 1
+    return filled
+
+
+def enrich_from_blocks(rows):
+    """Rows copied from a brand page: fill details from a Bike Insights chart of the same model
+    (sources/enrich_models.csv names the page for each model; charts are in sources/enrich_*.txt)."""
+    from glob import glob
+    import importlib
+    blocks_mod = importlib.import_module('geometry_blocks')
+    cfg_path = os.path.join(SRC, 'enrich_models.csv')
+    if not os.path.exists(cfg_path):
+        return 0
+    blocks = {}
+    for p in sorted(glob(os.path.join(SRC, 'enrich_*.txt'))):
+        bl = blocks_mod.read(p)
+        if not blocks_mod.check(bl):
+            raise SystemExit('Checksum mismatch in ' + p)
+        for b in bl:
+            blocks[b['key']] = b
+    filled = 0
+    with open(cfg_path, newline='', encoding='utf-8') as fh:
+        for c in csv.DictReader(fh):
+            b = blocks.get(c['page'])
+            if not b:
+                raise SystemExit('No block for ' + c['page'])
+            group = [r for r in rows if r['brand'] == c['brand'] and r['model'] == c['model']]
+            filled += fill_group(group, normalise_units([dict(x) for x in b['rows']]), BI + c['page'])
+    return filled
+
+
 def enrich_existing(rows, pages):
     """Fill NEW_COLS (and empty base cells) for rows whose stack and reach match a cited page."""
     filled = 0
@@ -164,26 +216,7 @@ def enrich_existing(rows, pages):
             continue
         for key in cands:
             sizes = normalise_units([pick(g) for g in pages[key].get('geos', [])])
-            url = BI + key
-            for r in group:
-                match = [d for d in sizes if norm_size(d['size']) == norm_size(r['frame_size'])
-                         and close(d['stack'], r['stack_mm'], 1.5) and close(d['reach'], r['reach_mm'], 1.5)]
-                if not match:
-                    # Labels differ ("S" vs "SM", "50" vs "500"): fall back to the one size with the same stack and reach.
-                    match = [d for d in sizes if close(d['stack'], r['stack_mm'], 0.6) and close(d['reach'], r['reach_mm'], 0.6)]
-                    if len({(d['stack'], d['reach'], norm_size(d['size'])) for d in match}) != 1:
-                        continue
-                d = max(match, key=lambda x: sum(1 for v in x.values() if v not in ('', None)))
-                for c, v in details_from(d, url).items():
-                    if not r.get(c):
-                        r[c] = v
-                for c, dc in BASE_FROM_DETAIL.items():
-                    if not r.get(c) and d.get(dc) not in ('', None):
-                        # A seat angle equal to the head angle is a copy slip on the source page.
-                        if c == 'seat_tube_angle' and close(d[dc], d.get('hta'), 0.01):
-                            continue
-                        r[c] = fmt(d[dc])
-                filled += 1
+            filled += fill_group(group, sizes, BI + key)
     return filled
 
 
@@ -243,6 +276,7 @@ def main():
     with open(os.path.join(SRC, 'bikeinsights_existing.json'), encoding='utf-8') as fh:
         pages = json.load(fh)
     filled = enrich_existing(rows, pages)
+    filled += enrich_from_blocks(rows)
     added = append_new(rows)
     with open(BIKES, 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=ALL_COLS, lineterminator='\n')

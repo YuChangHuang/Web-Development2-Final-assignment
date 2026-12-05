@@ -107,6 +107,7 @@
           </dl>
           <p class="bd-specs__more small text-secondary">
             Size {{ bike.frame_size }}. <a href="#geometry" @click.prevent="scrollToChart">Full chart with every size ↓</a>
+            · <a href="#versions" @click.prevent="scrollTo('versions')">Versions and stock parts ↓</a>
           </p>
           <router-link :to="{ path: '/ranking', query: { type: discipline } }" class="btn btn-outline-dark w-100 mt-3">
             Compare your size across all {{ disciplineLabel }} bikes →
@@ -133,6 +134,12 @@
           </p>
         </div>
       </div>
+      <BikeVersions
+        :bike-id="Number(bike.id)"
+        :model-key="`${bike.brand}|${bike.model}|${bike.year}`"
+        :model-name="title"
+        :frame-size="String(bike.frame_size ?? '')"
+      />
       <section v-if="variants.length" id="geometry" class="bd-all">
         <span class="rl-eyebrow">Geometry chart</span>
         <h2 class="bd-all__title">{{ title }}, every number</h2>
@@ -164,6 +171,7 @@ import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
 import FitFeedback from '@/components/FitFeedback.vue'
 import GeometryChart from '@/components/GeometryChart.vue'
+import BikeVersions from '@/components/BikeVersions.vue'
 import { cellValue, derived, formatValue, GEOMETRY_GROUPS } from '@/utils/geometry'
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, measurementParams, saveGuestMeasurements } from '@/utils/measurements'
@@ -307,8 +315,11 @@ function hostOf(u) {
     return 'link'
   }
 }
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 function scrollToChart() {
-  document.getElementById('geometry')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  scrollTo('geometry')
 }
 
 function normalizeSizeOptions(raw) {

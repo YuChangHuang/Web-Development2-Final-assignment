@@ -49,6 +49,34 @@ class BikeBuildService
         return $year >= $from && $year <= $to;
     }
 
+    /**
+     * The versions (stock builds) sold on one catalogue frame: same brand and model, a model year inside the
+     * frame's years. Newest first; each lists its parts per frame size.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function forBike(BikeModel $bike): array
+    {
+        $from = (int) $bike->year;
+        $to = (int) ($bike->year_to ?: $bike->year);
+        $out = [];
+        foreach ($this->builds->byModel($bike->brand, $bike->model) as $r) {
+            $last = (int) ($r['year_to'] ?: $r['year']);
+            if ($last < $from || (int) $r['year'] > $to) {
+                continue;
+            }
+            $b = &$out[$r['build_key']];
+            $b ??= [
+                'build_key' => $r['build_key'], 'build_name' => $r['build_name'], 'year' => $r['year'], 'year_to' => $r['year_to'],
+                'source_url' => $r['source_url'], 'data_note' => $r['data_note'], 'unverified' => $r['unverified'],
+                'checked_on' => $r['checked_on'], 'sizes' => [],
+            ];
+            $b['sizes'][(string) $r['frame_size']] = ['parts' => $r['parts'], 'estimated' => $r['estimated'] ?? []];
+            unset($b);
+        }
+        return array_values($out);
+    }
+
     /** Everything the picker needs, in one response (the data set is small). */
     public function catalogue(): array
     {

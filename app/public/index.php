@@ -47,6 +47,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/api/bikes', ['App\Controllers\Api\BikesApiController', 'index']);
     $r->addRoute('GET', '/api/bikes/facets', ['App\Controllers\Api\BikesApiController', 'facets']);
     $r->addRoute('GET', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'show']);
+    $r->addRoute('GET', '/api/bikes/{id:\d+}/builds', ['App\Controllers\Api\BikeBuildsApiController', 'forBike']);
     $r->addRoute('POST', '/api/bikes', ['App\Controllers\Api\BikesApiController', 'store']);
     $r->addRoute('PUT', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'update']);
     $r->addRoute('DELETE', '/api/bikes/{id}', ['App\Controllers\Api\BikesApiController', 'destroy']);
