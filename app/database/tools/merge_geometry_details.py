@@ -20,6 +20,7 @@ Only published values are copied. Nothing is calculated or guessed here: the sit
 out stack-to-reach, trail and the like from these numbers and labels them as calculated.
 """
 import csv
+import re
 import json
 import os
 import sys
@@ -178,6 +179,9 @@ def enrich_existing(rows, pages):
                         r[c] = v
                 for c, dc in BASE_FROM_DETAIL.items():
                     if not r.get(c) and d.get(dc) not in ('', None):
+                        # A seat angle equal to the head angle is a copy slip on the source page.
+                        if c == 'seat_tube_angle' and close(d[dc], d.get('hta'), 0.01):
+                            continue
                         r[c] = fmt(d[dc])
                 filled += 1
     return filled
@@ -217,7 +221,7 @@ def append_new(rows):
                     note += ' ' + c['note']
                 r = {
                     'category': c['category'], 'brand': c['brand'], 'model': c['model'], 'year': c['year'],
-                    'year_to': c.get('year_to', ''), 'frame_size': d['size'], 'stack_mm': fmt(d['stack']),
+                    'year_to': c.get('year_to', ''), 'frame_size': re.sub(r'^(\d+)\s*cm$', r'\1', d['size'].strip()), 'stack_mm': fmt(d['stack']),
                     'reach_mm': fmt(d['reach']), 'head_tube_angle': fmt(d['hta']), 'seat_tube_angle': fmt(d['sta']),
                     'chainstay_length_mm': fmt(d['cs']), 'wheelbase_mm': fmt(d['wb']), 'front_center_mm': fmt(d['fc']),
                     'bb_drop_mm': fmt(d['bbdrop']), 'trail_mm': '', 'fork_offset_mm': fmt(d['offset']),

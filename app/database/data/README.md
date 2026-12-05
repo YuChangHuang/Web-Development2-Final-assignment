@@ -21,7 +21,7 @@ The current numbers were copied from two geometry databases, [Bike Insights](htt
 They have not yet been checked against each manufacturer's own website. Do that before the site launches,
 and switch `source_url` to the manufacturer page when you do.
 
-## Coverage (1024 frame sizes, 156 models, 19 brands, model years 2019–2027)
+## Coverage (1394 frame sizes, 215 models, 25 brands, model years 2019–2027)
 
 Road bikes from 2019 to 2026 for the main brands. When later years keep the same chart, one row covers them
 through `year_to` (`data_note` says which year pages were compared). When a brand sold several generations under
@@ -31,30 +31,36 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 
 | Brand | Models (years) | Sizes |
 |---|---|---|
+| Argon 18 | Krypton 2023, Nitrogen 2026, Sum 2026 | 18 |
 | BMC | Roadmachine (2019), Roadmachine (2020–2023), Roadmachine (2024–2026), Teammachine ALR 2019, Teammachine R 01 2024, Teammachine SLR01 2020–2024, Teammachine SLR01 Gen 5 2026, Timemachine Road 01 2020 | 47 |
 | Bianchi | Infinito (2019), Infinito (2026), Infinito CV 2021–2025, Oltre 2023–2025, Oltre RC 2025, Oltre Race 2026, Oltre XR4 Disc 2020, Oltre XR4 rim brake 2021, Specialissima (2021), Specialissima (2024–2026), Sprint 2020–2026 | 73 |
-| Cannondale | CAAD13 2020–2022, SuperSix EVO 2023–2025, SuperSix EVO Gen 3 2020–2022, SuperSix EVO Gen 5 2026, Synapse Alloy (2019–2021), Synapse Alloy (2023–2024), Synapse Carbon (2019–2021), Synapse Carbon (2022), Synapse Carbon (2025), SystemSix 2019–2021, Topstone Carbon 2024 | 77 |
-| Canyon | Aeroad CF SLX (2020), Aeroad CF SLX (2021–2026), Endurace CF (2024), Endurace CF (2026), Grizl CF SL 2024, Ultimate CF SL (2019–2022), Ultimate CF SL (2024–2026), Ultimate CFR 2025–2026 | 55 |
-| Cervelo | Caledonia-5 2021–2023, R5 (2022–2024), R5 (2025–2026), S5 (2019–2022), S5 (2023–2026), Soloist (2023–2025), Soloist (2026) | 41 |
+| Cannondale | CAAD Optimo (2022–2023), CAAD13 2020–2022, SuperSix EVO 2023–2025, SuperSix EVO Gen 3 2020–2022, SuperSix EVO Gen 5 2026, Synapse Alloy (2019–2021), Synapse Alloy (2023–2024), Synapse Carbon (2019–2021), Synapse Carbon (2022), Synapse Carbon (2025), SystemSix 2019–2021, Topstone Alloy 2019–2026, Topstone Carbon 2024 | 88 |
+| Canyon | Aeroad CF SLX (2020), Aeroad CF SLX (2021–2026), Endurace AL (2019–2021), Endurace AL (2024–2025), Endurace CF (2019–2020), Endurace CF (2024), Endurace CF (2026), Grail AL (2019–2022), Grail CF (2023–2025), Grizl CF SL 2024, Ultimate CF SL (2019–2022), Ultimate CF SL (2024–2026), Ultimate CFR 2025–2026 | 90 |
+| Cervelo | Aspero 2020–2026, Caledonia-5 2021–2023, R5 (2020), R5 (2022–2024), R5 (2025–2026), S5 (2019–2022), S5 (2023–2026), Soloist (2023–2025), Soloist (2026) | 53 |
 | Colnago | C64 2020, C68 Road 2022, C72 2026, Concept 2019, Steelnovo 2026, V2R 2019, V3 2019, V3Rs 2020, V4 2026, V4Rs 2023, V5Rs 2025, Y1Rs 2024 | 84 |
 | Cube | Agree C:62 Race 2023–2025, Agree C:62 SL 2019, Attain (2021), Attain (2025), Litening Aero 2023, Litening Air 2022–2026, Litening C:68X 2021 | 44 |
 | Factor | Monza 2025, O2 2019–2025, O2 VAM 2023–2024, One (2021), One (2026), Ostro VAM 2021–2026 | 38 |
-| Giant | Defy Advanced (2019–2023), Defy Advanced (2024–2027), Propel Advanced (2019–2022), Propel Advanced (2023–2026), Propel Advanced (2027), TCR Advanced (2019–2020), TCR Advanced (2021–2024), TCR Advanced Pro 2025–2027 | 47 |
+| Felt | AR (2021–2023), Breed (2019–2024), FR (2020–2023), FR (2024), VR (2021–2025) | 33 |
+| Focus | Izalco Max (2020), Izalco Max (2024–2025) | 14 |
+| Giant | Contend (2020), Contend (2021–2027), Defy Advanced (2019–2023), Defy Advanced (2024–2027), Propel Advanced (2019–2022), Propel Advanced (2023–2026), Propel Advanced (2027), Revolt (2020–2021), Revolt (2022–2025), Revolt Advanced (2023–2024), TCR Advanced (2019–2020), TCR Advanced (2021–2024), TCR Advanced Pro 2025–2027 | 76 |
 | Lapierre | Aircode DRS 2021–2023, Aircode SL Ultimate 2020, Pulsium (2023), Pulsium (2025), Xelius DRS 2025–2026, Xelius SL (2020), Xelius SL (2022–2023) | 36 |
+| Look | 765 Optimum 2023–2026, 785 Huez (2019–2020), 785 Huez (2024–2026), 795 Blade (2020–2023), 795 Blade (2025–2026) | 26 |
 | Merida | Reacto (2019–2020), Reacto (2021–2026), Reacto Lite (2019–2020), Scultura (2019–2021), Scultura (2022–2026), Scultura Endurance 2021–2026 | 38 |
-| Orbea | Avant 2021, Orca (2019), Orca (2021), Orca Aero (2020–2021), Orca Aero (2022–2023), Orca OMX 2024–2026 | 42 |
+| Orbea | Avant 2021, Orca (2019), Orca (2021), Orca Aero (2020–2021), Orca Aero (2022–2023), Orca OMX 2024–2026, Terra (2022–2024), Terra (2025–2026) | 54 |
 | Pinarello | Dogma F (2021–2023), Dogma F (2024–2026), Dogma F12 2020, Dogma X 2023–2025, F 2023–2025, Prince 2021, X9 2025 | 73 |
 | Ridley | Falcn 2023, Fenix SL Disc 2019, Fenix SLA Disc 2020, Fenix SLiC 2021, Helium SL 2023, Helium SLX 2022, Noah Fast 2025–2026, Noah Fast Disc 2020 | 45 |
+| Rose | Backroad (2025–2026), Backroad AL (2020–2024), X-Lite (2020), X-Lite 06 2025 | 27 |
 | Santa Cruz | Hightower 2025 | 5 |
-| Scott | Addict (2019), Addict (2022–2024), Addict (2026), Addict RC (2020–2023), Addict RC (2025–2026), Foil 2019, Foil RC 2023–2026, Spark RC 2025 | 51 |
-| Specialized | Aethos 2021–2023, Aethos 2 2026, Allez Sprint Comp 2019, Allez Sprint Disc 2021, Allez Sprint Frameset 2022–2023, Diverge Comp Carbon 2024, Roubaix (2019), Roubaix (2020–2022), Roubaix SL8 2024–2026, Stumpjumper 15 2024, Tarmac SL6 2019–2021, Tarmac SL7 2021–2023, Tarmac SL8 2024–2026, Tarmac SL9 2026, Venge 2020 | 98 |
-| Trek | Checkpoint Gen 3 2025–2026, Domane AL 2019, Domane SL Gen 3-4 2019–2025, Domane SL Gen 5 2026, Emonda SLR (2019–2020), Emonda SLR (2021–2023), Fuel EX 2026, Madone SLR Gen 6 2019–2022, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025–2026 | 72 |
+| Scott | Addict (2019), Addict (2022–2024), Addict (2026), Addict Gravel (2022–2025), Addict Gravel (2026–2027), Addict RC (2020–2023), Addict RC (2025–2026), Foil 2019, Foil RC 2023–2026, Spark RC 2025, Speedster (2022–2023) | 70 |
+| Specialized | Aethos 2021–2025, Aethos 2 2026, Allez (2019–2020), Allez (2023–2026), Allez Sprint Comp 2019, Allez Sprint Disc 2019–2021, Allez Sprint Frameset 2021–2025, Crux (2020), Crux (2022–2025), Crux 5 2027, Crux DSW 2025, Diverge (2019–2020), Diverge 4 2026, Diverge Comp Carbon 2024, Diverge E5 (2022–2026), Diverge STR 2023, Roubaix (2019), Roubaix (2020–2022), Roubaix SL8 2024–2026, Ruby (women's), Stumpjumper 15 2024, Tarmac SL6 2019–2022, Tarmac SL7 2021–2025, Tarmac SL8 2024–2026, Tarmac SL9 2026, Venge 2019–2020 | 169 |
+| Trek | Checkpoint Gen 1 2019–2022, Checkpoint Gen 2 2023–2024, Checkpoint Gen 3 2025–2026, Domane AL 2019, Domane AL Gen 4 2023–2025, Domane SL Gen 3-4 2019–2025, Domane SL Gen 5 2026, Emonda ALR (2019–2022), Emonda ALR (2023), Emonda SLR (2019–2020), Emonda SLR (2021–2023), Fuel EX 2026, Madone SLR Gen 6 2019–2022, Madone SLR Gen 7 2023–2024, Madone SLR Gen 8 2025–2026 | 108 |
+| Van Rysel | EDR AF (2025–2026), EDR CF (2021–2023), GRVL AF 2025, NCR AF 2024, RCR-R 2025 | 27 |
 | Wilier | Cento1 Air 2020, Cento10 2020–2021, Filante ID2 2026, Filante SL 2023–2026, Filante SLR 2021–2023, GTR Team 2025, Garda 2025, Gran Turismo SL 2024, Verticale SLR 2024, Zero SL 2021 | 58 |
 
 ### Known gaps (checked 2026-12-04)
 
-- Cervélo: R5 2019–2021, Caledonia-5 2024+. Trek: Madone 2019 size 47 front center.
-- Canyon: Ultimate 2023, Endurace 2019–2023 and 2025.
+- Cervélo: R5 2019 and 2021, Caledonia-5 2024+ (the plain Caledonia shares the Caledonia-5 chart, so it is not listed twice). Trek: Madone 2019 size 47 front center.
+- Canyon: Ultimate 2023, Endurace CF 2021–2023 and 2025.
 - Cannondale: SuperSix EVO 2019.
 - Pinarello: the Prince ended after 2022 (replaced by the F series in 2023); Prince 2020 and 2022 charts not found. X series other than X9, F series 2026.
 - Orbea: Orca 2020 and 2022. Scott: Foil 2020–2022.
@@ -62,6 +68,31 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 - Ridley: Noah 2019 (sizes shifted against the Fast Disc chart), Falcn RS 2026 (reach looked wrong).
 - Colnago: Master (no head angle) and C-RS (one size only). Lapierre: Pulsium 2026 (one size), Sesnium.
 - Many older charts have no trail or fork offset; those cells are empty.
+
+## Full geometry chart (added 2026-12-05)
+
+Besides the base columns, each size can carry the rest of the published chart: `seat_tube_mm` with
+`seat_tube_measure` (`c-t` centre to top, `c-c` centre to centre, `c-tt` centre to top-tube junction, empty when
+the source does not say), `top_tube_eff_mm`, `head_tube_mm`, `bb_height_mm`, `standover_mm`, `fork_length_mm`,
+`tyre_mm` (stock tyre), `tyre_max_mm` (clearance) and `detail_source_url`. Trail, wheel flop and stack-to-reach are
+worked out on the page from the published numbers and shown as calculated values, never stored.
+
+How the details were collected:
+- Bike Insights pages carry their data in the page's `__NEXT_DATA__` JSON (published values in `frame`, `fork`,
+  `base_build`; Bike Insights' own calculations in `calculated`, which are not used). The cloud shell cannot reach the
+  site, so the pages were read in a browser and copied as plain text.
+- `sources/bikeinsights_existing.json` holds the pages of models already in the catalogue.
+  `sources/new_*.txt` hold the charts of newly added models as text blocks (`## page|build|type|material|brand page|sum=N`
+  then one CSV line per size). `sum` is the total of all numbers in the block; `tools/geometry_blocks.py` checks it so a
+  copy slip is caught. `sources/new_models.csv` names each new model, its years, category, sizes to skip and cells
+  to blank, with a note.
+- `tools/merge_geometry_details.py` fills empty cells of existing rows (matched by size label and stack/reach) and
+  appends the new models. Run it on the catalogue without details, then `build_bikes_sql.py`.
+- Some pages mix cm, inches and mm. Each value is checked against a plausible millimetre range and converted
+  (x10 or x25.4) or dropped if no unit makes sense. Values that repeat the size label, garbled offsets, a seat angle
+  equal to the head angle, and tyre clearance below the stock tyre are left out.
+
+Newly added models (2026-12-05) have geometry only: no product photo yet (the line drawing is shown) and no stock build.
 
 ## Photos
 
