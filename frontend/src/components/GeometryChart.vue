@@ -1,7 +1,7 @@
 <template>
   <div class="gc">
     <div class="gc__plate">
-      <GeometryDiagram :bike="diagramBike" :dim="activeDim" />
+      <GeometryDiagram :bike="diagramBike" :dim="activeDim" :row-key="activeKey" />
       <div class="gc__dims" role="group" aria-label="Show a dimension on the drawing">
         <button
           v-for="d in quickDims"

@@ -80,6 +80,8 @@ const props = defineProps({
   bike: { type: Object, default: null },
   /** Which dimension to draw (see `dim` in GEOMETRY_GROUPS). */
   dim: { type: String, default: '' },
+  /** The chart row being shown (several rows share one `dim`, e.g. trail and wheel flop). */
+  rowKey: { type: String, default: '' },
 })
 
 const ROWS = GEOMETRY_GROUPS.flatMap((grp) => grp.rows)
@@ -120,6 +122,9 @@ const g = computed(() => {
   const seatLen = stl ? stl + (b.seat_tube_measure === 'c-c' ? 15 : 0) : (stack - 20) / Math.sin(sta)
   const seatDir = { x: -Math.cos(sta), y: Math.sin(sta) }
   const seatTop = { x: seatDir.x * seatLen, y: seatDir.y * seatLen }
+  // The published seat-tube length ends here (c-c ends at the top-tube centre, below the tube's top).
+  const stlLen = stl ?? seatLen
+  const seatMeasureTop = { x: seatDir.x * stlLen, y: seatDir.y * stlLen }
   const ttRearLen = Math.min(seatLen - 15, (stack - 25) / Math.sin(sta))
   const ttRear = { x: seatDir.x * ttRearLen, y: seatDir.y * ttRearLen }
   const ttFront = { x: htTop.x + 22 * down.x, y: htTop.y + 22 * down.y }
@@ -128,7 +133,7 @@ const g = computed(() => {
   const stemEnd = { x: htTop.x + 100, y: htTop.y + 40 }
   return {
     stack, reach, hta, sta, drop, cs, offset, R, rimR, htTop, htBot, front, rear, groundY, axisGround, axisAtAxle,
-    seatTop, ttRear, ttFront, dtFront, saddle, stemEnd, bb: { x: 0, y: 0 }, seatDir,
+    seatTop, seatMeasureTop, ttRear, ttFront, dtFront, saddle, stemEnd, bb: { x: 0, y: 0 }, seatDir,
     has: { stl: !!stl, htl: !!htl, fork: !!(htl || forkLen) },
   }
 })
@@ -153,7 +158,8 @@ const labelW = (s) => fs.value * (0.8 + String(s).length * 0.64)
 
 const active = computed(() => {
   if (!props.dim || !props.bike) return null
-  const row = ROWS.find((r) => r.dim === props.dim && !(props.dim === 'trail' && r.key === 'flop_mm')) ??
+  const row = ROWS.find((r) => r.key === props.rowKey && r.dim === props.dim) ??
+    ROWS.find((r) => r.dim === props.dim && !(props.dim === 'trail' && r.key === 'flop_mm')) ??
     ROWS.find((r) => r.dim === props.dim)
   if (!row) return null
   const d = derived(props.bike)
@@ -221,7 +227,7 @@ const dims = computed(() => {
     }
     case 'stl': {
       const n = { x: -Math.sin(f.sta), y: -Math.cos(f.sta) }
-      return [lin({ x: 0, y: 0 }, f.seatTop, n, 70, v)]
+      return [lin({ x: 0, y: 0 }, f.seatMeasureTop, n, 70, v)]
     }
     case 'sta':
       return [{ ...arcAt({ x: 0, y: 0 }, 150, Math.PI, Math.PI - f.sta, v), ext1: [{ x: 0, y: 0 }, { x: -200, y: 0 }] }]
