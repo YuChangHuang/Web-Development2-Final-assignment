@@ -25,6 +25,11 @@ class BikeService implements IBikeService
         return $this->bikeRepository->findFiltered($filters);
     }
 
+    public function facets(array $filters): array
+    {
+        return $this->bikeRepository->findFacets($filters);
+    }
+
     public function findById(int $id): ?BikeModel
     {
         return $this->bikeRepository->findById($id);

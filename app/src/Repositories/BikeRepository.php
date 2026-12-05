@@ -18,10 +18,7 @@ class BikeRepository extends Repository implements IBikeRepository
 
     public function findFiltered(array $filters): array
     {
-        $search = isset($filters['search']) ? trim((string) $filters['search']) : '';
-        $brand = isset($filters['brand']) ? trim((string) $filters['brand']) : '';
         $modelExact = isset($filters['model']) ? trim((string) $filters['model']) : '';
-        $category = isset($filters['category']) ? trim((string) $filters['category']) : '';
         $uniqueModel = !empty($filters['unique_model']) && $modelExact === '';
         $sort = $filters['sort'] ?? 'brand';
         $order = strtoupper((string) ($filters['order'] ?? 'ASC'));
@@ -29,7 +26,7 @@ class BikeRepository extends Repository implements IBikeRepository
             $order = 'ASC';
         }
 
-        $allowedSort = ['id', 'brand', 'model', 'year', 'stack_mm', 'reach_mm', 'category', 'created_at'];
+        $allowedSort = ['id', 'brand', 'model', 'year', 'stack_mm', 'reach_mm', 'category', 'created_at', 'newest'];
         if (!in_array($sort, $allowedSort, true)) {
             $sort = 'brand';
         }
@@ -38,26 +35,7 @@ class BikeRepository extends Repository implements IBikeRepository
         $perPage = min(50, max(1, (int) ($filters['per_page'] ?? 12)));
         $offset = ($page - 1) * $perPage;
 
-        $where = [];
-        $params = [];
-
-        if ($search !== '') {
-            $where[] = '(brand LIKE :search OR model LIKE :search2)';
-            $params[':search'] = '%' . $search . '%';
-            $params[':search2'] = '%' . $search . '%';
-        }
-        if ($brand !== '') {
-            $where[] = 'brand = :brand';
-            $params[':brand'] = $brand;
-        }
-        if ($modelExact !== '') {
-            $where[] = 'model = :modelExact';
-            $params[':modelExact'] = $modelExact;
-        }
-        if ($category !== '') {
-            $where[] = 'category = :category';
-            $params[':category'] = $category;
-        }
+        [$where, $params] = $this->buildWhere($filters);
 
         $whereSql = $where === [] ? '1=1' : implode(' AND ', $where);
 
@@ -84,10 +62,10 @@ class BikeRepository extends Repository implements IBikeRepository
                 INNER JOIN (
                     SELECT MIN(id) AS id FROM bikes WHERE $whereSql GROUP BY brand, model
                 ) pick ON b.id = pick.id
-                ORDER BY b.$sort $order, b.model ASC, b.id ASC LIMIT :limit OFFSET :offset";
+                ORDER BY " . $this->orderSql($sort, $order, 'b.') . ", b.model ASC, b.id ASC LIMIT :limit OFFSET :offset";
         } else {
             $sql = "SELECT $selectCols FROM bikes WHERE $whereSql
-                ORDER BY $sort $order, model ASC, id ASC LIMIT :limit OFFSET :offset";
+                ORDER BY " . $this->orderSql($sort, $order, '') . ", model ASC, id ASC LIMIT :limit OFFSET :offset";
         }
         $stmt = $this->getConnection()->prepare($sql);
         foreach ($params as $k => $v) {
@@ -99,6 +77,107 @@ class BikeRepository extends Repository implements IBikeRepository
         $bikes = $stmt->fetchAll(\PDO::FETCH_CLASS, BikeModel::class);
 
         return ['bikes' => $bikes, 'total' => $total, 'page' => $page, 'per_page' => $perPage];
+    }
+
+    /**
+     * WHERE parts shared by the list and the filter counts. `brand` and `category` take one value or
+     * several separated by commas; `year` keeps models whose chart covers that model year
+     * (year to year_to, or just year when year_to is empty).
+     *
+     * @param list<string> $skip filter keys to leave out (used for the counts next to each option)
+     * @return array{0: list<string>, 1: array<string, mixed>}
+     */
+    private function buildWhere(array $filters, array $skip = []): array
+    {
+        $where = [];
+        $params = [];
+        $get = static fn (string $k): string => in_array($k, $skip, true) ? '' : trim((string) ($filters[$k] ?? ''));
+
+        $search = $get('search');
+        if ($search !== '') {
+            $where[] = "(brand LIKE :search OR model LIKE :search2 OR CONCAT(brand, ' ', model) LIKE :search3)";
+            $params[':search'] = $params[':search2'] = $params[':search3'] = '%' . $search . '%';
+        }
+        foreach (['brand', 'category'] as $col) {
+            $values = array_values(array_filter(array_map('trim', explode(',', $get($col))), static fn ($v) => $v !== ''));
+            if ($values === []) {
+                continue;
+            }
+            $names = [];
+            foreach (array_slice($values, 0, 30) as $i => $v) {
+                $names[] = ":{$col}{$i}";
+                $params[":{$col}{$i}"] = $v;
+            }
+            $where[] = "$col IN (" . implode(', ', $names) . ')';
+        }
+        $model = $get('model');
+        if ($model !== '') {
+            $where[] = 'model = :modelExact';
+            $params[':modelExact'] = $model;
+        }
+        $year = (int) $get('year');
+        if ($year > 0) {
+            $where[] = 'year <= :yearA AND COALESCE(year_to, year) >= :yearB';
+            $params[':yearA'] = $params[':yearB'] = $year;
+        }
+
+        return [$where, $params];
+    }
+
+    private function orderSql(string $sort, string $order, string $prefix): string
+    {
+        if ($sort === 'newest') {
+            return "COALESCE({$prefix}year_to, {$prefix}year) DESC, {$prefix}year DESC, {$prefix}brand ASC";
+        }
+
+        return "{$prefix}{$sort} {$order}";
+    }
+
+    /**
+     * How many models each filter option would show, given the other filters already chosen.
+     *
+     * @return array{brands: list<array{value: string, count: int}>, categories: list<array{value: string, count: int}>, years: list<array{value: int, count: int}>}
+     */
+    public function findFacets(array $filters): array
+    {
+        $db = $this->getConnection();
+        $run = function (string $sql, array $params) use ($db): array {
+            $stmt = $db->prepare($sql);
+            foreach ($params as $k => $v) {
+                $stmt->bindValue($k, $v);
+            }
+            $stmt->execute();
+
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        };
+        $whereFor = function (array $skip) use ($filters): array {
+            [$where, $params] = $this->buildWhere($filters, $skip);
+
+            return [$where === [] ? '1=1' : implode(' AND ', $where), $params];
+        };
+
+        $out = ['brands' => [], 'categories' => [], 'years' => []];
+        foreach (['brands' => 'brand', 'categories' => 'category'] as $key => $col) {
+            [$w, $p] = $whereFor([$col]);
+            foreach ($run("SELECT $col AS v, COUNT(DISTINCT brand, model) AS c FROM bikes WHERE $w GROUP BY $col ORDER BY $col", $p) as $row) {
+                $out[$key][] = ['value' => (string) $row['v'], 'count' => (int) $row['c']];
+            }
+        }
+
+        [$w, $p] = $whereFor(['year']);
+        $rows = $run("SELECT DISTINCT brand, model, year, COALESCE(year_to, year) AS last_year FROM bikes WHERE $w AND year IS NOT NULL", $p);
+        $years = [];
+        foreach ($rows as $row) {
+            for ($y = (int) $row['year']; $y <= (int) $row['last_year'] && $y <= (int) $row['year'] + 20; $y++) {
+                $years[$y] = ($years[$y] ?? 0) + 1;
+            }
+        }
+        krsort($years);
+        foreach ($years as $y => $c) {
+            $out['years'][] = ['value' => (int) $y, 'count' => $c];
+        }
+
+        return $out;
     }
 
     public function findById(int $id): ?BikeModel

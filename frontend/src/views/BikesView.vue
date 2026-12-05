@@ -2,10 +2,10 @@
   <PageHeader
     :eyebrow="meta ? `Catalogue · ${meta.total} models` : 'Catalogue'"
     title="Bike catalogue"
-    lead="Road, gravel and mountain bikes with the brands' own geometry for every frame size. Search or pick a category, results update as you type."
+    lead="Road, gravel and mountain bikes with the brands' own geometry for every frame size. Filter by type, brand and model year, or search, results update as you go."
   >
     <div class="cat-filter">
-      <div class="cat-filter__chips" role="group" aria-label="Category">
+      <div class="cat-filter__chips" role="group" aria-label="Type">
         <button
           v-for="c in categories"
           :key="c.value"
@@ -13,9 +13,10 @@
           class="cat-chip"
           :class="{ 'cat-chip--on': catalog.category === c.value }"
           :aria-pressed="catalog.category === c.value"
+          :disabled="c.value !== '' && catalog.category !== c.value && categoryCount(c.value) === 0"
           @click="setCategory(c.value)"
         >
-          {{ c.label }}
+          {{ c.label }}<span v-if="c.value && facets" class="cat-chip__n">{{ categoryCount(c.value) }}</span>
         </button>
       </div>
       <label class="cat-filter__search">
@@ -29,13 +30,80 @@
         />
       </label>
     </div>
+
+    <div class="cat-refine">
+      <div ref="brandBox" class="cat-drop" @keydown.esc="brandOpen = false">
+        <button
+          type="button"
+          class="cat-select cat-drop__btn"
+          :class="{ 'cat-select--on': catalog.brands.length }"
+          :aria-expanded="brandOpen"
+          aria-controls="cat-brand-panel"
+          @click="brandOpen = !brandOpen"
+        >
+          <span class="cat-select__label">Brand</span>
+          <span class="cat-select__value">{{ brandSummary }}</span>
+          <span class="cat-select__caret" aria-hidden="true">▾</span>
+        </button>
+        <div v-if="brandOpen" id="cat-brand-panel" class="cat-drop__panel" role="group" aria-label="Brands">
+          <label
+            v-for="b in brandOptions"
+            :key="b.value"
+            class="cat-check"
+            :class="{ 'cat-check--off': b.count === 0 && !catalog.brands.includes(b.value) }"
+          >
+            <input
+              type="checkbox"
+              :value="b.value"
+              :checked="catalog.brands.includes(b.value)"
+              :disabled="b.count === 0 && !catalog.brands.includes(b.value)"
+              @change="toggleBrand(b.value)"
+            />
+            <span class="cat-check__name">{{ b.value }}</span>
+            <span class="cat-check__n">{{ b.count }}</span>
+          </label>
+          <div class="cat-drop__foot">
+            <button type="button" class="cat-link" :disabled="!catalog.brands.length" @click="setBrands([])">Any brand</button>
+            <button type="button" class="cat-link" @click="brandOpen = false">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="cat-select" :class="{ 'cat-select--on': catalog.year }">
+        <span class="cat-select__label">Year</span>
+        <select v-model="catalog.year" @change="refresh">
+          <option value="">Any</option>
+          <option v-for="y in yearOptions" :key="y.value" :value="String(y.value)" :disabled="y.count === 0">
+            {{ y.value }} ({{ y.count }})
+          </option>
+        </select>
+      </label>
+
+      <label class="cat-select">
+        <span class="cat-select__label">Sort</span>
+        <select v-model="catalog.sort" @change="refresh">
+          <option value="brand">Brand A–Z</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </label>
+
+      <div v-if="activeFilters.length" class="cat-active">
+        <button v-for="f in activeFilters" :key="f.key" type="button" class="cat-pill" @click="f.remove()">
+          {{ f.label }} <span aria-hidden="true">✕</span><span class="visually-hidden">Remove filter</span>
+        </button>
+        <button type="button" class="cat-link" @click="clearAll">Clear all</button>
+      </div>
+    </div>
   </PageHeader>
 
   <div>
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <p v-else-if="loading" class="text-secondary">Loading…</p>
     <template v-else>
-      <p v-if="items.length === 0" class="text-secondary py-4">No bikes match.</p>
+      <div v-if="items.length === 0" class="cat-empty">
+        <p>No bikes match these filters.</p>
+        <button v-if="catalog.activeCount" type="button" class="btn btn-outline-dark btn-sm" @click="clearAll">Clear filters</button>
+      </div>
       <div v-else class="cat-grid">
         <router-link v-for="(b, i) in items" :key="b.id" :to="bikePath(b)" class="cat-card">
           <div class="cat-card__media" :class="{ 'cat-card__media--xray': isIllustration(b.image_url) }">
@@ -86,17 +154,24 @@
 <script setup>
 import BikeRequestForm from '@/components/BikeRequestForm.vue'
 import { bikePath } from '@/utils/seo'
-import { onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import { useCatalogStore } from '@/stores/catalog'
 
 const catalog = useCatalogStore()
+const route = useRoute()
+const router = useRouter()
 const items = ref([])
 const meta = ref(null)
+const facets = ref(null)
 const loading = ref(true)
 const error = ref('')
+const brandOpen = ref(false)
+const brandBox = ref(null)
 
 let searchDebounce = null
+let loadSeq = 0
 
 const categories = [
   { value: '', label: 'All' },
@@ -111,13 +186,64 @@ function catLabel(c) {
   return categories.find((x) => x.value === c)?.label ?? c
 }
 
+function categoryCount(v) {
+  return facets.value?.categories?.find((x) => x.value === v)?.count ?? 0
+}
+
+/** Every brand stays in the list (with 0 when other filters rule it out), so the list doesn't jump around. */
+const allBrands = ref([])
+const brandOptions = computed(() => {
+  const counts = new Map((facets.value?.brands ?? []).map((b) => [b.value, b.count]))
+  const names = new Set([...allBrands.value, ...counts.keys(), ...catalog.brands])
+  return [...names].sort((a, b) => a.localeCompare(b)).map((value) => ({ value, count: counts.get(value) ?? 0 }))
+})
+
+const yearOptions = computed(() => {
+  const list = [...(facets.value?.years ?? [])]
+  if (catalog.year && !list.some((y) => String(y.value) === catalog.year)) list.push({ value: Number(catalog.year), count: 0 })
+  return list.sort((a, b) => b.value - a.value)
+})
+
+const brandSummary = computed(() => {
+  const b = catalog.brands
+  if (!b.length) return 'All'
+  if (b.length <= 2) return b.join(', ')
+  return `${b[0]} +${b.length - 1}`
+})
+
+const activeFilters = computed(() => {
+  const out = []
+  if (catalog.category) out.push({ key: 'c', label: catLabel(catalog.category), remove: () => setCategory('') })
+  for (const b of catalog.brands) out.push({ key: 'b' + b, label: b, remove: () => toggleBrand(b) })
+  if (catalog.year) out.push({ key: 'y', label: `Model year ${catalog.year}`, remove: () => { catalog.year = ''; refresh() } })
+  if (catalog.search.trim()) out.push({ key: 's', label: `"${catalog.search.trim()}"`, remove: () => { catalog.search = ''; refresh() } })
+  return out
+})
+
 function isIllustration(url) {
   return typeof url === 'string' && url.includes('/illustrations/')
 }
 
 function setCategory(v) {
   catalog.category = v
-  onCategoryChange()
+  refresh()
+}
+
+function toggleBrand(name) {
+  const set = new Set(catalog.brands)
+  set.has(name) ? set.delete(name) : set.add(name)
+  setBrands([...set])
+}
+
+function setBrands(list) {
+  catalog.brands = list
+  refresh()
+}
+
+function clearAll() {
+  catalog.clear()
+  brandOpen.value = false
+  load()
 }
 
 function catalogIntroLine(category) {
@@ -133,42 +259,90 @@ function catalogIntroLine(category) {
   return lines[c] ?? lines.road
 }
 
+function filterParams() {
+  return {
+    search: catalog.search.trim() || undefined,
+    category: catalog.category || undefined,
+    brand: catalog.brands.length ? catalog.brands.join(',') : undefined,
+    year: catalog.year || undefined,
+  }
+}
+
+/** Keeps the address bar in step with the filters, so a filtered list can be bookmarked or shared. */
+function syncUrl() {
+  const q = {}
+  if (catalog.search.trim()) q.q = catalog.search.trim()
+  if (catalog.category) q.type = catalog.category
+  if (catalog.brands.length) q.brand = catalog.brands.join(',')
+  if (catalog.year) q.year = catalog.year
+  if (catalog.sort !== 'brand') q.sort = catalog.sort
+  if (catalog.page > 1) q.page = String(catalog.page)
+  router.replace({ query: q }).catch(() => {})
+}
+
+function readUrl() {
+  const q = route.query
+  if (!['q', 'type', 'brand', 'year', 'sort', 'page'].some((k) => k in q)) return
+  const str = (v) => (typeof v === 'string' ? v : '')
+  catalog.setFilters({
+    search: str(q.q),
+    category: categories.some((c) => c.value === str(q.type)) ? str(q.type) : '',
+    brands: str(q.brand).split(',').map((b) => b.trim()).filter(Boolean),
+    year: /^\d{4}$/.test(str(q.year)) ? str(q.year) : '',
+    sort: str(q.sort) === 'newest' ? 'newest' : 'brand',
+    page: Math.max(1, parseInt(str(q.page), 10) || 1),
+  })
+}
+
+async function loadFacets() {
+  try {
+    const { data } = await api.get('/api/bikes/facets', { params: filterParams() })
+    facets.value = data.data ?? null
+    if (!allBrands.value.length && !catalog.brands.length && !catalog.category && !catalog.year && !catalog.search.trim()) {
+      allBrands.value = (facets.value?.brands ?? []).map((b) => b.value)
+    }
+  } catch {
+    /* filters still work without the counts */
+  }
+}
+
 async function load() {
+  const seq = ++loadSeq
   loading.value = true
   error.value = ''
+  syncUrl()
+  loadFacets()
   try {
     const { data } = await api.get('/api/bikes', {
       params: {
-        search: catalog.search.trim() || undefined,
-        category: catalog.category || undefined,
-        sort: 'brand',
+        ...filterParams(),
+        sort: catalog.sort,
         order: 'ASC',
         page: catalog.page,
         per_page: 24,
         unique_model: 1,
       },
     })
+    if (seq !== loadSeq) return
     items.value = Array.isArray(data.data) ? data.data : []
     meta.value = data.meta ?? null
   } catch (e) {
+    if (seq !== loadSeq) return
     const raw = e.response?.data
     const fromJson = typeof raw === 'object' && raw !== null && raw.error
     const htmlErr = typeof raw === 'string' && raw.includes('<')
     error.value = fromJson ? raw.error : htmlErr ? 'Server error — API did not return JSON.' : 'Failed to load bikes'
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
 
 function onSearchInput() {
   clearTimeout(searchDebounce)
-  searchDebounce = setTimeout(() => {
-    catalog.resetPage()
-    load()
-  }, 320)
+  searchDebounce = setTimeout(refresh, 320)
 }
 
-function onCategoryChange() {
+function refresh() {
   catalog.resetPage()
   load()
 }
@@ -184,7 +358,22 @@ function pageNext() {
   load()
 }
 
-onMounted(load)
+function onDocClick(e) {
+  if (brandOpen.value && brandBox.value && !brandBox.value.contains(e.target)) brandOpen.value = false
+}
+
+onMounted(async () => {
+  document.addEventListener('click', onDocClick)
+  readUrl()
+  if (!allBrands.value.length && catalog.activeCount) {
+    // Fetch the full brand list once, so brands ruled out by a shared link's filters still show (with 0).
+    api.get('/api/bikes/facets').then(({ data }) => {
+      allBrands.value = (data.data?.brands ?? []).map((b) => b.value)
+    }).catch(() => {})
+  }
+  load()
+})
+onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 </script>
 
 <style scoped>
@@ -215,8 +404,16 @@ onMounted(load)
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
-.cat-chip:hover {
+.cat-chip:hover:not(:disabled) {
   border-color: #fff;
+}
+.cat-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cat-chip__n {
+  margin-left: 8px;
+  opacity: 0.6;
 }
 .cat-chip--on {
   background: var(--rl-accent);
@@ -242,6 +439,171 @@ onMounted(load)
 .cat-filter__search input:focus {
   outline: none;
   border-color: var(--rl-accent);
+}
+
+.cat-refine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+.cat-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px 0 14px;
+  margin: 0;
+  background: var(--rl-night-2);
+  border: 1px solid var(--rl-line-dark);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cat-select:hover,
+.cat-select:focus-within {
+  border-color: #fff;
+}
+.cat-select--on {
+  border-color: var(--rl-accent);
+}
+.cat-select__label {
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rl-on-dark-muted);
+}
+.cat-select select {
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right center;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  padding: 10px 18px 10px 0;
+  cursor: pointer;
+}
+.cat-select select:focus {
+  outline: none;
+}
+.cat-select select option {
+  color: var(--rl-ink);
+}
+.cat-select__value {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cat-select__caret {
+  font-size: 11px;
+}
+.cat-drop {
+  position: relative;
+}
+.cat-drop__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(440px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 12px;
+  padding: 14px;
+  background: var(--rl-paper);
+  color: var(--rl-ink);
+  border: 1px solid var(--rl-ink);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.cat-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cat-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--rl-ink);
+}
+.cat-check__name {
+  flex: 1;
+}
+.cat-check__n {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  color: var(--rl-muted-2);
+}
+.cat-check--off {
+  opacity: 0.4;
+  cursor: default;
+}
+.cat-drop__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rl-line);
+}
+.cat-drop__foot .cat-link {
+  color: var(--rl-ink);
+}
+.cat-link {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cat-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cat-active {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cat-pill {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--rl-ink);
+  background: var(--rl-accent);
+  border: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.cat-pill:hover {
+  background: #fff;
+}
+.cat-empty {
+  padding: 32px 0;
+  color: var(--rl-muted-2);
+}
+@media (max-width: 640px) {
+  .cat-refine > .cat-drop,
+  .cat-refine > .cat-select {
+    flex: 1 1 calc(50% - 6px);
+  }
+  .cat-drop .cat-select {
+    width: 100%;
+  }
+  .cat-select select {
+    flex: 1;
+  }
 }
 
 .cat-grid {
