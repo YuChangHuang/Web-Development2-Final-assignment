@@ -65,12 +65,24 @@ was used or compared, and `source_url` points to it. Rows whose numbers looked w
 
 ## Photos
 
-Ten models use the product photos in `app/public/images`. The Orbea Orca OMX, Bianchi Oltre RC and all
-gravel and mountain bikes use a neutral illustration (`app/public/images/illustrations`), because the
-photos in the repo showed a different model. The mapping is in `tools/build_bikes_sql.py`.
+Every photo is a studio product shot: whole bike, drive side, plain white background. Most come from the
+brand's own site or bike archive; where the brand no longer shows an older model, the photo comes from a
+retailer's product page (Bike24, Excel Sports, Tredz, Mantel, Velodrom, BikeTiresDirect, Bikeinn, UK and US brand dealers) and `bike_photos.csv`
+names that page.
+
+- `app/public/images/*.webp`: the first ten photos (mapped in `tools/build_bikes_sql.py`, `PHOTOS`).
+- `app/public/images/bikes/*.webp`: the rest, listed in `bike_photos.csv` with the brand page (or Cannondale
+  dealer book) each one came from. All are normalised to 1200x750 WebP: background lifted to pure white,
+  bike trimmed and centred with the same margin, so cards line up.
+- A model with no photo yet gets a neutral illustration (`app/public/images/illustrations`) rather than a
+  photo of a different bike. Older model years use a photo of that generation, not of the newest bike.
+
+To add one: put a white-background side photo in `app/public/images/bikes/`, add a row to
+`bike_photos.csv`, and run `python3 app/database/tools/build_bikes_sql.py`.
 
 Before launch, make sure you are allowed to use each photo commercially. Brand press kits, or asking the
-brand or shop (affiliate programs often provide images), are the safe options.
+brand or shop (affiliate programs often provide images), are the safe options. `bike_photos.csv` keeps
+the source of each photo so this can be checked.
 
 # Stock builds (`builds.csv`)
 
