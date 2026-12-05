@@ -10,10 +10,10 @@ page,brand,model,year,year_to,category,skip_sizes,blank_fields,note
 5b2bed9e96b300001495a2c8-specialized-bicycles-diverge?version=2026,Specialized,Diverge 4,2026,,gravel,56cm,,A duplicate size row on the source was left out.
 63e582b8dfd55a002196cb6a-specialized-bicycles-diverge-str?version=2023,Specialized,Diverge STR,2023,,gravel,,,
 5e10ddb8b7187e00172adcff-specialized-bicycles-ruby?version=2019,Specialized,Ruby (women's),2019,2020,endurance,,,Same chart on the 2020 page. Bottom-bracket height not published.
-65f71633c7060b001bcae1dc-trek-bikes-domane?version=2024-al-4-gen-4,Trek,Domane AL Gen 4,2023,2025,endurance,,,
+65f71633c7060b001bcae1dc-trek-bikes-domane?version=2024-al-4-gen-4,Trek,Domane AL Disc (2021–2025),2021,2025,endurance,,,
 61074027222683001c182862-trek-bikes-emonda?version=2020,Trek,Emonda ALR (2019–2022),2019,2022,race,47,,A second 47 row on the page mixes cm and mm and was left out.
-61074027222683001c182862-trek-bikes-emonda?version=2023,Trek,Emonda ALR (2023),2023,,race,,,
-5afb51844cb7640014ce4612-trek-bikes-checkpoint?version=2024,Trek,Checkpoint Gen 2,2023,2024,gravel,,,
+61074027222683001c182862-trek-bikes-emonda?version=2023,Trek,Emonda ALR (2023–2025),2023,2025,race,,,
+5afb51844cb7640014ce4612-trek-bikes-checkpoint?version=2024,Trek,Checkpoint Gen 2,2022,2025,gravel,,,
 5afb51844cb7640014ce4612-trek-bikes-checkpoint?version=2019,Trek,Checkpoint Gen 1,2019,2022,gravel,,,Page lists the chart in cm.
 5eddcf7abcf4aa00170cfad1-giant-bicycles-contend?version=2021,Giant,Contend (2021–2027),2021,2027,endurance,,,
 5eddcf7abcf4aa00170cfad1-giant-bicycles-contend?version=2020,Giant,Contend (2020),2020,,endurance,,,
