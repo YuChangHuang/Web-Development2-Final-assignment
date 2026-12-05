@@ -14,6 +14,8 @@ interface IBikeRepository
      */
     public function findFiltered(array $filters): array;
 
+    public function findFacets(array $filters): array;
+
     public function findById(int $id): ?BikeModel;
 
     /**

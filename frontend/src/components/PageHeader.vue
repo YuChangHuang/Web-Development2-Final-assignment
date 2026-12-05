@@ -45,7 +45,9 @@ defineProps({
   margin-bottom: clamp(32px, 4vw, 56px);
   background: var(--rl-night);
   color: #fff;
-  overflow: hidden;
+  /* clip sideways only, so dropdowns in the band (catalogue filters) can open below it */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .page-head__grid {
   position: absolute;

@@ -9,10 +9,17 @@ interface IBikeService
     public function getAll(): array;
 
     /**
-     * @param array{search?:string, brand?:string, model?:string, category?:string, sort?:string, order?:string, page?:int, per_page?:int, unique_model?:bool} $filters
+     * @param array{search?:string, brand?:string, model?:string, category?:string, year?:int|string, sort?:string, order?:string, page?:int, per_page?:int, unique_model?:bool} $filters
      * @return array{bikes: BikeModel[], total: int, page: int, per_page: int}
      */
     public function listFiltered(array $filters): array;
+
+    /**
+     * Filter options (brands, categories, model years) with how many models each would show.
+     *
+     * @param array{search?:string, brand?:string, category?:string, year?:int|string} $filters
+     */
+    public function facets(array $filters): array;
 
     public function findById(int $id): ?BikeModel;
 

@@ -24,6 +24,7 @@ class BikesApiController extends ApiController
             'brand' => $_GET['brand'] ?? '',
             'model' => $_GET['model'] ?? '',
             'category' => $_GET['category'] ?? '',
+            'year' => $_GET['year'] ?? '',
             'sort' => $_GET['sort'] ?? 'brand',
             'order' => $_GET['order'] ?? 'ASC',
             'page' => isset($_GET['page']) ? (int) $_GET['page'] : 1,
@@ -41,6 +42,16 @@ class BikesApiController extends ApiController
                 'total_pages' => (int) ceil($result['total'] / max(1, $result['per_page'])),
             ],
         ]);
+    }
+
+    /** Options for the catalogue filters, each with how many models it would show. */
+    public function facets($vars = []): void
+    {
+        $filters = [];
+        foreach (['search', 'brand', 'category', 'year'] as $k) {
+            $filters[$k] = is_string($_GET[$k] ?? null) ? $_GET[$k] : '';
+        }
+        $this->jsonResponse(['data' => $this->bikes->facets($filters)]);
     }
 
     public function show($vars = []): void
