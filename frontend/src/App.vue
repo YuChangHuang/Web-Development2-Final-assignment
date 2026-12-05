@@ -28,7 +28,9 @@
                 <router-link class="nav-link" to="/bikes">Catalogue</router-link>
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" to="/compare">Compare</router-link>
+                <router-link class="nav-link" to="/compare">
+                  Compare<span v-if="compare.count" class="rl-nav-count" :aria-label="`${compare.count} bikes`">{{ compare.count }}</span>
+                </router-link>
               </li>
               <li class="nav-item">
                 <router-link class="nav-link" to="/tyre-pressure">Tyre pressure</router-link>
@@ -74,6 +76,8 @@
         <router-view />
       </div>
     </main>
+
+    <CompareTray />
 
     <footer class="rl-footer">
       <div class="rl-footer__inner">
@@ -123,8 +127,11 @@
 import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useCompareStore } from '@/stores/compare'
+import CompareTray from '@/components/CompareTray.vue'
 
 const auth = useAuthStore()
+const compare = useCompareStore()
 const route = useRoute()
 const isHome = computed(() => route.name === 'home')
 const year = computed(() => new Date().getFullYear())
@@ -140,6 +147,20 @@ function onLogout() {
 </script>
 
 <style>
+.rl-nav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 5px;
+  padding: 0 4px;
+  background: var(--rl-accent);
+  color: var(--rl-ink);
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
 .rl-skip {
   position: absolute;
   z-index: 50;
