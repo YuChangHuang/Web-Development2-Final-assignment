@@ -23,6 +23,13 @@
           </div>
         </div>
         <div class="col-lg-5">
+          <a v-if="versionSummary?.count" href="#versions" class="bd-versions" @click.prevent="scrollTo('versions')">
+            <span class="bd-versions__n">{{ versionSummary.count }} {{ versionSummary.count === 1 ? 'version' : 'versions' }}</span>
+            <span class="bd-versions__chips">
+              <span v-for="t in (versionSummary.tiers?.length ? versionSummary.tiers : versionSummary.groupsets).slice(0, 6)" :key="t">{{ t }}</span>
+            </span>
+            <span class="bd-versions__go">Pick yours and see its stock parts ↓</span>
+          </a>
           <div class="bike-size-row">
             <span class="bd-label">Frame size</span>
             <div
@@ -180,6 +187,7 @@ import { track } from '@/utils/track'
 const route = useRoute()
 const router = useRouter()
 const bike = ref(null)
+const versionSummary = ref(null)
 const variants = ref([])
 /** Shop links are per brand + model, so they stay the same when the size changes. */
 const offers = ref([])
@@ -370,6 +378,7 @@ async function loadBike() {
   error.value = ''
   try {
     const { data } = await api.get(`/api/bikes/${bikeId.value}`)
+    versionSummary.value = data.versions || null
     let list = applyBikePayload(data)
     if (list.length <= 1 && bike.value?.brand && bike.value?.model) {
       const rows = await fetchVariantsFromCatalog(bike.value.brand, bike.value.model)
@@ -516,6 +525,44 @@ watch([bike, sizeOptions], ([b]) => {
   font-family: var(--rl-font-display);
   font-weight: 700;
   font-size: 32px;
+}
+.bd-versions {
+  display: block;
+  background: var(--rl-ink);
+  color: var(--rl-on-dark);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  border-left: 4px solid var(--rl-accent);
+}
+.bd-versions:hover {
+  color: var(--rl-on-dark);
+  background: var(--rl-night-2);
+}
+.bd-versions__n {
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 24px;
+  color: var(--rl-accent);
+  margin-right: 10px;
+}
+.bd-versions__chips span {
+  display: inline-block;
+  font-size: 12px;
+  border: 1px solid var(--rl-line-dark);
+  padding: 1px 6px;
+  margin: 0 4px 4px 0;
+}
+.bd-versions__go {
+  display: block;
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rl-on-dark-muted);
+  margin-top: 4px;
 }
 .bike-size-row {
   position: relative;

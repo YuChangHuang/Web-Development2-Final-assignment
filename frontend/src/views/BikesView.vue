@@ -116,7 +116,11 @@
               <span class="cat-card__brand">{{ b.brand }}</span>
               {{ b.model }}
             </h2>
-            <p class="cat-card__line">{{ catalogIntroLine(b.category) }}</p>
+            <p v-if="b.versions?.count" class="cat-card__versions">
+              <span class="cat-card__vcount">{{ b.versions.count }} {{ b.versions.count === 1 ? 'version' : 'versions' }}</span>
+              <span v-for="t in versionChips(b)" :key="t" class="cat-card__vchip">{{ t }}</span>
+            </p>
+            <p v-else class="cat-card__line">{{ catalogIntroLine(b.category) }}</p>
             <dl class="cat-card__geo">
               <div><dt>Stack</dt><dd>{{ b.stack_mm ?? '—' }}</dd></div>
               <div><dt>Reach</dt><dd>{{ b.reach_mm ?? '—' }}</dd></div>
@@ -219,6 +223,13 @@ const activeFilters = computed(() => {
   if (catalog.search.trim()) out.push({ key: 's', label: `"${catalog.search.trim()}"`, remove: () => { catalog.search = ''; refresh() } })
   return out
 })
+
+/** Trim levels (S-Works, Pro…) if the brand names them, else the groupsets the versions come with. */
+function versionChips(b) {
+  const v = b.versions || {}
+  const list = (v.tiers?.length ? v.tiers : v.groupsets) || []
+  return list.length > 4 ? [...list.slice(0, 3), '+' + (list.length - 3)] : list
+}
 
 function isIllustration(url) {
   return typeof url === 'string' && url.includes('/illustrations/')
@@ -410,6 +421,29 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 .cat-chip:disabled {
   opacity: 0.35;
   cursor: default;
+}
+.cat-card__versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 2px 0 10px;
+}
+.cat-card__vcount {
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--rl-ink);
+  color: var(--rl-accent);
+  padding: 2px 6px;
+  margin-right: 2px;
+}
+.cat-card__vchip {
+  font-size: 12px;
+  border: 1px solid var(--rl-line);
+  padding: 1px 6px;
+  color: var(--rl-muted);
 }
 .cat-chip__n {
   margin-left: 8px;

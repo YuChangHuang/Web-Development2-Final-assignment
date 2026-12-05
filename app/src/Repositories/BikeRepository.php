@@ -95,8 +95,14 @@ class BikeRepository extends Repository implements IBikeRepository
 
         $search = $get('search');
         if ($search !== '') {
-            $where[] = "(brand LIKE :search OR model LIKE :search2 OR CONCAT(brand, ' ', model) LIKE :search3)";
-            $params[':search'] = $params[':search2'] = $params[':search3'] = '%' . $search . '%';
+            // Every word must appear in the brand, the model or the name of a version sold on it
+            // ("s-works sl8" finds the Tarmac SL8 through its "S-Works Tarmac SL8" builds).
+            $words = array_slice(preg_split('/\s+/', $search) ?: [], 0, 6);
+            foreach ($words as $i => $w) {
+                $where[] = "(bikes.brand LIKE :sw{$i}a OR bikes.model LIKE :sw{$i}b OR EXISTS (SELECT 1 FROM bike_builds bb
+                    WHERE bb.brand = bikes.brand AND bb.model = bikes.model AND bb.build_name LIKE :sw{$i}c))";
+                $params[":sw{$i}a"] = $params[":sw{$i}b"] = $params[":sw{$i}c"] = '%' . $w . '%';
+            }
         }
         foreach (['brand', 'category'] as $col) {
             $values = array_values(array_filter(array_map('trim', explode(',', $get($col))), static fn ($v) => $v !== ''));
