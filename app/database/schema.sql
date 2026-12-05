@@ -47,6 +47,16 @@ CREATE TABLE IF NOT EXISTS bikes (
     bb_drop_mm INT,
     trail_mm DECIMAL(5,1),
     fork_offset_mm INT,
+    seat_tube_mm INT NULL,          -- full geometry chart (data/bikes.csv, published values only)
+    seat_tube_measure VARCHAR(8) NULL, -- how the brand measures the seat tube: c-t, c-c, c-tt or empty if unknown
+    top_tube_eff_mm INT NULL,       -- effective (horizontal) top tube
+    head_tube_mm INT NULL,
+    bb_height_mm INT NULL,
+    standover_mm INT NULL,
+    fork_length_mm INT NULL,        -- axle to crown
+    tyre_mm INT NULL,               -- stock tyre width
+    tyre_max_mm INT NULL,           -- widest tyre the frame takes
+    detail_source_url VARCHAR(500) NULL, -- page the extra chart values came from
     image_url VARCHAR(500),
     wheel_size VARCHAR(20) NULL,
     source_url VARCHAR(500) NULL,   -- page the geometry numbers were copied from
