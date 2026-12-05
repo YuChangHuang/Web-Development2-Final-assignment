@@ -54,6 +54,35 @@ class BikesApiController extends ApiController
         $this->jsonResponse(['data' => $this->bikes->facets($filters)]);
     }
 
+    /**
+     * GET /api/bikes/lookup: every model with its sizes, kept small, for type-to-search pickers
+     * (Compare). One row per brand + model, sizes in catalogue order.
+     */
+    public function lookup($vars = []): void
+    {
+        $models = [];
+        foreach ($this->bikes->getAll() as $b) {
+            $key = $b->brand . '|' . $b->model;
+            if (!isset($models[$key])) {
+                $models[$key] = [
+                    'brand' => $b->brand,
+                    'model' => $b->model,
+                    'category' => $b->category ?? 'road',
+                    'year' => $b->year !== null ? (int) $b->year : null,
+                    'year_to' => $b->year_to !== null ? (int) $b->year_to : null,
+                    'image_url' => $b->image_url,
+                    'sizes' => [],
+                ];
+            }
+            if ($models[$key]['image_url'] === null && $b->image_url !== null) {
+                $models[$key]['image_url'] = $b->image_url;
+            }
+            $models[$key]['sizes'][] = ['id' => (int) $b->id, 'frame_size' => $b->frame_size];
+        }
+        header('Cache-Control: public, max-age=300');
+        $this->jsonResponse(['data' => array_values($models)]);
+    }
+
     public function show($vars = []): void
     {
         $id = (int) ($vars['id'] ?? 0);
