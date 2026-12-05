@@ -16,7 +16,7 @@ page,brand,model,year,year_to,category,skip_sizes,blank_fields,note
 5afb51844cb7640014ce4612-trek-bikes-checkpoint?version=2024,Trek,Checkpoint Gen 2,2022,2025,gravel,,,
 5afb51844cb7640014ce4612-trek-bikes-checkpoint?version=2019,Trek,Checkpoint Gen 1,2019,2022,gravel,,,Page lists the chart in cm.
 5eddcf7abcf4aa00170cfad1-giant-bicycles-contend?version=2021,Giant,Contend (2021–2027),2021,2027,endurance,,,
-5eddcf7abcf4aa00170cfad1-giant-bicycles-contend?version=2020,Giant,Contend (2020),2020,,endurance,,,
+5eddcf7abcf4aa00170cfad1-giant-bicycles-contend?version=2020,Giant,Contend (2020–2025),2020,2025,endurance,,,
 5ecff07331d406001743836a-giant-bicycles-revolt?version=2021,Giant,Revolt (2020–2021),2020,2021,gravel,,,
 5ecff07331d406001743836a-giant-bicycles-revolt?version=2022,Giant,Revolt (2022–2025),2022,2025,gravel,,,
 5d40cc4486fb150017418dc8-giant-bicycles-revolt-advanced?version=2023,Giant,Revolt Advanced (2023–2024),2023,2024,gravel,,,Long flip-chip position.

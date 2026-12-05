@@ -12,6 +12,7 @@ Usage: python3 import_parsed_builds.py Trek https://www.trekbikes.com/us/en_US/b
 """
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -58,7 +59,7 @@ def main():
                 f['crankset.model'] = re.sub(r',?\s*\d{2}x\d{2}', '', f['crankset.model'])
         years = f'{y0}' if y0 == y1 else f'{y0}–{y1}'
         note = (f"From {brand}'s own bike archive ({years} models); per-size stem length, bar width, crank length "
-                f"and saddle width from its spec list. Matched to the {model} chart by stack and reach.")
+                f"and saddle width from {os.environ.get('PER_SIZE_FROM', 'its spec list')}. Matched to the {model} chart by stack and reach.")
         if extra:
             note += ' ' + extra
         if multi:
