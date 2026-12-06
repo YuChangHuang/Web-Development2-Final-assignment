@@ -1,0 +1,18 @@
+{
+  "skip": "本文へスキップ",
+  "main": "メイン",
+  "toggle": "ナビゲーションを切り替え",
+  "findSize": "サイズを探す",
+  "measurements": "マイ寸法",
+  "catalogue": "カタログ",
+  "compare": "比較",
+  "bikesCount": "{n}台",
+  "tyre": "タイヤ空気圧",
+  "report": "サイジングレポート",
+  "myBikes": "マイバイク",
+  "admin": "管理",
+  "login": "ログイン",
+  "register": "登録",
+  "account": "アカウント",
+  "logout": "ログアウト"
+}

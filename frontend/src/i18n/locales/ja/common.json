@@ -1,0 +1,36 @@
+{
+  "language": "言語",
+  "chooseLanguage": "言語を選択",
+  "englishOnly": "このページは現在英語のみです。",
+  "heightCm": "身長（cm）",
+  "inseamCm": "股下（cm）",
+  "bikeType": "バイクの種類",
+  "discipline": {
+    "road": "ロード",
+    "gravel": "グラベル",
+    "mtb": "マウンテン"
+  },
+  "storageBlocked": "このブラウザでは寸法を保存できませんでした。サイトのストレージを許可するか、アカウントを作成して保存してください。",
+  "done": "完了",
+  "loading": "読み込み中…",
+  "previous": "前へ",
+  "next": "次へ",
+  "serverError": "サーバーエラー：APIがJSONを返しませんでした。",
+  "category": {
+    "race": "レース",
+    "aero": "エアロ",
+    "endurance": "エンデュランス",
+    "gravel": "グラベル",
+    "mtb": "マウンテン",
+    "road": "ロード"
+  },
+  "send": "送信",
+  "sendFailed": "送信できませんでした。もう一度お試しください。",
+  "close": "閉じる",
+  "notFound": "見つかりません",
+  "howThisWorks": "仕組み",
+  "delete": "削除",
+  "update": "更新",
+  "save": "保存",
+  "cancel": "キャンセル"
+}

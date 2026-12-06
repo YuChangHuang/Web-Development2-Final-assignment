@@ -1,0 +1,127 @@
+{
+  "stack": "スタック",
+  "reach": "リーチ",
+  "htaShort": "HTA",
+  "rows": {
+    "stack_mm": {
+      "label": "スタック",
+      "help": "BBからヘッドチューブ上端までの高さ。"
+    },
+    "reach_mm": {
+      "label": "リーチ",
+      "help": "BBからヘッドチューブ上端までの水平距離。"
+    },
+    "str": {
+      "label": "スタック ÷ リーチ",
+      "help": "1.5以上はアップライト、1.4未満はレーシー。"
+    },
+    "top_tube_eff_mm": {
+      "label": "トップチューブ",
+      "sub": "ホリゾンタル換算",
+      "help": "シートチューブの延長線からヘッドチューブ上端までの水平距離。"
+    },
+    "seat_tube_mm": {
+      "label": "シートチューブ",
+      "help": "BBからシートチューブに沿った長さ。"
+    },
+    "seat_tube_angle": {
+      "label": "シート角",
+      "help": "立っているほど腰がペダルの上で前に来ます。"
+    },
+    "head_tube_mm": {
+      "label": "ヘッドチューブ",
+      "help": "ヘッドチューブが長いほどハンドルが高くなります。"
+    },
+    "standover_mm": {
+      "label": "スタンドオーバー",
+      "help": "地面からトップチューブまでの高さ。"
+    },
+    "head_tube_angle": {
+      "label": "ヘッド角",
+      "help": "寝ている（小さい）ほど穏やか、立っているほど機敏。"
+    },
+    "fork_offset_mm": {
+      "label": "フォークオフセット",
+      "help": "前輪の車軸がステアリング軸よりどれだけ前にあるか。"
+    },
+    "trail_mm": {
+      "label": "トレール",
+      "help": "トレールが大きいほど直進安定性が高くなります。ロードバイクは55〜62 mm程度。"
+    },
+    "flop_mm": {
+      "label": "ホイールフロップ",
+      "help": "低速時に前輪が曲がる方向へ切れ込もうとする度合い。"
+    },
+    "wheelbase_mm": {
+      "label": "ホイールベース",
+      "help": "長いほど安定、短いほど俊敏。"
+    },
+    "front_center_mm": {
+      "label": "フロントセンター",
+      "help": "BBから前輪車軸まで。短いと曲がるときにつま先が当たることがあります。"
+    },
+    "chainstay_length_mm": {
+      "label": "チェーンステー",
+      "help": "BBから後輪車軸まで。"
+    },
+    "bb_drop_mm": {
+      "label": "BBドロップ",
+      "help": "BBが車軸よりどれだけ下にあるか。"
+    },
+    "bb_height_mm": {
+      "label": "BB高",
+      "help": "純正タイヤ装着時の地面からBBまでの高さ。"
+    },
+    "fork_length_mm": {
+      "label": "フォーク長",
+      "sub": "車軸からクラウン",
+      "help": "前輪車軸からヘッドチューブ下端まで。"
+    },
+    "tyre_mm": {
+      "label": "純正タイヤ",
+      "help": "販売時に付いているタイヤの幅。"
+    },
+    "tyre_max_mm": {
+      "label": "タイヤクリアランス",
+      "help": "メーカーが装着可能とする最大タイヤ幅。"
+    }
+  },
+  "groups": {
+    "fit": {
+      "title": "フィット",
+      "blurb": "手と腰の位置"
+    },
+    "handling": {
+      "title": "ハンドリング",
+      "blurb": "ハンドリングの機敏さ・穏やかさ"
+    },
+    "bb": {
+      "title": "BBとホイール",
+      "blurb": "車高、フォーク、タイヤ"
+    }
+  },
+  "measure": {
+    "ct": "センター・トップ",
+    "cc": "センター・センター",
+    "ctt": "トップチューブ中心まで"
+  },
+  "showDim": "図に寸法を表示",
+  "caption": "全サイズのジオメトリ。公開値は通常の書体、Ride Labが計算した値は点線の下線付き。",
+  "size": "サイズ",
+  "calcTitle": "公開値からRide Labが計算",
+  "notPublished": "非公開",
+  "swipe": "スワイプで他のサイズ →",
+  "keyPub": "メーカー公開値",
+  "keyCalc": "それらの数値からRide Labが計算",
+  "keyNone": "非公開",
+  "keyBar": "フレームサイズとともに大きくなる",
+  "overlayNote": "スタック、リーチ、角度からの概略図。点はヘッドチューブ上端です。",
+  "overlayAria": "フレームジオメトリの重ね合わせ：",
+  "overlayItem": "{name} スタック{stack} mm リーチ{reach} mm",
+  "calculated": "計算値",
+  "toScale": "このサイズの表から縮尺どおりに作図",
+  "dashed": "破線のチューブ：長さ非公開のため一般的な値で作図。",
+  "allPublished": "すべてのチューブを公開値から作図。",
+  "drawingAria": "サイズ{size}のジオメトリ図：スタック{stack} mm、リーチ{reach} mm",
+  "drawingShowing": "、{label} {value}を表示中"
+}
