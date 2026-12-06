@@ -96,7 +96,7 @@ $check(count($cdale) > 100, 'Cannondale builds without published stem/bar/crank 
 $lib = BikeBuildService::library($rows);
 $bmcBar = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'handlebar' && str_starts_with($e['model'], 'ICS Carbon Evo')))[0] ?? null;
 $check($bmcBar !== null && $bmcBar['fixed']['reach_mm'] === 70 && $bmcBar['fixed']['drop_mm'] === 127, 'BMC ICS bar is in the library with its reach and drop');
-$specBar = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'handlebar' && str_starts_with($e['model'], 'Specialized Expert')))[0] ?? null;
+$specBar = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'handlebar' && str_starts_with($e['model'], 'Specialized Expert Shallow Drop')))[0] ?? null;
 $check($specBar !== null && $specBar['options']['width_mm'] === [360, 380, 400, 420, 440], 'Specialized bar lists every stock width');
 $specStem = array_values(array_filter($lib, static fn ($e) => $e['part'] === 'stem' && $e['model'] === 'Tarmac integrated stem'))[0] ?? null;
 $check($specStem !== null && !isset($specStem['fixed']['angle_deg']), 'unverified values stay out of the library');

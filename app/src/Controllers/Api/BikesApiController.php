@@ -5,6 +5,7 @@ namespace App\Controllers\Api;
 use App\Framework\JsonInput;
 use App\Models\BikeModel;
 use App\Services\AffiliateService;
+use App\Services\BikeBuildService;
 use App\Services\BikeService;
 
 class BikesApiController extends ApiController
@@ -32,7 +33,8 @@ class BikesApiController extends ApiController
             'unique_model' => isset($_GET['unique_model']) && (string) $_GET['unique_model'] === '1',
         ];
         $result = $this->bikes->listFiltered($filters);
-        $data = array_map(static fn ($b) => BikeResource::toArray($b), $result['bikes']);
+        $versions = new BikeBuildService();
+        $data = array_map(static fn ($b) => BikeResource::toArray($b) + ['versions' => $versions->versionSummary($b)], $result['bikes']);
         $this->jsonResponse([
             'data' => $data,
             'meta' => [
@@ -70,6 +72,7 @@ class BikesApiController extends ApiController
             return ['id' => (int) $b->id, 'frame_size' => $b->frame_size];
         }, $siblings);
         $payload['variants'] = array_map(static fn ($b) => BikeResource::toArray($b), $siblings);
+        $payload['versions'] = (new BikeBuildService())->versionSummary($bike);
         $payload['offers'] = (new AffiliateService())->offersForModel($bike->brand, $bike->model, (int) $bike->id, 'detail');
         $this->jsonResponse($payload);
     }

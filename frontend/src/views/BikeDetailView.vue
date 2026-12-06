@@ -17,12 +17,25 @@
     <article v-else-if="bike">
       <div class="row g-4 g-lg-5">
         <div class="col-lg-7 min-w-0">
-          <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
+          <div class="bd-media" :class="{ 'bd-media--xray': mainPhoto?.includes('/illustrations/') }">
             <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
-            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" fetchpriority="high" decoding="async" />
+            <img v-if="mainPhoto" :key="mainPhoto" :src="mainPhoto" :alt="mainPhotoAlt" class="bd-media__img" fetchpriority="high" decoding="async" />
+            <span v-if="shownVersion" class="bd-media__version">{{ shownVersion }}</span>
           </div>
         </div>
         <div class="col-lg-5">
+          <a v-if="versionSummary?.count" href="#versions" class="bd-versions" @click.prevent="scrollTo('versions')">
+            <span class="bd-versions__n">{{ versionSummary.count }} {{ versionSummary.count === 1 ? 'version' : 'versions' }}</span>
+            <span class="bd-versions__chips">
+              <span
+                v-for="t in (versionSummary.tiers?.length ? versionSummary.tiers : versionSummary.groupsets).slice(0, 6)"
+                :key="t"
+                @mouseenter="chipHover = t"
+                @mouseleave="chipHover = null"
+              >{{ t }}</span>
+            </span>
+            <span class="bd-versions__go">Pick yours and see its stock parts ↓</span>
+          </a>
           <div class="bike-size-row">
             <span class="bd-label">Frame size</span>
             <div
@@ -99,12 +112,16 @@
             <h2 class="bd-label mb-2">Where to buy</h2>
             <ShopLinks :offers="offers" source="detail" />
           </div>
-          <dl class="bd-specs">
-            <div v-for="row in specs" :key="row.label" class="bd-specs__row">
+          <dl class="bd-specs" :aria-label="`Key numbers, size ${bike.frame_size ?? ''}`">
+            <div v-for="row in specs" :key="row.label" class="bd-specs__tile" :class="{ 'is-calc': row.calc }">
               <dt>{{ row.label }}</dt>
-              <dd>{{ row.value }}</dd>
+              <dd>{{ row.value }}<small v-if="row.unit">{{ row.unit }}</small></dd>
             </div>
           </dl>
+          <p class="bd-specs__more small text-secondary">
+            Size {{ bike.frame_size }}. <a href="#geometry" @click.prevent="scrollToChart">Full chart with every size ↓</a>
+            · <a href="#versions" @click.prevent="scrollTo('versions')">Versions and stock parts ↓</a>
+          </p>
           <router-link :to="{ path: '/ranking', query: { type: discipline } }" class="btn btn-outline-dark w-100 mt-3">
             Compare your size across all {{ disciplineLabel }} bikes →
           </router-link>
@@ -117,51 +134,40 @@
           />
           <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
           <p class="small text-secondary mt-2 mb-0">
-            N/A means the manufacturer does not publish this value.
+            A dash means the brand does not publish this value.
             <template v-if="safeSourceUrl">
               Geometry source:
               <a :href="safeSourceUrl" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a><template v-if="checkedOn">,
                 checked {{ checkedOn }}</template>.
             </template>
+            <template v-if="detailSourceUrl && detailSourceUrl !== safeSourceUrl">
+              Full chart from <a :href="detailSourceUrl" target="_blank" rel="noopener nofollow">{{ hostOf(detailSourceUrl) }}</a>.
+            </template>
             Brands sometimes change geometry between model years, so check the brand's own chart before you buy.
           </p>
         </div>
       </div>
-      <section v-if="variants.length > 1" class="bd-all">
+      <BikeVersions
+        :bike-id="Number(bike.id)"
+        :model-key="`${bike.brand}|${bike.model}|${bike.year}`"
+        :model-name="title"
+        :frame-size="String(bike.frame_size ?? '')"
+        :fallback-image="bike.image_url || ''"
+        @select="versionPick = $event"
+      />
+      <section v-if="variants.length" id="geometry" class="bd-all">
         <span class="rl-eyebrow">Geometry chart</span>
-        <h2 class="bd-all__title">{{ title }}, all sizes</h2>
-        <div class="table-responsive bd-table-wrap">
-          <table class="table table-sm small align-middle bd-table">
-            <thead>
-              <tr>
-                <th scope="col">Size</th>
-                <th scope="col" class="text-end">Stack (mm)</th>
-                <th scope="col" class="text-end">Reach (mm)</th>
-                <th scope="col" class="text-end">Head angle (°)</th>
-                <th scope="col" class="text-end">Seat angle (°)</th>
-                <th scope="col" class="text-end">Wheelbase (mm)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="v in variants"
-                :key="v.id"
-                :class="{ 'table-active': isSizeActive(v.id), 'bd-row--yours': fit && Number(fit.best_id) === Number(v.id) }"
-              >
-                <th scope="row">
-                  <router-link :to="bikePath(v)">{{ v.frame_size ?? '—' }}</router-link>
-                  <span v-if="fit && Number(fit.best_id) === Number(v.id)" class="bd-yours">Your size</span>
-                </th>
-                <td class="text-end">{{ v.stack_mm ?? NA }}</td>
-                <td class="text-end">{{ v.reach_mm ?? NA }}</td>
-                <td class="text-end">{{ v.head_tube_angle ?? NA }}</td>
-                <td class="text-end">{{ v.seat_tube_angle ?? NA }}</td>
-                <td class="text-end">{{ v.wheelbase_mm ?? NA }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small text-secondary mb-0">
+        <h2 class="bd-all__title">{{ title }}, every number</h2>
+        <p class="bd-all__lede">
+          Point at a row to see it on the drawing. Tap a size to redraw the frame at that size.
+        </p>
+        <GeometryChart
+          :variants="variants"
+          :selected-id="bike.id"
+          :your-id="fit?.best_id ?? null"
+          @select="selectSize"
+        />
+        <p class="small text-secondary mt-3 mb-0">
           Not sure which size? See the <router-link :to="`/size-guide/${slugify(bike.brand + ' ' + bike.model)}`">{{ title }} size guide by height</router-link>,
           or <router-link to="/ranking">find my size</router-link> to compare your body with every size.
         </p>
@@ -179,6 +185,9 @@ import api from '@/api/client'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
 import FitFeedback from '@/components/FitFeedback.vue'
+import GeometryChart from '@/components/GeometryChart.vue'
+import BikeVersions from '@/components/BikeVersions.vue'
+import { cellValue, derived, formatValue, GEOMETRY_GROUPS } from '@/utils/geometry'
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, measurementParams, saveGuestMeasurements } from '@/utils/measurements'
 import { track } from '@/utils/track'
@@ -186,6 +195,20 @@ import { track } from '@/utils/track'
 const route = useRoute()
 const router = useRouter()
 const bike = ref(null)
+const versionSummary = ref(null)
+// Main photo: the version picked under "Versions & stock parts" (or a version chip being pointed at),
+// else the model photo when that version has no photo of its own.
+const versionPick = ref(null)
+const chipHover = ref(null)
+const mainPhoto = computed(() => {
+  const hover = chipHover.value && versionSummary.value?.photos?.[chipHover.value]
+  return hover || versionPick.value?.image_url || bike.value?.image_url || ''
+})
+const shownVersion = computed(() => {
+  if (chipHover.value && versionSummary.value?.photos?.[chipHover.value]) return chipHover.value
+  return versionPick.value?.image_url ? versionPick.value.build_name : ''
+})
+const mainPhotoAlt = computed(() => (shownVersion.value ? `${title.value}, ${shownVersion.value}` : title.value))
 const variants = ref([])
 /** Shop links are per brand + model, so they stay the same when the size changes. */
 const offers = ref([])
@@ -274,25 +297,19 @@ function isSizeActive(optId) {
 
 const title = computed(() => (bike.value ? `${bike.value.brand} ${bike.value.model}` : ''))
 
-const NA = 'N/A'
-
+/** Key numbers of the selected size, shown beside the photo. The full chart is further down. */
+const KEY_ROWS = ['stack_mm', 'reach_mm', 'str', 'top_tube_eff_mm', 'head_tube_angle', 'seat_tube_angle', 'trail_mm', 'wheelbase_mm', 'tyre_max_mm']
 const specs = computed(() => {
   if (!bike.value) return []
   const b = bike.value
-  const rows = [
-    { label: 'Stack (mm)', value: b.stack_mm ?? NA },
-    { label: 'Reach (mm)', value: b.reach_mm ?? NA },
-    { label: 'Head angle (°)', value: b.head_tube_angle ?? NA },
-    { label: 'Seat angle (°)', value: b.seat_tube_angle ?? NA },
-    { label: 'Chainstay (mm)', value: b.chainstay_length_mm ?? NA },
-    { label: 'Wheelbase (mm)', value: b.wheelbase_mm ?? NA },
-    { label: 'Front centre (mm)', value: b.front_center_mm ?? NA },
-    { label: 'BB drop (mm)', value: b.bb_drop_mm ?? NA },
-    { label: 'Trail (mm)', value: b.trail_mm ?? NA },
-    { label: 'Fork offset (mm)', value: b.fork_offset_mm ?? NA },
-  ]
-  if (b.wheel_size) rows.push({ label: 'Wheel size', value: b.wheel_size })
-  return rows
+  const d = derived(b)
+  const all = GEOMETRY_GROUPS.flatMap((g) => g.rows)
+  return KEY_ROWS.map((k) => all.find((r) => r.key === k))
+    .map((row) => {
+      const c = cellValue(b, row, d)
+      return { label: row.label, unit: row.unit, value: c.v === null ? null : formatValue(c.v, row), calc: c.calc }
+    })
+    .filter((r) => r.value !== null)
 })
 
 /** Only link to http(s) sources. */
@@ -315,6 +332,24 @@ const sourceHost = computed(() => {
     return 'link'
   }
 })
+
+const detailSourceUrl = computed(() => {
+  const u = bike.value?.detail_source_url
+  return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null
+})
+function hostOf(u) {
+  try {
+    return new URL(u).hostname.replace(/^www\./, '')
+  } catch {
+    return 'link'
+  }
+}
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+function scrollToChart() {
+  scrollTo('geometry')
+}
 
 function normalizeSizeOptions(raw) {
   if (!Array.isArray(raw)) return []
@@ -364,6 +399,7 @@ async function loadBike() {
   error.value = ''
   try {
     const { data } = await api.get(`/api/bikes/${bikeId.value}`)
+    versionSummary.value = data.versions || null
     let list = applyBikePayload(data)
     if (list.length <= 1 && bike.value?.brand && bike.value?.model) {
       const rows = await fetchVariantsFromCatalog(bike.value.brand, bike.value.model)
@@ -474,6 +510,17 @@ watch([bike, sizeOptions], ([b]) => {
   object-fit: cover;
   mix-blend-mode: normal;
 }
+.bd-media__version {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #4a4e48;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 8px;
+}
 .bd-media--xray .bd-media__tag {
   top: auto;
   bottom: 14px;
@@ -511,6 +558,44 @@ watch([bike, sizeOptions], ([b]) => {
   font-weight: 700;
   font-size: 32px;
 }
+.bd-versions {
+  display: block;
+  background: var(--rl-ink);
+  color: var(--rl-on-dark);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  border-left: 4px solid var(--rl-accent);
+}
+.bd-versions:hover {
+  color: var(--rl-on-dark);
+  background: var(--rl-night-2);
+}
+.bd-versions__n {
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 24px;
+  color: var(--rl-accent);
+  margin-right: 10px;
+}
+.bd-versions__chips span {
+  display: inline-block;
+  font-size: 12px;
+  border: 1px solid var(--rl-line-dark);
+  padding: 1px 6px;
+  margin: 0 4px 4px 0;
+}
+.bd-versions__go {
+  display: block;
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rl-on-dark-muted);
+  margin-top: 4px;
+}
 .bike-size-row {
   position: relative;
   z-index: 2;
@@ -539,26 +624,52 @@ watch([bike, sizeOptions], ([b]) => {
 }
 .bd-specs {
   margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 2px solid var(--rl-ink);
+  border-left: 1px solid var(--rl-line);
 }
-.bd-specs__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
+.bd-specs__tile {
+  padding: 10px 12px 12px;
+  border-right: 1px solid var(--rl-line);
   border-bottom: 1px solid var(--rl-line);
 }
 .bd-specs dt {
+  font-family: var(--rl-font-mono);
   font-weight: 400;
-  font-size: 14px;
-  color: var(--rl-muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rl-muted-2);
 }
 .bd-specs dd {
-  margin: 0;
+  margin: 4px 0 0;
+  font-family: var(--rl-font-display);
+  font-style: italic;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.bd-specs dd small {
   font-family: var(--rl-font-mono);
-  font-size: 15px;
-  font-weight: 700;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 400;
+  margin-left: 3px;
+  color: var(--rl-muted-2);
+}
+.bd-specs__tile.is-calc dd {
+  color: var(--rl-muted);
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 4px;
+}
+.bd-specs__more {
+  margin: 8px 0 0;
+}
+@media (max-width: 380px) {
+  .bd-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .bd-fit {
   margin-top: 24px;
@@ -613,19 +724,13 @@ watch([bike, sizeOptions], ([b]) => {
   color: var(--rl-ink);
   padding: 1px 6px;
 }
-.bd-row--yours > * {
-  background: color-mix(in srgb, var(--rl-accent) 22%, #fff) !important;
-}
-/* On phones the size column stays in view while the table scrolls sideways. */
-.bd-table th:first-child {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-  background: #fff;
-  white-space: nowrap;
-}
 .bd-all {
   margin-top: clamp(48px, 6vw, 80px);
+}
+.bd-all__lede {
+  color: var(--rl-muted);
+  margin: -6px 0 20px;
+  max-width: 60ch;
 }
 .bd-all__title {
   margin: 8px 0 16px;

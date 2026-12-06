@@ -22,6 +22,17 @@ class BikeModel
     public ?int $bb_drop_mm;
     public ?float $trail_mm;
     public ?int $fork_offset_mm;
+    // Full geometry chart (published values; null when the brand does not give them)
+    public ?int $seat_tube_mm = null;
+    public ?string $seat_tube_measure = null;
+    public ?int $top_tube_eff_mm = null;
+    public ?int $head_tube_mm = null;
+    public ?int $bb_height_mm = null;
+    public ?int $standover_mm = null;
+    public ?int $fork_length_mm = null;
+    public ?int $tyre_mm = null;
+    public ?int $tyre_max_mm = null;
+    public ?string $detail_source_url = null;
     public ?string $image_url;
     public ?string $wheel_size = null;
     public ?string $source_url = null;

@@ -89,11 +89,24 @@ class SizeGuideService
         $rows = [];
         /** @var array<string, list<int>> $heightsBySize */
         $heightsBySize = [];
+        $alts = [];
         foreach (self::HEIGHTS as $h) {
-            $pick = $this->pick($m['sizes'], self::typicalRider($h));
+            [$pick, $alts[]] = $this->pickWithAlternative($m['sizes'], self::typicalRider($h));
             $rows[] = ['height_cm' => $h] + $pick;
-            if ($pick['size'] !== null && $pick['verdict'] !== FitAnalysisService::VERDICT_NOT_RECOMMENDED) {
-                $heightsBySize[$pick['size']][] = $h;
+        }
+        // Two sizes can score almost the same (e.g. small frames whose stack barely changes). Where that would hand a
+        // shorter rider a taller frame than the next height up, give the shorter rider the near-equal alternative.
+        for ($i = 1; $i < count($rows); $i++) {
+            $prev = $rows[$i - 1];
+            $alt = $alts[$i - 1];
+            if ($rows[$i]['stack_mm'] !== null && $prev['stack_mm'] !== null && $rows[$i]['stack_mm'] < $prev['stack_mm']
+                && $alt !== null && $alt['stack_mm'] !== null && $alt['stack_mm'] <= $rows[$i]['stack_mm']) {
+                $rows[$i - 1] = ['height_cm' => $prev['height_cm']] + $alt;
+            }
+        }
+        foreach ($rows as $r) {
+            if ($r['size'] !== null && $r['verdict'] !== FitAnalysisService::VERDICT_NOT_RECOMMENDED) {
+                $heightsBySize[$r['size']][] = $r['height_cm'];
             }
         }
 
@@ -298,18 +311,25 @@ class SizeGuideService
     /** Best size and, when close, the second one, for a rider. */
     private function pick(array $sizes, array $rider): array
     {
+        return $this->pickWithAlternative($sizes, $rider)[0];
+    }
+
+    /** The best size as a table row, plus the alternative size as a row of its own (null when there is none). */
+    private function pickWithAlternative(array $sizes, array $rider): array
+    {
         $ranked = $this->fit->rankModels($sizes, $rider, 2);
         $best = $ranked[0] ?? null;
         $alt = $ranked[1] ?? null;
-        return [
-            'id' => $best ? (int) $best['bike']->id : null,
-            'size' => $best ? (string) $best['bike']->frame_size : null,
-            'alternative' => $alt ? (string) $alt['bike']->frame_size : null,
-            'verdict' => $best ? $best['fit']['verdict'] : FitAnalysisService::VERDICT_UNKNOWN,
-            'reasons' => $best ? $best['fit']['reasons'] : [],
-            'stack_mm' => $best ? $best['bike']->stack_mm : null,
-            'reach_mm' => $best ? $best['bike']->reach_mm : null,
+        $row = static fn (?array $r, ?array $other): array => [
+            'id' => $r ? (int) $r['bike']->id : null,
+            'size' => $r ? (string) $r['bike']->frame_size : null,
+            'alternative' => $other ? (string) $other['bike']->frame_size : null,
+            'verdict' => $r ? $r['fit']['verdict'] : FitAnalysisService::VERDICT_UNKNOWN,
+            'reasons' => $r ? $r['fit']['reasons'] : [],
+            'stack_mm' => $r ? $r['bike']->stack_mm : null,
+            'reach_mm' => $r ? $r['bike']->reach_mm : null,
         ];
+        return [$row($best, $alt), $alt ? $row($alt, $best) : null];
     }
 
     private function rowFor(array $rows, int $h): ?array

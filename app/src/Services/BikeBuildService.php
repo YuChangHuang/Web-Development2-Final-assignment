@@ -49,6 +49,118 @@ class BikeBuildService
         return $year >= $from && $year <= $to;
     }
 
+    /**
+     * The versions (stock builds) sold on one catalogue frame: same brand and model, a model year inside the
+     * frame's years. Newest first; each lists its parts per frame size.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function forBike(BikeModel $bike): array
+    {
+        $from = (int) $bike->year;
+        $to = (int) ($bike->year_to ?: $bike->year);
+        $out = [];
+        foreach ($this->builds->byModel($bike->brand, $bike->model) as $r) {
+            $last = (int) ($r['year_to'] ?: $r['year']);
+            if ($last < $from || (int) $r['year'] > $to) {
+                continue;
+            }
+            $b = &$out[$r['build_key']];
+            $b ??= [
+                'build_key' => $r['build_key'], 'build_name' => $r['build_name'], 'year' => $r['year'], 'year_to' => $r['year_to'],
+                'source_url' => $r['source_url'], 'data_note' => $r['data_note'], 'unverified' => $r['unverified'],
+                'checked_on' => $r['checked_on'], 'image_url' => $r['image_url'] ?? null, 'sizes' => [],
+            ];
+            $b['sizes'][(string) $r['frame_size']] = ['parts' => $r['parts'], 'estimated' => $r['estimated'] ?? []];
+            unset($b);
+        }
+        return array_values($out);
+    }
+
+    /** @var array<string, list<array<string, mixed>>>|null builds by brand|model */
+    private ?array $summaries = null;
+
+    /**
+     * How many versions are sold on this frame and their trim levels, cheapest first
+     * (e.g. 22, [Comp, Expert, Pro, S-Works]) for the catalogue cards.
+     *
+     * @return array{count: int, tiers: list<string>, groupsets: list<string>, photos: array<string, string>} photos: chip -> newest version photo
+     */
+    public function versionSummary(BikeModel $bike): array
+    {
+        if ($this->summaries === null) {
+            $this->summaries = [];
+            foreach ($this->builds->summaries() as $r) {
+                $this->summaries[$r['brand'] . '|' . $r['model']][] = $r;
+            }
+        }
+        $from = (int) $bike->year;
+        $to = (int) ($bike->year_to ?: $bike->year);
+        $count = 0;
+        $tiers = [];
+        $groups = [];
+        $photos = [];      // chip (trim or groupset) -> photo of its newest version
+        $photoYear = [];  // chip -> rank of the version its photo comes from
+        foreach ($this->summaries[$bike->brand . '|' . $bike->model] ?? [] as $r) {
+            if ((int) $r['year_to'] < $from || (int) $r['year'] > $to) {
+                continue;
+            }
+            $count++;
+            $photo = $r['image_url'] ?? null;
+            // Rank for the chip photo: a regular version beats a limited edition, then the newer model year wins.
+            $rank = (preg_match('/\\bLTD\\b|limited|replica/i', (string) $r['build_name']) ? 0 : 10000) + (int) $r['year'];
+            $newer = static fn (string $chip): bool => $photo && (!isset($photoYear[$chip]) || $rank > $photoYear[$chip]);
+            $t = self::tier((string) $r['build_name'], (string) $r['model']);
+            if ($t !== null) {
+                $tiers[$t] = self::TIER_ORDER[strtolower($t)] ?? 50;
+                if ($newer($t)) {
+                    [$photos[$t], $photoYear[$t]] = [$photo, $rank];
+                }
+            }
+            foreach (self::GROUPSETS as $i => $g) {
+                if (preg_match('/\\b' . preg_quote($g, '/') . '\\b/i', (string) ($r['groupset'] ?? '') . ' ' . $r['build_name'])) {
+                    $groups[$g] = $i;
+                    if ($newer($g)) {
+                        [$photos[$g], $photoYear[$g]] = [$photo, $rank];
+                    }
+                    break;
+                }
+            }
+        }
+        asort($tiers);
+        asort($groups);
+        return ['count' => $count, 'tiers' => array_keys($tiers), 'groupsets' => array_keys($groups), 'photos' => $photos];
+    }
+
+    /** Groupset families, most expensive first. */
+    private const GROUPSETS = ['Super Record', 'Dura-Ace', 'RED', 'Record', 'Ultegra', 'Force', 'Chorus', 'GRX', '105', 'Rival', 'Apex', 'Tiagra', 'Sora', 'Claris', 'Wheeltop', 'Microshift'];
+
+    private const TIER_ORDER = ['base' => 1, 'sport' => 2, 'comp' => 3, 'elite' => 4, 'expert' => 5, 'pro' => 6, 'team' => 7, 's-level' => 8, 'ltd' => 9, 'lab71' => 9, 'ultimate' => 9, 's-works' => 10];
+
+    /** The trim level in a build name: S-Works, Pro, Expert, Comp, "SLR 9", "Advanced Pro 1", "CF SLX 8"... */
+    public static function tier(string $name, string $model = ''): ?string
+    {
+        // Leave out the model's own words ("Tarmac SL8 Pro" -> "Pro"), and anything in brackets (groupset).
+        $base = trim((string) preg_replace('/\s*\(.*$/', '', $model));
+        $n = (string) preg_replace('/\(.*?\)/', ' ', $name);
+        foreach (preg_split('/\s+/', $base) ?: [] as $w) {
+            if ($w !== '') {
+                $n = (string) preg_replace('/(?<![\w-])' . preg_quote($w, '/') . '(?![\w-])/i', ' ', $n);
+            }
+        }
+        $patterns = [
+            '/\b(S-Works|S-Level|LTD|LAB71)\b/i',
+            '/\b(Advanced Pro|Advanced SL|Advanced|SLR|SL|ALR|CF SLX|CF SL|CFR|CF|AL)\s*\d\b/',
+            '/\b(Expert|Comp|Sport|Elite|Base|Pro|Team|Ultimate)\b/i',
+        ];
+        foreach ($patterns as $p) {
+            if (preg_match($p, $n, $m)) {
+                return preg_replace('/\s+/', ' ', trim($m[0]));
+            }
+        }
+        return null;
+    }
+
     /** Everything the picker needs, in one response (the data set is small). */
     public function catalogue(): array
     {
