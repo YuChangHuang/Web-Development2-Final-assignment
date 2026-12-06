@@ -47,7 +47,7 @@
 
         <div v-if="selected" class="bv__sheet">
           <figure v-if="sheetPhoto" class="bv__photo">
-            <img :src="sheetPhoto" :alt="selected.build_name" loading="lazy" decoding="async" />
+            <img :src="sheetPhoto" :alt="selected.build_name" width="1200" height="750" loading="lazy" decoding="async" />
             <figcaption v-if="!selected.image_url">Photo of the frame; no photo of this version yet.</figcaption>
           </figure>
           <header class="bv__sheethead">
@@ -338,6 +338,8 @@ const host = computed(() => {
 .bv__photo img {
   width: 100%;
   height: 100%;
+  /* Version photos are 1200 px wide: never draw them wider than 600 CSS px, so 2x screens stay sharp. */
+  max-width: 600px;
   object-fit: contain;
 }
 .bv__photo figcaption {
