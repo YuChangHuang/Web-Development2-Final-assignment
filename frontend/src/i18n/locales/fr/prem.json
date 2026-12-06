@@ -1,0 +1,80 @@
+{
+  "plans": {
+    "single": {
+      "title": "Un rapport",
+      "short": "un rapport",
+      "sub": "Paiement unique.",
+      "features": [
+        "Un contrôle pièce par pièce du vélo que tu utilises aujourd'hui",
+        "Garder, régler ou remplacer pour la taille du cadre, la selle, la potence, le cintre et les manivelles",
+        "Des cibles exactes, p. ex. potence 110 → 90 mm, cintre 42 → 40 cm, et pourquoi",
+        "Une liste de pièces dans l'ordre des changements ; prête à imprimer"
+      ]
+    },
+    "pass": {
+      "title": "Pass 6 mois",
+      "short": "le pass",
+      "sub": "Paiement unique pour 6 mois. Sans renouvellement.",
+      "features": [
+        "Autant de rapports que tu veux, p. ex. pour chacun de tes vélos ou après un changement de pièces",
+        "Les valeurs de réglage dans chaque résultat de Ma taille et Comparer",
+        "Jusqu'à 10 vélos dans Mes vélos (au lieu de 3)",
+        "Les nouveaux vélos du catalogue inclus"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Le contrôle de taille gratuit ne suffit pas ?",
+      "a": "Il te dit quelle taille de chaque vélo te va. Le rapport examine le vélo que tu possèdes déjà, pièce par pièce : quoi garder, quoi régler gratuitement, quoi remplacer et par quoi, et si le cadre lui-même est à la bonne taille."
+    },
+    {
+      "q": "Quelle est sa précision ?",
+      "a": "Il utilise la géométrie publiée par les marques et une méthode par points de contact (hauteur de selle d'après l'entrejambe, position des mains d'après ta taille, ta souplesse et ton style). C'est un point de départ solide, pas un substitut à une étude posturale professionnelle."
+    },
+    {
+      "q": "Et si mon vélo n'est pas dans le catalogue ?",
+      "a": "Ajoute-le dans Mes vélos avec son stack et son reach (tableau de géométrie de la marque) et tes valeurs de potence, cintre, manivelle et selle. Le rapport le vérifie alors de la même façon."
+    },
+    {
+      "q": "Est-ce renouvelé ?",
+      "a": "Non. Les deux sont des paiements uniques. Le pass s'arrête simplement après 6 mois."
+    },
+    {
+      "q": "Et si je ne suis pas satisfait ?",
+      "a": "Écris-nous dans les 30 jours et nous te remboursons intégralement, sans poser de questions."
+    }
+  ],
+  "eyebrow": "Rapport de taille · Premium",
+  "title": "Peaufine ta position",
+  "lead": "Le contrôle de taille gratuit te dit quelle taille te va. Le rapport porte sur le vélo que tu utilises aujourd'hui : pièce par pièce, quoi garder, quoi régler gratuitement et quoi remplacer, avec la cible exacte et la raison. Hauteur et recul de selle, potence, entretoises, largeur de cintre et longueur de manivelle, et si le cadre lui-même est à la bonne taille.",
+  "paid": "Paiement reçu, merci.",
+  "cancelled": "Le paiement a été annulé. Tu n'as pas été débité.",
+  "ready": "Prêt à créer ton rapport",
+  "passUntil": "Ton pass est valable jusqu'au {date} : crée-en autant que tu veux.",
+  "credits": "Il te reste {n} rapport. | Il te reste {n} rapports.",
+  "uses": "Il utilise les mesures enregistrées dans {profile} et ton vélo dans {bikes} (modèle, taille et réglage de potence, cintre, manivelle et selle).",
+  "yourProfile": "ton profil",
+  "making": "Création de ton rapport…",
+  "make": "Créer mon rapport",
+  "seeBefore": "Voir avant d'acheter",
+  "sampleText": "Ouvre un rapport complet pour un cycliste exemple sur son propre Trek Domane : taille du cadre, hauteur et recul de selle, potence, largeur de cintre et longueur de manivelle, chacun avec garder, régler ou remplacer, la cible et pourquoi.",
+  "openSample": "Ouvrir l'exemple de rapport →",
+  "bestValue": "Meilleure offre",
+  "opening": "Ouverture du paiement…",
+  "buy": "Acheter {what}",
+  "loginToBuy": "Se connecter pour acheter",
+  "agree": "J'accepte les {terms} et demande que mon achat commence immédiatement. Je comprends que je perds alors le droit légal de rétractation de 14 jours ; la garantie satisfait ou remboursé de 30 jours ci-dessous s'applique toujours.",
+  "terms": "conditions",
+  "moneyBack": "Satisfait ou remboursé pendant 30 jours.",
+  "moneyBackText": "Pas satisfait de ton rapport ? Écris à {email} dans les 30 jours suivant le paiement et nous te remboursons intégralement.",
+  "oneTime": "Paiements uniques via Stripe. Rien ne se renouvelle automatiquement. Acheter le pass pendant qu'un autre est actif ajoute 6 mois à la date de fin.",
+  "estimate": "Le rapport est une estimation d'après tes mesures et la géométrie publiée par les marques, pas une étude posturale professionnelle.",
+  "questions": "Questions",
+  "before": "Avant d'acheter",
+  "yourReports": "Tes rapports",
+  "canNow": "Tu peux créer ton rapport maintenant.",
+  "notConfirmed": "Nous n'avons pas encore pu confirmer le paiement. Actualise cette page dans une minute.",
+  "noPayPage": "Impossible d'ouvrir la page de paiement. Réessaie plus tard.",
+  "makeFailed": "Impossible de créer le rapport."
+}

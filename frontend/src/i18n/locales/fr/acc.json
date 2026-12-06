@@ -1,0 +1,20 @@
+{
+  "lead": "Tes informations, ton pass et tes données enregistrées.",
+  "pass": "Pass taille",
+  "until": "jusqu'au {date}",
+  "none": "Aucun",
+  "toUse": "Rapports disponibles",
+  "download": "Télécharger tes données",
+  "downloadText": "Un fichier avec tout ce que nous enregistrons sur toi : compte, mesures, vélos et paiements.",
+  "preparing": "Préparation…",
+  "downloadBtn": "Télécharger mes données",
+  "deleteH": "Supprimer ton compte",
+  "deleteText": "Cela supprime immédiatement ton compte, tes mesures et tes vélos, sans retour possible. Les justificatifs de paiement sont conservés, sans ton nom ni ton e-mail, car la loi fiscale l'exige.",
+  "noRefund": "Le temps restant sur le pass n'est pas remboursé.",
+  "confirmPw": "Saisis ton mot de passe pour confirmer",
+  "deleting": "Suppression…",
+  "deleteBtn": "Supprimer mon compte",
+  "exportFailed": "Impossible de préparer tes données. Réessaie.",
+  "confirmDelete": "Supprimer ton compte et toutes ses données ? C'est irréversible.",
+  "deleteFailed": "Impossible de supprimer ton compte."
+}

@@ -1,0 +1,18 @@
+{
+  "skip": "Aller au contenu",
+  "main": "Principal",
+  "toggle": "Afficher le menu",
+  "findSize": "Ma taille",
+  "measurements": "Mes mesures",
+  "catalogue": "Catalogue",
+  "compare": "Comparer",
+  "bikesCount": "{n} vélo | {n} vélos",
+  "tyre": "Pression",
+  "report": "Rapport de taille",
+  "myBikes": "Mes vélos",
+  "admin": "Admin",
+  "login": "Connexion",
+  "register": "S'inscrire",
+  "account": "Ton compte",
+  "logout": "Déconnexion"
+}

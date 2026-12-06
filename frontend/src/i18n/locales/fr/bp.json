@@ -1,0 +1,16 @@
+{
+  "choose": "Choisir",
+  "notListed": "Absent de la liste",
+  "typeOwn": "Saisis ci-dessous le stack et le reach de ton cadre (tableau de géométrie de la marque) et indique chaque pièce toi-même.",
+  "askAdd": "Tu peux aussi {link}.",
+  "askLink": "nous demander d'ajouter ton vélo",
+  "version": "Version achetée",
+  "versionHint": "Les marques vendent chaque modèle en plusieurs versions (par exemple Comp, Expert, Pro, S-Works) avec des pièces différentes. Choisis la tienne et nous remplissons les pièces d'origine, en taille {size}.",
+  "frameset": "Kit cadre ou montage perso",
+  "noStock": "Nous n'avons pas encore les pièces d'origine du {name}.",
+  "enterParts": "Saisis les pièces de ton vélo dans la liste ci-dessous (longueur de potence, largeur de cintre et longueur de manivelle comptent le plus pour le rapport). Ta géométrie est déjà remplie.",
+  "loaded": "Pièces d'origine chargées",
+  "loadedFrom": "{build}, taille {size}, depuis la {link} (vérifié le {date}). Modifie ci-dessous toute pièce différente sur ton vélo.",
+  "specPage": "fiche technique {brand}",
+  "noGeo": "Nous avons les pièces pour cette taille mais pas encore son tableau de géométrie : saisis le stack et le reach ci-dessous."
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Quelle taille me faut-il ?",
+  "indexLead": "Tableaux des tailles selon ta taille pour des vélos de route, gravel et VTT populaires, calculés d'après la géométrie des marques.",
+  "useFind": "Pour ta taille exacte, utilise {link}.",
+  "models": "{n} modèle | {n} modèles",
+  "sizes": "{n} taille | {n} tailles",
+  "loadFailed": "Impossible de charger le guide des tailles.",
+  "guide": "Guide des tailles",
+  "modelGuide": "Guide des tailles {model}",
+  "lead": "Quelle taille de {name} te faut-il ? La meilleure taille selon ta taille, calculée d'après la géométrie publiée par {brand}.",
+  "back": "← Tous les guides des tailles",
+  "byHeight": "Taille selon ta hauteur",
+  "forHeight": "Quelle taille pour ta hauteur",
+  "riderHeight": "Taille du cycliste",
+  "or": "ou {size}",
+  "assumes": "Hypothèse de proportions moyennes : {a} De longues jambes, un buste court ou peu de souplesse peuvent te décaler d'une taille.",
+  "sizesTitle": "Tailles",
+  "geoBySize": "Géométrie {name} par taille",
+  "questions": "Questions sur les tailles du {name}",
+  "exact": "Ta taille exacte",
+  "withYours": "Avec tes mesures :",
+  "avgNote": "Le tableau utilise des proportions moyennes. Saisis ta taille et ton entrejambe pour ta taille de ce vélo et de tous les autres.",
+  "checkMy": "Vérifier ma taille de {model}",
+  "compareAll": {
+    "road": "Comparer tous les vélos de route",
+    "gravel": "Comparer tous les gravels",
+    "mtb": "Comparer tous les VTT"
+  },
+  "compareWith": "Comparer le {model} avec",
+  "metaTitle": "Guide des tailles {name} : quelle taille pour ta hauteur ?",
+  "metaDesc": "Tableau des tailles {name} selon ta hauteur, calculé d'après la géométrie de la marque. Vérifie gratuitement ta taille exacte.",
+  "noGuide": "Nous n'avons pas de guide des tailles pour ce vélo."
+}

@@ -1,0 +1,73 @@
+{
+  "tyre-pressure": {
+    "title": "Calculateur de pression des pneus",
+    "description": "Pression avant et arrière pour route, gravel et VTT, selon ton poids, la largeur du pneu et de la jante, et le revêtement. Gratuit."
+  },
+  "methodology": {
+    "title": "La méthode Ride Lab : comment nous calculons ta taille de vélo",
+    "description": "Hauteur de selle selon l'angle du genou, reach et drop d'après une étude de 2021 sur 50 cyclistes, et le contrôle du cadre derrière chaque taille Ride Lab, avec formules, modèle interactif et études."
+  },
+  "about": {
+    "title": "À propos"
+  },
+  "affiliate-disclosure": {
+    "title": "Déclaration d'affiliation"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité"
+  },
+  "terms": {
+    "title": "Conditions d'utilisation"
+  },
+  "login": {
+    "title": "Connexion"
+  },
+  "forgot-password": {
+    "title": "Mot de passe oublié"
+  },
+  "reset-password": {
+    "title": "Choisir un nouveau mot de passe"
+  },
+  "register": {
+    "title": "Créer un compte"
+  },
+  "body-measurements": {
+    "title": "Mes mesures",
+    "description": "Comment mesurer ta taille et ton entrejambe pour choisir un vélo, et les enregistrer."
+  },
+  "my-bikes": {
+    "title": "Mes vélos"
+  },
+  "premium": {
+    "title": "Rapport de taille personnel",
+    "description": "Longueur de potence, entretoises, hauteur de selle et largeur de cintre pour chaque vélo qui te va. Un rapport ou un pass de 6 mois."
+  },
+  "sample-report": {
+    "title": "Exemple de rapport de taille",
+    "description": "Un rapport de taille Ride Lab complet pour un cycliste exemple : meilleures tailles, potence, entretoises, hauteur de selle, largeur de cintre et longueur de manivelle pour chaque vélo."
+  },
+  "report": {
+    "title": "Rapport de taille"
+  },
+  "ranking": {
+    "title": "Trouver ma taille de vélo",
+    "description": "Quelle taille de chaque vélo te va ? Saisis ta taille et ton entrejambe et obtiens la meilleure taille de 20 vélos de route, gravel et VTT, avec les raisons."
+  },
+  "not-found": {
+    "title": "Page introuvable"
+  },
+  "bikes": {
+    "title": "Catalogue de géométries de vélo",
+    "description": "Stack, reach et angles pour chaque taille de 20 vélos de route, gravel et VTT populaires, repris des fabricants."
+  },
+  "size-guides": {
+    "title": "Guides des tailles de vélo selon ta taille",
+    "description": "Quelle taille de cadre te faut-il ? Tableaux des tailles selon ta taille pour des vélos de route, gravel et VTT populaires, calculés d'après la géométrie des marques."
+  },
+  "compare": {
+    "title": "Comparer des géométries de vélo",
+    "description": "Mets deux ou trois vélos côte à côte : stack, reach, angles, et comment chacun te va."
+  },
+  "defaultTitle": "trouve la taille de vélo qui te va",
+  "defaultDescription": "Trouve la taille de vélo qui te va. Saisis ta taille et ton entrejambe et vois la meilleure taille de vélos de route, gravel et VTT populaires, d'après la vraie géométrie des fabricants. Gratuit."
+}

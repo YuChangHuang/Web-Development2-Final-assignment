@@ -1,0 +1,14 @@
+{
+  "geoLegend": "Géométrie du cadre (mm / °)",
+  "geoHelp": "Laisse vide pour utiliser le tableau publié de la taille choisie. Ne remplis que pour le corriger, ou si ton vélo n'est pas listé.",
+  "partsLegend": "Pièces de ton vélo (utilisées par le rapport de taille)",
+  "partsHelp": "Choisir la version achetée remplit les pièces d'origine. Tu as changé quelque chose ? Modifie ce champ : nous le marquons comme modifié et le rapport utilise ta valeur. « Revenir à l'origine » remet la pièce d'origine.",
+  "dates": "Dates",
+  "purchase": "Date d'achat",
+  "lastService": "Dernier entretien",
+  "nickname": "Surnom",
+  "nickPh": "p. ex. Vélo du quotidien, vélo de course",
+  "notes": "Notes",
+  "notesPh": "Pression des pneus, réglages, événements…",
+  "nickHelp": "Affiché dans ta liste et les classements."
+}

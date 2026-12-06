@@ -1,0 +1,22 @@
+{
+  "title": "À propos de {name}",
+  "lead": "{name} t'aide à choisir un vélo adapté à ton corps, avant d'y mettre des milliers d'euros.",
+  "whatH": "Ce que nous faisons",
+  "what": "Tu saisis quelques mesures, et {name} les compare, taille par taille, à la géométrie du cadre (stack, reach et angles) de vélos de route, gravel et VTT populaires. Tu peux comparer jusqu'à trois vélos côte à côte, voir un classement des cadres qui te vont le mieux, prendre des notes sur tes propres vélos et calculer une pression de départ pour tes pneus.",
+  "numbersH": "D'où viennent les chiffres",
+  "numbers": "La géométrie provient des tableaux publiés par les fabricants. Chaque page vélo renvoie à la source. Quand une valeur n'est pas publiée, nous affichons N/D plutôt que de deviner.",
+  "paidH": "Comment {name} est financé",
+  "paid": "Les outils de base sont gratuits. Nous gagnons de l'argent de deux façons :",
+  "checkPrice": "Voir le prix",
+  "checkPriceText": ". Certains sont des liens affiliés : si tu achètes après avoir cliqué, la boutique peut nous verser une petite commission. Tu paies le même prix.",
+  "report": "Le rapport de taille personnel",
+  "reportText": ", un paiement unique facultatif : 9,99 € pour un rapport ou 19 € pour un pass de 6 mois.",
+  "neither": "Aucun des deux ne modifie nos scores ni nos classements, qui viennent uniquement de la géométrie et de tes mesures. Lis la {link} pour les détails.",
+  "disclosureLink": "déclaration d'affiliation",
+  "scoresH": "À propos des scores",
+  "scores": "Les résultats viennent d'une méthode par points de contact : elle calcule où doivent se trouver ta selle et tes mains, et si chaque cadre peut les y placer avec des pièces normales.",
+  "readHow": "Voir exactement comment ça marche",
+  "scores2": "Ils ne remplacent ni une étude posturale professionnelle ni un essai. Vérifie toujours le guide des tailles de la marque avant d'acheter.",
+  "contactH": "Contact",
+  "contact": "Questions, corrections ou demandes de partenariat :"
+}

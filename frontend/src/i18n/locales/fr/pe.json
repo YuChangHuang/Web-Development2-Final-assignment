@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "Potence",
+    "bar": "Cintre",
+    "crank": "Pédalier"
+  },
+  "modified": "Modifié",
+  "length": "Longueur",
+  "angle": "Angle",
+  "width": "Largeur",
+  "stockVal": "origine {v}",
+  "changedByYou": "Modifié par toi",
+  "ownValue": "Ta valeur (non publiée par la marque)",
+  "usedByReport": "utilisé par le rapport de taille",
+  "yourParts": "Tes pièces",
+  "notFilled": "Non renseigné",
+  "chooseLib": "Choisir dans la bibliothèque : {part}",
+  "swap": "Remplacer par…",
+  "resetStock": "Revenir à l'origine",
+  "usedTitle": "Utilisé par le rapport de taille",
+  "unverifiedTitle": "La page de la marque ne l'indique pas clairement : vérifie sur ton vélo",
+  "unverified": "non vérifié",
+  "estimateTitle": "La marque ne publie pas cette valeur pour ta taille. C'est une valeur typique pour la taille : mesure-la sur ton vélo et corrige-la si elle diffère.",
+  "estimate": "estimation · à vérifier",
+  "brandModel": "Marque et modèle",
+  "stockIs": "Origine : {v}",
+  "reset": "réinitialiser",
+  "madeIn": "Fabriqué en : {list}",
+  "notListed": "non listé"
+}
