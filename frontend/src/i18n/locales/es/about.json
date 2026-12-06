@@ -1,0 +1,22 @@
+{
+  "title": "Sobre {name}",
+  "lead": "{name} te ayuda a elegir una bici que se adapte a tu cuerpo antes de gastarte miles en ella.",
+  "whatH": "Qué hacemos",
+  "what": "Introduces unas pocas medidas y {name} las compara, talla por talla, con la geometría del cuadro (stack, reach y ángulos) de bicis de carretera, gravel y montaña populares. Puedes comparar hasta tres bicis lado a lado, ver un ranking de los cuadros que mejor te quedan, tomar notas de tus propias bicis y calcular una presión inicial para tus neumáticos.",
+  "numbersH": "De dónde salen los números",
+  "numbers": "La geometría se copia de las tablas publicadas por los fabricantes. Cada página de bici enlaza la fuente. Si un valor no está publicado, mostramos N/D en lugar de adivinar.",
+  "paidH": "Cómo se financia {name}",
+  "paid": "Las herramientas básicas son gratis. Ganamos dinero de dos formas:",
+  "checkPrice": "Ver precio",
+  "checkPriceText": ". Algunos son enlaces de afiliado: si compras tras hacer clic, la tienda puede pagarnos una pequeña comisión. Tú pagas lo mismo.",
+  "report": "El informe de talla personal",
+  "reportText": ", un pago único opcional: 9,99 € por un informe o 19 € por un pase de 6 meses.",
+  "neither": "Ninguno cambia nuestras puntuaciones ni rankings, que salen solo de la geometría y de tus medidas. Lee la {link} para más detalles.",
+  "disclosureLink": "declaración de afiliación",
+  "scoresH": "Sobre las puntuaciones",
+  "scores": "Los resultados salen de un método de puntos de contacto que calcula dónde deben estar tu sillín y tus manos, y si cada cuadro puede llevarlos ahí con piezas normales.",
+  "readHow": "Lee exactamente cómo funciona",
+  "scores2": "No sustituyen un estudio biomecánico profesional ni una prueba. Consulta siempre la guía de tallas de la marca antes de comprar.",
+  "contactH": "Contacto",
+  "contact": "Preguntas, correcciones o propuestas de colaboración:"
+}

@@ -1,0 +1,36 @@
+{
+  "language": "Idioma",
+  "chooseLanguage": "Elegir idioma",
+  "englishOnly": "Por ahora esta página solo está disponible en inglés.",
+  "heightCm": "Altura (cm)",
+  "inseamCm": "Entrepierna (cm)",
+  "bikeType": "Tipo de bici",
+  "discipline": {
+    "road": "Carretera",
+    "gravel": "Gravel",
+    "mtb": "Montaña"
+  },
+  "storageBlocked": "Este navegador ha bloqueado el guardado de tus medidas. Permite el almacenamiento del sitio o crea una cuenta para guardarlas.",
+  "done": "Hecho",
+  "loading": "Cargando…",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "serverError": "Error del servidor: la API no devolvió JSON.",
+  "category": {
+    "race": "Competición",
+    "aero": "Aero",
+    "endurance": "Endurance",
+    "gravel": "Gravel",
+    "mtb": "Montaña",
+    "road": "Carretera"
+  },
+  "send": "Enviar",
+  "sendFailed": "No se pudo enviar. Inténtalo de nuevo.",
+  "close": "Cerrar",
+  "notFound": "No encontrado",
+  "howThisWorks": "Cómo funciona",
+  "delete": "Eliminar",
+  "update": "Actualizar",
+  "save": "Guardar",
+  "cancel": "Cancelar"
+}

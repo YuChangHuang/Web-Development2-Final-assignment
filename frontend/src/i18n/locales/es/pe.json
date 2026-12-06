@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "Potencia",
+    "bar": "Manillar",
+    "crank": "Bielas"
+  },
+  "modified": "Modificado",
+  "length": "Longitud",
+  "angle": "Ángulo",
+  "width": "Ancho",
+  "stockVal": "de serie {v}",
+  "changedByYou": "Cambiado por ti",
+  "ownValue": "Tu valor (la marca no lo publica)",
+  "usedByReport": "usado por el informe de talla",
+  "yourParts": "Tus piezas",
+  "notFilled": "Sin rellenar",
+  "chooseLib": "Elegir de la biblioteca: {part}",
+  "swap": "Cambiar por…",
+  "resetStock": "Volver a serie",
+  "usedTitle": "Usado por el informe de talla",
+  "unverifiedTitle": "La página de la marca no lo indica con claridad: compruébalo en tu bici",
+  "unverified": "sin verificar",
+  "estimateTitle": "La marca no publica este dato para tu talla. Es un valor típico para la talla: mídelo en tu bici y corrígelo si es distinto.",
+  "estimate": "estimado · comprobar",
+  "brandModel": "Marca y modelo",
+  "stockIs": "De serie: {v}",
+  "reset": "restablecer",
+  "madeIn": "Fabricado en: {list}",
+  "notListed": "no aparece"
+}

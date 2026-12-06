@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Garaje",
+  "lead": "Tus bicis tal como son: las piezas de serie, más cada pieza que hayas cambiado. El informe de talla las revisa pieza a pieza.",
+  "passLimit": "Con tu pase: hasta 10 configuraciones guardadas.",
+  "freeLimit": "Gratis: hasta 3 configuraciones. El pase de 6 meses permite 10.",
+  "addSetup": "Añadir configuración",
+  "newSetup": "Nueva configuración",
+  "newHelp": "Añade tus medidas reales y fechas. Los campos vacíos se quedan en blanco; los datos del catálogo vinculado solo se usan donde no pongas tus propios valores (mira la geometría efectiva en la página de detalle).",
+  "saveSetup": "Guardar configuración",
+  "loadingSetups": "Cargando tus configuraciones…",
+  "none": "Aún no hay configuraciones. Usa {btn} para guardar tu primera bici.",
+  "noImage": "Sin imagen",
+  "untitled": "Sin título",
+  "changed": "{n} cambiadas",
+  "stock": "De serie",
+  "standalone": "Independiente: añade geometría o vincula una bici del catálogo para tener todo el contexto.",
+  "frame": "Cuadro {size}",
+  "purchased": "Comprada el {date}",
+  "service": "Revisión el {date}",
+  "loadFailed": "Error al cargar",
+  "createFailed": "No se pudo crear",
+  "confirmDelete": "¿Eliminar esta configuración?"
+}

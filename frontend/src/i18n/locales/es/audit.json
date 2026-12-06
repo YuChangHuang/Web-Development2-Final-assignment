@@ -1,0 +1,59 @@
+{
+  "eyebrow": "Tu bici, pieza a pieza",
+  "told": "Lo que nos dijiste:",
+  "estimated": "Estimado:",
+  "estimatedText": "la marca no publica {what} para esta talla, así que el informe usa un valor típico. Mídelo en tu bici e introdúcelo en Mis bicis para que esta comprobación sea exacta.",
+  "checkFrame": "Cómo comprobamos el cuadro",
+  "seeSize": "Ver la talla {size} de este modelo",
+  "now": "Ahora",
+  "target": "Objetivo",
+  "howWork": "Cómo lo calculamos",
+  "partsList": "Lista de piezas",
+  "onlyWhat": "Solo lo que piden las comprobaciones de arriba. Lleva las especificaciones a cualquier tienda; los botones buscan en una con la que trabajamos.",
+  "findPart": "Buscar esta pieza",
+  "affNote": "Enlaces de afiliado · podemos ganar una comisión. No te cuesta nada extra y nunca cambia lo que recomendamos.",
+  "assumed": "Supuesto:",
+  "addReal": "Añade el valor real en {link} para un informe más preciso.",
+  "status": {
+    "keep": "Mantener",
+    "adjust": "Ajustar, gratis",
+    "replace": "Cambiar",
+    "later": "Próxima mejora",
+    "check": "Medirlo"
+  },
+  "frameStatus": {
+    "keep": "Mantener el cuadro",
+    "replace": "Talla incorrecta"
+  },
+  "why": {
+    "good": "Por qué está bien",
+    "change": "Por qué cambiarlo",
+    "later": "Por qué cambiarlo más adelante",
+    "matters": "Por qué importa",
+    "default": "Por qué"
+  },
+  "kind": {
+    "study": "Estudio",
+    "rule": "Regla práctica",
+    "geometry": "Geometría"
+  },
+  "changes": "Qué cambia para ti",
+  "evidence": "Evidencia",
+  "nextUpgrade": "En tu próxima mejora",
+  "est": {
+    "stemLength": "la longitud de la potencia",
+    "barWidth": "el ancho del manillar",
+    "crankLength": "la longitud de bielas"
+  },
+  "g": {
+    "stem": "potencia de {mm} mm",
+    "at": "a {deg}°",
+    "spacers": "{mm} mm de espaciadores",
+    "bar": "manillar de {cm} cm",
+    "reach": "reach de manillar de {mm} mm",
+    "cranks": "bielas de {mm} mm",
+    "saddle": "sillín a {mm} mm",
+    "setback": "retroceso de {mm} mm",
+    "onePiece": "cockpit integrado"
+  }
+}

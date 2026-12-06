@@ -1,0 +1,14 @@
+{
+  "geoLegend": "Geometría del cuadro (mm / °)",
+  "geoHelp": "Déjalo vacío para usar la tabla publicada de la talla elegida. Rellénalo solo para corregirla o si tu bici no aparece.",
+  "partsLegend": "Piezas de tu bici (usadas por el informe de talla)",
+  "partsHelp": "Al elegir la versión que compraste se rellenan las piezas de serie. ¿Cambiaste algo? Edita ese campo: lo marcamos como cambiado y el informe usa tu valor. «Volver a serie» recupera la pieza original.",
+  "dates": "Fechas",
+  "purchase": "Fecha de compra",
+  "lastService": "Última revisión",
+  "nickname": "Apodo",
+  "nickPh": "p. ej. Bici del día a día, bici de carreras",
+  "notes": "Notas",
+  "notesPh": "Presión de neumáticos, ajustes, eventos…",
+  "nickHelp": "Se muestra en tu lista y en los rankings."
+}

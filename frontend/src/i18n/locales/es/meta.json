@@ -1,0 +1,73 @@
+{
+  "tyre-pressure": {
+    "title": "Calculadora de presión de neumáticos",
+    "description": "Presión delantera y trasera para carretera, gravel y montaña según tu peso, el ancho del neumático y de la llanta, y el terreno. Gratis."
+  },
+  "methodology": {
+    "title": "El método Ride Lab: cómo calculamos tu talla de bici",
+    "description": "Altura de sillín por ángulo de rodilla, reach y drop de un estudio de 2021 con 50 ciclistas, y la comprobación del cuadro detrás de cada talla Ride Lab, con fórmulas, un modelo interactivo y los estudios."
+  },
+  "about": {
+    "title": "Sobre nosotros"
+  },
+  "affiliate-disclosure": {
+    "title": "Declaración de afiliación"
+  },
+  "privacy": {
+    "title": "Política de privacidad"
+  },
+  "terms": {
+    "title": "Condiciones de uso"
+  },
+  "login": {
+    "title": "Entrar"
+  },
+  "forgot-password": {
+    "title": "Contraseña olvidada"
+  },
+  "reset-password": {
+    "title": "Elige una nueva contraseña"
+  },
+  "register": {
+    "title": "Crear una cuenta"
+  },
+  "body-measurements": {
+    "title": "Mis medidas",
+    "description": "Cómo medir tu altura y tu entrepierna para elegir talla de bici, y guardarlas."
+  },
+  "my-bikes": {
+    "title": "Mis bicis"
+  },
+  "premium": {
+    "title": "Informe de talla personal",
+    "description": "Longitud de potencia, espaciadores, altura de sillín y ancho de manillar para cada bici que te queda. Un informe o un pase de 6 meses."
+  },
+  "sample-report": {
+    "title": "Ejemplo de informe de talla",
+    "description": "Un informe de talla Ride Lab completo para un ciclista de ejemplo: mejores tallas, potencia, espaciadores, altura de sillín, ancho de manillar y longitud de bielas para cada bici."
+  },
+  "report": {
+    "title": "Informe de talla"
+  },
+  "ranking": {
+    "title": "Encontrar mi talla de bici",
+    "description": "¿Qué talla de cada bici te queda? Introduce tu altura y tu entrepierna y obtén la mejor talla de 20 bicis de carretera, gravel y montaña, con los motivos."
+  },
+  "not-found": {
+    "title": "Página no encontrada"
+  },
+  "bikes": {
+    "title": "Catálogo de geometrías de bici",
+    "description": "Stack, reach y ángulos de cada talla de 20 bicis populares de carretera, gravel y montaña, copiados de los fabricantes."
+  },
+  "size-guides": {
+    "title": "Guías de tallas de bici por altura",
+    "description": "¿Qué talla de cuadro necesitas? Tablas de tallas por altura para bicis populares de carretera, gravel y montaña, calculadas con la geometría de las marcas."
+  },
+  "compare": {
+    "title": "Comparar geometrías de bici",
+    "description": "Pon dos o tres bicis lado a lado: stack, reach, ángulos y cómo te queda cada una."
+  },
+  "defaultTitle": "encuentra la talla de bici que te queda",
+  "defaultDescription": "Encuentra la talla de bici que te queda. Introduce tu altura y tu entrepierna y mira la mejor talla de bicis populares de carretera, gravel y montaña, con la geometría real de los fabricantes. Gratis."
+}

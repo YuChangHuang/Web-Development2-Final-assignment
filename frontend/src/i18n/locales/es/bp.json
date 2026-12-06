@@ -1,0 +1,16 @@
+{
+  "choose": "Elegir",
+  "notListed": "No aparece",
+  "typeOwn": "Escribe abajo el stack y el reach de tu cuadro (de la tabla de geometría de la marca) e introduce cada pieza tú mismo.",
+  "askAdd": "También puedes {link}.",
+  "askLink": "pedirnos que añadamos tu bici",
+  "version": "Versión que compraste",
+  "versionHint": "Las marcas venden cada modelo en varias versiones (por ejemplo Comp, Expert, Pro, S-Works) con piezas distintas. Elige la tuya y rellenamos las piezas de serie, en talla {size}.",
+  "frameset": "Kit de cuadro o montaje propio",
+  "noStock": "Aún no tenemos las piezas de serie de la {name}.",
+  "enterParts": "Introduce las piezas de tu bici en la lista de abajo (longitud de potencia, ancho de manillar y longitud de bielas son las que más cuentan para el informe). Tu geometría ya está rellenada.",
+  "loaded": "Piezas de serie cargadas",
+  "loadedFrom": "{build}, talla {size}, desde la {link} (comprobado el {date}). Cambia abajo cualquier pieza que sea distinta en tu bici.",
+  "specPage": "ficha técnica de {brand}",
+  "noGeo": "Tenemos las piezas de esta talla pero todavía no su tabla de geometría: escribe abajo el stack y el reach."
+}

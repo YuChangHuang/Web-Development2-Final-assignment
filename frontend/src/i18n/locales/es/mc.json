@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Geometría comparada",
+  "vs": "{a} vs {b}",
+  "back": "← Guías de tallas",
+  "overlay": "Superposición",
+  "onTop": "Los dos cuadros superpuestos",
+  "for178": "La talla de cada una para un ciclista de 178 cm, alineadas en el pedalier.",
+  "byHeight": "Por altura",
+  "whichSize": "Qué talla de cada una",
+  "assumes": "Supone proporciones corporales medias: {a}",
+  "seeBoth": "Mira cómo te quedan ambas",
+  "head": "Dirección °",
+  "seat": "Sillín °",
+  "metaTitle": "{a} vs {b}: geometría y tallas comparadas",
+  "metaDesc": "Geometría {a} vs {b}: stack, reach y qué talla de cada una corresponde a tu altura.",
+  "cannot": "No podemos comparar estas dos bicis.",
+  "loadFailed": "No se pudo cargar la comparación."
+}
