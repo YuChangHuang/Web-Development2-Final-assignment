@@ -25,7 +25,7 @@
               <dt class="col-sm-4 text-secondary">{{ t('mbd.build') }}</dt>
               <dd class="col-sm-8 mb-2">
                 <template v-if="item.build">
-                  {{ item.build.build_name }}, size {{ item.build.frame_size }}
+                  {{ item.build.build_name }}, {{ t('rep.sizeLower', { size: item.build.frame_size }) }}
                   <span v-if="item.modified_count" class="badge ms-1" style="background:#d9480f">{{ t('mbd.partsChanged', { n: item.modified_count }, item.modified_count) }}</span>
                   <span v-else class="badge text-bg-light ms-1">{{ t('mbd.allStock') }}</span>
                 </template>

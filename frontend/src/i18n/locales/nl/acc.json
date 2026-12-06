@@ -1,0 +1,20 @@
+{
+  "lead": "Je gegevens, maatpas en opgeslagen data.",
+  "pass": "Maatpas",
+  "until": "tot {date}",
+  "none": "Geen",
+  "toUse": "Beschikbare rapporten",
+  "download": "Je gegevens downloaden",
+  "downloadText": "Een bestand met alles wat we over je bewaren: je account, maten, fietsen en betalingen.",
+  "preparing": "Bezig met voorbereiden…",
+  "downloadBtn": "Mijn gegevens downloaden",
+  "deleteH": "Account verwijderen",
+  "deleteText": "Hiermee worden je account, maten en fietsen direct verwijderd. Dit kan niet ongedaan worden gemaakt. Betalingsgegevens blijven bewaard, zonder je naam of e-mail, omdat de belastingwet dat vereist.",
+  "noRefund": "Resterende pastijd wordt niet terugbetaald.",
+  "confirmPw": "Vul ter bevestiging je wachtwoord in",
+  "deleting": "Bezig met verwijderen…",
+  "deleteBtn": "Mijn account verwijderen",
+  "exportFailed": "Je gegevens konden niet worden voorbereid. Probeer het opnieuw.",
+  "confirmDelete": "Je account en alle gegevens verwijderen? Dit kan niet ongedaan worden gemaakt.",
+  "deleteFailed": "Je account kon niet worden verwijderd."
+}

@@ -1,0 +1,127 @@
+{
+  "stack": "Stack",
+  "reach": "Reach",
+  "htaShort": "LW",
+  "rows": {
+    "stack_mm": {
+      "label": "Stack",
+      "help": "Höhe der Steuerrohr-Oberkante über dem Tretlager."
+    },
+    "reach_mm": {
+      "label": "Reach",
+      "help": "Wie weit die Steuerrohr-Oberkante vor dem Tretlager liegt."
+    },
+    "str": {
+      "label": "Stack ÷ Reach",
+      "help": "Über 1,5 ist aufrecht, unter 1,4 sportlich."
+    },
+    "top_tube_eff_mm": {
+      "label": "Oberrohr",
+      "sub": "effektiv",
+      "help": "Horizontaler Abstand von der Sitzrohrlinie zur Steuerrohr-Oberkante."
+    },
+    "seat_tube_mm": {
+      "label": "Sitzrohr",
+      "help": "Länge entlang des Sitzrohrs ab dem Tretlager."
+    },
+    "seat_tube_angle": {
+      "label": "Sitzwinkel",
+      "help": "Steiler bringt die Hüfte weiter nach vorn über die Pedale."
+    },
+    "head_tube_mm": {
+      "label": "Steuerrohr",
+      "help": "Ein längeres Steuerrohr hebt den Lenker."
+    },
+    "standover_mm": {
+      "label": "Überstandshöhe",
+      "help": "Höhe des Oberrohrs über dem Boden."
+    },
+    "head_tube_angle": {
+      "label": "Lenkwinkel",
+      "help": "Flacher ist ruhiger, steiler ist direkter."
+    },
+    "fork_offset_mm": {
+      "label": "Gabelvorbiegung",
+      "help": "Wie weit die Vorderachse vor der Lenkachse liegt."
+    },
+    "trail_mm": {
+      "label": "Nachlauf",
+      "help": "Mehr Nachlauf lenkt ruhiger. Rennräder liegen bei etwa 55–62 mm."
+    },
+    "flop_mm": {
+      "label": "Wheel Flop",
+      "help": "Wie stark das Vorderrad bei langsamer Fahrt in die Kurve fallen will."
+    },
+    "wheelbase_mm": {
+      "label": "Radstand",
+      "help": "Länger ist stabiler, kürzer ist wendiger."
+    },
+    "front_center_mm": {
+      "label": "Front Center",
+      "help": "Tretlager bis Vorderachse; bei kurzen Werten kann der Fuß in Kurven das Rad berühren."
+    },
+    "chainstay_length_mm": {
+      "label": "Kettenstrebe",
+      "help": "Tretlager bis Hinterachse."
+    },
+    "bb_drop_mm": {
+      "label": "Tretlagerabsenkung",
+      "help": "Wie weit das Tretlager unter den Achsen liegt."
+    },
+    "bb_height_mm": {
+      "label": "Tretlagerhöhe",
+      "help": "Tretlager über dem Boden mit den Serienreifen."
+    },
+    "fork_length_mm": {
+      "label": "Gabellänge",
+      "sub": "Achse bis Gabelkrone",
+      "help": "Vorderachse bis Unterkante Steuerrohr."
+    },
+    "tyre_mm": {
+      "label": "Serienreifen",
+      "help": "Breite des Reifens, mit dem das Rad verkauft wird."
+    },
+    "tyre_max_mm": {
+      "label": "Reifenfreiheit",
+      "help": "Breitester Reifen, der laut Marke passt."
+    }
+  },
+  "groups": {
+    "fit": {
+      "title": "Passform",
+      "blurb": "Wo Hände und Hüfte landen"
+    },
+    "handling": {
+      "title": "Handling",
+      "blurb": "Wie direkt oder ruhig das Rad lenkt"
+    },
+    "bb": {
+      "title": "Tretlager & Laufräder",
+      "blurb": "Fahrhöhe, Gabel und Reifen"
+    }
+  },
+  "measure": {
+    "ct": "Mitte bis Oberkante",
+    "cc": "Mitte bis Mitte",
+    "ctt": "bis Mitte Oberrohr"
+  },
+  "showDim": "Ein Maß in der Zeichnung zeigen",
+  "caption": "Geometrie aller Größen. Veröffentlichte Werte in normaler Schrift, von Ride Lab berechnete Werte gepunktet unterstrichen.",
+  "size": "Größe",
+  "calcTitle": "Von Ride Lab aus den veröffentlichten Werten berechnet",
+  "notPublished": "Nicht veröffentlicht",
+  "swipe": "Wischen für mehr Größen →",
+  "keyPub": "von der Marke veröffentlicht",
+  "keyCalc": "von Ride Lab aus diesen Werten berechnet",
+  "keyNone": "nicht veröffentlicht",
+  "keyBar": "wächst mit der Rahmengröße",
+  "overlayNote": "Schema aus Stack, Reach und Winkeln; der Punkt ist die Oberkante des Steuerrohrs.",
+  "overlayAria": "Überlagerung der Rahmengeometrie:",
+  "overlayItem": "{name} Stack {stack} mm Reach {reach} mm",
+  "calculated": "berechnet",
+  "toScale": "Maßstabsgetreu nach der Tabelle dieser Größe gezeichnet",
+  "dashed": "Gestrichelte Rohre: Länge nicht veröffentlicht, mit typischen Werten gezeichnet.",
+  "allPublished": "Alle Rohre nach den veröffentlichten Werten gezeichnet.",
+  "drawingAria": "Geometriezeichnung von Größe {size}: Stack {stack} mm, Reach {reach} mm",
+  "drawingShowing": ", zeigt {label} {value}"
+}

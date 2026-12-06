@@ -1,0 +1,36 @@
+{
+  "language": "Taal",
+  "chooseLanguage": "Kies taal",
+  "englishOnly": "Deze pagina is voorlopig alleen in het Engels beschikbaar.",
+  "heightCm": "Lengte (cm)",
+  "inseamCm": "Binnenbeenlengte (cm)",
+  "bikeType": "Type fiets",
+  "discipline": {
+    "road": "Racefiets",
+    "gravel": "Gravel",
+    "mtb": "Mountainbike"
+  },
+  "storageBlocked": "Deze browser blokkeerde het opslaan van je maten. Sta sitegegevens toe, of maak een account aan om ze te bewaren.",
+  "done": "Klaar",
+  "loading": "Laden…",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "serverError": "Serverfout — de API gaf geen JSON terug.",
+  "category": {
+    "race": "Race",
+    "aero": "Aero",
+    "endurance": "Endurance",
+    "gravel": "Gravel",
+    "mtb": "Mountainbike",
+    "road": "Racefiets"
+  },
+  "send": "Versturen",
+  "sendFailed": "Versturen mislukt. Probeer het opnieuw.",
+  "close": "Sluiten",
+  "notFound": "Niet gevonden",
+  "howThisWorks": "Hoe dit werkt",
+  "delete": "Verwijderen",
+  "update": "Bijwerken",
+  "save": "Opslaan",
+  "cancel": "Annuleren"
+}

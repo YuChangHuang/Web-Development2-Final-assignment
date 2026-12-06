@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "Vorbau",
+    "bar": "Lenker",
+    "crank": "Kurbelgarnitur"
+  },
+  "modified": "Geändert",
+  "length": "Länge",
+  "angle": "Winkel",
+  "width": "Breite",
+  "stockVal": "Serie {v}",
+  "changedByYou": "Von dir geändert",
+  "ownValue": "Dein Wert (Marke veröffentlicht ihn nicht)",
+  "usedByReport": "vom Größenbericht genutzt",
+  "yourParts": "Deine Teile",
+  "notFilled": "Nicht ausgefüllt",
+  "chooseLib": "Aus der Bibliothek wählen: {part}",
+  "swap": "Tauschen gegen…",
+  "resetStock": "Auf Serie zurücksetzen",
+  "usedTitle": "Vom Größenbericht genutzt",
+  "unverifiedTitle": "Die Seite der Marke gibt das nicht klar an: prüfe es an deinem Rad",
+  "unverified": "ungeprüft",
+  "estimateTitle": "Die Marke veröffentlicht diesen Wert für deine Größe nicht. Das ist ein typischer Wert für die Größe: Miss an deinem Rad nach und korrigiere ihn, falls er abweicht.",
+  "estimate": "Schätzung · prüfen",
+  "brandModel": "Marke und Modell",
+  "stockIs": "Serie: {v}",
+  "reset": "zurücksetzen",
+  "madeIn": "Hergestellt in: {list}",
+  "notListed": "nicht gelistet"
+}

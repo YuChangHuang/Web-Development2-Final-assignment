@@ -2,7 +2,7 @@
   <section class="audit report-block mb-5">
     <header class="audit__head">
       <span class="rl-eyebrow">{{ t('audit.eyebrow') }}</span>
-      <h2 class="audit__title">{{ bike.name }}</h2>
+      <h2 class="audit__title">{{ $srv(bike.name) }}</h2>
       <p class="audit__headline">{{ srv(bike.headline) }}</p>
       <ul class="audit__counts">
         <li v-for="c in countChips" :key="c.status"><StatusTag :status="c.status" /> × {{ c.n }}</li>

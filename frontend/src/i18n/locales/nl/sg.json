@@ -1,0 +1,33 @@
+{
+  "title": "Welke maat heb ik nodig?",
+  "indexLead": "Maattabellen op lengte voor populaire racefietsen, gravelbikes en mountainbikes, berekend uit de geometrie van de merken.",
+  "useFind": "Voor je exacte maat gebruik je {link}.",
+  "models": "{n} model | {n} modellen",
+  "sizes": "{n} maat | {n} maten",
+  "loadFailed": "De maatgids kon niet worden geladen.",
+  "guide": "Maatgids",
+  "modelGuide": "{model} maatgids",
+  "lead": "Welke maat {name} heb je nodig? De beste maat op lengte, berekend uit de gepubliceerde geometrie van {brand}.",
+  "back": "← Alle maatgidsen",
+  "byHeight": "Maat op lengte",
+  "forHeight": "Welke maat bij je lengte",
+  "riderHeight": "Lengte rijder",
+  "or": "of {size}",
+  "assumes": "Uitgaande van gemiddelde lichaamsverhoudingen: {a} Lange benen, een kort bovenlichaam of weinig lenigheid kunnen je een maat verschuiven.",
+  "sizesTitle": "Maten",
+  "geoBySize": "{name} geometrie per maat",
+  "questions": "Vragen over de maat van de {name}",
+  "exact": "Je exacte maat",
+  "withYours": "Met jouw maten:",
+  "avgNote": "De tabel gebruikt gemiddelde verhoudingen. Vul je eigen lengte en binnenbeenlengte in voor je maat van deze en elke andere fiets.",
+  "checkMy": "Check mijn maat van de {model}",
+  "compareAll": {
+    "road": "Vergelijk alle racefietsen",
+    "gravel": "Vergelijk alle gravelbikes",
+    "mtb": "Vergelijk alle mountainbikes"
+  },
+  "compareWith": "Vergelijk de {model} met",
+  "metaTitle": "{name} maatgids: welke maat bij je lengte?",
+  "metaDesc": "{name} maattabel op lengte, berekend uit de geometrie van het merk. Check gratis je exacte maat.",
+  "noGuide": "We hebben geen maatgids voor deze fiets."
+}

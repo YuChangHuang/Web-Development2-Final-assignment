@@ -1,0 +1,15 @@
+{
+  "legal": "Rechtliches",
+  "updated": "Zuletzt aktualisiert: {date}",
+  "intro": "{name} nimmt an Affiliate-Programmen teil. Wenn du auf einen {btn}-Button klickst und dann etwas kaufst, zahlt der Shop {name} eventuell eine Provision. Dein Preis bleibt gleich.",
+  "meansH": "Was das für dich bedeutet",
+  "means": [
+    "Shop-Links sind die Buttons „Preis prüfen“. Sie sind als gesponsert gekennzeichnet und öffnen sich in einem neuen Tab.",
+    "Passwerte, Rankings und Vergleiche werden nur aus der Radgeometrie und deinen Maßen berechnet. Ob ein Rad einen Affiliate-Link hat oder wie viel ein Shop zahlt, ändert daran nichts.",
+    "Nicht jeder Link bringt uns Geld. Manche führen ohne Provision direkt zur Website einer Marke.",
+    "Preise und Verfügbarkeit legen die Shops fest und können sich jederzeit ändern. Prüfe immer den Endpreis auf der Seite des Shops."
+  ],
+  "programsH": "Programme, mit denen wir arbeiten",
+  "programs": "Wir arbeiten über Affiliate-Netzwerke mit Radläden und Marken zusammen. Diese Seite listet sie auf, sobald wir beitreten.",
+  "email": "E-Mail: {email}."
+}

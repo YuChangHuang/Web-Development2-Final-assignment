@@ -1,0 +1,36 @@
+{
+  "language": "Sprache",
+  "chooseLanguage": "Sprache wählen",
+  "englishOnly": "Diese Seite gibt es vorerst nur auf Englisch.",
+  "heightCm": "Körpergröße (cm)",
+  "inseamCm": "Schrittlänge (cm)",
+  "bikeType": "Radtyp",
+  "discipline": {
+    "road": "Rennrad",
+    "gravel": "Gravel",
+    "mtb": "Mountainbike"
+  },
+  "storageBlocked": "Dieser Browser hat das Speichern deiner Maße blockiert. Erlaube den Website-Speicher oder erstelle ein Konto, um sie zu speichern.",
+  "done": "Fertig",
+  "loading": "Wird geladen…",
+  "previous": "Zurück",
+  "next": "Weiter",
+  "serverError": "Serverfehler – die API hat kein JSON geliefert.",
+  "category": {
+    "race": "Race",
+    "aero": "Aero",
+    "endurance": "Endurance",
+    "gravel": "Gravel",
+    "mtb": "Mountainbike",
+    "road": "Rennrad"
+  },
+  "send": "Senden",
+  "sendFailed": "Senden fehlgeschlagen. Bitte versuche es erneut.",
+  "close": "Schließen",
+  "notFound": "Nicht gefunden",
+  "howThisWorks": "So funktioniert es",
+  "delete": "Löschen",
+  "update": "Aktualisieren",
+  "save": "Speichern",
+  "cancel": "Abbrechen"
+}

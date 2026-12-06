@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Deine Garage, Teil für Teil",
+  "title": "Füge das Rad hinzu, das du schon fährst. Wir laden alle Serienteile, du sagst uns, was du getauscht hast.",
+  "lead": "Wähle Marke, Modell, Jahr und Größe. Vorbau, Lenker, Kurbeln, Sattel und Laufräder der Serie kommen aus dem Datenblatt der Marke. Vorbau oder Lenker getauscht? Ändere dieses Teil, und dein Größenbericht prüft das Rad, wie es wirklich ist.",
+  "createFree": "Kostenloses Konto erstellen",
+  "small": "Kostenlos: bis zu 3 Räder. Nach der Anmeldung kommst du direkt hierher zurück.",
+  "loaded": "Serienaufbau geladen",
+  "s1": "Wähle dein Rad",
+  "s1t": "Marke, Modell, Jahr und Rahmengröße. Die Geometrie stammt aus der Tabelle der Marke.",
+  "s2": "Serienteile werden geladen",
+  "s2t": "Vorbaulänge und -winkel, Lenkerbreite, Reach und Drop, Kurbellänge, Sattel, Sattelstütze, Laufräder und Reifen, mit Link zur Quelle.",
+  "s3": "Ändere, was du getauscht hast",
+  "s3t": "Jedes Feld ist bearbeitbar. Geänderte Teile werden markiert, und „Auf Serie zurücksetzen“ stellt das Original wieder her.",
+  "s4": "Rat für dein Rad erhalten",
+  "s4t": "Der {link} prüft dein Rad Teil für Teil: behalten, kostenlos einstellen oder ersetzen.",
+  "reportLink": "Größenbericht",
+  "soFar": "Serienaufbauten bisher:",
+  "more": "Weitere Marken kommen hinzu. Dein Rad ist nicht dabei? Du kannst Geometrie und Teile trotzdem selbst eintragen."
+}

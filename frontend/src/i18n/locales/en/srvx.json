@@ -6,6 +6,12 @@
   "arrow": "{0} → {1} mm {2}",
   "spacers": "move {0} mm of spacers from under the stem to above it",
   "spacersCap": "Move {0} mm of spacers from under the stem to above it",
+  "bikeSize": "{0}, size {1}",
+  "spacersMm": "{0} mm spacers",
+  "change": "Change {0} for {1}",
+  "dropWide": "Drop bar, {0} wide",
+  "riserWide": "Riser bar, {0} wide",
+  "oneWide": "One-piece bar from your bike's brand, {0} wide",
   "w": {
     "Raise": "Raise",
     "Lower": "Lower",

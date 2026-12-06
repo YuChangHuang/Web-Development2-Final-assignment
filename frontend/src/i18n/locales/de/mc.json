@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Geometrie im Vergleich",
+  "vs": "{a} vs. {b}",
+  "back": "← Größenratgeber",
+  "overlay": "Überlagerung",
+  "onTop": "Die beiden Rahmen übereinander",
+  "for178": "Die Größe, die jeweils einem 178 cm großen Fahrer passt, am Tretlager ausgerichtet.",
+  "byHeight": "Nach Körpergröße",
+  "whichSize": "Welche Größe von jedem",
+  "assumes": "Angenommen werden durchschnittliche Körperproportionen: {a}",
+  "seeBoth": "Sieh, wie beide dir passen",
+  "head": "Lenk °",
+  "seat": "Sitz °",
+  "metaTitle": "{a} vs. {b}: Geometrie und Größen im Vergleich",
+  "metaDesc": "{a} vs. {b} Geometrie: Stack, Reach und welche Größe von jedem zu deiner Körpergröße passt.",
+  "cannot": "Diese beiden Räder können wir nicht vergleichen.",
+  "loadFailed": "Der Vergleich konnte nicht geladen werden."
+}

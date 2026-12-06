@@ -1,0 +1,15 @@
+{
+  "label": "Räder suchen",
+  "placeholder": "Marke, Modell oder Jahr — z. B. Tarmac SL8, Canyon 2024, gravel",
+  "loadError": "Die Radliste konnte nicht geladen werden. Versuch es gleich noch einmal.",
+  "loading": "Räder werden geladen…",
+  "byBrand": "Nach Marke stöbern",
+  "tip": "Tipp",
+  "tipText": "Gib einen beliebigen Teil des Namens ein. Mit einer Jahreszahl findest du diese Generation („Tarmac 2020“), mit einem Typ („gravel“, „aero“) die Kategorie.",
+  "noMatch": "Kein Rad passt zu „{q}“. Prüfe die Schreibweise, oder",
+  "browse": "durchstöbere den Katalog",
+  "inCompare": "· in deinem Vergleich",
+  "sizesOf": "Größen von {name}",
+  "foot": "Wähle eine Rahmengröße, um es hinzuzufügen. Die Größe kannst du später ändern.",
+  "addBike": "Rad hinzufügen"
+}

@@ -1,0 +1,16 @@
+{
+  "thanks": "Danke. Antworten wie deine zeigen uns, wo unsere Größenempfehlung stimmt und wo nicht.",
+  "ask": "Sag uns deine Größe und ob sie passt. Das hilft uns, unsere Empfehlungen an echten Fahrern zu prüfen.",
+  "mySize": "Meine Größe",
+  "pick": "Wählen",
+  "how": "Wie passt es?",
+  "anon": "Anonym.",
+  "includes": "Wir speichern deine Körpergröße und Schrittlänge (gerundet), nicht deinen Namen.",
+  "answer": {
+    "fits": "Passt gut",
+    "too_small": "Zu klein",
+    "too_big": "Zu groß",
+    "unsure": "Unsicher"
+  },
+  "title": "Fährst du schon ein {model}?"
+}

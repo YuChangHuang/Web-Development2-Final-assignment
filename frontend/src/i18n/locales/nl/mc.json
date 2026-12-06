@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Geometrie vergeleken",
+  "vs": "{a} vs {b}",
+  "back": "← Maatgidsen",
+  "overlay": "Overlay",
+  "onTop": "De twee frames over elkaar",
+  "for178": "De maat die elk een rijder van 178 cm zou passen, uitgelijnd op de trapas.",
+  "byHeight": "Op lengte",
+  "whichSize": "Welke maat van elk",
+  "assumes": "Uitgaande van gemiddelde lichaamsverhoudingen: {a}",
+  "seeBoth": "Bekijk hoe beide je passen",
+  "head": "Balhoofd °",
+  "seat": "Zadel °",
+  "metaTitle": "{a} vs {b}: geometrie en maten vergeleken",
+  "metaDesc": "{a} vs {b} geometrie: stack, reach en welke maat van elk bij je lengte past.",
+  "cannot": "We kunnen deze twee fietsen niet vergelijken.",
+  "loadFailed": "De vergelijking kon niet worden geladen."
+}

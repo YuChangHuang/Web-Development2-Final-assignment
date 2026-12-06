@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Schritt 02 · Deine Ergebnisse",
+  "title": "Welche Räder dir passen",
+  "lead": "Jedes Modell wird in der Größe gezeigt, die dir laut deinen Maßen, deinem Fahrstil und deiner Beweglichkeit am besten passt. Die Werte sind ein Ausgangspunkt: Mach vor dem Kauf eine Probefahrt.",
+  "matches": "{n} Treffer · beste zuerst | {n} Treffer · beste zuerst",
+  "needs": "Gib zuerst Körpergröße und Schrittlänge ein (kein Konto nötig) und komm dann hierher zurück.",
+  "addMeasurements": "Maße eingeben",
+  "noGeo": "In dieser Gruppe gibt es noch keine Räder mit veröffentlichter Geometrie.",
+  "basedOn": "Basierend auf deinen Antworten",
+  "bestForYou": "Beste Größe für dich",
+  "scoreTitle": "Passwert {score} von 100",
+  "usingLocal": "Es werden die in diesem Browser gespeicherten Maße verwendet.",
+  "createAccount": "Erstelle ein Konto",
+  "toKeep": "und behalte sie.",
+  "wantSetup": "Möchtest du Vorbaulänge, Spacer, Sattelhöhe, Sattelversatz, Lenkerbreite und Kurbellänge für jedes Rad?",
+  "getReport": "Persönlichen Größenbericht holen",
+  "shopNote": "Die Shop-Buttons sind Links zu Händlern. Wenn du darüber kaufst, erhalten wir eventuell eine Provision, ohne Mehrkosten für dich. Die Rankings werden nie beeinflusst.",
+  "loadFailed": "Die Liste konnte nicht geladen werden",
+  "verdict": {
+    "recommended": "Passt gut",
+    "adjust": "Passt mit Anpassungen",
+    "not_recommended": "Passt schlecht",
+    "unknown": "Keine Geometriedaten"
+  },
+  "disclaimer": "Die Größenempfehlung ist eine Schätzung aus deinen Maßen und der veröffentlichten Geometrie der Marken. Sie ist kein professionelles Bikefitting und keine medizinische Beratung. Wenn du Schmerzen, eine Verletzung oder eine Erkrankung hast, die dein Fahren beeinflusst, geh vor dem Kauf zu einem Bikefitter oder Physiotherapeuten.",
+  "howWeWork": "So berechnen wir das"
+}

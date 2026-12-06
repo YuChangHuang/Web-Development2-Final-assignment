@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Garage",
+  "lead": "Deine Räder, wie sie wirklich sind: die Serienteile plus jedes Teil, das du getauscht hast. Der Größenbericht prüft sie Teil für Teil.",
+  "passLimit": "Mit deinem Pass: bis zu 10 gespeicherte Setups.",
+  "freeLimit": "Kostenlos: bis zu 3 Setups. Der 6-Monats-Pass erlaubt 10.",
+  "addSetup": "Setup hinzufügen",
+  "newSetup": "Neues Setup",
+  "newHelp": "Trage deine realen Maße und Daten ein. Leere Felder bleiben leer; verknüpfte Katalogdaten werden nur verwendet, wo du keine eigenen Werte einträgst (siehe effektive Geometrie auf der Detailseite).",
+  "saveSetup": "Setup speichern",
+  "loadingSetups": "Deine Setups werden geladen…",
+  "none": "Noch keine Setups. Nutze {btn}, um dein erstes Rad zu speichern.",
+  "noImage": "Kein Bild",
+  "untitled": "Ohne Titel",
+  "changed": "{n} geändert",
+  "stock": "Serie",
+  "standalone": "Eigenständig — füge Geometrie hinzu oder verknüpfe ein Katalograd für den vollen Kontext.",
+  "frame": "Rahmen {size}",
+  "purchased": "Gekauft {date}",
+  "service": "Service {date}",
+  "loadFailed": "Laden fehlgeschlagen",
+  "createFailed": "Erstellen fehlgeschlagen",
+  "confirmDelete": "Dieses Setup löschen?"
+}

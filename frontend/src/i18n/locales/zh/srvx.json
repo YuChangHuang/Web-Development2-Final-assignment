@@ -6,6 +6,12 @@
   "arrow": "{0} → {1} mm（{2}）",
   "spacers": "把 {0} mm 垫圈从把立下方移到上方",
   "spacersCap": "把 {0} mm 垫圈从把立下方移到上方",
+  "bikeSize": "{0}，{1} 码",
+  "spacersMm": "{0} mm 垫圈",
+  "change": "将 {0} 换成 {1}",
+  "dropWide": "弯把，宽 {0}",
+  "riserWide": "燕把，宽 {0}",
+  "oneWide": "原车品牌的一体把，宽 {0}",
   "w": {
     "Raise": "升高",
     "Lower": "降低",

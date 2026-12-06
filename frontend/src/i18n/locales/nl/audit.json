@@ -1,0 +1,59 @@
+{
+  "eyebrow": "Jouw fiets, onderdeel voor onderdeel",
+  "told": "Wat je ons vertelde:",
+  "estimated": "Geschat:",
+  "estimatedText": "het merk publiceert {what} voor deze maat niet, dus het rapport gebruikt een typische waarde. Meet het op je fiets en vul het in bij Mijn fietsen om deze controle exact te maken.",
+  "checkFrame": "Hoe we het frame controleren",
+  "seeSize": "Bekijk maat {size} van dit model",
+  "now": "Nu",
+  "target": "Doel",
+  "howWork": "Hoe we het berekenen",
+  "partsList": "Onderdelenlijst",
+  "onlyWhat": "Alleen wat de controles hierboven vragen. Neem de specificaties mee naar elke winkel; de knoppen zoeken bij een winkel waarmee we werken.",
+  "findPart": "Dit onderdeel zoeken",
+  "affNote": "Affiliatelinks · we verdienen mogelijk een commissie. Het kost je niets extra en verandert nooit wat we aanraden.",
+  "assumed": "Aangenomen:",
+  "addReal": "Vul de echte waarde in bij {link} voor een scherper rapport.",
+  "status": {
+    "keep": "Houden",
+    "adjust": "Afstellen, gratis",
+    "replace": "Vervangen",
+    "later": "Volgende upgrade",
+    "check": "Opmeten"
+  },
+  "frameStatus": {
+    "keep": "Frame houden",
+    "replace": "Verkeerde maat"
+  },
+  "why": {
+    "good": "Waarom het goed is",
+    "change": "Waarom veranderen",
+    "later": "Waarom later veranderen",
+    "matters": "Waarom het ertoe doet",
+    "default": "Waarom"
+  },
+  "kind": {
+    "study": "Studie",
+    "rule": "Vuistregel",
+    "geometry": "Geometrie"
+  },
+  "changes": "Wat het voor jou verandert",
+  "evidence": "Onderbouwing",
+  "nextUpgrade": "Bij je volgende upgrade",
+  "est": {
+    "stemLength": "de stuurpenlengte",
+    "barWidth": "de stuurbreedte",
+    "crankLength": "de cranklengte"
+  },
+  "g": {
+    "stem": "{mm} mm stuurpen",
+    "at": "op {deg}°",
+    "spacers": "{mm} mm spacers",
+    "bar": "{cm} cm stuur",
+    "reach": "{mm} mm stuurreach",
+    "cranks": "{mm} mm cranks",
+    "saddle": "zadel {mm} mm hoog",
+    "setback": "{mm} mm setback",
+    "onePiece": "geïntegreerde cockpit"
+  }
+}

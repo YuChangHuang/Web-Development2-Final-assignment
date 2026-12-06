@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Je garage, onderdeel voor onderdeel",
+  "title": "Voeg de fiets toe waar je al op rijdt. Wij laden elk standaardonderdeel, jij vertelt wat je hebt veranderd.",
+  "lead": "Kies merk, model, jaar en maat. De stuurpen, het stuur, de cranks, het zadel en de wielen waarmee hij geleverd werd komen uit de specificaties van het merk. Stuurpen of stuur vervangen? Wijzig dat onderdeel, en je maatrapport controleert de fiets zoals hij echt is.",
+  "createFree": "Maak een gratis account aan",
+  "small": "Gratis: tot 3 fietsen. Na het inloggen kom je direct hier terug.",
+  "loaded": "Standaardopbouw geladen",
+  "s1": "Kies je fiets",
+  "s1t": "Merk, model, jaar en framemaat. De geometrie komt uit de tabel van het merk.",
+  "s2": "Standaardonderdelen worden geladen",
+  "s2t": "Stuurpenlengte en -hoek, stuurbreedte, reach en drop, cranklengte, zadel, zadelpen, wielen en banden, met een link naar de bron.",
+  "s3": "Wijzig wat je hebt veranderd",
+  "s3t": "Elk veld is te bewerken. Gewijzigde onderdelen worden gemarkeerd, en 'Terug naar standaard' zet het origineel terug.",
+  "s4": "Krijg advies voor je fiets",
+  "s4t": "Het {link} controleert je fiets onderdeel voor onderdeel: houden, gratis afstellen of vervangen.",
+  "reportLink": "maatrapport",
+  "soFar": "Standaardopbouwen tot nu toe:",
+  "more": "Er komen meer merken bij. Staat je fiets er niet bij? Je kunt de geometrie en onderdelen nog steeds zelf invullen."
+}
