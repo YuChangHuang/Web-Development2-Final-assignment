@@ -1,0 +1,20 @@
+{
+  "lead": "I tuoi dati, il pass taglie e le informazioni salvate.",
+  "pass": "Pass taglie",
+  "until": "fino al {date}",
+  "none": "Nessuno",
+  "toUse": "Report disponibili",
+  "download": "Scarica i tuoi dati",
+  "downloadText": "Un file con tutto ciò che conserviamo su di te: account, misure, bici e pagamenti.",
+  "preparing": "Preparazione…",
+  "downloadBtn": "Scarica i miei dati",
+  "deleteH": "Elimina il tuo account",
+  "deleteText": "Elimina subito account, misure e bici e non si può annullare. Le registrazioni dei pagamenti restano, senza nome né email, perché lo richiede la legge fiscale.",
+  "noRefund": "Il tempo residuo del pass non viene rimborsato.",
+  "confirmPw": "Inserisci la password per confermare",
+  "deleting": "Eliminazione…",
+  "deleteBtn": "Elimina il mio account",
+  "exportFailed": "Impossibile preparare i tuoi dati. Riprova.",
+  "confirmDelete": "Eliminare l'account e tutti i suoi dati? Non si può annullare.",
+  "deleteFailed": "Impossibile eliminare l'account."
+}

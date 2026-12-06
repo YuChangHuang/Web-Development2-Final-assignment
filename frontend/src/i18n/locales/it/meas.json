@@ -1,0 +1,168 @@
+{
+  "fields": {
+    "height_cm": {
+      "label": "Altezza",
+      "help": "Scalzo, in piedi contro una parete."
+    },
+    "inseam_cm": {
+      "label": "Cavallo",
+      "help": "Dal pavimento alla sommità di un libro spinto in alto tra le gambe."
+    },
+    "shoulder_width_cm": {
+      "label": "Larghezza spalle",
+      "help": "Tra le sporgenze ossee in cima alle spalle. Determina la larghezza del manubrio."
+    },
+    "weight_kg": {
+      "label": "Peso",
+      "help": "Usato solo per la pressione delle gomme."
+    }
+  },
+  "choices": {
+    "riding_style": {
+      "label": "Stile di guida",
+      "help": "Quanto allungato e basso ti piace stare in bici.",
+      "options": {
+        "race": {
+          "title": "Agonistico",
+          "sub": "Allungato e basso"
+        },
+        "sport": {
+          "title": "Sportivo",
+          "sub": "Una via di mezzo"
+        },
+        "comfort": {
+          "title": "Comfort",
+          "sub": "Eretto"
+        }
+      }
+    },
+    "experience": {
+      "label": "Esperienza in bici",
+      "help": "Su bici da strada, gravel o mountain bike.",
+      "options": {
+        "new": {
+          "title": "Principiante",
+          "sub": "È la mia prima bici"
+        },
+        "some": {
+          "title": "Un po'",
+          "sub": "Una stagione o più"
+        },
+        "experienced": {
+          "title": "Esperto",
+          "sub": "Diversi anni"
+        }
+      }
+    },
+    "flexibility": {
+      "label": "Flessibilità",
+      "help": "In piedi a gambe tese, fin dove arrivi con le mani?",
+      "options": {
+        "low": {
+          "title": "Ginocchia o tibie",
+          "sub": "Rigido"
+        },
+        "medium": {
+          "title": "Caviglie o punte dei piedi",
+          "sub": "Nella media"
+        },
+        "high": {
+          "title": "Palmi a terra",
+          "sub": "Flessibile"
+        }
+      }
+    }
+  },
+  "pain": {
+    "back": "Zona lombare",
+    "neck": "Collo o spalle",
+    "hands": "Mani o polsi (intorpidimento, dolore)",
+    "knees": "Ginocchia",
+    "saddle": "Zona sella (dolore, intorpidimento)"
+  },
+  "tips": {
+    "default": {
+      "title": "Clicca su un campo per iniziare",
+      "text": "Il disegno ti segue lungo il modulo e mostra esattamente cosa misurare. Togli le scarpe e misura tutto due volte; se i due risultati differiscono di più di 1 cm, misura una terza volta."
+    },
+    "height_cm": {
+      "title": "Altezza",
+      "steps": [
+        "Togli le scarpe. Mettiti con talloni, schiena e testa contro una parete.",
+        "Appoggia un libro piatto sulla testa, a contatto con la parete, e segna il suo lato inferiore.",
+        "Misura dal pavimento al segno."
+      ]
+    },
+    "inseam_cm": {
+      "title": "Cavallo: la misura più importante",
+      "steps": [
+        "Scalzo, schiena contro la parete, piedi a circa 15 cm di distanza.",
+        "Metti un libro rigido tra le gambe, con il dorso verso l'alto, e tiralo su con decisione come farebbe una sella.",
+        "Segna sulla parete la sommità del dorso e misura dal pavimento al segno."
+      ]
+    },
+    "shoulder_width_cm": {
+      "title": "Larghezza spalle",
+      "steps": [
+        "Trova la sporgenza ossea in alto all'esterno di ogni spalla. Solleva un po' il braccio e cerca il bordo.",
+        "Misura in linea retta tra i due punti. È più facile se qualcuno misura da dietro."
+      ]
+    },
+    "weight_kg": {
+      "title": "Peso",
+      "text": "Serve solo a suggerire la pressione delle gomme. Non cambia mai la tua taglia."
+    },
+    "riding_style": {
+      "title": "Stile di guida",
+      "text": "Agonistico porta il manubrio più in basso e più lontano; comfort lo alza e lo avvicina. Scegli come vuoi pedalare, non quanto sei veloce."
+    },
+    "experience": {
+      "title": "Esperienza in bici",
+      "text": "Chi è alle prime armi di solito si sente più sicuro un po' più eretto. Puoi sempre abbassare il manubrio più avanti."
+    },
+    "flexibility": {
+      "title": "Flessibilità",
+      "text": "Stai in piedi a gambe tese e allungati verso il basso. Più arrivi lontano, più allungata e bassa è la posizione che riesci a tenere."
+    },
+    "pain": {
+      "title": "Dolori o vecchi infortuni",
+      "text": "Dolori a schiena, collo e mani ti portano a una posizione più eretta. Ognuno aggiunge anche un consiglio al tuo risultato."
+    }
+  },
+  "eyebrow": "Passo 01 · Il tuo corpo",
+  "title": "Misure del corpo",
+  "savedAccount": "Salvate nel tuo account. Servono solo altezza e cavallo.",
+  "noAccount": "Nessun account necessario. Le tue misure restano solo in questo browser.",
+  "otherDevices": "per averle anche su altri dispositivi.",
+  "filled": "Abbiamo inserito le misure salvate in questo browser. Premi Salva per tenerle nel tuo account.",
+  "s1": "Il tuo corpo",
+  "s1sub": "Scalzo, in centimetri. Servono solo altezza e cavallo.",
+  "optional": "Facoltativo",
+  "requiredTag": "Obbligatorio",
+  "s2": "Come pedali",
+  "s2sub": "Questo stabilisce quanto allungata e bassa è la posizione.",
+  "s3": "Dolori o vecchi infortuni",
+  "s3sub": "Facoltativo. Per dolori a schiena, collo e mani impostiamo una posizione più eretta e aggiungiamo consigli al tuo risultato.",
+  "consent": "Conserva le mie misure (e gli eventuali dolori che ho spuntato) nel mio account per usarle in seguito. Posso eliminarle in qualsiasi momento.",
+  "howHandle": "Come le trattiamo",
+  "seeFit": "Scopri quali bici ti stanno bene",
+  "requiredFilled": "obbligatori compilati",
+  "howTo": "Come misurare",
+  "live": "Live",
+  "consentErr": "Spunta la casella per permetterci di conservare le tue misure nel tuo account.",
+  "checkFields": "Controlla i campi evidenziati.",
+  "savedBrowser": "Salvate in questo browser.",
+  "blocked": "Il tuo browser ha bloccato il salvataggio. Per questa volta puoi comunque vedere i risultati nella pagina della taglia.",
+  "updated": "Aggiornate.",
+  "saved": "Salvate.",
+  "saveFailed": "Salvataggio non riuscito",
+  "confirmDelete": "Eliminare le tue misure?",
+  "deletedBrowser": "Eliminate da questo browser.",
+  "deleted": "Eliminate.",
+  "deleteFailed": "Eliminazione non riuscita",
+  "required": "Obbligatorio.",
+  "between": "Deve essere tra {lo} e {hi}.",
+  "inseamMistake": "Un cavallo pari al {pct}% della tua altezza è quasi certamente un errore di misura. La maggior parte delle persone è tra il 43% e il 49%.",
+  "inseamOdd": "Il tuo cavallo è il {pct}% della tua altezza; la maggior parte delle persone è tra il 43% e il 49%. Misura di nuovo per sicurezza.",
+  "armOdd": "L'apertura delle braccia di solito è entro pochi cm dalla tua altezza. Misura di nuovo per sicurezza."
+}

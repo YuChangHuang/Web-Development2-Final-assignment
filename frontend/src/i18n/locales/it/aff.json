@@ -1,0 +1,15 @@
+{
+  "legal": "Note legali",
+  "updated": "Ultimo aggiornamento: {date}",
+  "intro": "{name} partecipa a programmi di affiliazione. Se fai clic su un pulsante {btn} e poi acquisti qualcosa, il negozio può pagare una commissione a {name}. Il tuo prezzo non cambia.",
+  "meansH": "Cosa significa per te",
+  "means": [
+    "I link ai negozi sono i pulsanti «Vedi prezzo». Sono contrassegnati come sponsorizzati e si aprono in una nuova scheda.",
+    "Punteggi, classifiche e confronti si calcolano solo dalla geometria della bici e dalle tue misure. Che una bici abbia un link di affiliazione, o quanto paghi un negozio, non li cambia.",
+    "Non tutti i link ci fanno guadagnare. Alcuni portano direttamente al sito di un marchio senza commissione.",
+    "Prezzi e disponibilità sono decisi dai negozi e possono cambiare in qualsiasi momento. Controlla sempre il prezzo finale sul sito del negozio."
+  ],
+  "programsH": "Programmi con cui lavoriamo",
+  "programs": "Lavoriamo con negozi di bici e marchi tramite reti di affiliazione. Questa pagina li elencherà man mano che aderiamo.",
+  "email": "Email: {email}."
+}

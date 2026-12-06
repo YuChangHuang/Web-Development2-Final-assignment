@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Il tuo garage, pezzo per pezzo",
+  "title": "Aggiungi la bici che già usi. Carichiamo ogni componente di serie, tu ci dici cosa hai cambiato.",
+  "lead": "Scegli marchio, modello, anno e taglia. Attacco, manubrio, pedivelle, sella e ruote di serie arrivano dalla scheda tecnica del marchio. Hai cambiato l'attacco o il manubrio? Modifica quel componente e il report controllerà la bici com'è davvero.",
+  "createFree": "Crea un account gratuito",
+  "small": "Gratis: fino a 3 bici. Torni qui subito dopo l'accesso.",
+  "loaded": "Montaggio di serie caricato",
+  "s1": "Scegli la tua bici",
+  "s1t": "Marchio, modello, anno e taglia del telaio. La geometria arriva dalla tabella del marchio.",
+  "s2": "Si caricano i componenti di serie",
+  "s2t": "Lunghezza e angolo dell'attacco, larghezza, reach e drop del manubrio, lunghezza pedivelle, sella, reggisella, ruote e gomme, con un link alla fonte.",
+  "s3": "Modifica ciò che hai cambiato",
+  "s3t": "Ogni campo è modificabile. I componenti cambiati vengono segnati e «Ripristina serie» rimette l'originale.",
+  "s4": "Ricevi consigli per la tua bici",
+  "s4t": "Il {link} controlla la tua bici pezzo per pezzo: tenere, regolare gratis o sostituire.",
+  "reportLink": "report taglia",
+  "soFar": "Montaggi di serie finora:",
+  "more": "Stiamo aggiungendo altri marchi. La tua bici non c'è? Puoi comunque inserire geometria e componenti da solo."
+}

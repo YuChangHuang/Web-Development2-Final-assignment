@@ -1,0 +1,80 @@
+{
+  "plans": {
+    "single": {
+      "title": "Un report",
+      "short": "un report",
+      "sub": "Pagamento unico.",
+      "features": [
+        "Un controllo componente per componente della bici che usi oggi",
+        "Tenere, regolare o sostituire per taglia telaio, sella, attacco, manubrio e pedivelle",
+        "Obiettivi precisi, es. attacco 110 → 90 mm, manubrio 42 → 40 cm, e il perché",
+        "Un elenco dei componenti nell'ordine in cui fare le modifiche; pronto da stampare"
+      ]
+    },
+    "pass": {
+      "title": "Pass 6 mesi",
+      "short": "il pass",
+      "sub": "Pagamento unico per 6 mesi. Non si rinnova.",
+      "features": [
+        "Tutti i report che vuoi, es. per ognuna delle tue bici o dopo aver cambiato componenti",
+        "Valori di assetto in ogni risultato di Trova la taglia e Confronta",
+        "Fino a 10 bici in Le mie bici (invece di 3)",
+        "Nuove bici del catalogo incluse"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Il controllo gratuito della taglia non basta?",
+      "a": "Ti dice quale taglia di ogni bici ti sta bene. Il report esamina la bici che hai già, componente per componente: cosa tenere, cosa regolare gratis, cosa sostituire e con cosa, e se il telaio stesso è della taglia giusta."
+    },
+    {
+      "q": "Quanto è preciso?",
+      "a": "Usa le geometrie pubblicate dai marchi e un metodo basato sui punti di contatto (altezza sella dal cavallo, posizione delle mani da altezza, flessibilità e stile di guida). È un ottimo punto di partenza, non sostituisce un bike fitting professionale."
+    },
+    {
+      "q": "E se la mia bici non è nel catalogo?",
+      "a": "Aggiungila in Le mie bici con stack e reach (li trovi nella tabella geometrie del marchio) e i valori di attacco, manubrio, pedivelle e sella. Il report la controlla allo stesso modo."
+    },
+    {
+      "q": "Si rinnova?",
+      "a": "No. Entrambi sono pagamenti unici. Il pass semplicemente termina dopo 6 mesi."
+    },
+    {
+      "q": "E se non sono soddisfatto?",
+      "a": "Scrivici entro 30 giorni e ti rimborsiamo per intero, senza domande."
+    }
+  ],
+  "eyebrow": "Report taglia · Premium",
+  "title": "Mettila a punto",
+  "lead": "Il controllo gratuito ti dice quale taglia ti sta bene. Il report riguarda la bici che usi oggi: componente per componente, cosa tenere, cosa regolare gratis e cosa sostituire, con l'obiettivo preciso e il motivo. Altezza e arretramento sella, attacco, spessori, larghezza manubrio e lunghezza pedivelle, e se il telaio stesso è della taglia giusta.",
+  "paid": "Pagamento ricevuto, grazie.",
+  "cancelled": "Il pagamento è stato annullato. Non ti è stato addebitato nulla.",
+  "ready": "Pronto a creare il tuo report",
+  "passUntil": "Il tuo pass è valido fino al {date}: creane quanti vuoi.",
+  "credits": "Hai {n} report da usare. | Hai {n} report da usare.",
+  "uses": "Usa le misure salvate nel {profile} e la tua bici in {bikes} (modello, taglia e assetto di attacco, manubrio, pedivelle e sella).",
+  "yourProfile": "tuo profilo",
+  "making": "Creazione del report…",
+  "make": "Crea il mio report",
+  "seeBefore": "Guarda prima di comprare",
+  "sampleText": "Apri un report di esempio completo per un ciclista sulla sua Trek Domane: taglia telaio, altezza e arretramento sella, attacco, larghezza manubrio e lunghezza pedivelle, ognuno con tenere, regolare o sostituire, l'obiettivo e il perché.",
+  "openSample": "Apri il report di esempio →",
+  "bestValue": "Più conveniente",
+  "opening": "Apertura del pagamento…",
+  "buy": "Acquista {what}",
+  "loginToBuy": "Accedi per acquistare",
+  "agree": "Accetto le {terms} e chiedo che il mio acquisto inizi subito. Capisco che così perdo il diritto legale di recesso di 14 giorni; la garanzia soddisfatti o rimborsati di 30 giorni qui sotto resta valida.",
+  "terms": "condizioni",
+  "moneyBack": "Soddisfatti o rimborsati entro 30 giorni.",
+  "moneyBackText": "Non sei soddisfatto del tuo report? Scrivi a {email} entro 30 giorni dal pagamento e ti rimborsiamo per intero.",
+  "oneTime": "Pagamenti unici tramite Stripe. Nulla si rinnova automaticamente. Se acquisti il pass mentre uno è attivo, la scadenza si allunga di 6 mesi.",
+  "estimate": "Il report è una stima basata sulle tue misure e sulle geometrie pubblicate dai marchi, non un bike fitting professionale.",
+  "questions": "Domande",
+  "before": "Prima di acquistare",
+  "yourReports": "I tuoi report",
+  "canNow": "Ora puoi creare il tuo report.",
+  "notConfirmed": "Non abbiamo ancora potuto confermare il pagamento. Ricarica la pagina tra un minuto.",
+  "noPayPage": "Impossibile aprire la pagina di pagamento. Riprova più tardi.",
+  "makeFailed": "Impossibile creare il report."
+}
