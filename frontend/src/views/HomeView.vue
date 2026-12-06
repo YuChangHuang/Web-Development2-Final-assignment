@@ -8,15 +8,17 @@
           <HeroBike />
         </div>
         <div class="hero__copy">
-          <p class="rl-eyebrow hero__eyebrow">Bike sizing from real geometry</p>
-          <h1 id="hero-title" class="rl-display hero__title">Find the size<br />that <span class="rl-accent">fits.</span></h1>
+          <p class="rl-eyebrow hero__eyebrow">{{ t('home.hero.eyebrow') }}</p>
+          <i18n-t id="hero-title" keypath="home.hero.title" tag="h1" class="rl-display hero__title" scope="global">
+            <template #br><br /></template>
+            <template #fits><span class="rl-accent">{{ t('home.hero.fits') }}</span></template>
+          </i18n-t>
           <div class="hero__side">
             <p class="hero__lead">
-              Height and inseam in. The right size of 20 road, gravel and mountain bikes out, from the brands' own geometry.
-              Free, no account needed.
+              {{ t('home.hero.lead') }}
             </p>
             <router-link :to="fitLink" class="btn btn-accent hero__cta">
-              Find my size
+              {{ t('nav.findSize') }}
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5" />
               </svg>
@@ -38,8 +40,8 @@
     <!-- Toolkit -->
     <section class="section" aria-labelledby="tools-title">
       <div class="section__head section__head--center">
-        <span class="rl-eyebrow">01 — The toolkit</span>
-        <h2 id="tools-title" class="section__title">Everything for the right fit</h2>
+        <span class="rl-eyebrow">{{ t('home.tools.eyebrow') }}</span>
+        <h2 id="tools-title" class="section__title">{{ t('home.tools.title') }}</h2>
       </div>
       <div class="tools">
         <router-link v-for="c in cards" :key="c.title" :to="c.to" class="tool">
@@ -84,13 +86,15 @@
     <section class="quick" aria-labelledby="quick-title">
       <div class="quick__inner">
         <div class="quick__head">
-          <span class="rl-eyebrow quick__eyebrow">02 — Quick fit</span>
-          <h2 id="quick-title" class="rl-display quick__title">What size<br />am I?</h2>
+          <span class="rl-eyebrow quick__eyebrow">{{ t('home.quick.eyebrow') }}</span>
+          <i18n-t id="quick-title" keypath="home.quick.title" tag="h2" class="rl-display quick__title" scope="global">
+            <template #br><br /></template>
+          </i18n-t>
         </div>
 
         <form v-if="!auth.user" class="quick__form" novalidate @submit.prevent="onQuickFit">
           <div class="quick__field">
-            <label for="qf-height" class="quick__label">Height (cm)</label>
+            <label for="qf-height" class="quick__label">{{ t('common.heightCm') }}</label>
             <input
               id="qf-height"
               v-model="quick.height_cm"
@@ -106,7 +110,7 @@
             <span id="qf-height-err" class="quick__error">{{ quickErrors.height_cm }}</span>
           </div>
           <div class="quick__field">
-            <label for="qf-inseam" class="quick__label">Inseam (cm)</label>
+            <label for="qf-inseam" class="quick__label">{{ t('common.inseamCm') }}</label>
             <input
               id="qf-inseam"
               v-model="quick.inseam_cm"
@@ -122,7 +126,7 @@
             <span id="qf-inseam-err" class="quick__error">{{ quickErrors.inseam_cm }}</span>
           </div>
           <fieldset class="quick__types">
-            <legend class="visually-hidden">Type of bike</legend>
+            <legend class="visually-hidden">{{ t('common.bikeType') }}</legend>
             <button
               v-for="d in DISCIPLINES"
               :key="d.value"
@@ -132,23 +136,23 @@
               :aria-pressed="quick.type === d.value"
               @click="quick.type = d.value"
             >
-              {{ d.label }}
+              {{ t('common.discipline.' + d.value) }}
             </button>
           </fieldset>
-          <button type="submit" class="quick__submit">Show my sizes →</button>
+          <button type="submit" class="quick__submit">{{ t('home.quick.submit') }}</button>
           <p class="quick__note">
-            Saved in this browser only. <router-link to="/body-measurements">How to measure your inseam</router-link>
+            {{ t('home.quick.savedLocal') }} <router-link to="/body-measurements">{{ t('home.quick.howMeasure') }}</router-link>
           </p>
         </form>
 
         <div v-else class="quick__form">
-          <p class="quick__signed-in">We use the measurements saved in your account.</p>
+          <p class="quick__signed-in">{{ t('home.quick.signedIn') }}</p>
           <div class="quick__types">
             <router-link v-for="d in DISCIPLINES" :key="d.value" :to="`/ranking?type=${d.value}`" class="quick__type">
-              {{ d.label }}
+              {{ t('common.discipline.' + d.value) }}
             </router-link>
           </div>
-          <router-link to="/body-measurements" class="quick__submit text-center">Update my measurements</router-link>
+          <router-link to="/body-measurements" class="quick__submit text-center">{{ t('home.quick.update') }}</router-link>
         </div>
       </div>
     </section>
@@ -158,11 +162,11 @@
       <div class="report__sheet" aria-hidden="true">
         <div class="sheet">
           <div class="sheet__top">
-            <span>RIDE LAB · SIZING REPORT</span>
+            <span>RIDE LAB · {{ t('home.report.sheetTitle') }}</span>
             <span>PDF</span>
           </div>
           <div class="sheet__bike">
-            <span class="sheet__label">Your bike</span>
+            <span class="sheet__label">{{ t('home.report.yourBike') }}</span>
             <span class="sheet__bar sheet__bar--wide" />
           </div>
           <div v-for="row in sheetRows" :key="row" class="sheet__row">
@@ -170,28 +174,29 @@
             <span class="sheet__bar" />
           </div>
           <div class="sheet__foot">
-            <span class="sheet__stamp">FITS</span>
+            <span class="sheet__stamp">{{ t('home.report.stamp') }}</span>
           </div>
         </div>
       </div>
       <div class="report__copy">
-        <span class="rl-eyebrow">03 — Sizing report</span>
-        <h2 id="report-title" class="section__title">Your full fit,<br />on one page</h2>
+        <span class="rl-eyebrow">{{ t('home.report.eyebrow') }}</span>
+        <i18n-t id="report-title" keypath="home.report.title" tag="h2" class="section__title" scope="global">
+          <template #br><br /></template>
+        </i18n-t>
         <p class="report__text">
-          Stem length, spacers, saddle height, setback, bar width and crank length for every bike that fits you. A PDF to take
-          to the shop.
+          {{ t('home.report.text') }}
         </p>
         <dl class="prices">
           <div class="prices__row">
-            <dt>One report</dt>
+            <dt>{{ t('home.report.one') }}</dt>
             <dd>€9.99</dd>
           </div>
           <div class="prices__row">
-            <dt>6 months unlimited</dt>
+            <dt>{{ t('home.report.pass') }}</dt>
             <dd>€19</dd>
           </div>
         </dl>
-        <router-link to="/premium" class="btn btn-primary report__cta">Get the report</router-link>
+        <router-link to="/premium" class="btn btn-primary report__cta">{{ t('home.report.cta') }}</router-link>
       </div>
     </section>
 
@@ -199,11 +204,9 @@
     <section class="why" aria-labelledby="why-title">
       <div class="why__inner">
         <div class="why__head">
-          <h2 id="why-title" class="rl-display why__title">Why Ride Lab</h2>
+          <h2 id="why-title" class="rl-display why__title">{{ t('home.why.title') }}</h2>
           <p class="why__lede">
-            Every size we recommend is calculated, not guessed: published frame geometry, your measurements and
-            joint angles measured in recent bike-fit research. Here is the method in short; the full version, with every formula and a
-            live model, is on its own page.
+            {{ t('home.why.lede') }}
           </p>
         </div>
         <div class="why__grid">
@@ -217,8 +220,8 @@
         <!-- The method, step by step, with the formulas the sizing code uses -->
         <div class="science" aria-labelledby="science-title">
           <div class="science__bar">
-            <h3 id="science-title" class="science__title">The method</h3>
-            <span class="science__tag">Virtual-rider model · 4 steps</span>
+            <h3 id="science-title" class="science__title">{{ t('home.method.title') }}</h3>
+            <span class="science__tag">{{ t('home.method.tag') }}</span>
           </div>
           <ol class="steps">
             <li v-for="st in steps" :key="st.title" class="step">
@@ -238,7 +241,7 @@
           </dl>
 
           <div class="built">
-            <span class="built__label">Built on</span>
+            <span class="built__label">{{ t('home.method.builtOn') }}</span>
             <ul class="built__list">
               <li v-for="r in references" :key="r.id">
                 <router-link :to="'/methodology#ref-' + r.id" class="built__chip">{{ r.short }}</router-link>
@@ -248,10 +251,9 @@
 
           <div class="science__foot">
             <p class="science__note">
-              A well-founded starting point, not a replacement for a professional bike fit: saddle, shoes and how your body
-              moves can change the right setup by a few millimetres.
+              {{ t('home.method.note') }}
             </p>
-            <router-link to="/methodology" class="science__link">The full method &rarr;</router-link>
+            <router-link to="/methodology" class="science__link">{{ t('home.method.full') }} &rarr;</router-link>
           </div>
         </div>
       </div>
@@ -262,20 +264,19 @@
 <script setup>
 import { computed, reactive } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { tl } from '@/i18n'
 import HeroBike from '@/components/HeroBike.vue'
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, saveGuestMeasurements } from '@/utils/measurements'
 import { track } from '@/utils/track'
 import { FIT_REFERENCES as references } from '@/utils/fitResearch'
 
+const { t } = useI18n()
 const auth = useAuthStore()
 const router = useRouter()
 
-const DISCIPLINES = [
-  { value: 'road', label: 'Road' },
-  { value: 'gravel', label: 'Gravel' },
-  { value: 'mtb', label: 'Mountain' },
-]
+const DISCIPLINES = [{ value: 'road' }, { value: 'gravel' }, { value: 'mtb' }]
 
 // Straight to the results when we already have measurements; otherwise to the form.
 const fitLink = computed(() => (auth.user || loadGuestMeasurements() ? '/ranking' : '/body-measurements'))
@@ -296,73 +297,76 @@ function onQuickFit() {
   if (quickErrors.height_cm || quickErrors.inseam_cm) return
   if (!saveGuestMeasurements(merged)) {
     // Storage blocked or full: the results page would not see these numbers.
-    quickErrors.inseam_cm = 'This browser blocked saving your measurements. Allow site storage, or create an account to save them.'
+    quickErrors.inseam_cm = t('common.storageBlocked')
     return
   }
   track('measurements_entered', { from: 'home' })
   router.push({ path: '/ranking', query: { type: quick.type } })
 }
 
-const tickerItems = ['Road', 'Gravel', 'Mountain', '20 bikes', "Brands' own geometry", 'Stack and reach', 'Free, no account']
+const tickerItems = computed(() => [
+  t('common.discipline.road'),
+  t('common.discipline.gravel'),
+  t('common.discipline.mtb'),
+  ...tl('home.ticker'),
+])
 
 const cards = computed(() => {
   const list = [
-    { art: 'size', title: 'Find my size', text: 'The best size of every bike for your body, with the reasons.', to: fitLink.value, button: 'Start' },
-    { art: 'compare', title: 'Compare bikes', text: 'Two or three bikes side by side, and how each one fits you.', to: '/compare', button: 'Compare' },
-    { art: 'tyre', title: 'Tyre pressure', text: 'Front and rear starting pressure for your weight, tyres and roads.', to: '/tyre-pressure', button: 'Calculate' },
-    { art: 'catalogue', title: 'Bike catalogue', text: 'Geometry for every size, straight from the manufacturers.', to: '/bikes', button: 'Browse' },
+    { art: 'size', title: t('nav.findSize'), text: t('home.cards.size'), to: fitLink.value, button: t('home.cards.start') },
+    { art: 'compare', title: t('footer.compareBikes'), text: t('home.cards.compare'), to: '/compare', button: t('nav.compare') },
+    { art: 'tyre', title: t('nav.tyre'), text: t('home.cards.tyre'), to: '/tyre-pressure', button: t('home.cards.calculate') },
+    { art: 'catalogue', title: t('footer.catalogue'), text: t('home.cards.catalogue'), to: '/bikes', button: t('home.cards.browse') },
   ]
   if (auth.user) {
-    list.push({ art: 'catalogue', title: 'My bikes', text: 'Keep track of your own bikes and their setup.', to: '/my-bikes', button: 'View my bikes' })
+    list.push({ art: 'catalogue', title: t('nav.myBikes'), text: t('home.cards.myBikes'), to: '/my-bikes', button: t('home.cards.viewMyBikes') })
   }
   return list
 })
 
-const sheetRows = ['Stem length', 'Spacers', 'Saddle height', 'Saddle setback', 'Bar width', 'Crank length']
+const sheetRows = computed(() => tl('home.report.rows'))
 
-const whys = [
-  { title: "Brands' own numbers", text: 'Every size uses the geometry chart the manufacturer publishes, with the source and the date we checked it.' },
-  { title: 'Stack and reach first', text: 'Not the sticker size. Size names differ between brands; stack and reach, measured from the bottom bracket, do not.' },
-  { title: 'No paid placement', text: 'Affiliate links never change which size we recommend. The score comes only from geometry and your body.' },
-]
+const whys = computed(() =>
+  ['numbers', 'stack', 'noPaid'].map((k) => ({ title: t(`home.why.${k}.title`), text: t(`home.why.${k}.text`) })),
+)
 
 // Each step matches FitAnalysisService.php. Keep the two in step when the method changes.
-const steps = [
+const steps = computed(() => [
   {
     id: 'A',
-    title: 'Saddle height',
+    title: t('home.method.steps.A.title'),
     formula: 'θ<sub>knee</sub>(<var>H</var>) = 36° at 6 o&rsquo;clock<br>θ<sub>ankle</sub> = 116°',
-    text: 'A leg model built from your height and inseam finds the saddle height that bends your knee 36° at the bottom of the stroke, so crank length, seat angle and foot length all count.',
+    text: t('home.method.steps.A.text'),
     source: 'Holliday & Swart 2021 · Swart & Holliday 2019',
   },
   {
     id: 'B',
-    title: 'Saddle position',
+    title: t('home.method.steps.B.title'),
     formula: '<var>x</var> = &minus;<var>H</var> cos &theta;<sub>seat</sub><br><var>y</var> = <var>H</var> sin &theta;<sub>seat</sub>',
-    text: "On road and gravel bikes the saddle sits along the frame's own seat angle. Mountain bikes use a fixed 76.5°, because brands measure their seat angles at very different saddle heights.",
+    text: t('home.method.steps.B.text'),
   },
   {
     id: 'C',
-    title: 'Hand position',
+    title: t('home.method.steps.C.title'),
     formula: 'reach = <var>k</var> &times; height<br>drop = <var>d</var> &times; <var>H</var>',
-    text: 'Reach as a share of your height and drop as a share of saddle height, the measures of a 2021 study of 50 trained cyclists, moved by riding style, flexibility, experience and pain.',
+    text: t('home.method.steps.C.text'),
     source: 'Holliday & Swart 2021',
   },
   {
     id: 'D',
-    title: 'Frame check',
+    title: t('home.method.steps.D.title'),
     formula: 'bar = (<var>reach</var>, <var>stack</var>)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ spacers + stem',
-    text: 'For each size we try every stem length (10 mm steps) and spacer stack (5 mm steps) along the real head angle. Good fit: hands within about 12 mm of the target with normal parts.',
+    text: t('home.method.steps.D.text'),
   },
-]
+])
 
 // Counted from app/database/data/bikes.csv and the stem/spacer ranges in FitAnalysisService.php.
-const figures = [
-  { label: 'Bike models', value: '20' },
-  { label: 'Frame sizes', value: '122' },
-  { label: 'Setups tested per size', value: 'up to 80' },
-  { label: 'Knee angle target', value: '36°' },
-]
+const figures = computed(() => [
+  { label: t('home.figures.models'), value: '20' },
+  { label: t('home.figures.sizes'), value: '122' },
+  { label: t('home.figures.setups'), value: t('home.figures.upTo', { n: 80 }) },
+  { label: t('home.figures.knee'), value: '36°' },
+])
 
 </script>
 

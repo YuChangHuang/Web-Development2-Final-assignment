@@ -1,0 +1,20 @@
+{
+  "lead": "Tus datos, tu pase y la información guardada.",
+  "pass": "Pase de tallas",
+  "until": "hasta el {date}",
+  "none": "Ninguno",
+  "toUse": "Informes disponibles",
+  "download": "Descargar tus datos",
+  "downloadText": "Un archivo con todo lo que guardamos sobre ti: cuenta, medidas, bicis y pagos.",
+  "preparing": "Preparando…",
+  "downloadBtn": "Descargar mis datos",
+  "deleteH": "Eliminar tu cuenta",
+  "deleteText": "Esto elimina tu cuenta, tus medidas y tus bicis al instante y no se puede deshacer. Los registros de pago se conservan, sin tu nombre ni tu email, porque lo exige la ley fiscal.",
+  "noRefund": "El tiempo restante del pase no se reembolsa.",
+  "confirmPw": "Introduce tu contraseña para confirmar",
+  "deleting": "Eliminando…",
+  "deleteBtn": "Eliminar mi cuenta",
+  "exportFailed": "No se pudieron preparar tus datos. Inténtalo de nuevo.",
+  "confirmDelete": "¿Eliminar tu cuenta y todos sus datos? No se puede deshacer.",
+  "deleteFailed": "No se pudo eliminar tu cuenta."
+}

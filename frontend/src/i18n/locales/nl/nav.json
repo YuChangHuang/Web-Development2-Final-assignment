@@ -1,0 +1,18 @@
+{
+  "skip": "Naar inhoud",
+  "main": "Hoofdmenu",
+  "toggle": "Navigatie tonen",
+  "findSize": "Vind mijn maat",
+  "measurements": "Mijn maten",
+  "catalogue": "Catalogus",
+  "compare": "Vergelijken",
+  "bikesCount": "{n} fiets | {n} fietsen",
+  "tyre": "Bandenspanning",
+  "report": "Maatrapport",
+  "myBikes": "Mijn fietsen",
+  "admin": "Admin",
+  "login": "Inloggen",
+  "register": "Registreren",
+  "account": "Je account",
+  "logout": "Uitloggen"
+}

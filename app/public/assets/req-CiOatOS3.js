@@ -1,0 +1,1 @@
+const n="バイクが見つからない？",o="どのバイクか教えてください",t="ありがとうございます。リクエストの多いバイクから追加します。",d="モデル",e="年式またはメモ（任意）",s="例：Canyon",c="例：Endurace CF 7",a="匿名：入力したバイクのみ保存します。",l={eyebrow:n,title:o,thanks:t,model:"モデル",note:e,brandPh:s,modelPh:c,anon:a};export{a as anon,s as brandPh,l as default,n as eyebrow,d as model,c as modelPh,e as note,t as thanks,o as title};

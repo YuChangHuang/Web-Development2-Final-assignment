@@ -5,7 +5,7 @@
     :class="[`cmpbtn--${variant}`, { 'is-in': inTray }]"
     :aria-pressed="inTray"
     :disabled="!inTray && compare.full"
-    :title="!inTray && compare.full ? 'You can compare 3 bikes at a time. Remove one first.' : null"
+    :title="!inTray && compare.full ? t('cmp.full') : null"
     @click.prevent.stop="toggle"
   >
     <span class="cmpbtn__icon" aria-hidden="true">{{ inTray ? '✓' : '+' }}</span>
@@ -14,9 +14,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 import { useCompareStore } from '@/stores/compare'
 import { track } from '@/utils/track'
+
+const { t } = useI18n()
 
 /**
  * Adds a bike to the compare tray or takes it out. On a bike page the chosen size goes in
@@ -33,10 +36,10 @@ const compare = useCompareStore()
 const entry = computed(() => compare.items.find((x) => x.brand === props.bike.brand && x.model === props.bike.model))
 const inTray = computed(() => (props.exact ? entry.value?.id === Number(props.bike.id) : !!entry.value))
 const label = computed(() => {
-  if (props.variant === 'card') return inTray.value ? 'In compare' : 'Compare'
-  if (inTray.value) return `Size ${props.bike.frame_size ?? ''} is in compare`
-  if (entry.value) return `Compare size ${props.bike.frame_size ?? ''} instead`
-  return `Add size ${props.bike.frame_size ?? ''} to compare`
+  if (props.variant === 'card') return inTray.value ? t('cmp.inCompare') : t('nav.compare')
+  if (inTray.value) return t('cmp.sizeIn', { size: props.bike.frame_size ?? '' })
+  if (entry.value) return t('cmp.switchSize', { size: props.bike.frame_size ?? '' })
+  return t('cmp.addSize', { size: props.bike.frame_size ?? '' })
 })
 
 function toggle() {

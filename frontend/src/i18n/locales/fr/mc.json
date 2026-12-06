@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Géométries comparées",
+  "vs": "{a} vs {b}",
+  "back": "← Guides des tailles",
+  "overlay": "Superposition",
+  "onTop": "Les deux cadres superposés",
+  "for178": "La taille de chacun pour un cycliste de 178 cm, alignée sur le boîtier de pédalier.",
+  "byHeight": "Selon ta taille",
+  "whichSize": "Quelle taille pour chacun",
+  "assumes": "Hypothèse de proportions moyennes : {a}",
+  "seeBoth": "Voir comment les deux te vont",
+  "head": "Direction °",
+  "seat": "Selle °",
+  "metaTitle": "{a} vs {b} : géométrie et tailles comparées",
+  "metaDesc": "Géométrie {a} vs {b} : stack, reach et quelle taille de chacun convient à ta taille.",
+  "cannot": "Nous ne pouvons pas comparer ces deux vélos.",
+  "loadFailed": "Impossible de charger la comparaison."
+}

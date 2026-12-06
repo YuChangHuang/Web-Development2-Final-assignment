@@ -1,11 +1,10 @@
 <template>
-  <PageHeader eyebrow="Step 02 · Your results" title="Which bikes fit you">
+  <PageHeader :eyebrow="t('fit.eyebrow')" :title="t('fit.title')">
     <template #lead>
-      Each model is shown in the size that fits you best, based on your measurements, riding style and flexibility. Scores are
-      a starting point: test ride a bike before you buy.
-      <router-link to="/body-measurements">Change my measurements</router-link>
+      {{ t('fit.lead') }}
+      <router-link to="/body-measurements">{{ t('bike.changeMeasurements') }}</router-link>
     </template>
-    <div class="rk-bar" role="group" aria-label="Type of bike">
+    <div class="rk-bar" role="group" :aria-label="t('common.bikeType')">
       <button
         v-for="d in DISCIPLINES"
         :key="d.value"
@@ -15,23 +14,23 @@
         :aria-pressed="discipline === d.value"
         @click="setDiscipline(d.value)"
       >
-        {{ d.label }}
+        {{ t('common.discipline.' + d.value) }}
       </button>
-      <span v-if="rows.length && !loading" class="rk-bar__count">{{ rows.length }} matches · best first</span>
+      <span v-if="rows.length && !loading" class="rk-bar__count">{{ t('fit.matches', { n: rows.length }, rows.length) }}</span>
     </div>
   </PageHeader>
   <div>
     <div v-if="needsMeasurements" class="alert alert-info">
-      Add your height and inseam first (no account needed), then come back here.
-      <router-link to="/body-measurements">Add measurements</router-link>
+      {{ t('fit.needs') }}
+      <router-link to="/body-measurements">{{ t('fit.addMeasurements') }}</router-link>
     </div>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
-    <p v-else-if="loading" class="text-secondary">Loading…</p>
-    <p v-else-if="!rows.length" class="text-secondary">No bikes with published geometry in this group yet.</p>
+    <p v-else-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
+    <p v-else-if="!rows.length" class="text-secondary">{{ t('fit.noGeo') }}</p>
     <div v-if="!loading && !error && tips.length" class="border p-3 mb-3 small">
-      <h2 class="h6 mb-2">Based on your answers</h2>
+      <h2 class="h6 mb-2">{{ t('fit.basedOn') }}</h2>
       <ul class="mb-0 ps-3">
-        <li v-for="(t, i) in tips" :key="i" class="mb-1">{{ t }}</li>
+        <li v-for="(tip, i) in tips" :key="i" class="mb-1">{{ $srv(tip) }}</li>
       </ul>
     </div>
     <ol v-if="!loading && !error && !needsMeasurements && rows.length" class="rk-list">
@@ -44,11 +43,11 @@
               <router-link :to="bikePath(r)" class="rk-row__model">{{ r.model }}</router-link>
             </div>
             <div class="d-inline-flex align-items-center gap-3 flex-shrink-0">
-              <span class="rk-size" title="Best size for you">
-                <span class="rk-size__k">Size</span>
+              <span class="rk-size" :title="t('fit.bestForYou')">
+                <span class="rk-size__k">{{ t('geo.size') }}</span>
                 <span class="rk-size__v">{{ r.frame_size ?? 'N/A' }}</span>
               </span>
-              <span class="rk-score" :title="'Fit score ' + formatScore(r.fit_score) + ' out of 100'">
+              <span class="rk-score" :title="t('fit.scoreTitle', { score: formatScore(r.fit_score) })">
                 <span class="rk-score__v">{{ formatScore(r.fit_score) }}</span>
                 <span class="rk-score__k">/ 100</span>
               </span>
@@ -56,15 +55,15 @@
           </div>
           <div class="mt-2"><FitVerdict :verdict="r.verdict" /></div>
           <ul v-if="r.reasons?.length" class="rk-reasons">
-            <li v-for="(reason, j) in r.reasons" :key="j">{{ reason }}</li>
+            <li v-for="(reason, j) in r.reasons" :key="j">{{ $srv(reason) }}</li>
           </ul>
           <dl v-if="r.setup" class="rk-setup">
-            <div><dt>Stem</dt><dd>{{ r.setup.stem_mm }} mm</dd></div>
-            <div><dt>Spacers</dt><dd>{{ r.setup.spacers_mm }} mm</dd></div>
-            <div><dt>Saddle height</dt><dd>{{ r.setup.saddle_height_mm }} mm</dd></div>
-            <div><dt>Bar width</dt><dd>{{ r.setup.bar_width_mm }} mm</dd></div>
-            <div v-if="r.setup.saddle_setback_mm != null"><dt>Setback</dt><dd>{{ r.setup.saddle_setback_mm }} mm</dd></div>
-            <div><dt>Crank</dt><dd>{{ r.setup.crank_length_mm }} mm</dd></div>
+            <div><dt>{{ t('parts.stem') }}</dt><dd>{{ r.setup.stem_mm }} mm</dd></div>
+            <div><dt>{{ t('parts.spacers') }}</dt><dd>{{ r.setup.spacers_mm }} mm</dd></div>
+            <div><dt>{{ t('parts.saddleHeight') }}</dt><dd>{{ r.setup.saddle_height_mm }} mm</dd></div>
+            <div><dt>{{ t('parts.barWidth') }}</dt><dd>{{ r.setup.bar_width_mm }} mm</dd></div>
+            <div v-if="r.setup.saddle_setback_mm != null"><dt>{{ t('parts.setback') }}</dt><dd>{{ r.setup.saddle_setback_mm }} mm</dd></div>
+            <div><dt>{{ t('parts.crank') }}</dt><dd>{{ r.setup.crank_length_mm }} mm</dd></div>
           </dl>
           <ShopLinks v-if="r.offers?.length" :offers="r.offers" source="ranking" compact class="mt-3" />
         </div>
@@ -72,24 +71,24 @@
     </ol>
 
     <p v-if="!loading && !error && rows.length && guest" class="small text-secondary mt-3 mb-0">
-      Using the measurements saved in this browser. <router-link to="/register">Create an account</router-link> to keep them.
+      {{ t('fit.usingLocal') }} <router-link to="/register">{{ t('fit.createAccount') }}</router-link> {{ t('fit.toKeep') }}
     </p>
 
     <p v-if="!loading && !error && rows.length && !metaPremium" class="small text-secondary mt-3 mb-0">
-      Want the stem length, spacers, saddle height, setback, bar width and crank length for each bike?
-      <router-link to="/premium">Get your personal sizing report</router-link>.
+      {{ t('fit.wantSetup') }}
+      <router-link to="/premium">{{ t('fit.getReport') }}</router-link>.
     </p>
 
     <FitDisclaimer v-if="!loading && !error && rows.length" class="mt-3" />
 
     <p v-if="!loading && !error && rows.some((r) => r.offers?.length)" class="small text-secondary mt-3 mb-0">
-      The shop buttons are links to retailers. We may earn a commission if you buy through them, at no extra cost to you. Rankings
-      are never affected. <router-link to="/affiliate-disclosure">How this works</router-link>.
+      {{ t('fit.shopNote') }} <router-link to="/affiliate-disclosure">{{ t('common.howThisWorks') }}</router-link>.
     </p>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { bikePath } from '@/utils/seo'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -101,10 +100,12 @@ import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 import { track } from '@/utils/track'
 
+const { t } = useI18n()
+
 const DISCIPLINES = [
-  { value: 'road', label: 'Road' },
-  { value: 'gravel', label: 'Gravel' },
-  { value: 'mtb', label: 'Mountain' },
+  { value: 'road' },
+  { value: 'gravel' },
+  { value: 'mtb' },
 ]
 
 const auth = useAuthStore()
@@ -148,7 +149,7 @@ async function load() {
     tips.value = Array.isArray(data.meta?.tips) ? data.meta.tips : []
   } catch (e) {
     if (e.response?.status === 404) needsMeasurements.value = true
-    else error.value = e.response?.data?.error || 'Could not load the fit list'
+    else error.value = e.response?.data?.error || t('fit.loadFailed')
   } finally {
     loading.value = false
   }

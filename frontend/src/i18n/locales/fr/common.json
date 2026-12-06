@@ -1,0 +1,36 @@
+{
+  "language": "Langue",
+  "chooseLanguage": "Choisir la langue",
+  "englishOnly": "Cette page n'est disponible qu'en anglais pour le moment.",
+  "heightCm": "Taille (cm)",
+  "inseamCm": "Entrejambe (cm)",
+  "bikeType": "Type de vélo",
+  "discipline": {
+    "road": "Route",
+    "gravel": "Gravel",
+    "mtb": "VTT"
+  },
+  "storageBlocked": "Ce navigateur a bloqué l'enregistrement de tes mesures. Autorise le stockage du site ou crée un compte pour les garder.",
+  "done": "Terminé",
+  "loading": "Chargement…",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "serverError": "Erreur serveur — l'API n'a pas renvoyé de JSON.",
+  "category": {
+    "race": "Course",
+    "aero": "Aéro",
+    "endurance": "Endurance",
+    "gravel": "Gravel",
+    "mtb": "VTT",
+    "road": "Route"
+  },
+  "send": "Envoyer",
+  "sendFailed": "Envoi impossible. Réessaie.",
+  "close": "Fermer",
+  "notFound": "Introuvable",
+  "howThisWorks": "Comment ça marche",
+  "delete": "Supprimer",
+  "update": "Mettre à jour",
+  "save": "Enregistrer",
+  "cancel": "Annuler"
+}

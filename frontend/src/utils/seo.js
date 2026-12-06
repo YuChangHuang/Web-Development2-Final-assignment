@@ -2,6 +2,8 @@
 // The server already puts them in the HTML (app/src/Controllers/SeoController.php); this keeps them right while
 // people move around the app.
 
+import { t } from '@/i18n'
+
 const SITE_NAME = 'Ride Lab'
 export const DEFAULT_DESCRIPTION =
   'Find the bike size that fits you. Enter your height and inseam and see the best size of popular road, gravel and mountain bikes, using real manufacturer geometry. Free.'
@@ -30,9 +32,9 @@ function linkTag(rel) {
  * @param {{ title?: string, description?: string, path?: string, noindex?: boolean }} meta
  */
 export function setPageMeta({ title, description, path, noindex } = {}) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: find the bike size that fits you`
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: ${t('meta.defaultTitle')}`
   document.title = fullTitle
-  const desc = description || DEFAULT_DESCRIPTION
+  const desc = description || t('meta.defaultDescription')
   metaTag('name', 'description').setAttribute('content', desc)
   metaTag('property', 'og:title').setAttribute('content', fullTitle)
   metaTag('property', 'og:description').setAttribute('content', desc)

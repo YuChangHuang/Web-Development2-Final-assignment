@@ -1,0 +1,10 @@
+{
+  "eyebrow": "缺少某辆车？",
+  "title": "告诉我们是哪一辆",
+  "thanks": "谢谢！我们会优先添加请求最多的车。",
+  "model": "型号",
+  "note": "年份或备注（选填）",
+  "brandPh": "例如 Canyon",
+  "modelPh": "例如 Endurace CF 7",
+  "anon": "匿名提交：我们只保存你填写的车。"
+}

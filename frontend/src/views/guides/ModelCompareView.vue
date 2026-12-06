@@ -1,29 +1,29 @@
 <template>
-  <PageHeader v-if="c" eyebrow="Geometry compared" :title="`${c.a.name} vs ${c.b.name}`">
-    <template #lead>{{ c.summary.join(' ') }}</template>
+  <PageHeader v-if="c" :eyebrow="t('mc.eyebrow')" :title="t('mc.vs', { a: c.a.name, b: c.b.name })">
+    <template #lead>{{ c.summary.map($srv).join(' ') }}</template>
     <template #aside>
-      <router-link to="/size-guide" class="mc-back">← Size guides</router-link>
+      <router-link to="/size-guide" class="mc-back">{{ t('mc.back') }}</router-link>
     </template>
   </PageHeader>
   <div>
-    <p v-if="loading" class="text-secondary">Loading…</p>
+    <p v-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <article v-else-if="c">
       <section class="mb-5">
-        <span class="rl-eyebrow">Overlay</span>
-        <h2 class="mc-h2">The two frames on top of each other</h2>
-        <p class="small text-secondary">The size each would fit a 178 cm rider, lined up at the bottom bracket.</p>
+        <span class="rl-eyebrow">{{ t('mc.overlay') }}</span>
+        <h2 class="mc-h2">{{ t('mc.onTop') }}</h2>
+        <p class="small text-secondary">{{ t('mc.for178') }}</p>
         <GeometryOverlay :bikes="overlayBikes" />
       </section>
 
       <section class="mb-5">
-        <span class="rl-eyebrow">By height</span>
-        <h2 class="mc-h2">Which size of each</h2>
+        <span class="rl-eyebrow">{{ t('mc.byHeight') }}</span>
+        <h2 class="mc-h2">{{ t('mc.whichSize') }}</h2>
         <div class="table-responsive">
           <table class="table table-sm align-middle mc-table">
             <thead>
               <tr>
-                <th scope="col">Rider height</th>
+                <th scope="col">{{ t('sg.riderHeight') }}</th>
                 <th scope="col">{{ c.a.name }}</th>
                 <th scope="col">{{ c.b.name }}</th>
               </tr>
@@ -38,8 +38,8 @@
           </table>
         </div>
         <p class="small text-secondary">
-          Assumes average body proportions: {{ c.assumptions.toLowerCase() }}
-          <router-link :to="{ path: '/compare', query: { ids: c.compare_ids.join(',') } }">See how both fit you</router-link>.
+          {{ t('mc.assumes', { a: $srv(c.assumptions) }) }}
+          <router-link :to="{ path: '/compare', query: { ids: c.compare_ids.join(',') } }">{{ t('mc.seeBoth') }}</router-link>.
         </p>
       </section>
 
@@ -50,11 +50,11 @@
             <table class="table table-sm small align-middle mc-table">
               <thead>
                 <tr>
-                  <th scope="col">Size</th>
-                  <th scope="col" class="text-end">Stack</th>
-                  <th scope="col" class="text-end">Reach</th>
-                  <th scope="col" class="text-end">Head °</th>
-                  <th scope="col" class="text-end">Seat °</th>
+                  <th scope="col">{{ t('geo.size') }}</th>
+                  <th scope="col" class="text-end">{{ t('geo.stack') }}</th>
+                  <th scope="col" class="text-end">{{ t('geo.reach') }}</th>
+                  <th scope="col" class="text-end">{{ t('mc.head') }}</th>
+                  <th scope="col" class="text-end">{{ t('mc.seat') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -78,12 +78,15 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import FitVerdict from '@/components/FitVerdict.vue'
 import GeometryOverlay from '@/components/GeometryOverlay.vue'
 import { setPageMeta } from '@/utils/seo'
+
+const { t, locale } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -111,20 +114,25 @@ async function load() {
       return
     }
     c.value = data.data
-    setPageMeta({
-      title: `${c.value.a.name} vs ${c.value.b.name}: geometry and sizing compared`,
-      description: `${c.value.a.name} vs ${c.value.b.name} geometry: stack, reach and which size of each fits your height.`,
-      path: `/compare/${c.value.pair}`,
-    })
   } catch (e) {
     c.value = null
-    error.value = e.response?.status === 404 ? 'We cannot compare these two bikes.' : 'Could not load the comparison.'
+    error.value = e.response?.status === 404 ? t('mc.cannot') : t('mc.loadFailed')
   } finally {
     loading.value = false
   }
 }
 
 watch(() => route.params.pair, load, { immediate: true })
+
+// Title and description follow the data and the chosen language.
+watch([c, locale], ([v]) => {
+  if (!v) return
+  setPageMeta({
+    title: t('mc.metaTitle', { a: v.a.name, b: v.b.name }),
+    description: t('mc.metaDesc', { a: v.a.name, b: v.b.name }),
+    path: `/compare/${v.pair}`,
+  })
+})
 </script>
 
 <style scoped>

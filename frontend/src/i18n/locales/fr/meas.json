@@ -1,0 +1,168 @@
+{
+  "fields": {
+    "height_cm": {
+      "label": "Taille",
+      "help": "Pieds nus, contre un mur."
+    },
+    "inseam_cm": {
+      "label": "Entrejambe",
+      "help": "Du sol au haut d'un livre remonté entre tes jambes."
+    },
+    "shoulder_width_cm": {
+      "label": "Largeur d'épaules",
+      "help": "Entre les points osseux en haut des deux épaules. Détermine la largeur du cintre."
+    },
+    "weight_kg": {
+      "label": "Poids",
+      "help": "Utilisé seulement pour la pression des pneus."
+    }
+  },
+  "choices": {
+    "riding_style": {
+      "label": "Style de pratique",
+      "help": "À quel point tu veux être allongé et bas sur le vélo.",
+      "options": {
+        "race": {
+          "title": "Course",
+          "sub": "Allongé et bas"
+        },
+        "sport": {
+          "title": "Sportif",
+          "sub": "Entre les deux"
+        },
+        "comfort": {
+          "title": "Confort",
+          "sub": "Redressé"
+        }
+      }
+    },
+    "experience": {
+      "label": "Expérience",
+      "help": "Sur route, gravel ou VTT.",
+      "options": {
+        "new": {
+          "title": "Débutant",
+          "sub": "C'est mon premier"
+        },
+        "some": {
+          "title": "Un peu",
+          "sub": "Une saison ou plus"
+        },
+        "experienced": {
+          "title": "Expérimenté",
+          "sub": "Plusieurs années"
+        }
+      }
+    },
+    "flexibility": {
+      "label": "Souplesse",
+      "help": "Debout jambes tendues, jusqu'où peux-tu descendre ?",
+      "options": {
+        "low": {
+          "title": "Genoux ou tibias",
+          "sub": "Raide"
+        },
+        "medium": {
+          "title": "Chevilles ou orteils",
+          "sub": "Moyen"
+        },
+        "high": {
+          "title": "Paumes au sol",
+          "sub": "Souple"
+        }
+      }
+    }
+  },
+  "pain": {
+    "back": "Bas du dos",
+    "neck": "Nuque ou épaules",
+    "hands": "Mains ou poignets (engourdissement, douleur)",
+    "knees": "Genoux",
+    "saddle": "Zone de selle (douleur, engourdissement)"
+  },
+  "tips": {
+    "default": {
+      "title": "Clique sur un champ pour commencer",
+      "text": "Le dessin te suit dans le formulaire et montre exactement quoi mesurer. Enlève tes chaussures et mesure tout deux fois ; si deux résultats diffèrent de plus de 1 cm, mesure une troisième fois."
+    },
+    "height_cm": {
+      "title": "Taille",
+      "steps": [
+        "Enlève tes chaussures. Tiens-toi talons, dos et tête contre un mur.",
+        "Pose un livre à plat sur ta tête, contre le mur, et marque le dessous.",
+        "Mesure du sol jusqu'à la marque."
+      ]
+    },
+    "inseam_cm": {
+      "title": "Entrejambe : la mesure la plus importante",
+      "steps": [
+        "Pieds nus, dos au mur, pieds écartés d'environ 15 cm.",
+        "Place un livre relié entre tes jambes, dos vers le haut, et remonte-le fermement comme le ferait une selle.",
+        "Marque le haut du dos du livre sur le mur et mesure du sol jusqu'à la marque."
+      ]
+    },
+    "shoulder_width_cm": {
+      "title": "Largeur d'épaules",
+      "steps": [
+        "Trouve le point osseux en haut à l'extérieur de chaque épaule. Lève légèrement le bras et cherche le bord.",
+        "Mesure en ligne droite entre les deux points. Le plus simple est que quelqu'un mesure par derrière."
+      ]
+    },
+    "weight_kg": {
+      "title": "Poids",
+      "text": "Sert uniquement à proposer une pression de pneus. Il ne change jamais ta taille."
+    },
+    "riding_style": {
+      "title": "Style de pratique",
+      "text": "Course abaisse le cintre et l'éloigne ; confort le relève et le rapproche. Choisis comment tu veux rouler, pas à quelle vitesse tu roules."
+    },
+    "experience": {
+      "title": "Expérience",
+      "text": "Les cyclistes débutants se sentent souvent plus en sécurité un peu plus redressés. Tu pourras toujours baisser le cintre plus tard."
+    },
+    "flexibility": {
+      "title": "Souplesse",
+      "text": "Tiens-toi jambes tendues et descends les mains. Plus tu descends, plus tu peux tenir une position allongée et basse."
+    },
+    "pain": {
+      "title": "Douleurs ou anciennes blessures",
+      "text": "Les douleurs au dos, à la nuque et aux mains te placent dans une position plus redressée. Chacune ajoute aussi des conseils à ton résultat."
+    }
+  },
+  "eyebrow": "Étape 01 · Ton corps",
+  "title": "Mesures corporelles",
+  "savedAccount": "Enregistré dans ton compte. Seules la taille et l'entrejambe sont obligatoires.",
+  "noAccount": "Aucun compte nécessaire. Tes mesures restent uniquement dans ce navigateur.",
+  "otherDevices": "pour les retrouver sur tes autres appareils.",
+  "filled": "Nous avons rempli les mesures enregistrées dans ce navigateur. Clique sur Enregistrer pour les garder dans ton compte.",
+  "s1": "Ton corps",
+  "s1sub": "Pieds nus, en centimètres. Seules la taille et l'entrejambe sont obligatoires.",
+  "optional": "Facultatif",
+  "requiredTag": "Obligatoire",
+  "s2": "Ta façon de rouler",
+  "s2sub": "Cela détermine à quel point la position est allongée et basse.",
+  "s3": "Douleurs ou anciennes blessures",
+  "s3sub": "Facultatif. Pour les douleurs au dos, à la nuque et aux mains, nous choisissons une position plus redressée et ajoutons des conseils à ton résultat.",
+  "consent": "Enregistrer mes mesures (et les douleurs cochées) dans mon compte pour les réutiliser. Je peux les supprimer à tout moment.",
+  "howHandle": "Comment nous les traitons",
+  "seeFit": "Voir les vélos qui te vont",
+  "requiredFilled": "obligatoires remplis",
+  "howTo": "Comment mesurer",
+  "live": "En direct",
+  "consentErr": "Coche la case pour nous autoriser à enregistrer tes mesures dans ton compte.",
+  "checkFields": "Vérifie les champs en surbrillance.",
+  "savedBrowser": "Enregistré dans ce navigateur.",
+  "blocked": "Ton navigateur a bloqué l'enregistrement. Tu peux quand même voir les résultats cette fois-ci.",
+  "updated": "Mis à jour.",
+  "saved": "Enregistré.",
+  "saveFailed": "Échec de l'enregistrement",
+  "confirmDelete": "Supprimer tes mesures ?",
+  "deletedBrowser": "Supprimé de ce navigateur.",
+  "deleted": "Supprimé.",
+  "deleteFailed": "Échec de la suppression",
+  "required": "Obligatoire.",
+  "between": "Doit être entre {lo} et {hi}.",
+  "inseamMistake": "Un entrejambe de {pct} % de ta taille est presque sûrement une erreur de mesure. La plupart des gens sont entre 43 % et 49 %.",
+  "inseamOdd": "Ton entrejambe fait {pct} % de ta taille ; la plupart des gens sont entre 43 % et 49 %. Mesure à nouveau pour être sûr.",
+  "armOdd": "L'envergure est généralement à quelques cm de ta taille. Mesure à nouveau pour être sûr."
+}

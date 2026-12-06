@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 // Body measurement rules shared by the forms. Same rules as app/src/Services/MeasurementValidator.php.
 
 export const RANGES = {
@@ -22,10 +23,10 @@ export function checkMeasurements(m) {
   for (const [k, [lo, hi]] of Object.entries(RANGES)) {
     const v = num(m[k])
     if (v === null) {
-      if (REQUIRED.includes(k)) errors[k] = 'Required.'
+      if (REQUIRED.includes(k)) errors[k] = t('meas.required')
       continue
     }
-    if (v < lo || v > hi) errors[k] = `Must be between ${lo} and ${hi}.`
+    if (v < lo || v > hi) errors[k] = t('meas.between', { lo, hi })
   }
   const h = num(m.height_cm)
   const inseam = num(m.inseam_cm)
@@ -33,16 +34,16 @@ export function checkMeasurements(m) {
     const r = inseam / h
     const pct = Math.round(r * 100)
     if (r < INSEAM_POSSIBLE[0] || r > INSEAM_POSSIBLE[1]) {
-      errors.inseam_cm = `An inseam of ${pct}% of your height is almost certainly a measuring mistake. Most people are between 43% and 49%.`
+      errors.inseam_cm = t('meas.inseamMistake', { pct })
     } else if (r < INSEAM_TYPICAL[0] || r > INSEAM_TYPICAL[1]) {
-      warnings.inseam_cm = `Your inseam is ${pct}% of your height; most people are between 43% and 49%. Please measure again to be sure.`
+      warnings.inseam_cm = t('meas.inseamOdd', { pct })
     }
   }
   const arm = num(m.arm_span_cm)
   if (h !== null && arm !== null && !errors.height_cm && !errors.arm_span_cm) {
     const r = arm / h
     if (r < ARM_TYPICAL[0] || r > ARM_TYPICAL[1]) {
-      warnings.arm_span_cm = 'Arm span is usually within a few cm of your height. Please measure again to be sure.'
+      warnings.arm_span_cm = t('meas.armOdd')
     }
   }
   return { errors, warnings }

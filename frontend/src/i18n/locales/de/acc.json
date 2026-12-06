@@ -1,0 +1,20 @@
+{
+  "lead": "Deine Daten, dein Größenpass und gespeicherte Daten.",
+  "pass": "Größenpass",
+  "until": "bis {date}",
+  "none": "Keiner",
+  "toUse": "Verfügbare Berichte",
+  "download": "Deine Daten herunterladen",
+  "downloadText": "Eine Datei mit allem, was wir über dich speichern: Konto, Maße, Räder und Zahlungen.",
+  "preparing": "Wird vorbereitet…",
+  "downloadBtn": "Meine Daten herunterladen",
+  "deleteH": "Konto löschen",
+  "deleteText": "Damit werden dein Konto, deine Maße und Räder sofort gelöscht. Das lässt sich nicht rückgängig machen. Zahlungsbelege werden ohne Namen und E-Mail aufbewahrt, weil das Steuerrecht es verlangt.",
+  "noRefund": "Verbleibende Passzeit wird nicht erstattet.",
+  "confirmPw": "Gib zur Bestätigung dein Passwort ein",
+  "deleting": "Wird gelöscht…",
+  "deleteBtn": "Mein Konto löschen",
+  "exportFailed": "Deine Daten konnten nicht vorbereitet werden. Bitte versuche es erneut.",
+  "confirmDelete": "Konto und alle Daten löschen? Das lässt sich nicht rückgängig machen.",
+  "deleteFailed": "Dein Konto konnte nicht gelöscht werden."
+}

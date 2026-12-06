@@ -1,0 +1,33 @@
+{
+  "title": "¿Qué talla necesito?",
+  "indexLead": "Tablas de tallas por altura para bicis populares de carretera, gravel y montaña, calculadas con la geometría de las marcas.",
+  "useFind": "Para tu talla exacta, usa {link}.",
+  "models": "{n} modelo | {n} modelos",
+  "sizes": "{n} talla | {n} tallas",
+  "loadFailed": "No se pudo cargar la guía de tallas.",
+  "guide": "Guía de tallas",
+  "modelGuide": "Guía de tallas de la {model}",
+  "lead": "¿Qué talla de la {name} necesitas? La mejor talla según tu altura, calculada con la geometría publicada por {brand}.",
+  "back": "← Todas las guías de tallas",
+  "byHeight": "Talla por altura",
+  "forHeight": "Qué talla para tu altura",
+  "riderHeight": "Altura del ciclista",
+  "or": "o {size}",
+  "assumes": "Supone proporciones corporales medias: {a} Piernas largas, un torso corto o poca flexibilidad pueden cambiarte una talla.",
+  "sizesTitle": "Tallas",
+  "geoBySize": "Geometría de la {name} por talla",
+  "questions": "Preguntas sobre tallas de la {name}",
+  "exact": "Tu talla exacta",
+  "withYours": "Con tus medidas:",
+  "avgNote": "La tabla usa proporciones medias. Introduce tu altura y tu entrepierna para ver tu talla de esta bici y de todas las demás.",
+  "checkMy": "Comprobar mi talla de la {model}",
+  "compareAll": {
+    "road": "Comparar todas las bicis de carretera",
+    "gravel": "Comparar todas las gravel",
+    "mtb": "Comparar todas las de montaña"
+  },
+  "compareWith": "Comparar la {model} con",
+  "metaTitle": "Guía de tallas de la {name}: ¿qué talla para tu altura?",
+  "metaDesc": "Tabla de tallas de la {name} por altura, calculada con la geometría de la marca. Comprueba gratis tu talla exacta.",
+  "noGuide": "No tenemos guía de tallas para esta bici."
+}

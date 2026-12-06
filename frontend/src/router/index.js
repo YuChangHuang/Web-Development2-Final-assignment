@@ -3,6 +3,7 @@ import { useAuthStore } from '@/stores/auth'
 import { getToken } from '@/api/client'
 import { setPageMeta } from '@/utils/seo'
 import { track } from '@/utils/track'
+import { t, te, onLocaleChange } from '@/i18n'
 
 const routes = [
   { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
@@ -116,8 +117,17 @@ let firstView = true
 router.afterEach((to) => {
   track('page_view', firstView && document.referrer ? { ref: document.referrer } : {})
   firstView = false
-  if (['bike-detail', 'size-guide', 'model-compare'].includes(to.name)) return
-  setPageMeta({ title: to.meta.title, description: to.meta.description, noindex: to.meta.noindex, path: to.path })
+  applyMeta(to)
 })
+
+// Titles and descriptions come from the meta.<route name> messages, so they follow the chosen language.
+function applyMeta(to) {
+  if (['bike-detail', 'size-guide', 'model-compare'].includes(to.name)) return
+  const key = `meta.${to.name}`
+  const title = te(`${key}.title`) ? t(`${key}.title`) : to.meta.title
+  const description = te(`${key}.description`) ? t(`${key}.description`) : to.meta.description
+  setPageMeta({ title, description, noindex: to.meta.noindex, path: to.path })
+}
+onLocaleChange(() => applyMeta(router.currentRoute.value))
 
 export default router

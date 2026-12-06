@@ -1,0 +1,59 @@
+{
+  "eyebrow": "La tua bici, pezzo per pezzo",
+  "told": "Cosa ci hai detto:",
+  "estimated": "Stimato:",
+  "estimatedText": "il marchio non pubblica {what} per questa taglia, quindi il report usa un valore tipico. Misuralo sulla tua bici e inseriscilo in Le mie bici per rendere esatto questo controllo.",
+  "checkFrame": "Come controlliamo il telaio",
+  "seeSize": "Vedi la taglia {size} di questo modello",
+  "now": "Ora",
+  "target": "Obiettivo",
+  "howWork": "Come lo calcoliamo",
+  "partsList": "Lista componenti",
+  "onlyWhat": "Solo ciò che richiedono i controlli sopra. Porta le specifiche in qualsiasi negozio; i pulsanti cercano in uno con cui collaboriamo.",
+  "findPart": "Trova questo componente",
+  "affNote": "Link di affiliazione · potremmo ricevere una commissione. Non ti costa nulla in più e non cambia mai ciò che consigliamo.",
+  "assumed": "Ipotizzato:",
+  "addReal": "Inserisci il valore reale in {link} per un report più preciso.",
+  "status": {
+    "keep": "Tenere",
+    "adjust": "Regolare, gratis",
+    "replace": "Sostituire",
+    "later": "Prossimo upgrade",
+    "check": "Da misurare"
+  },
+  "frameStatus": {
+    "keep": "Tenere il telaio",
+    "replace": "Taglia sbagliata"
+  },
+  "why": {
+    "good": "Perché va bene",
+    "change": "Perché cambiarlo",
+    "later": "Perché cambiarlo più avanti",
+    "matters": "Perché conta",
+    "default": "Perché"
+  },
+  "kind": {
+    "study": "Studio",
+    "rule": "Regola pratica",
+    "geometry": "Geometria"
+  },
+  "changes": "Cosa cambia per te",
+  "evidence": "Evidenze",
+  "nextUpgrade": "Al prossimo upgrade",
+  "est": {
+    "stemLength": "la lunghezza dell'attacco manubrio",
+    "barWidth": "la larghezza del manubrio",
+    "crankLength": "la lunghezza delle pedivelle"
+  },
+  "g": {
+    "stem": "attacco da {mm} mm",
+    "at": "a {deg}°",
+    "spacers": "{mm} mm di spessori",
+    "bar": "manubrio da {cm} cm",
+    "reach": "reach manubrio {mm} mm",
+    "cranks": "pedivelle da {mm} mm",
+    "saddle": "sella a {mm} mm",
+    "setback": "arretramento {mm} mm",
+    "onePiece": "cockpit integrato"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Stap 02 · Je resultaten",
+  "title": "Welke fietsen je passen",
+  "lead": "Elk model wordt getoond in de maat die je het best past, op basis van je maten, rijstijl en lenigheid. Scores zijn een startpunt: maak een proefrit voor je koopt.",
+  "matches": "{n} resultaat · beste eerst | {n} resultaten · beste eerst",
+  "needs": "Vul eerst je lengte en binnenbeenlengte in (geen account nodig) en kom dan hier terug.",
+  "addMeasurements": "Maten invullen",
+  "noGeo": "Nog geen fietsen met gepubliceerde geometrie in deze groep.",
+  "basedOn": "Op basis van je antwoorden",
+  "bestForYou": "Beste maat voor jou",
+  "scoreTitle": "Pasvormscore {score} van 100",
+  "usingLocal": "We gebruiken de maten die in deze browser zijn opgeslagen.",
+  "createAccount": "Maak een account aan",
+  "toKeep": "om ze te bewaren.",
+  "wantSetup": "Wil je de stuurpenlengte, spacers, zadelhoogte, setback, stuurbreedte en cranklengte voor elke fiets?",
+  "getReport": "Haal je persoonlijke maatrapport",
+  "shopNote": "De winkelknoppen zijn links naar verkopers. We verdienen mogelijk een commissie als je via die links koopt, zonder extra kosten voor jou. Ranglijsten worden nooit beïnvloed.",
+  "loadFailed": "De lijst kon niet worden geladen",
+  "verdict": {
+    "recommended": "Past goed",
+    "adjust": "Past met aanpassingen",
+    "not_recommended": "Past slecht",
+    "unknown": "Geen geometriegegevens"
+  },
+  "disclaimer": "Het maatadvies hier is een schatting op basis van je maten en de gepubliceerde geometrie van de merken. Het is geen professionele bikefit of medisch advies. Heb je pijn, een blessure of een aandoening die je fietsen beïnvloedt, ga dan voor je koopt naar een bikefitter of fysiotherapeut.",
+  "howWeWork": "Hoe we dit berekenen"
+}

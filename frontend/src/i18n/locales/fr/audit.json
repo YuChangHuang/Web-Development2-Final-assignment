@@ -1,0 +1,59 @@
+{
+  "eyebrow": "Ton vélo, pièce par pièce",
+  "told": "Ce que tu nous as dit :",
+  "estimated": "Estimé :",
+  "estimatedText": "la marque ne publie pas {what} pour cette taille, le rapport utilise donc une valeur typique. Mesure-la sur ton vélo et saisis-la dans Mes vélos pour rendre ce contrôle exact.",
+  "checkFrame": "Comment nous vérifions le cadre",
+  "seeSize": "Voir la taille {size} de ce modèle",
+  "now": "Actuel",
+  "target": "Cible",
+  "howWork": "Comment nous le calculons",
+  "partsList": "Liste des pièces",
+  "onlyWhat": "Uniquement ce que les contrôles ci-dessus demandent. Apporte les références dans n'importe quel magasin ; les boutons cherchent chez un partenaire.",
+  "findPart": "Trouver cette pièce",
+  "affNote": "Liens affiliés · nous pouvons toucher une commission. Cela ne te coûte rien de plus et ne change jamais nos recommandations.",
+  "assumed": "Supposé :",
+  "addReal": "Saisis la vraie valeur dans {link} pour un rapport plus précis.",
+  "status": {
+    "keep": "Garder",
+    "adjust": "Régler, gratuit",
+    "replace": "Remplacer",
+    "later": "Prochaine évolution",
+    "check": "À mesurer"
+  },
+  "frameStatus": {
+    "keep": "Garder le cadre",
+    "replace": "Mauvaise taille"
+  },
+  "why": {
+    "good": "Pourquoi c'est bon",
+    "change": "Pourquoi changer",
+    "later": "Pourquoi changer plus tard",
+    "matters": "Pourquoi c'est important",
+    "default": "Pourquoi"
+  },
+  "kind": {
+    "study": "Étude",
+    "rule": "Règle empirique",
+    "geometry": "Géométrie"
+  },
+  "changes": "Ce que ça change pour toi",
+  "evidence": "Sources",
+  "nextUpgrade": "À ta prochaine évolution",
+  "est": {
+    "stemLength": "la longueur de potence",
+    "barWidth": "la largeur de cintre",
+    "crankLength": "la longueur de manivelle"
+  },
+  "g": {
+    "stem": "potence de {mm} mm",
+    "at": "à {deg}°",
+    "spacers": "{mm} mm d'entretoises",
+    "bar": "cintre de {cm} cm",
+    "reach": "reach de cintre {mm} mm",
+    "cranks": "manivelles de {mm} mm",
+    "saddle": "selle à {mm} mm",
+    "setback": "recul de {mm} mm",
+    "onePiece": "cockpit intégré"
+  }
+}

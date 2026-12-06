@@ -45,6 +45,21 @@
     --bs-border-radius-lg: 0;
     --bs-secondary-color: var(--rl-muted-2);
 }
+/* Chinese and Japanese: the Latin fonts have no CJK glyphs, so name good system CJK fonts right after them
+   (Latin text keeps Barlow/Inter/Space Mono). */
+:root:lang(zh) {
+    --rl-cjk: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+}
+:root:lang(ja) {
+    --rl-cjk: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+}
+:root:lang(zh),
+:root:lang(ja) {
+    --rl-font-display: 'Barlow Condensed', var(--rl-cjk);
+    --rl-font-body: 'Inter', var(--rl-cjk);
+    --rl-font-mono: 'Space Mono', var(--rl-cjk);
+}
+
 
 body {
     font-family: var(--rl-font-body);
@@ -168,6 +183,17 @@ main .h2:first-child {
     padding: 0.5rem 0.85rem !important;
     background: none;
     border: 0;
+    white-space: nowrap;
+}
+
+/* Wide desktop nav: tighten so longer translated labels fit on one line */
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+    .rl-header .nav-link {
+        font-size: 15px;
+        letter-spacing: 0.03em;
+        padding: 0.5rem 0.55rem !important;
+    }
+    .rl-brand { margin-right: 1.25rem; }
 }
 
 .rl-header .nav-link:hover {
@@ -193,7 +219,7 @@ main .h2:first-child {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
     .rl-header--overlay .navbar-collapse.show,
     .rl-header--overlay .navbar-collapse.collapsing {
         background: var(--rl-night);
@@ -704,4 +730,16 @@ main {
     background: #fff;
     color: var(--rl-ink);
     border-color: #fff;
+}
+
+/* CJK glyphs are full width, unlike the condensed Latin display face: scale the big home headlines down */
+:root:lang(zh) .hero__title,
+:root:lang(ja) .hero__title {
+    font-size: clamp(36px, 6.6vw, 108px);
+    line-height: 1.12;
+}
+:root:lang(zh) .quick__title,
+:root:lang(ja) .quick__title {
+    font-size: clamp(36px, 5.6vw, 88px);
+    line-height: 1.12;
 }

@@ -1,0 +1,80 @@
+{
+  "plans": {
+    "single": {
+      "title": "Un informe",
+      "short": "un informe",
+      "sub": "Pago único.",
+      "features": [
+        "Una revisión pieza a pieza de la bici que usas hoy",
+        "Mantener, ajustar o cambiar para talla de cuadro, sillín, potencia, manillar y bielas",
+        "Objetivos exactos, p. ej. potencia 110 → 90 mm, manillar 42 → 40 cm, y por qué",
+        "Una lista de piezas en el orden de los cambios; lista para imprimir"
+      ]
+    },
+    "pass": {
+      "title": "Pase de 6 meses",
+      "short": "el pase",
+      "sub": "Pago único por 6 meses. No se renueva.",
+      "features": [
+        "Todos los informes que quieras, p. ej. para cada una de tus bicis o tras cambiar piezas",
+        "Valores de configuración en cada resultado de Mi talla y Comparar",
+        "Hasta 10 bicis en Mis bicis (en lugar de 3)",
+        "Incluye las bicis nuevas del catálogo"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "¿No basta con la comprobación de talla gratuita?",
+      "a": "Te dice qué talla de cada bici te queda. El informe revisa la bici que ya tienes, pieza a pieza: qué mantener, qué ajustar gratis, qué cambiar y por qué, y si el propio cuadro es de la talla correcta."
+    },
+    {
+      "q": "¿Qué precisión tiene?",
+      "a": "Usa la geometría publicada por las marcas y un método de puntos de contacto (altura de sillín según la entrepierna, posición de manos según tu altura, flexibilidad y estilo). Es un buen punto de partida, no un sustituto de un estudio biomecánico profesional."
+    },
+    {
+      "q": "¿Y si mi bici no está en el catálogo?",
+      "a": "Añádela en Mis bicis con su stack y reach (de la tabla de geometría de la marca) y tus valores de potencia, manillar, bielas y sillín. El informe la revisa igual."
+    },
+    {
+      "q": "¿Se renueva?",
+      "a": "No. Ambos son pagos únicos. El pase simplemente termina a los 6 meses."
+    },
+    {
+      "q": "¿Y si no quedo satisfecho?",
+      "a": "Escríbenos en un plazo de 30 días y te devolvemos todo, sin preguntas."
+    }
+  ],
+  "eyebrow": "Informe de talla · Premium",
+  "title": "Afina tu posición",
+  "lead": "La comprobación gratuita te dice qué talla te queda. El informe trata de la bici que usas hoy: pieza a pieza, qué mantener, qué ajustar gratis y qué cambiar, con el objetivo exacto y el motivo. Altura y retroceso de sillín, potencia, espaciadores, ancho de manillar y longitud de bielas, y si el propio cuadro es de la talla correcta.",
+  "paid": "Pago recibido, gracias.",
+  "cancelled": "Se canceló el pago. No se te ha cobrado nada.",
+  "ready": "Listo para crear tu informe",
+  "passUntil": "Tu pase dura hasta el {date}: crea todos los que quieras.",
+  "credits": "Tienes {n} informe disponible. | Tienes {n} informes disponibles.",
+  "uses": "Usa las medidas guardadas en {profile} y tu bici en {bikes} (modelo, talla y la configuración de potencia, manillar, bielas y sillín).",
+  "yourProfile": "tu perfil",
+  "making": "Creando tu informe…",
+  "make": "Crear mi informe",
+  "seeBefore": "Míralo antes de comprar",
+  "sampleText": "Abre un informe completo de ejemplo para un ciclista en su propia Trek Domane: talla de cuadro, altura y retroceso de sillín, potencia, ancho de manillar y longitud de bielas, cada uno con mantener, ajustar o cambiar, el objetivo y el motivo.",
+  "openSample": "Abrir el informe de ejemplo →",
+  "bestValue": "Mejor opción",
+  "opening": "Abriendo el pago…",
+  "buy": "Comprar {what}",
+  "loginToBuy": "Entra para comprar",
+  "agree": "Acepto las {terms} y pido que mi compra empiece de inmediato. Entiendo que así pierdo el derecho legal de desistimiento de 14 días; la garantía de devolución de 30 días de abajo sigue vigente.",
+  "terms": "condiciones",
+  "moneyBack": "Garantía de devolución de 30 días.",
+  "moneyBackText": "¿No te convence tu informe? Escribe a {email} en un plazo de 30 días desde el pago y te devolvemos todo.",
+  "oneTime": "Pagos únicos a través de Stripe. Nada se renueva automáticamente. Si compras el pase mientras otro está activo, se suman 6 meses a la fecha de fin.",
+  "estimate": "El informe es una estimación a partir de tus medidas y la geometría publicada por las marcas, no un estudio biomecánico profesional.",
+  "questions": "Preguntas",
+  "before": "Antes de comprar",
+  "yourReports": "Tus informes",
+  "canNow": "Ya puedes crear tu informe.",
+  "notConfirmed": "Aún no hemos podido confirmar el pago. Recarga esta página en un minuto.",
+  "noPayPage": "No se pudo abrir la página de pago. Inténtalo más tarde.",
+  "makeFailed": "No se pudo crear el informe."
+}

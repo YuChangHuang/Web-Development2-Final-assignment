@@ -1,0 +1,18 @@
+{
+  "skip": "Zum Inhalt springen",
+  "main": "Hauptmenü",
+  "toggle": "Navigation umschalten",
+  "findSize": "Größe finden",
+  "measurements": "Meine Maße",
+  "catalogue": "Katalog",
+  "compare": "Vergleich",
+  "bikesCount": "{n} Rad | {n} Räder",
+  "tyre": "Reifendruck",
+  "report": "Größenbericht",
+  "myBikes": "Meine Räder",
+  "admin": "Admin",
+  "login": "Anmelden",
+  "register": "Registrieren",
+  "account": "Dein Konto",
+  "logout": "Abmelden"
+}

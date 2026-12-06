@@ -1,0 +1,23 @@
+{
+  "eyebrow": "车库",
+  "lead": "你的单车的真实状态：出厂时的原厂零件，加上你换过的每一个零件。尺码报告会逐个零件检查。",
+  "passLimit": "持有通行证：最多保存 10 个配置。",
+  "freeLimit": "免费：最多 3 个配置。6 个月通行证可保存 10 个。",
+  "addSetup": "添加配置",
+  "newSetup": "新配置",
+  "newHelp": "填写你实际测得的数值和日期。留空的字段保持空白；只有在你没有填写自己的数值时，才会使用关联的目录数据（详见详情页的有效几何）。",
+  "saveSetup": "保存配置",
+  "loadingSetups": "正在加载你的配置…",
+  "none": "还没有配置。点击{btn}保存你的第一辆车。",
+  "noImage": "暂无图片",
+  "untitled": "未命名",
+  "changed": "已改 {n} 项",
+  "stock": "原厂",
+  "standalone": "独立配置：添加几何数据或关联目录中的单车，可获得完整信息。",
+  "frame": "车架 {size}",
+  "purchased": "购于 {date}",
+  "service": "保养于 {date}",
+  "loadFailed": "加载失败",
+  "createFailed": "无法创建",
+  "confirmDelete": "删除这个配置？"
+}

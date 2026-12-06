@@ -1,0 +1,16 @@
+{
+  "thanks": "Thank you. Answers like yours tell us where our sizing is right and where it is not.",
+  "ask": "Tell us your size and whether it fits. It helps us check our sizing against real riders.",
+  "mySize": "My size",
+  "pick": "Pick",
+  "how": "How does it fit?",
+  "anon": "Anonymous.",
+  "includes": "We include your height and inseam (rounded), not your name.",
+  "answer": {
+    "fits": "Fits well",
+    "too_small": "Too small",
+    "too_big": "Too big",
+    "unsure": "Not sure"
+  },
+  "title": "Ride a {model} already?"
+}

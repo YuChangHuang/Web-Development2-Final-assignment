@@ -1,0 +1,15 @@
+{
+  "label": "Search bikes",
+  "placeholder": "Brand, model or year — e.g. Tarmac SL8, Canyon 2024, gravel",
+  "loadError": "Could not load the bike list. Try again in a moment.",
+  "loading": "Loading bikes…",
+  "byBrand": "Browse by brand",
+  "tip": "Tip",
+  "tipText": "Type any part of the name. Add a year to get that generation (“Tarmac 2020”), or a type (“gravel”, “aero”).",
+  "noMatch": "No bike matches “{q}”. Check the spelling, or",
+  "browse": "browse the catalogue",
+  "inCompare": "· in your compare",
+  "sizesOf": "Sizes of {name}",
+  "foot": "Pick a frame size to add it. You can change the size later.",
+  "addBike": "Add a bike"
+}

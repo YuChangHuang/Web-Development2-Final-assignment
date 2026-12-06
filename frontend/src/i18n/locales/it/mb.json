@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Garage",
+  "lead": "Le tue bici come sono davvero: i componenti di serie più ogni componente che hai cambiato. Il report taglia le controlla pezzo per pezzo.",
+  "passLimit": "Con il tuo pass: fino a 10 configurazioni salvate.",
+  "freeLimit": "Gratis: fino a 3 configurazioni. Il pass di 6 mesi ne consente 10.",
+  "addSetup": "Aggiungi configurazione",
+  "newSetup": "Nuova configurazione",
+  "newHelp": "Aggiungi le tue misure reali e le date. I campi vuoti restano vuoti; i dati del catalogo collegato si usano solo dove non inserisci valori tuoi (vedi la geometria effettiva nella pagina di dettaglio).",
+  "saveSetup": "Salva configurazione",
+  "loadingSetups": "Caricamento delle tue configurazioni…",
+  "none": "Ancora nessuna configurazione. Usa {btn} per salvare la tua prima bici.",
+  "noImage": "Nessuna immagine",
+  "untitled": "Senza titolo",
+  "changed": "{n} modificati",
+  "stock": "Di serie",
+  "standalone": "Indipendente: aggiungi la geometria o collega una bici del catalogo per il contesto completo.",
+  "frame": "Telaio {size}",
+  "purchased": "Acquistata il {date}",
+  "service": "Manutenzione il {date}",
+  "loadFailed": "Caricamento non riuscito",
+  "createFailed": "Impossibile creare",
+  "confirmDelete": "Eliminare questa configurazione?"
+}

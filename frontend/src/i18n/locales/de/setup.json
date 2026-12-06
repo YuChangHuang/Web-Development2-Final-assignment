@@ -1,0 +1,14 @@
+{
+  "geoLegend": "Rahmengeometrie (mm / °)",
+  "geoHelp": "Leer lassen, um die veröffentlichte Tabelle der gewählten Größe zu nutzen. Nur ausfüllen, um sie zu korrigieren oder wenn dein Rad nicht gelistet ist.",
+  "partsLegend": "Teile an deinem Rad (vom Größenbericht genutzt)",
+  "partsHelp": "Wenn du die gekaufte Ausstattung wählst, werden die Serienteile eingetragen. Etwas getauscht? Bearbeite das Feld: Wir markieren es als geändert, und der Bericht nutzt deinen Wert. „Auf Serie zurücksetzen“ stellt das Originalteil wieder her.",
+  "dates": "Daten",
+  "purchase": "Kaufdatum",
+  "lastService": "Letzter Service",
+  "nickname": "Spitzname",
+  "nickPh": "z. B. Alltagsrad, Rennmaschine",
+  "notes": "Notizen",
+  "notesPh": "Reifendruck, Fitting-Anpassungen, Events…",
+  "nickHelp": "Wird in deiner Liste und in Rankings angezeigt."
+}

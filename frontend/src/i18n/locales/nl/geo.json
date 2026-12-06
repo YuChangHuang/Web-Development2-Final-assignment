@@ -1,0 +1,127 @@
+{
+  "stack": "Stack",
+  "reach": "Reach",
+  "htaShort": "BH",
+  "rows": {
+    "stack_mm": {
+      "label": "Stack",
+      "help": "Hoogte van de bovenkant van de balhoofdbuis boven de trapas."
+    },
+    "reach_mm": {
+      "label": "Reach",
+      "help": "Hoe ver de bovenkant van de balhoofdbuis voor de trapas ligt."
+    },
+    "str": {
+      "label": "Stack ÷ reach",
+      "help": "Boven 1,5 is rechtop, onder 1,4 is sportief."
+    },
+    "top_tube_eff_mm": {
+      "label": "Bovenbuis",
+      "sub": "effectief",
+      "help": "Horizontale afstand van de zadelbuislijn tot de bovenkant van de balhoofdbuis."
+    },
+    "seat_tube_mm": {
+      "label": "Zadelbuis",
+      "help": "Lengte langs de zadelbuis vanaf de trapas."
+    },
+    "seat_tube_angle": {
+      "label": "Zadelhoek",
+      "help": "Steiler zet je heupen verder naar voren boven de pedalen."
+    },
+    "head_tube_mm": {
+      "label": "Balhoofdbuis",
+      "help": "Een langere balhoofdbuis brengt het stuur omhoog."
+    },
+    "standover_mm": {
+      "label": "Stahoogte",
+      "help": "Hoogte van de bovenbuis boven de grond."
+    },
+    "head_tube_angle": {
+      "label": "Balhoofdhoek",
+      "help": "Vlakker is rustiger, steiler is directer."
+    },
+    "fork_offset_mm": {
+      "label": "Vorkoffset",
+      "help": "Hoe ver de vooras voor de stuuras ligt."
+    },
+    "trail_mm": {
+      "label": "Trail",
+      "help": "Meer trail stuurt stabieler. Racefietsen zitten rond 55–62 mm."
+    },
+    "flop_mm": {
+      "label": "Wheel flop",
+      "help": "Hoe sterk het voorwiel bij lage snelheid de bocht in wil vallen."
+    },
+    "wheelbase_mm": {
+      "label": "Wielbasis",
+      "help": "Langer is stabieler, korter is wendbaarder."
+    },
+    "front_center_mm": {
+      "label": "Front center",
+      "help": "Trapas tot vooras; bij korte waarden kan je voet in bochten het wiel raken."
+    },
+    "chainstay_length_mm": {
+      "label": "Liggende achtervork",
+      "help": "Trapas tot achteras."
+    },
+    "bb_drop_mm": {
+      "label": "BB-drop",
+      "help": "Hoe ver de trapas onder de assen ligt."
+    },
+    "bb_height_mm": {
+      "label": "Trapashoogte",
+      "help": "Trapas boven de grond met de standaardbanden."
+    },
+    "fork_length_mm": {
+      "label": "Vorklengte",
+      "sub": "as tot kroon",
+      "help": "Vooras tot de onderkant van de balhoofdbuis."
+    },
+    "tyre_mm": {
+      "label": "Standaardband",
+      "help": "Breedte van de band waarmee de fiets verkocht wordt."
+    },
+    "tyre_max_mm": {
+      "label": "Bandenruimte",
+      "help": "Breedste band die volgens het merk past."
+    }
+  },
+  "groups": {
+    "fit": {
+      "title": "Pasvorm",
+      "blurb": "Waar je handen en heupen uitkomen"
+    },
+    "handling": {
+      "title": "Stuurgedrag",
+      "blurb": "Hoe direct of rustig de fiets stuurt"
+    },
+    "bb": {
+      "title": "Trapas & wielen",
+      "blurb": "Rijhoogte, vork en banden"
+    }
+  },
+  "measure": {
+    "ct": "midden tot bovenkant",
+    "cc": "hart op hart",
+    "ctt": "tot midden bovenbuis"
+  },
+  "showDim": "Toon een maat in de tekening",
+  "caption": "Geometrie van elke maat. Gepubliceerde waarden in gewone tekst, door Ride Lab berekende waarden gestippeld onderstreept.",
+  "size": "Maat",
+  "calcTitle": "Door Ride Lab berekend uit de gepubliceerde waarden",
+  "notPublished": "Niet gepubliceerd",
+  "swipe": "Veeg voor meer maten →",
+  "keyPub": "gepubliceerd door het merk",
+  "keyCalc": "door Ride Lab berekend uit die waarden",
+  "keyNone": "niet gepubliceerd",
+  "keyBar": "groeit mee met de framemaat",
+  "overlayNote": "Schema op basis van stack, reach en hoeken; de stip is de bovenkant van de balhoofdbuis.",
+  "overlayAria": "Overlay van framegeometrie:",
+  "overlayItem": "{name} stack {stack} mm reach {reach} mm",
+  "calculated": "berekend",
+  "toScale": "Op schaal getekend volgens de tabel van deze maat",
+  "dashed": "Gestippelde buizen: lengte niet gepubliceerd, getekend met typische waarden.",
+  "allPublished": "Elke buis getekend volgens de gepubliceerde waarden.",
+  "drawingAria": "Geometrietekening van maat {size}: stack {stack} mm, reach {reach} mm",
+  "drawingShowing": ", toont {label} {value}"
+}

@@ -1,0 +1,1 @@
+const t="Vorbau",e="Spacer",s="Sattelhöhe",a="Lenkerbreite",c="Versatz",n="Kurbel",r="Sattelversatz",o="Kurbellänge",l={stem:t,spacers:e,saddleHeight:s,barWidth:a,setback:c,crank:n,saddleSetback:r,crankLength:o};export{a as barWidth,n as crank,o as crankLength,l as default,s as saddleHeight,r as saddleSetback,c as setback,e as spacers,t as stem};

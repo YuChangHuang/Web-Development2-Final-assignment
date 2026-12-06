@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Step 02 · Your results",
+  "title": "Which bikes fit you",
+  "lead": "Each model is shown in the size that fits you best, based on your measurements, riding style and flexibility. Scores are a starting point: test ride a bike before you buy.",
+  "matches": "{n} match · best first | {n} matches · best first",
+  "needs": "Add your height and inseam first (no account needed), then come back here.",
+  "addMeasurements": "Add measurements",
+  "noGeo": "No bikes with published geometry in this group yet.",
+  "basedOn": "Based on your answers",
+  "bestForYou": "Best size for you",
+  "scoreTitle": "Fit score {score} out of 100",
+  "usingLocal": "Using the measurements saved in this browser.",
+  "createAccount": "Create an account",
+  "toKeep": "to keep them.",
+  "wantSetup": "Want the stem length, spacers, saddle height, setback, bar width and crank length for each bike?",
+  "getReport": "Get your personal sizing report",
+  "shopNote": "The shop buttons are links to retailers. We may earn a commission if you buy through them, at no extra cost to you. Rankings are never affected.",
+  "loadFailed": "Could not load the fit list",
+  "verdict": {
+    "recommended": "Good fit",
+    "adjust": "Fits with changes",
+    "not_recommended": "Poor fit",
+    "unknown": "No geometry data"
+  },
+  "disclaimer": "Size advice here is an estimate from your measurements and the brands' published geometry. It is not a professional bike fit or medical advice. If you have pain, an injury or a condition that affects how you ride, see a bike fitter or physiotherapist before you buy.",
+  "howWeWork": "How we work this out"
+}

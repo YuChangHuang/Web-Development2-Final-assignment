@@ -1,0 +1,59 @@
+{
+  "eyebrow": "あなたのバイクをパーツごとに",
+  "told": "入力内容：",
+  "estimated": "推定値：",
+  "estimatedText": "このサイズの{what}はメーカーが公開していないため、レポートではそのサイズの一般的な値を使っています。実車で測って「マイバイク」に入力すると、このチェックが正確になります。",
+  "checkFrame": "フレームのチェック方法",
+  "seeSize": "このモデルのサイズ{size}を見る",
+  "now": "現在",
+  "target": "目標",
+  "howWork": "計算方法",
+  "partsList": "パーツリスト",
+  "onlyWhat": "上のチェックで必要とされたものだけです。仕様を持ってどのショップへ行っても構いません。ボタンは提携ショップを検索します。",
+  "findPart": "このパーツを探す",
+  "affNote": "アフィリエイトリンク · 手数料を受け取る場合があります。追加費用はかからず、おすすめの内容が変わることもありません。",
+  "assumed": "仮定：",
+  "addReal": "{link}に実際の数値を入力すると、レポートがより正確になります。",
+  "status": {
+    "keep": "そのまま",
+    "adjust": "調整（無料）",
+    "replace": "交換",
+    "later": "次のアップグレードで",
+    "check": "測定してください"
+  },
+  "frameStatus": {
+    "keep": "フレームはそのまま",
+    "replace": "サイズ違い"
+  },
+  "why": {
+    "good": "良い理由",
+    "change": "変える理由",
+    "later": "後で変える理由",
+    "matters": "重要な理由",
+    "default": "理由"
+  },
+  "kind": {
+    "study": "研究",
+    "rule": "経験則",
+    "geometry": "ジオメトリ"
+  },
+  "changes": "あなたにとって変わること",
+  "evidence": "根拠",
+  "nextUpgrade": "次のアップグレード時に",
+  "est": {
+    "stemLength": "ステム長",
+    "barWidth": "ハンドル幅",
+    "crankLength": "クランク長"
+  },
+  "g": {
+    "stem": "{mm} mmステム",
+    "at": "{deg}°",
+    "spacers": "スペーサー{mm} mm",
+    "bar": "{cm} cmハンドル",
+    "reach": "ハンドルリーチ{mm} mm",
+    "cranks": "{mm} mmクランク",
+    "saddle": "サドル高{mm} mm",
+    "setback": "セットバック{mm} mm",
+    "onePiece": "一体型コックピット"
+  }
+}

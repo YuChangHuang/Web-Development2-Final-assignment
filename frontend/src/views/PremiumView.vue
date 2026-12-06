@@ -1,30 +1,27 @@
 <template>
-  <PageHeader eyebrow="Sizing report · Premium" title="Dial it in">
+  <PageHeader :eyebrow="t('prem.eyebrow')" :title="t('prem.title')">
     <template #lead>
-      The free size check tells you which size fits. The report is about the bike you ride today: part by part, what to
-      keep, what to adjust for free and what to replace, with the exact target and the reason. Saddle height and setback,
-      stem, spacers, bar width and crank length, and whether the frame itself is the right size.
+      {{ t('prem.lead') }}
     </template>
   </PageHeader>
   <div class="premium-page">
     <div v-if="paySuccess" class="alert alert-success mb-4" role="status">
-      <strong>Payment received, thank you.</strong> {{ paySuccess }}
+      <strong>{{ t('prem.paid') }}</strong> {{ paySuccess }}
     </div>
-    <div v-if="cancelled" class="alert alert-warning small mb-4">Checkout was cancelled. You have not been charged.</div>
+    <div v-if="cancelled" class="alert alert-warning small mb-4">{{ t('prem.cancelled') }}</div>
 
     <section v-if="auth.user && canMakeReport" class="card mb-4 report-ready">
       <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
-          <h2 class="h5 mb-1">Ready to make your report</h2>
+          <h2 class="h5 mb-1">{{ t('prem.ready') }}</h2>
           <p class="small text-secondary mb-0">
-            <template v-if="status?.premium">Your pass runs until {{ formatDate(status.premium_until) }}: make as many as you like.</template>
-            <template v-else>You have {{ status?.report_credits }} report{{ status?.report_credits === 1 ? '' : 's' }} to use.</template>
-            It uses the measurements saved in <router-link to="/body-measurements">your profile</router-link> and your bike
-            under <router-link to="/my-bikes">My bikes</router-link> (model, size, and the stem, bar, crank and saddle setup).
+            <template v-if="status?.premium">{{ t('prem.passUntil', { date: formatDate(status.premium_until) }) }}</template>
+            <template v-else>{{ t('prem.credits', { n: status?.report_credits }, status?.report_credits ?? 0) }}</template>
+            <i18n-t keypath="prem.uses" scope="global"><template #profile><router-link to="/body-measurements">{{ t('prem.yourProfile') }}</router-link></template><template #bikes><router-link to="/my-bikes">{{ t('nav.myBikes') }}</router-link></template></i18n-t>
           </p>
         </div>
         <button type="button" class="btn btn-primary" :disabled="making" @click="makeReport">
-          {{ making ? 'Making your report…' : 'Make my report' }}
+          {{ making ? t('prem.making') : t('prem.make') }}
         </button>
       </div>
       <div v-if="makeError" class="alert alert-danger small m-3 mt-0">{{ makeError }}</div>
@@ -32,13 +29,12 @@
 
     <section class="sample-strip mb-4">
       <div>
-        <span class="rl-eyebrow">See before you buy</span>
+        <span class="rl-eyebrow">{{ t('prem.seeBefore') }}</span>
         <p class="mb-0">
-          Open a full sample report for an example rider on their own Trek Domane: frame size, saddle height and setback, stem,
-          bar width and crank length, each with keep, adjust or replace, the target and why.
+          {{ t('prem.sampleText') }}
         </p>
       </div>
-      <router-link to="/sample-report" class="btn btn-outline-dark">Open the sample report →</router-link>
+      <router-link to="/sample-report" class="btn btn-outline-dark">{{ t('prem.openSample') }}</router-link>
     </section>
 
     <div class="row g-4 align-items-stretch mb-4">
@@ -47,7 +43,7 @@
           <div class="p-4 p-lg-5 d-flex flex-column h-100">
             <div class="d-flex justify-content-between align-items-start gap-2">
               <h2 class="plan__title">{{ plan.title }}</h2>
-              <span v-if="plan.key === 'pass'" class="plan__flag">Best value</span>
+              <span v-if="plan.key === 'pass'" class="plan__flag">{{ t('prem.bestValue') }}</span>
             </div>
             <p class="plan__price">{{ price(plan.key) }}</p>
             <p class="plan__sub">{{ plan.sub }}</p>
@@ -61,7 +57,7 @@
               :disabled="loading !== '' || (auth.user && !agreed)"
               @click="buy(plan.key)"
             >
-              {{ loading === plan.key ? 'Opening checkout…' : auth.user ? 'Buy ' + plan.short : 'Log in to buy' }}
+              {{ loading === plan.key ? t('prem.opening') : auth.user ? t('prem.buy', { what: plan.short }) : t('prem.loginToBuy') }}
             </button>
           </div>
         </article>
@@ -71,24 +67,20 @@
     <div v-if="auth.user" class="form-check small mb-2">
       <input id="premium-agree" v-model="agreed" class="form-check-input" type="checkbox" />
       <label class="form-check-label" for="premium-agree">
-        I agree to the <router-link to="/terms">terms</router-link> and ask for my purchase to start straight away. I
-        understand that I then lose the legal 14-day right of withdrawal; the 30-day money-back promise below still applies.
+        <i18n-t keypath="prem.agree" scope="global"><template #terms><router-link to="/terms">{{ t('prem.terms') }}</router-link></template></i18n-t>
       </label>
     </div>
     <div v-if="error" class="alert alert-danger small">{{ error }}</div>
 
     <section class="plan-fine small text-secondary mt-4">
-      <p class="mb-2"><strong class="text-body">30-day money-back promise.</strong> Not happy with your report? Email
-        <a :href="'mailto:' + SITE.contactEmail">{{ SITE.contactEmail }}</a> within 30 days of paying and we refund you in full.</p>
-      <p class="mb-2">One-time payments through Stripe. Nothing renews automatically. Buying the pass while one is running adds
-        6 months to the end date.</p>
-      <p class="mb-0">The report is an estimate from your measurements and the brands' published geometry, not a professional
-        bike fit.</p>
+      <p class="mb-2"><strong class="text-body">{{ t('prem.moneyBack') }}</strong> <i18n-t keypath="prem.moneyBackText" scope="global"><template #email><a :href="'mailto:' + SITE.contactEmail">{{ SITE.contactEmail }}</a></template></i18n-t></p>
+      <p class="mb-2">{{ t('prem.oneTime') }}</p>
+      <p class="mb-0">{{ t('prem.estimate') }}</p>
     </section>
 
     <section class="premium-faq mt-5">
-      <span class="rl-eyebrow">Questions</span>
-      <h2 class="premium-faq__title">Before you buy</h2>
+      <span class="rl-eyebrow">{{ t('prem.questions') }}</span>
+      <h2 class="premium-faq__title">{{ t('prem.before') }}</h2>
       <details v-for="q in faq" :key="q.q" class="premium-faq__item">
         <summary>{{ q.q }}</summary>
         <p class="mb-0">{{ q.a }}</p>
@@ -96,10 +88,10 @@
     </section>
 
     <section v-if="reports.length" class="mt-4">
-      <h2 class="h5">Your reports</h2>
+      <h2 class="h5">{{ t('prem.yourReports') }}</h2>
       <ul class="list-group">
         <li v-for="r in reports" :key="r.id" class="list-group-item d-flex justify-content-between">
-          <router-link :to="'/reports/' + r.id">Sizing report</router-link>
+          <router-link :to="'/reports/' + r.id">{{ t('nav.report') }}</router-link>
           <span class="small text-secondary">{{ formatDate(r.created_at) }}</span>
         </li>
       </ul>
@@ -108,12 +100,16 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+import { localeTag, tl } from '@/i18n'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { SITE } from '@/siteInfo'
 import { track } from '@/utils/track'
+
+const { t } = useI18n()
 
 /**
  * Stripe-hosted Checkout: the server creates a Session and the browser opens session.url.
@@ -133,67 +129,29 @@ const reports = ref([])
 const making = ref(false)
 const makeError = ref('')
 
-const plans = [
-  {
-    key: 'single',
-    title: 'One report',
-    short: 'one report',
-    sub: 'One-time payment.',
-    features: [
-      'A part-by-part check of the bike you ride today',
-      'Keep, adjust or replace for frame size, saddle, stem, bar and cranks',
-      'Exact targets, e.g. stem 110 → 90 mm, bar 42 → 40 cm, and why',
-      'A parts list in the order to make the changes; ready to print',
-    ],
-  },
-  {
-    key: 'pass',
-    title: '6-month pass',
-    short: 'the pass',
-    sub: 'One-time payment for 6 months. Does not renew.',
-    features: [
-      'As many reports as you like, e.g. for each of your bikes or after changing parts',
-      'Setup numbers on every Find my size and Compare result',
-      'Up to 10 bikes under My bikes (instead of 3)',
-      'New bikes in the catalogue included',
-    ],
-  },
-]
+const plans = computed(() =>
+  ['single', 'pass'].map((key) => ({
+    key,
+    title: t(`prem.plans.${key}.title`),
+    short: t(`prem.plans.${key}.short`),
+    sub: t(`prem.plans.${key}.sub`),
+    features: tl(`prem.plans.${key}.features`),
+  })),
+)
 
-const faq = [
-  {
-    q: 'Is the free size check not enough?',
-    a: 'It tells you which size of each bike fits. The report looks at the bike you already own, part by part: what to keep, what to adjust for free, what to replace and with what, and whether the frame itself is the right size.',
-  },
-  {
-    q: 'How accurate is it?',
-    a: 'It uses the brands\' published geometry and a contact-point method (saddle height from inseam, hand position from your height, flexibility and riding style). It is a strong starting point, not a replacement for a professional bike fit.',
-  },
-  {
-    q: 'What if my bike is not in the catalogue?',
-    a: 'Add it under My bikes with its stack and reach (on the brand\'s geometry chart) and your stem, bar, crank and saddle numbers. The report then checks it the same way.',
-  },
-  {
-    q: 'Does it renew?',
-    a: 'No. Both are one-time payments. The pass simply stops after 6 months.',
-  },
-  {
-    q: 'What if I am not happy with it?',
-    a: 'Email us within 30 days and we refund you in full, no questions asked.',
-  },
-]
+const faq = computed(() => [0, 1, 2, 3, 4].map((i) => ({ q: t(`prem.faq[${i}].q`), a: t(`prem.faq[${i}].a`) })))
 
 const canMakeReport = computed(() => Boolean(status.value?.premium || status.value?.report_credits > 0))
 
 function price(key) {
   const cents = status.value?.products?.[key]?.price_cents ?? (key === 'pass' ? 1900 : 999)
-  return new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(cents / 100)
+  return new Intl.NumberFormat(localeTag(), { style: 'currency', currency: 'EUR' }).format(cents / 100)
 }
 
 function formatDate(v) {
   if (!v) return ''
   const d = new Date(String(v).replace(' ', 'T'))
-  return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString(localeTag(), { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 async function loadStatus() {
@@ -217,9 +175,9 @@ onMounted(async () => {
     try {
       await api.post('/api/premium/verify-session', { session_id: sid })
       await auth.fetchMe()
-      paySuccess.value = 'You can make your report now.'
+      paySuccess.value = t('prem.canNow')
     } catch (e) {
-      error.value = e.response?.data?.error || 'We could not confirm the payment yet. Refresh this page in a minute.'
+      error.value = e.response?.data?.error || t('prem.notConfirmed')
     }
     await router.replace({ path: '/premium' })
   } else if (route.query.cancelled) {
@@ -243,12 +201,12 @@ async function buy(product) {
     const url = typeof data?.url === 'string' ? data.url : ''
     // Only ever leave the site for Stripe's own checkout page.
     if (!/^https:\/\/checkout\.stripe\.com\//.test(url)) {
-      error.value = 'Could not open the payment page. Please try again later.'
+      error.value = t('prem.noPayPage')
       return
     }
     window.location.assign(url)
   } catch (e) {
-    error.value = e.response?.data?.error || 'Could not open the payment page. Please try again later.'
+    error.value = e.response?.data?.error || t('prem.noPayPage')
   } finally {
     loading.value = ''
   }
@@ -263,7 +221,7 @@ async function makeReport() {
     await auth.fetchMe()
     router.push('/reports/' + data.id)
   } catch (e) {
-    makeError.value = e.response?.data?.error || 'Could not make the report.'
+    makeError.value = e.response?.data?.error || t('prem.makeFailed')
   } finally {
     making.value = false
   }

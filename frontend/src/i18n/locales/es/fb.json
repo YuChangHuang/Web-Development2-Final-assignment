@@ -1,0 +1,16 @@
+{
+  "thanks": "Gracias. Respuestas como la tuya nos dicen dónde acertamos con las tallas y dónde no.",
+  "ask": "Dinos tu talla y si te queda bien. Nos ayuda a comprobar nuestras tallas con ciclistas reales.",
+  "mySize": "Mi talla",
+  "pick": "Elegir",
+  "how": "¿Qué tal te queda?",
+  "anon": "Anónimo.",
+  "includes": "Guardamos tu altura y tu entrepierna (redondeadas), no tu nombre.",
+  "answer": {
+    "fits": "Me queda bien",
+    "too_small": "Demasiado pequeña",
+    "too_big": "Demasiado grande",
+    "unsure": "No estoy seguro"
+  },
+  "title": "¿Ya ruedas con una {model}?"
+}

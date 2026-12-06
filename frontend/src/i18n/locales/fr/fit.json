@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Étape 02 · Tes résultats",
+  "title": "Les vélos qui te vont",
+  "lead": "Chaque modèle est affiché dans la taille qui te va le mieux, selon tes mesures, ton style de pratique et ta souplesse. Les scores sont un point de départ : essaie le vélo avant d'acheter.",
+  "matches": "{n} résultat · meilleurs d'abord | {n} résultats · meilleurs d'abord",
+  "needs": "Saisis d'abord ta taille et ton entrejambe (sans compte), puis reviens ici.",
+  "addMeasurements": "Saisir mes mesures",
+  "noGeo": "Pas encore de vélo avec géométrie publiée dans ce groupe.",
+  "basedOn": "D'après tes réponses",
+  "bestForYou": "Meilleure taille pour toi",
+  "scoreTitle": "Score {score} sur 100",
+  "usingLocal": "Nous utilisons les mesures enregistrées dans ce navigateur.",
+  "createAccount": "Crée un compte",
+  "toKeep": "pour les garder.",
+  "wantSetup": "Tu veux la longueur de potence, les entretoises, la hauteur et le recul de selle, la largeur de cintre et la longueur de manivelle pour chaque vélo ?",
+  "getReport": "Obtenir ton rapport de taille personnel",
+  "shopNote": "Les boutons boutique renvoient vers des revendeurs. Nous pouvons toucher une commission si tu achètes par ces liens, sans surcoût pour toi. Les classements ne sont jamais influencés.",
+  "loadFailed": "Impossible de charger la liste",
+  "verdict": {
+    "recommended": "Va bien",
+    "adjust": "Va avec réglages",
+    "not_recommended": "Ne va pas",
+    "unknown": "Pas de géométrie"
+  },
+  "disclaimer": "Ce conseil de taille est une estimation à partir de tes mesures et de la géométrie publiée par les marques. Ce n'est ni une étude posturale professionnelle ni un avis médical. Si tu as des douleurs, une blessure ou une pathologie qui influence ta pratique, consulte un spécialiste de l'étude posturale ou un kinésithérapeute avant d'acheter.",
+  "howWeWork": "Comment nous le calculons"
+}

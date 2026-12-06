@@ -1,0 +1,59 @@
+{
+  "eyebrow": "Dein Rad, Teil für Teil",
+  "told": "Deine Angaben:",
+  "estimated": "Geschätzt:",
+  "estimatedText": "Die Marke veröffentlicht {what} für diese Größe nicht, daher nutzt der Bericht einen typischen Wert. Miss es an deinem Rad und trage es unter „Meine Räder“ ein, damit diese Prüfung exakt wird.",
+  "checkFrame": "So prüfen wir den Rahmen",
+  "seeSize": "Größe {size} dieses Modells ansehen",
+  "now": "Jetzt",
+  "target": "Ziel",
+  "howWork": "So berechnen wir es",
+  "partsList": "Teileliste",
+  "onlyWhat": "Nur was die Prüfungen oben verlangen. Nimm die Angaben mit in jeden Laden; die Buttons suchen bei einem unserer Partner.",
+  "findPart": "Dieses Teil finden",
+  "affNote": "Affiliate-Links · wir erhalten eventuell eine Provision. Es kostet dich nichts extra und ändert nie unsere Empfehlung.",
+  "assumed": "Angenommen:",
+  "addReal": "Trage den echten Wert unter {link} ein, um den Bericht genauer zu machen.",
+  "status": {
+    "keep": "Behalten",
+    "adjust": "Einstellen, kostenlos",
+    "replace": "Ersetzen",
+    "later": "Nächstes Upgrade",
+    "check": "Nachmessen"
+  },
+  "frameStatus": {
+    "keep": "Rahmen behalten",
+    "replace": "Falsche Größe"
+  },
+  "why": {
+    "good": "Warum es passt",
+    "change": "Warum ändern",
+    "later": "Warum später ändern",
+    "matters": "Warum es wichtig ist",
+    "default": "Warum"
+  },
+  "kind": {
+    "study": "Studie",
+    "rule": "Faustregel",
+    "geometry": "Geometrie"
+  },
+  "changes": "Was es für dich ändert",
+  "evidence": "Belege",
+  "nextUpgrade": "Beim nächsten Upgrade",
+  "est": {
+    "stemLength": "die Vorbaulänge",
+    "barWidth": "die Lenkerbreite",
+    "crankLength": "die Kurbellänge"
+  },
+  "g": {
+    "stem": "{mm} mm Vorbau",
+    "at": "mit {deg}°",
+    "spacers": "{mm} mm Spacer",
+    "bar": "{cm} cm Lenker",
+    "reach": "{mm} mm Lenker-Reach",
+    "cranks": "{mm} mm Kurbeln",
+    "saddle": "Sattel {mm} mm hoch",
+    "setback": "{mm} mm Sattelversatz",
+    "onePiece": "integriertes Cockpit"
+  }
+}

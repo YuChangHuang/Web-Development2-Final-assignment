@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { defineStore } from 'pinia'
 import api, { setToken, getToken } from '@/api/client'
 
@@ -39,7 +40,7 @@ export const useAuthStore = defineStore('auth', {
         this.user = data.user
         return true
       } catch (e) {
-        this.error = e.response?.data?.error || 'Login failed'
+        this.error = e.response?.data?.error || t('auth.loginFailed')
         return false
       } finally {
         this.loading = false
@@ -54,7 +55,7 @@ export const useAuthStore = defineStore('auth', {
         this.user = data.user
         return true
       } catch (e) {
-        this.error = e.response?.data?.error || 'Registration failed'
+        this.error = e.response?.data?.error || t('auth.registerFailed')
         return false
       } finally {
         this.loading = false

@@ -1,0 +1,1 @@
+const a="把立",e="垫圈",n="座高",s="车把宽度",o="后移",d="曲柄",t="座垫后移",c="曲柄长度",r={stem:"把立",spacers:"垫圈",saddleHeight:"座高",barWidth:s,setback:"后移",crank:"曲柄",saddleSetback:t,crankLength:c};export{s as barWidth,d as crank,c as crankLength,r as default,n as saddleHeight,t as saddleSetback,o as setback,e as spacers,a as stem};

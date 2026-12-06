@@ -1,0 +1,168 @@
+{
+  "fields": {
+    "height_cm": {
+      "label": "Lengte",
+      "help": "Blootsvoets, tegen een muur."
+    },
+    "inseam_cm": {
+      "label": "Binnenbeenlengte",
+      "help": "Vloer tot bovenkant van een boek dat je tussen je benen omhoog trekt."
+    },
+    "shoulder_width_cm": {
+      "label": "Schouderbreedte",
+      "help": "Tussen de benige punten boven op beide schouders. Bepaalt de stuurbreedte."
+    },
+    "weight_kg": {
+      "label": "Gewicht",
+      "help": "Alleen gebruikt voor bandenspanning."
+    }
+  },
+  "choices": {
+    "riding_style": {
+      "label": "Rijstijl",
+      "help": "Hoe gestrekt en laag je op de fiets wilt zitten.",
+      "options": {
+        "race": {
+          "title": "Race",
+          "sub": "Gestrekt en laag"
+        },
+        "sport": {
+          "title": "Sportief",
+          "sub": "Ertussenin"
+        },
+        "comfort": {
+          "title": "Comfort",
+          "sub": "Rechtop"
+        }
+      }
+    },
+    "experience": {
+      "label": "Rijervaring",
+      "help": "Op racefiets, gravelbike of mountainbike.",
+      "options": {
+        "new": {
+          "title": "Nieuw",
+          "sub": "Dit is mijn eerste"
+        },
+        "some": {
+          "title": "Enige",
+          "sub": "Een seizoen of meer"
+        },
+        "experienced": {
+          "title": "Ervaren",
+          "sub": "Meerdere jaren"
+        }
+      }
+    },
+    "flexibility": {
+      "label": "Lenigheid",
+      "help": "Hoe ver kom je naar beneden als je met gestrekte benen staat?",
+      "options": {
+        "low": {
+          "title": "Knieën of schenen",
+          "sub": "Stijf"
+        },
+        "medium": {
+          "title": "Enkels of tenen",
+          "sub": "Gemiddeld"
+        },
+        "high": {
+          "title": "Handpalmen op de vloer",
+          "sub": "Lenig"
+        }
+      }
+    }
+  },
+  "pain": {
+    "back": "Onderrug",
+    "neck": "Nek of schouders",
+    "hands": "Handen of polsen (gevoelloosheid, pijn)",
+    "knees": "Knieën",
+    "saddle": "Zitvlak (pijn, gevoelloosheid)"
+  },
+  "tips": {
+    "default": {
+      "title": "Klik op een veld om te beginnen",
+      "text": "De tekening volgt je door het formulier en laat precies zien wat je moet meten. Trek je schoenen uit en meet alles twee keer; als twee uitkomsten meer dan 1 cm verschillen, meet dan een derde keer."
+    },
+    "height_cm": {
+      "title": "Lengte",
+      "steps": [
+        "Trek je schoenen uit. Ga met hielen, rug en hoofd tegen een muur staan.",
+        "Leg een boek plat op je hoofd, tegen de muur, en markeer de onderkant.",
+        "Meet van de vloer tot de markering."
+      ]
+    },
+    "inseam_cm": {
+      "title": "Binnenbeenlengte: de belangrijkste",
+      "steps": [
+        "Blootsvoets, rug tegen de muur, voeten ongeveer 15 cm uit elkaar.",
+        "Zet een gebonden boek met de rug omhoog tussen je benen en trek het stevig omhoog, zoals een zadel zou doen.",
+        "Markeer de bovenkant van de rug op de muur en meet van de vloer tot de markering."
+      ]
+    },
+    "shoulder_width_cm": {
+      "title": "Schouderbreedte",
+      "steps": [
+        "Zoek het benige punt aan de buitenkant boven op elke schouder. Til je arm iets op en voel naar de rand.",
+        "Meet recht tussen de twee punten. Het gaat het makkelijkst als iemand van achteren meet."
+      ]
+    },
+    "weight_kg": {
+      "title": "Gewicht",
+      "text": "Alleen gebruikt om een bandenspanning voor te stellen. Het verandert nooit je maat."
+    },
+    "riding_style": {
+      "title": "Rijstijl",
+      "text": "Race zet het stuur lager en verder weg; comfort brengt het hoger en dichterbij. Kies hoe je wilt rijden, niet hoe snel je bent."
+    },
+    "experience": {
+      "title": "Rijervaring",
+      "text": "Nieuwere rijders voelen zich meestal veiliger als ze iets meer rechtop zitten. Je kunt het stuur later altijd nog verlagen."
+    },
+    "flexibility": {
+      "title": "Lenigheid",
+      "text": "Sta met gestrekte benen en reik naar beneden. Hoe verder je komt, hoe gestrekter en lager je kunt zitten."
+    },
+    "pain": {
+      "title": "Pijn of oude blessures",
+      "text": "Rug-, nek- en handpijn brengen je naar een meer rechtop houding. Elk punt voegt ook advies toe aan je resultaat."
+    }
+  },
+  "eyebrow": "Stap 01 · Je lichaam",
+  "title": "Lichaamsmaten",
+  "savedAccount": "Opgeslagen in je account. Alleen lengte en binnenbeenlengte zijn verplicht.",
+  "noAccount": "Geen account nodig. Je maten blijven alleen in deze browser.",
+  "otherDevices": "om ze op andere apparaten te gebruiken.",
+  "filled": "We hebben de maten ingevuld die in deze browser stonden. Druk op Opslaan om ze in je account te bewaren.",
+  "s1": "Je lichaam",
+  "s1sub": "Blootsvoets, in centimeters. Alleen lengte en binnenbeenlengte zijn verplicht.",
+  "optional": "Optioneel",
+  "requiredTag": "Verplicht",
+  "s2": "Hoe je rijdt",
+  "s2sub": "Dit bepaalt hoe gestrekt en laag de houding is.",
+  "s3": "Pijn of oude blessures",
+  "s3sub": "Optioneel. Bij rug-, nek- en handpijn kiezen we een meer rechtop houding, en we voegen advies toe aan je resultaat.",
+  "consent": "Bewaar mijn maten (en de pijn die ik aanvinkte) in mijn account zodat ik ze later kan gebruiken. Ik kan ze altijd verwijderen.",
+  "howHandle": "Hoe we ermee omgaan",
+  "seeFit": "Bekijk welke fietsen je passen",
+  "requiredFilled": "verplicht ingevuld",
+  "howTo": "Zo meet je",
+  "live": "Live",
+  "consentErr": "Vink het vakje aan zodat we je maten in je account mogen bewaren.",
+  "checkFields": "Controleer de gemarkeerde velden.",
+  "savedBrowser": "Opgeslagen in deze browser.",
+  "blocked": "Je browser blokkeerde het opslaan. Je ziet de resultaten deze keer toch op de resultatenpagina.",
+  "updated": "Bijgewerkt.",
+  "saved": "Opgeslagen.",
+  "saveFailed": "Opslaan mislukt",
+  "confirmDelete": "Je maten verwijderen?",
+  "deletedBrowser": "Verwijderd uit deze browser.",
+  "deleted": "Verwijderd.",
+  "deleteFailed": "Verwijderen mislukt",
+  "required": "Verplicht.",
+  "between": "Moet tussen {lo} en {hi} liggen.",
+  "inseamMistake": "Een binnenbeenlengte van {pct}% van je lengte is vrijwel zeker een meetfout. De meeste mensen zitten tussen 43% en 49%.",
+  "inseamOdd": "Je binnenbeenlengte is {pct}% van je lengte; de meeste mensen zitten tussen 43% en 49%. Meet voor de zekerheid opnieuw.",
+  "armOdd": "De armspanwijdte ligt meestal binnen een paar cm van je lengte. Meet voor de zekerheid opnieuw."
+}

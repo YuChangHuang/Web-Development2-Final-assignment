@@ -1,0 +1,127 @@
+{
+  "stack": "Stack",
+  "reach": "Reach",
+  "htaShort": "HTA",
+  "rows": {
+    "stack_mm": {
+      "label": "Stack",
+      "help": "Height of the head tube top above the bottom bracket."
+    },
+    "reach_mm": {
+      "label": "Reach",
+      "help": "How far forward the head tube top sits from the bottom bracket."
+    },
+    "str": {
+      "label": "Stack ÷ reach",
+      "help": "Above 1.5 is upright, below 1.4 is racy."
+    },
+    "top_tube_eff_mm": {
+      "label": "Top tube",
+      "sub": "effective",
+      "help": "Horizontal distance from the seat-tube line to the head tube top."
+    },
+    "seat_tube_mm": {
+      "label": "Seat tube",
+      "help": "Length along the seat tube from the bottom bracket."
+    },
+    "seat_tube_angle": {
+      "label": "Seat angle",
+      "help": "Steeper puts your hips further forward over the pedals."
+    },
+    "head_tube_mm": {
+      "label": "Head tube",
+      "help": "A longer head tube raises the bars."
+    },
+    "standover_mm": {
+      "label": "Standover",
+      "help": "Height of the top tube above the ground."
+    },
+    "head_tube_angle": {
+      "label": "Head angle",
+      "help": "Slacker (lower) is calmer, steeper is quicker."
+    },
+    "fork_offset_mm": {
+      "label": "Fork offset",
+      "help": "How far the front axle sits ahead of the steering axis."
+    },
+    "trail_mm": {
+      "label": "Trail",
+      "help": "More trail steers more steadily. Road bikes sit around 55–62 mm."
+    },
+    "flop_mm": {
+      "label": "Wheel flop",
+      "help": "How much the front wheel wants to fall into a turn at low speed."
+    },
+    "wheelbase_mm": {
+      "label": "Wheelbase",
+      "help": "Longer is more stable, shorter is more agile."
+    },
+    "front_center_mm": {
+      "label": "Front centre",
+      "help": "Bottom bracket to front axle; short ones can touch your toe in turns."
+    },
+    "chainstay_length_mm": {
+      "label": "Chainstay",
+      "help": "Bottom bracket to rear axle."
+    },
+    "bb_drop_mm": {
+      "label": "BB drop",
+      "help": "How far the bottom bracket sits below the axles."
+    },
+    "bb_height_mm": {
+      "label": "BB height",
+      "help": "Bottom bracket above the ground with the stock tyres."
+    },
+    "fork_length_mm": {
+      "label": "Fork length",
+      "sub": "axle to crown",
+      "help": "Front axle to the bottom of the head tube."
+    },
+    "tyre_mm": {
+      "label": "Stock tyre",
+      "help": "Width of the tyre the bike is sold with."
+    },
+    "tyre_max_mm": {
+      "label": "Tyre clearance",
+      "help": "Widest tyre the brand says fits."
+    }
+  },
+  "groups": {
+    "fit": {
+      "title": "Fit",
+      "blurb": "Where your hands and hips end up"
+    },
+    "handling": {
+      "title": "Handling",
+      "blurb": "How quick or calm the bike steers"
+    },
+    "bb": {
+      "title": "Bottom bracket & wheels",
+      "blurb": "Ride height, fork and tyres"
+    }
+  },
+  "measure": {
+    "ct": "centre to top",
+    "cc": "centre to centre",
+    "ctt": "to top tube centre"
+  },
+  "showDim": "Show a dimension on the drawing",
+  "caption": "Geometry of every size. Published numbers in plain type, numbers calculated by Ride Lab underlined with dots.",
+  "size": "Size",
+  "calcTitle": "Calculated by Ride Lab from the published numbers",
+  "notPublished": "Not published",
+  "swipe": "Swipe for more sizes →",
+  "keyPub": "published by the brand",
+  "keyCalc": "calculated by Ride Lab from those numbers",
+  "keyNone": "not published",
+  "keyBar": "grows with frame size",
+  "overlayNote": "Schematic from stack, reach and angles; the dot is the top of the head tube.",
+  "overlayAria": "Frame geometry overlay:",
+  "overlayItem": "{name} stack {stack} mm reach {reach} mm",
+  "calculated": "calculated",
+  "toScale": "Drawn to scale from this size's chart",
+  "dashed": "Dashed tubes: length not published, drawn from typical values.",
+  "allPublished": "Every tube drawn from the published numbers.",
+  "drawingAria": "Geometry drawing of size {size}: stack {stack} mm, reach {reach} mm",
+  "drawingShowing": ", showing {label} {value}"
+}

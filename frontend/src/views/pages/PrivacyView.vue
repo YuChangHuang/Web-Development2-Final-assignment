@@ -1,6 +1,7 @@
 <template>
-  <PageHeader compact eyebrow="Legal" title="Privacy policy" :lead="'Last updated: ' + SITE.legalLastUpdated" />
+  <PageHeader compact :eyebrow="$t('aff.legal')" :title="$t('footer.privacy')" :lead="$t('aff.updated', { date: SITE.legalLastUpdated })" />
   <article class="legal-page">
+    <EnglishOnlyNote />
     <!-- GUESS: a plain-language starting point for a small site in the EU, not legal advice.
          Have it checked before you rely on it, and update it when you add analytics, ads or newsletters. -->
 
@@ -113,5 +114,6 @@
 </template>
 
 <script setup>
+import EnglishOnlyNote from '@/components/EnglishOnlyNote.vue'
 import { SITE } from '@/siteInfo'
 </script>

@@ -1,0 +1,16 @@
+{
+  "thanks": "Grazie. Risposte come la tua ci dicono dove le nostre taglie sono giuste e dove no.",
+  "ask": "Dicci la tua taglia e se ti sta bene. Ci aiuta a verificare le nostre taglie con ciclisti veri.",
+  "mySize": "La mia taglia",
+  "pick": "Scegli",
+  "how": "Come ti sta?",
+  "anon": "Anonimo.",
+  "includes": "Registriamo altezza e cavallo (arrotondati), non il tuo nome.",
+  "answer": {
+    "fits": "Sta bene",
+    "too_small": "Troppo piccola",
+    "too_big": "Troppo grande",
+    "unsure": "Non so"
+  },
+  "title": "Pedali già una {model}?"
+}

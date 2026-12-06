@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Passo 02 · I tuoi risultati",
+  "title": "Le bici adatte a te",
+  "lead": "Ogni modello è mostrato nella taglia più adatta a te in base a misure, stile e flessibilità. I punteggi sono un punto di partenza: prova la bici prima di acquistarla.",
+  "matches": "{n} risultato · migliori prima | {n} risultati · migliori prima",
+  "needs": "Aggiungi prima altezza e cavallo (senza account), poi torna qui.",
+  "addMeasurements": "Aggiungi misure",
+  "noGeo": "Ancora nessuna bici con geometria pubblicata in questo gruppo.",
+  "basedOn": "In base alle tue risposte",
+  "bestForYou": "Taglia migliore per te",
+  "scoreTitle": "Punteggio {score} su 100",
+  "usingLocal": "Usiamo le misure salvate in questo browser.",
+  "createAccount": "Crea un account",
+  "toKeep": "per conservarle.",
+  "wantSetup": "Vuoi lunghezza attacco, spessori, altezza e arretramento sella, larghezza manubrio e lunghezza pedivelle per ogni bici?",
+  "getReport": "Ottieni il tuo report taglia personale",
+  "shopNote": "I pulsanti negozio sono link a rivenditori. Potremmo ricevere una commissione se acquisti tramite essi, senza costi in più per te. Le classifiche non sono mai influenzate.",
+  "loadFailed": "Impossibile caricare l'elenco",
+  "verdict": {
+    "recommended": "Adatta",
+    "adjust": "Adatta con modifiche",
+    "not_recommended": "Poco adatta",
+    "unknown": "Nessun dato di geometria"
+  },
+  "disclaimer": "Il consiglio sulla taglia è una stima basata sulle tue misure e sulla geometria pubblicata dai marchi. Non è un bike fitting professionale né un parere medico. Se hai dolore, un infortunio o una condizione che influisce su come pedali, consulta un biomeccanico o un fisioterapista prima di acquistare.",
+  "howWeWork": "Come lo calcoliamo"
+}

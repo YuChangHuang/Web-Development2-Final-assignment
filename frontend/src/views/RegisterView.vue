@@ -1,23 +1,23 @@
 <template>
-  <AuthLayout eyebrow="Free account" title="Join Ride Lab">
-    <template #foot>Already have an account? <router-link :to="{ path: '/login', query: back ? { redirect: back } : {} }">Log in</router-link>.</template>
+  <AuthLayout :eyebrow="t('auth.freeAccount')" :title="t('auth.join')">
+    <template #foot>{{ t('auth.already') }} <router-link :to="{ path: '/login', query: back ? { redirect: back } : {} }">{{ t('nav.login') }}</router-link>.</template>
       <form @submit.prevent="submit">
         <div>
           <div class="mb-3">
-            <label class="form-label">Username</label>
+            <label class="form-label">{{ t('auth.username') }}</label>
             <input v-model="username" required class="form-control" autocomplete="username" />
           </div>
           <div class="mb-3">
-            <label class="form-label">Email</label>
+            <label class="form-label">{{ t('auth.email') }}</label>
             <input v-model="email" type="email" required class="form-control" autocomplete="email" />
           </div>
           <div class="mb-3">
-            <label class="form-label">Password</label>
+            <label class="form-label">{{ t('auth.password') }}</label>
             <input v-model="password" type="password" required minlength="8" class="form-control" autocomplete="new-password" />
           </div>
           <div v-if="auth.error" class="alert alert-danger py-2">{{ auth.error }}</div>
           <button type="submit" class="btn btn-primary w-100" :disabled="auth.loading">
-            {{ auth.loading ? 'Please wait…' : 'Register' }}
+            {{ auth.loading ? t('auth.wait') : t('nav.register') }}
           </button>
         </div>
       </form>
@@ -25,10 +25,13 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import AuthLayout from '@/components/AuthLayout.vue'
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+
+const { t } = useI18n()
 
 const auth = useAuthStore()
 const router = useRouter()

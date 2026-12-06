@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "Attacco",
+    "bar": "Manubrio",
+    "crank": "Guarnitura"
+  },
+  "modified": "Modificato",
+  "length": "Lunghezza",
+  "angle": "Angolo",
+  "width": "Larghezza",
+  "stockVal": "di serie {v}",
+  "changedByYou": "Modificato da te",
+  "ownValue": "Il tuo valore (il marchio non lo pubblica)",
+  "usedByReport": "usato dal report sulla taglia",
+  "yourParts": "I tuoi componenti",
+  "notFilled": "Non compilato",
+  "chooseLib": "Scegli dalla libreria: {part}",
+  "swap": "Sostituisci con…",
+  "resetStock": "Ripristina di serie",
+  "usedTitle": "Usato dal report sulla taglia",
+  "unverifiedTitle": "La pagina del marchio non lo indica chiaramente: verificalo sulla tua bici",
+  "unverified": "non verificato",
+  "estimateTitle": "Il marchio non lo pubblica per la tua taglia. Questo è un valore tipico per la taglia: misuralo sulla tua bici e correggilo se è diverso.",
+  "estimate": "stima · verifica",
+  "brandModel": "Marca e modello",
+  "stockIs": "Di serie: {v}",
+  "reset": "ripristina",
+  "madeIn": "Montato su: {list}",
+  "notListed": "non indicato"
+}

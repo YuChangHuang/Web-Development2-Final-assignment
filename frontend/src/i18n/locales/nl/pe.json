@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "Stuurpen",
+    "bar": "Stuur",
+    "crank": "Crankstel"
+  },
+  "modified": "Gewijzigd",
+  "length": "Lengte",
+  "angle": "Hoek",
+  "width": "Breedte",
+  "stockVal": "standaard {v}",
+  "changedByYou": "Door jou gewijzigd",
+  "ownValue": "Jouw waarde (merk publiceert die niet)",
+  "usedByReport": "gebruikt door het maatrapport",
+  "yourParts": "Je onderdelen",
+  "notFilled": "Niet ingevuld",
+  "chooseLib": "Kies uit de bibliotheek: {part}",
+  "swap": "Vervangen door…",
+  "resetStock": "Terug naar standaard",
+  "usedTitle": "Gebruikt door het maatrapport",
+  "unverifiedTitle": "De pagina van het merk vermeldt dit niet duidelijk: controleer het op je fiets",
+  "unverified": "niet geverifieerd",
+  "estimateTitle": "Het merk publiceert dit niet voor jouw maat. Dit is een typische waarde voor de maat: meet het op je fiets en corrigeer het als het afwijkt.",
+  "estimate": "schatting · controleren",
+  "brandModel": "Merk en model",
+  "stockIs": "Standaard: {v}",
+  "reset": "herstellen",
+  "madeIn": "Gemaakt in: {list}",
+  "notListed": "niet vermeld"
+}

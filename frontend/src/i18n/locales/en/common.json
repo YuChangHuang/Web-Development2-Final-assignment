@@ -1,0 +1,36 @@
+{
+  "language": "Language",
+  "chooseLanguage": "Choose language",
+  "englishOnly": "This page is only available in English for now.",
+  "heightCm": "Height (cm)",
+  "inseamCm": "Inseam (cm)",
+  "bikeType": "Type of bike",
+  "discipline": {
+    "road": "Road",
+    "gravel": "Gravel",
+    "mtb": "Mountain"
+  },
+  "storageBlocked": "This browser blocked saving your measurements. Allow site storage, or create an account to save them.",
+  "done": "Done",
+  "loading": "Loading…",
+  "previous": "Previous",
+  "next": "Next",
+  "serverError": "Server error — API did not return JSON.",
+  "category": {
+    "race": "Race",
+    "aero": "Aero",
+    "endurance": "Endurance",
+    "gravel": "Gravel",
+    "mtb": "Mountain",
+    "road": "Road"
+  },
+  "send": "Send",
+  "sendFailed": "Could not send. Please try again.",
+  "close": "Close",
+  "notFound": "Not found",
+  "howThisWorks": "How this works",
+  "delete": "Delete",
+  "update": "Update",
+  "save": "Save",
+  "cancel": "Cancel"
+}

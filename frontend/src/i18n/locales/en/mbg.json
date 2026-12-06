@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Your garage, part by part",
+  "title": "Add the bike you already ride. We load every stock part, you tell us what you changed.",
+  "lead": "Pick the brand, model, year and size. The stem, bar, cranks, saddle and wheels it came with load from the brand's own spec sheet. Swapped the stem or the bar? Change that part, and your sizing report checks the bike as it really is.",
+  "createFree": "Create a free account",
+  "small": "Free: up to 3 bikes. You come straight back here after logging in.",
+  "loaded": "Stock build loaded",
+  "s1": "Pick your bike",
+  "s1t": "Brand, model, year and frame size. Its geometry comes from the brand's chart.",
+  "s2": "Stock parts load",
+  "s2t": "Stem length and angle, bar width, reach and drop, crank length, saddle, seatpost, wheels and tyres, with a link to the source.",
+  "s3": "Edit what you changed",
+  "s3t": "Every field can be edited. Changed parts are marked, and “Reset to stock” puts the original back.",
+  "s4": "Get advice for your bike",
+  "s4t": "The {link} checks your bike part by part: keep, adjust for free, or replace.",
+  "reportLink": "sizing report",
+  "soFar": "Stock builds so far:",
+  "more": "More brands are being added. Bike not listed? You can still enter its geometry and parts yourself."
+}

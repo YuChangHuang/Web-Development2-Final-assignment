@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "ステム",
+    "bar": "ハンドル",
+    "crank": "クランクセット"
+  },
+  "modified": "変更済み",
+  "length": "長さ",
+  "angle": "角度",
+  "width": "幅",
+  "stockVal": "純正 {v}",
+  "changedByYou": "あなたが変更",
+  "ownValue": "あなたの値（メーカー非公開）",
+  "usedByReport": "サイジングレポートで使用",
+  "yourParts": "あなたのパーツ",
+  "notFilled": "未入力",
+  "chooseLib": "ライブラリから選ぶ：{part}",
+  "swap": "交換…",
+  "resetStock": "純正に戻す",
+  "usedTitle": "サイジングレポートで使用",
+  "unverifiedTitle": "メーカーのページに明記されていません。実車で確認してください",
+  "unverified": "未確認",
+  "estimateTitle": "このサイズの値はメーカーが公開していません。これはそのサイズの一般的な値です。実車で測り、違っていれば修正してください。",
+  "estimate": "推定値 · 要確認",
+  "brandModel": "ブランドとモデル",
+  "stockIs": "純正：{v}",
+  "reset": "戻す",
+  "madeIn": "搭載：{list}",
+  "notListed": "記載なし"
+}

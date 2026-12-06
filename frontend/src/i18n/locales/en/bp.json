@@ -1,0 +1,16 @@
+{
+  "choose": "Choose",
+  "notListed": "Not listed",
+  "typeOwn": "Type your frame's stack and reach below (from the brand's geometry chart) and enter each part yourself.",
+  "askAdd": "You can also {link}.",
+  "askLink": "ask us to add your bike",
+  "version": "Version you bought",
+  "versionHint": "Brands sell each model in several versions (for example Comp, Expert, Pro, S-Works) with different parts. Pick yours and we fill in the parts it came with, in size {size}.",
+  "frameset": "Frameset or my own build",
+  "noStock": "We don't have the stock parts for the {name} yet.",
+  "enterParts": "Enter the parts on your bike in the list below (stem length, bar width and crank length matter most for the sizing report). Your geometry is already filled in.",
+  "loaded": "Stock parts loaded",
+  "loadedFrom": "{build}, size {size}, from the {link} (checked {date}). Change any part below if yours differs.",
+  "specPage": "{brand} spec page",
+  "noGeo": "We have the parts for this size but not its geometry chart yet: type the stack and reach below."
+}

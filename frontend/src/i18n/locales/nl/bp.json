@@ -1,0 +1,16 @@
+{
+  "choose": "Kies",
+  "notListed": "Niet vermeld",
+  "typeOwn": "Vul hieronder de stack en reach van je frame in (uit de geometrietabel van het merk) en voer elk onderdeel zelf in.",
+  "askAdd": "Je kunt ook {link}.",
+  "askLink": "ons vragen je fiets toe te voegen",
+  "version": "Versie die je kocht",
+  "versionHint": "Merken verkopen elk model in meerdere versies (bijvoorbeeld Comp, Expert, Pro, S-Works) met verschillende onderdelen. Kies de jouwe en we vullen de standaardonderdelen in, in maat {size}.",
+  "frameset": "Frameset of eigen opbouw",
+  "noStock": "We hebben de standaardonderdelen van de {name} nog niet.",
+  "enterParts": "Vul de onderdelen van je fiets in de lijst hieronder in (stuurpenlengte, stuurbreedte en cranklengte tellen het zwaarst voor het maatrapport). Je geometrie is al ingevuld.",
+  "loaded": "Standaardonderdelen geladen",
+  "loadedFrom": "{build}, maat {size}, van de {link} (gecontroleerd op {date}). Wijzig hieronder elk onderdeel dat bij jou anders is.",
+  "specPage": "specificatiepagina van {brand}",
+  "noGeo": "We hebben de onderdelen voor deze maat, maar nog niet de geometrietabel: vul hieronder de stack en reach in."
+}

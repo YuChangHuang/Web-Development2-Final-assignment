@@ -1,0 +1,22 @@
+{
+  "title": "About {name}",
+  "lead": "{name} helps you pick a bike that fits your body, before you spend thousands on one.",
+  "whatH": "What we do",
+  "what": "You enter a few body measurements, and {name} compares them with the frame geometry (stack, reach and angles) of popular road, gravel and mountain bikes, size by size. You can compare up to three bikes side by side, see a ranking of the frames that fit you best, keep notes on your own bikes, and work out a starting tyre pressure.",
+  "numbersH": "Where the numbers come from",
+  "numbers": "Geometry is copied from published manufacturer geometry charts. Each bike page links to the source. When a value is not published we show N/A rather than guess.",
+  "paidH": "How {name} is paid for",
+  "paid": "The core tools are free. There are two ways we earn money:",
+  "checkPrice": "Check price",
+  "checkPriceText": "buttons. Some are affiliate links: if you buy after clicking one, the shop may pay us a small commission. You pay the same price.",
+  "report": "The personal sizing report",
+  "reportText": ", an optional one-time payment: €9.99 for one report or €19 for a 6-month pass.",
+  "neither": "Neither changes our fit scores or rankings, which come only from the geometry numbers and your measurements. Read the {link} for details.",
+  "disclosureLink": "affiliate disclosure",
+  "scoresH": "A note on fit scores",
+  "scores": "Fit results come from a contact-point method that works out where your saddle and hands need to be and whether each frame can get them there with normal parts.",
+  "readHow": "Read exactly how it works",
+  "scores2": "They are not a replacement for a professional bike fit or a test ride. Always check the brand's own size chart before you buy.",
+  "contactH": "Contact",
+  "contact": "Questions, corrections or partnership requests:"
+}

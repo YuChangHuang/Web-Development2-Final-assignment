@@ -3,16 +3,14 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
+
+const { t } = useI18n()
 
 const props = defineProps({ verdict: { type: String, default: 'unknown' } })
 
-const LABELS = {
-  recommended: 'Good fit',
-  adjust: 'Fits with changes',
-  not_recommended: 'Poor fit',
-  unknown: 'No geometry data',
-}
+const VERDICTS = ['recommended', 'adjust', 'not_recommended', 'unknown']
 
-const label = computed(() => LABELS[props.verdict] ?? LABELS.unknown)
+const label = computed(() => t(`fit.verdict.${VERDICTS.includes(props.verdict) ? props.verdict : 'unknown'}`))
 </script>

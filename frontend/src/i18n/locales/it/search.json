@@ -1,0 +1,15 @@
+{
+  "label": "Cerca bici",
+  "placeholder": "Marca, modello o anno — es. Tarmac SL8, Canyon 2024, gravel",
+  "loadError": "Impossibile caricare l'elenco delle bici. Riprova tra poco.",
+  "loading": "Caricamento bici…",
+  "byBrand": "Sfoglia per marca",
+  "tip": "Suggerimento",
+  "tipText": "Scrivi una parte qualsiasi del nome. Aggiungi un anno per quella generazione (“Tarmac 2020”) o un tipo (“gravel”, “aero”).",
+  "noMatch": "Nessuna bici corrisponde a “{q}”. Controlla l'ortografia, oppure",
+  "browse": "sfoglia il catalogo",
+  "inCompare": "· nel tuo confronto",
+  "sizesOf": "Taglie di {name}",
+  "foot": "Scegli una taglia di telaio per aggiungerla. Puoi cambiarla in seguito.",
+  "addBike": "Aggiungi una bici"
+}

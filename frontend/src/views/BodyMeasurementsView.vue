@@ -1,16 +1,16 @@
 <template>
-  <PageHeader eyebrow="Step 01 · Your body" title="Body measurements">
+  <PageHeader :eyebrow="t('meas.eyebrow')" :title="t('meas.title')">
     <template #lead>
-      <template v-if="auth.user">Saved to your account. Only height and inseam are required.</template>
-      <template v-else>No account needed. Your measurements are kept in this browser only.
-        <router-link to="/register">Create an account</router-link> to keep them on other devices.</template>
+      <template v-if="auth.user">{{ t('meas.savedAccount') }}</template>
+      <template v-else>{{ t('meas.noAccount') }}
+        <router-link to="/register">{{ t('fit.createAccount') }}</router-link> {{ t('meas.otherDevices') }}</template>
     </template>
   </PageHeader>
   <div class="row g-4 g-xl-5 bm">
     <div class="col-lg-7 order-2 order-lg-1">
 
       <div v-if="filledFromBrowser" class="alert alert-info small">
-        We filled in the measurements saved in this browser. Press Save to keep them in your account.
+        {{ t('meas.filled') }}
       </div>
 
       <form class="bm-form" novalidate @submit.prevent="save">
@@ -18,8 +18,8 @@
           <header class="bm-section__head">
             <span class="bm-num">01</span>
             <div>
-              <h2 id="bm-s1" class="bm-title">Your body</h2>
-              <p class="bm-sub">Barefoot, in centimetres. Only height and inseam are required.</p>
+              <h2 id="bm-s1" class="bm-title">{{ t('meas.s1') }}</h2>
+              <p class="bm-sub">{{ t('meas.s1sub') }}</p>
             </div>
           </header>
           <div class="bm-grid">
@@ -36,7 +36,7 @@
             >
               <label :for="'m-' + f.key" class="bm-field__label">
                 <span>{{ f.label }}</span>
-                <span class="bm-tag" :class="{ 'bm-tag--req': !f.optional }">{{ f.optional ? 'Optional' : 'Required' }}</span>
+                <span class="bm-tag" :class="{ 'bm-tag--req': !f.optional }">{{ f.optional ? t('meas.optional') : t('meas.requiredTag') }}</span>
               </label>
               <div class="bm-input">
                 <input
@@ -64,8 +64,8 @@
           <header class="bm-section__head">
             <span class="bm-num">02</span>
             <div>
-              <h2 id="bm-s2" class="bm-title">How you ride</h2>
-              <p class="bm-sub">This sets how long and low the position is.</p>
+              <h2 id="bm-s2" class="bm-title">{{ t('meas.s2') }}</h2>
+              <p class="bm-sub">{{ t('meas.s2sub') }}</p>
             </div>
           </header>
           <fieldset v-for="c in choices" :key="c.key" class="bm-choice" @focusin="active = c.key">
@@ -85,8 +85,8 @@
           <header class="bm-section__head">
             <span class="bm-num">03</span>
             <div>
-              <h2 id="bm-s3" class="bm-title">Pain or old injuries</h2>
-              <p class="bm-sub">Optional. We set a more upright position for back, neck and hand pain, and add advice to your result.</p>
+              <h2 id="bm-s3" class="bm-title">{{ t('meas.s3') }}</h2>
+              <p class="bm-sub">{{ t('meas.s3sub') }}</p>
             </div>
           </header>
           <div class="bm-chips" @focusin="active = 'pain'">
@@ -102,22 +102,22 @@
           <div v-if="auth.user && !consentAt" class="form-check mb-3">
             <input id="m-consent" v-model="consent" class="form-check-input" type="checkbox" :class="{ 'is-invalid': shownErrors.consent }" />
             <label for="m-consent" class="form-check-label small">
-              Store my measurements (and any pain I ticked) in my account so I can use them later. I can delete them at any time.
-              <router-link to="/privacy">How we handle them</router-link>
+              {{ t('meas.consent') }}
+              <router-link to="/privacy">{{ t('meas.howHandle') }}</router-link>
             </label>
             <div v-if="shownErrors.consent" class="invalid-feedback d-block">{{ shownErrors.consent }}</div>
           </div>
           <div v-if="msg" class="alert alert-success py-2">
-            {{ msg }} <router-link v-if="existing" to="/ranking">See which bikes fit you</router-link>
+            {{ msg }} <router-link v-if="existing" to="/ranking">{{ t('meas.seeFit') }}</router-link>
           </div>
           <div v-if="error" class="alert alert-danger py-2">{{ error }}</div>
           <div class="bm-actions">
             <div class="bm-progress" aria-live="polite">
-              <span class="bm-progress__count">{{ requiredDone }}/2</span> required filled
+              <span class="bm-progress__count">{{ requiredDone }}/2</span> {{ t('meas.requiredFilled') }}
             </div>
             <div class="d-flex gap-2 flex-wrap">
-              <button v-if="existing" type="button" class="btn btn-danger" @click="remove">Delete</button>
-              <button type="submit" class="btn btn-primary">{{ existing ? 'Update' : 'Save' }}</button>
+              <button v-if="existing" type="button" class="btn btn-danger" @click="remove">{{ t('common.delete') }}</button>
+              <button type="submit" class="btn btn-primary">{{ existing ? t('common.update') : t('common.save') }}</button>
             </div>
           </div>
           <FitDisclaimer class="mt-3" />
@@ -126,10 +126,10 @@
     </div>
 
     <div class="col-lg-5 order-1 order-lg-2 bm-col-guide">
-      <aside class="bm-aside" aria-label="How to measure">
+      <aside class="bm-aside" :aria-label="t('meas.howTo')">
         <div class="bm-aside__head">
-          <span class="bm-aside__eyebrow">How to measure</span>
-          <span class="bm-aside__live"><span class="bm-dot" aria-hidden="true" />Live</span>
+          <span class="bm-aside__eyebrow">{{ t('meas.howTo') }}</span>
+          <span class="bm-aside__live"><span class="bm-dot" aria-hidden="true" />{{ t('meas.live') }}</span>
         </div>
         <MeasureGuide :active="active" :values="form" />
         <div class="bm-tip" aria-live="polite">
@@ -145,6 +145,8 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+import { tl } from '@/i18n'
 import { track } from '@/utils/track'
 import { computed, onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
@@ -159,47 +161,37 @@ import {
   saveGuestMeasurements,
 } from '@/utils/measurements'
 
+const { t } = useI18n()
+
 const auth = useAuthStore()
 
-const fields = [
-  { key: 'height_cm', label: 'Height', unit: 'cm', help: 'Barefoot, standing against a wall.' },
-  { key: 'inseam_cm', label: 'Inseam', unit: 'cm', help: 'Floor to the top of a book pulled up between your legs.' },
-  { key: 'shoulder_width_cm', label: 'Shoulder width', unit: 'cm', optional: true, help: 'Across the bony points on top of both shoulders. Sets the bar width.' },
-  { key: 'weight_kg', label: 'Weight', unit: 'kg', optional: true, help: 'Only used for tyre pressure.' },
+const FIELD_DEFS = [
+  { key: 'height_cm', unit: 'cm' },
+  { key: 'inseam_cm', unit: 'cm' },
+  { key: 'shoulder_width_cm', unit: 'cm', optional: true },
+  { key: 'weight_kg', unit: 'kg', optional: true },
 ]
+const fields = computed(() =>
+  FIELD_DEFS.map((f) => ({ ...f, label: t(`meas.fields.${f.key}.label`), help: t(`meas.fields.${f.key}.help`) })),
+)
 
-const choices = [
-  {
-    key: 'riding_style',
-    label: 'Riding style',
-    help: 'How long and low you like to sit on the bike.',
-    options: [
-      { value: 'race', title: 'Racing', sub: 'Long and low' },
-      { value: 'sport', title: 'Sporty', sub: 'In between' },
-      { value: 'comfort', title: 'Comfort', sub: 'Upright' },
-    ],
-  },
-  {
-    key: 'experience',
-    label: 'Riding experience',
-    help: 'On road, gravel or mountain bikes.',
-    options: [
-      { value: 'new', title: 'New', sub: 'This is my first one' },
-      { value: 'some', title: 'Some', sub: 'A season or more' },
-      { value: 'experienced', title: 'Experienced', sub: 'Several years' },
-    ],
-  },
-  {
-    key: 'flexibility',
-    label: 'Flexibility',
-    help: 'Standing with straight legs, how far can you reach down?',
-    options: [
-      { value: 'low', title: 'Knees or shins', sub: 'Stiff' },
-      { value: 'medium', title: 'Ankles or toes', sub: 'Average' },
-      { value: 'high', title: 'Palms on floor', sub: 'Flexible' },
-    ],
-  },
+const CHOICE_DEFS = [
+  { key: 'riding_style', values: ['race', 'sport', 'comfort'] },
+  { key: 'experience', values: ['new', 'some', 'experienced'] },
+  { key: 'flexibility', values: ['low', 'medium', 'high'] },
 ]
+const choices = computed(() =>
+  CHOICE_DEFS.map((c) => ({
+    key: c.key,
+    label: t(`meas.choices.${c.key}.label`),
+    help: t(`meas.choices.${c.key}.help`),
+    options: c.values.map((value) => ({
+      value,
+      title: t(`meas.choices.${c.key}.options.${value}.title`),
+      sub: t(`meas.choices.${c.key}.options.${value}.sub`),
+    })),
+  })),
+)
 
 function emptyMeasurementsForm() {
   return {
@@ -215,13 +207,7 @@ function emptyMeasurementsForm() {
   }
 }
 
-const PAIN = [
-  { value: 'back', label: 'Lower back' },
-  { value: 'neck', label: 'Neck or shoulders' },
-  { value: 'hands', label: 'Hands or wrists (numbness, pain)' },
-  { value: 'knees', label: 'Knees' },
-  { value: 'saddle', label: 'Saddle area (pain, numbness)' },
-]
+const PAIN = computed(() => ['back', 'neck', 'hands', 'knees', 'saddle'].map((value) => ({ value, label: t(`meas.pain.${value}`) })))
 
 const form = reactive(emptyMeasurementsForm())
 const existing = ref(false)
@@ -240,58 +226,17 @@ const active = ref(null)
 const isFilled = (key) => typeof form[key] === 'number' && Number.isFinite(form[key])
 const requiredDone = computed(() => ['height_cm', 'inseam_cm'].filter((k) => isFilled(k) && !check.value.errors[k]).length)
 
-const TIPS = {
-  default: {
-    title: 'Click a field to start',
-    text: 'The drawing follows you down the form and shows exactly what to measure. Take off your shoes and measure everything twice; if two results differ by more than 1 cm, measure a third time.',
-  },
-  height_cm: {
-    title: 'Height',
-    steps: [
-      'Take off your shoes. Stand with heels, back and head against a wall.',
-      'Lay a book flat on top of your head, touching the wall, and mark its underside.',
-      'Measure from the floor to the mark.',
-    ],
-  },
-  inseam_cm: {
-    title: 'Inseam: the one that matters most',
-    steps: [
-      'Barefoot, back against the wall, feet about 15 cm apart.',
-      'Put a hardback book between your legs, spine up, and pull it up firmly as a saddle would.',
-      'Mark the top of the spine on the wall and measure from the floor to the mark.',
-    ],
-  },
-  shoulder_width_cm: {
-    title: 'Shoulder width',
-    steps: [
-      'Find the bony point at the outer top of each shoulder. Lift your arm slightly and feel for the edge.',
-      'Measure straight across between the two points. It is easiest if someone measures from behind.',
-    ],
-  },
-  weight_kg: { title: 'Weight', text: 'Only used to suggest tyre pressure. It never changes your size.' },
-  riding_style: {
-    title: 'Riding style',
-    text: 'Racing puts the bars lower and further away; comfort brings them up and closer. Pick how you want to ride, not how fast you are.',
-  },
-  experience: {
-    title: 'Riding experience',
-    text: 'Newer riders usually feel safer a little more upright. You can always lower the bars later.',
-  },
-  flexibility: {
-    title: 'Flexibility',
-    text: 'Stand with straight legs and reach down. The further you reach, the longer and lower a position you can hold.',
-  },
-  pain: {
-    title: 'Pain or old injuries',
-    text: 'Back, neck and hand pain move you to a more upright position. Each one also adds advice to your result.',
-  },
-}
-const tip = computed(() => TIPS[active.value] ?? TIPS.default)
+const TIP_KEYS = ['default', 'height_cm', 'inseam_cm', 'shoulder_width_cm', 'weight_kg', 'riding_style', 'experience', 'flexibility', 'pain']
+const tip = computed(() => {
+  const k = TIP_KEYS.includes(active.value) ? active.value : 'default'
+  const steps = tl(`meas.tips.${k}.steps`)
+  return { title: t(`meas.tips.${k}.title`), text: steps.length ? '' : t(`meas.tips.${k}.text`), steps: steps.length ? steps : null }
+})
 // "Required" only after the first save attempt; out-of-range values right away.
 const shownErrors = computed(() => {
   const out = { ...serverErrors.value }
   for (const [k, v] of Object.entries(check.value.errors)) {
-    if (submitted.value || v !== 'Required.') out[k] = v
+    if (submitted.value || v !== t('meas.required')) out[k] = v
   }
   return out
 })
@@ -336,19 +281,19 @@ async function save() {
   serverErrors.value = {}
   submitted.value = true
   if (auth.user && !consentAt.value && !consent.value) {
-    serverErrors.value = { consent: 'Tick the box to let us store your measurements in your account.' }
+    serverErrors.value = { consent: t('meas.consentErr') }
   }
   if (Object.keys(check.value.errors).length || serverErrors.value.consent) {
-    error.value = 'Please check the highlighted fields.'
+    error.value = t('meas.checkFields')
     return
   }
   if (!auth.user) {
     if (saveGuestMeasurements(form)) {
       existing.value = true
-      msg.value = 'Saved in this browser.'
+      msg.value = t('meas.savedBrowser')
       track('measurements_entered', { from: 'measurements' })
     } else {
-      error.value = 'Your browser blocked saving. You can still see results on the fit page this time.'
+      error.value = t('meas.blocked')
     }
     return
   }
@@ -357,7 +302,7 @@ async function save() {
     const { data } = existing.value
       ? await api.put('/api/body-measurements/me', payload)
       : await api.post('/api/body-measurements', payload)
-    msg.value = existing.value ? 'Updated.' : 'Saved.'
+    msg.value = existing.value ? t('meas.updated') : t('meas.saved')
     existing.value = true
     consentAt.value = data.consent_at ?? consentAt.value
     if (filledFromBrowser.value) {
@@ -366,12 +311,12 @@ async function save() {
     }
   } catch (e) {
     serverErrors.value = e.response?.data?.errors || {}
-    error.value = e.response?.data?.error || 'Save failed'
+    error.value = e.response?.data?.error || t('meas.saveFailed')
   }
 }
 
 async function remove() {
-  if (!confirm('Delete your measurements?')) return
+  if (!confirm(t('meas.confirmDelete'))) return
   msg.value = ''
   error.value = ''
   if (!auth.user) {
@@ -379,7 +324,7 @@ async function remove() {
     existing.value = false
     fill(null)
     submitted.value = false
-    msg.value = 'Deleted from this browser.'
+    msg.value = t('meas.deletedBrowser')
     return
   }
   try {
@@ -389,9 +334,9 @@ async function remove() {
     consent.value = false
     fill(null)
     submitted.value = false
-    msg.value = 'Deleted.'
+    msg.value = t('meas.deleted')
   } catch (e) {
-    error.value = e.response?.data?.error || 'Delete failed'
+    error.value = e.response?.data?.error || t('meas.deleteFailed')
   }
 }
 

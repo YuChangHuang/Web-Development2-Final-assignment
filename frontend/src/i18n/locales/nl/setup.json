@@ -1,0 +1,14 @@
+{
+  "geoLegend": "Framegeometrie (mm / °)",
+  "geoHelp": "Laat leeg om de gepubliceerde tabel van de gekozen maat te gebruiken. Vul alleen in om die te corrigeren, of als je fiets er niet bij staat.",
+  "partsLegend": "Onderdelen op je fiets (gebruikt door het maatrapport)",
+  "partsHelp": "Als je de gekochte versie kiest, worden de standaardonderdelen ingevuld. Iets veranderd? Bewerk dat veld: we markeren het als gewijzigd en het rapport gebruikt jouw waarde. 'Terug naar standaard' zet het originele onderdeel terug.",
+  "dates": "Datums",
+  "purchase": "Aankoopdatum",
+  "lastService": "Laatste onderhoud",
+  "nickname": "Bijnaam",
+  "nickPh": "bv. Dagelijkse fiets, racefiets",
+  "notes": "Notities",
+  "notesPh": "Bandenspanning, afstelling, evenementen…",
+  "nickHelp": "Getoond in je lijst en ranglijsten."
+}

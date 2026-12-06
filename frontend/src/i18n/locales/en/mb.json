@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Garage",
+  "lead": "Your bikes as they really are: the stock parts they came with, plus every part you changed. The sizing report checks them part by part.",
+  "passLimit": "With your pass: up to 10 saved setups.",
+  "freeLimit": "Free: up to 3 setups. The 6-month pass allows 10.",
+  "addSetup": "Add setup",
+  "newSetup": "New setup",
+  "newHelp": "Add your real-world measurements and dates. Fields you leave empty stay blank; linked catalogue data is used only where you do not enter your own values (see effective geometry on the detail page).",
+  "saveSetup": "Save setup",
+  "loadingSetups": "Loading your setups…",
+  "none": "No setups yet. Use {btn} to save your first bike.",
+  "noImage": "No image",
+  "untitled": "Untitled",
+  "changed": "{n} changed",
+  "stock": "Stock",
+  "standalone": "Standalone — add geometry or link a catalogue bike for full context.",
+  "frame": "Frame {size}",
+  "purchased": "Purchased {date}",
+  "service": "Service {date}",
+  "loadFailed": "Failed to load",
+  "createFailed": "Could not create",
+  "confirmDelete": "Delete this setup?"
+}

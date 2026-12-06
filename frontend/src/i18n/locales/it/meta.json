@@ -1,0 +1,73 @@
+{
+  "tyre-pressure": {
+    "title": "Calcolatore pressione gomme",
+    "description": "Pressione anteriore e posteriore per bici da strada, gravel e mountain bike, in base a peso, larghezza di gomma e cerchio e fondo stradale. Gratis."
+  },
+  "methodology": {
+    "title": "Il metodo Ride Lab: come calcoliamo la tua taglia",
+    "description": "Altezza sella dall'angolo del ginocchio, reach e drop da uno studio del 2021 su 50 ciclisti, e il controllo del telaio dietro ogni taglia Ride Lab, con formule, un modello interattivo e la ricerca."
+  },
+  "about": {
+    "title": "Chi siamo"
+  },
+  "affiliate-disclosure": {
+    "title": "Informativa sui link di affiliazione"
+  },
+  "privacy": {
+    "title": "Informativa sulla privacy"
+  },
+  "terms": {
+    "title": "Condizioni d'uso"
+  },
+  "login": {
+    "title": "Accedi"
+  },
+  "forgot-password": {
+    "title": "Password dimenticata"
+  },
+  "reset-password": {
+    "title": "Scegli una nuova password"
+  },
+  "register": {
+    "title": "Crea un account"
+  },
+  "body-measurements": {
+    "title": "Le mie misure",
+    "description": "Come misurare altezza e cavallo per scegliere la taglia della bici, e salvarli."
+  },
+  "my-bikes": {
+    "title": "Le mie bici"
+  },
+  "premium": {
+    "title": "Report personale sulla taglia",
+    "description": "Lunghezza attacco, spessori, altezza sella e larghezza manubrio per ogni bici che ti sta bene. Un report o un pass di 6 mesi."
+  },
+  "sample-report": {
+    "title": "Report di esempio",
+    "description": "Un report completo Ride Lab per un ciclista di esempio: taglie migliori, attacco, spessori, altezza sella, larghezza manubrio e lunghezza pedivelle per ogni bici."
+  },
+  "report": {
+    "title": "Report sulla taglia"
+  },
+  "ranking": {
+    "title": "Trova la mia taglia",
+    "description": "Quale taglia di ogni bici ti sta bene? Inserisci altezza e cavallo e ottieni la taglia migliore di 20 bici da strada, gravel e mountain bike, con le motivazioni."
+  },
+  "not-found": {
+    "title": "Pagina non trovata"
+  },
+  "bikes": {
+    "title": "Catalogo geometrie bici",
+    "description": "Stack, reach e angoli per ogni taglia di 20 bici da strada, gravel e mountain bike popolari, ripresi dai produttori."
+  },
+  "size-guides": {
+    "title": "Guide alle taglie per altezza",
+    "description": "Che taglia di telaio ti serve? Tabelle taglie per altezza del ciclista per bici da strada, gravel e mountain bike popolari, calcolate dalle geometrie dei marchi."
+  },
+  "compare": {
+    "title": "Confronta le geometrie",
+    "description": "Metti due o tre bici fianco a fianco: stack, reach, angoli e come ciascuna ti sta."
+  },
+  "defaultTitle": "trova la taglia di bici giusta per te",
+  "defaultDescription": "Trova la taglia di bici giusta per te. Inserisci altezza e cavallo e scopri la taglia migliore di bici da strada, gravel e mountain bike popolari, con le geometrie reali dei produttori. Gratis."
+}

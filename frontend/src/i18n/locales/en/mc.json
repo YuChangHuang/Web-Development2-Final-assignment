@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Geometry compared",
+  "vs": "{a} vs {b}",
+  "back": "← Size guides",
+  "overlay": "Overlay",
+  "onTop": "The two frames on top of each other",
+  "for178": "The size each would fit a 178 cm rider, lined up at the bottom bracket.",
+  "byHeight": "By height",
+  "whichSize": "Which size of each",
+  "assumes": "Assumes average body proportions: {a}",
+  "seeBoth": "See how both fit you",
+  "head": "Head °",
+  "seat": "Seat °",
+  "metaTitle": "{a} vs {b}: geometry and sizing compared",
+  "metaDesc": "{a} vs {b} geometry: stack, reach and which size of each fits your height.",
+  "cannot": "We cannot compare these two bikes.",
+  "loadFailed": "Could not load the comparison."
+}

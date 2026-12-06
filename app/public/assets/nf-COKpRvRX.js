@@ -1,0 +1,1 @@
+const e="Fehler 404 · Vom Weg abgekommen",t="Die gesuchte Seite existiert nicht oder wurde verschoben.",o="Startseite",s={eyebrow:e,lead:t,home:o};export{s as default,e as eyebrow,o as home,t as lead};

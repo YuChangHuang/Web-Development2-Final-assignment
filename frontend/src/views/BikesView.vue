@@ -1,11 +1,11 @@
 <template>
   <PageHeader
-    :eyebrow="meta ? `Catalogue · ${meta.total} models` : 'Catalogue'"
-    title="Bike catalogue"
-    lead="Road, gravel and mountain bikes with the brands' own geometry for every frame size. Filter by type, brand and model year, or search, results update as you go."
+    :eyebrow="meta ? t('cat.eyebrowCount', { n: meta.total }) : t('nav.catalogue')"
+    :title="t('footer.catalogue')"
+    :lead="t('cat.lead')"
   >
     <div class="cat-filter">
-      <div class="cat-filter__chips" role="group" aria-label="Type">
+      <div class="cat-filter__chips" role="group" :aria-label="t('cat.type')">
         <button
           v-for="c in categories"
           :key="c.value"
@@ -16,16 +16,16 @@
           :disabled="c.value !== '' && catalog.category !== c.value && categoryCount(c.value) === 0"
           @click="setCategory(c.value)"
         >
-          {{ c.label }}<span v-if="c.value && facets" class="cat-chip__n">{{ categoryCount(c.value) }}</span>
+          {{ catLabel(c.value) }}<span v-if="c.value && facets" class="cat-chip__n">{{ categoryCount(c.value) }}</span>
         </button>
       </div>
       <label class="cat-filter__search">
-        <span class="visually-hidden">Search</span>
+        <span class="visually-hidden">{{ t('cat.search') }}</span>
         <input
           v-model="catalog.search"
           type="search"
           autocomplete="off"
-          placeholder="Search brand or model"
+          :placeholder="t('cat.searchPlaceholder')"
           @input="onSearchInput"
         />
       </label>
@@ -41,11 +41,11 @@
           aria-controls="cat-brand-panel"
           @click="brandOpen = !brandOpen"
         >
-          <span class="cat-select__label">Brand</span>
+          <span class="cat-select__label">{{ t('cat.brand') }}</span>
           <span class="cat-select__value">{{ brandSummary }}</span>
           <span class="cat-select__caret" aria-hidden="true">▾</span>
         </button>
-        <div v-if="brandOpen" id="cat-brand-panel" class="cat-drop__panel" role="group" aria-label="Brands">
+        <div v-if="brandOpen" id="cat-brand-panel" class="cat-drop__panel" role="group" :aria-label="t('cat.brands')">
           <label
             v-for="b in brandOptions"
             :key="b.value"
@@ -63,16 +63,16 @@
             <span class="cat-check__n">{{ b.count }}</span>
           </label>
           <div class="cat-drop__foot">
-            <button type="button" class="cat-link" :disabled="!catalog.brands.length" @click="setBrands([])">Any brand</button>
-            <button type="button" class="cat-link" @click="brandOpen = false">Done</button>
+            <button type="button" class="cat-link" :disabled="!catalog.brands.length" @click="setBrands([])">{{ t('cat.anyBrand') }}</button>
+            <button type="button" class="cat-link" @click="brandOpen = false">{{ t('common.done') }}</button>
           </div>
         </div>
       </div>
 
       <label class="cat-select" :class="{ 'cat-select--on': catalog.year }">
-        <span class="cat-select__label">Year</span>
+        <span class="cat-select__label">{{ t('cat.year') }}</span>
         <select v-model="catalog.year" @change="refresh">
-          <option value="">Any</option>
+          <option value="">{{ t('cat.any') }}</option>
           <option v-for="y in yearOptions" :key="y.value" :value="String(y.value)" :disabled="y.count === 0">
             {{ y.value }} ({{ y.count }})
           </option>
@@ -80,29 +80,29 @@
       </label>
 
       <label class="cat-select">
-        <span class="cat-select__label">Sort</span>
+        <span class="cat-select__label">{{ t('cat.sort') }}</span>
         <select v-model="catalog.sort" @change="refresh">
-          <option value="brand">Brand A–Z</option>
-          <option value="newest">Newest first</option>
+          <option value="brand">{{ t('cat.sortBrand') }}</option>
+          <option value="newest">{{ t('cat.sortNewest') }}</option>
         </select>
       </label>
 
       <div v-if="activeFilters.length" class="cat-active">
         <button v-for="f in activeFilters" :key="f.key" type="button" class="cat-pill" @click="f.remove()">
-          {{ f.label }} <span aria-hidden="true">✕</span><span class="visually-hidden">Remove filter</span>
+          {{ f.label }} <span aria-hidden="true">✕</span><span class="visually-hidden">{{ t('cat.removeFilter') }}</span>
         </button>
-        <button type="button" class="cat-link" @click="clearAll">Clear all</button>
+        <button type="button" class="cat-link" @click="clearAll">{{ t('cat.clearAll') }}</button>
       </div>
     </div>
   </PageHeader>
 
   <div ref="catTop" class="cat-list">
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
-    <p v-else-if="loading" class="text-secondary">Loading…</p>
+    <p v-else-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
     <template v-else>
       <div v-if="items.length === 0" class="cat-empty">
-        <p>No bikes match these filters.</p>
-        <button v-if="catalog.activeCount" type="button" class="btn btn-outline-dark btn-sm" @click="clearAll">Clear filters</button>
+        <p>{{ t('cat.empty') }}</p>
+        <button v-if="catalog.activeCount" type="button" class="btn btn-outline-dark btn-sm" @click="clearAll">{{ t('cat.clearFilters') }}</button>
       </div>
       <div v-else class="cat-grid">
         <div v-for="(b, i) in items" :key="b.id" class="cat-cell">
@@ -119,11 +119,11 @@
             </h2>
             <p class="cat-card__line">{{ catalogIntroLine(b.category) }}</p>
             <dl class="cat-card__geo">
-              <div><dt>Stack</dt><dd>{{ b.stack_mm ?? '—' }}</dd></div>
-              <div><dt>Reach</dt><dd>{{ b.reach_mm ?? '—' }}</dd></div>
-              <div><dt>HTA</dt><dd>{{ b.head_tube_angle ? b.head_tube_angle + '°' : '—' }}</dd></div>
+              <div><dt>{{ t('geo.stack') }}</dt><dd>{{ b.stack_mm ?? '—' }}</dd></div>
+              <div><dt>{{ t('geo.reach') }}</dt><dd>{{ b.reach_mm ?? '—' }}</dd></div>
+              <div><dt>{{ t('geo.htaShort') }}</dt><dd>{{ b.head_tube_angle ? b.head_tube_angle + '°' : '—' }}</dd></div>
             </dl>
-            <span class="cat-card__more">View geometry <span aria-hidden="true">→</span></span>
+            <span class="cat-card__more">{{ t('cat.viewGeometry') }} <span aria-hidden="true">→</span></span>
           </div>
         </router-link>
         <CompareButton :bike="b" class="cat-cell__cmp" />
@@ -134,12 +134,12 @@
     <nav
       v-if="meta && meta.total > 0 && meta.total_pages > 1"
       class="cat-pager"
-      aria-label="Catalogue pages"
+      :aria-label="t('cat.pages')"
     >
-      <span class="cat-pager__info">Page {{ meta.page }} / {{ meta.total_pages }} · {{ meta.total }} bikes</span>
+      <span class="cat-pager__info">{{ t('cat.pageInfo', { page: meta.page, pages: meta.total_pages, n: meta.total }) }}</span>
       <div class="cat-pager__controls">
         <button type="button" class="cat-pager__step" :disabled="meta.page <= 1" @click="goToPage(meta.page - 1)">
-          <span aria-hidden="true">←</span><span class="cat-pager__label">Previous</span>
+          <span aria-hidden="true">←</span><span class="cat-pager__label">{{ t('common.previous') }}</span>
         </button>
         <ol class="cat-pager__pages">
           <li v-for="(p, i) in pageList" :key="p === '…' ? 'gap' + i : p">
@@ -150,7 +150,7 @@
               class="cat-pager__num"
               :class="{ 'is-current': p === meta.page }"
               :aria-current="p === meta.page ? 'page' : undefined"
-              :aria-label="'Page ' + p"
+              :aria-label="t('cat.page', { p })"
               @click="goToPage(p)"
             >
               {{ p }}
@@ -163,7 +163,7 @@
           :disabled="meta.page >= meta.total_pages"
           @click="goToPage(meta.page + 1)"
         >
-          <span class="cat-pager__label">Next</span><span aria-hidden="true">→</span>
+          <span class="cat-pager__label">{{ t('common.next') }}</span><span aria-hidden="true">→</span>
         </button>
       </div>
     </nav>
@@ -177,9 +177,11 @@ import CompareButton from '@/components/CompareButton.vue'
 import { bikePath } from '@/utils/seo'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import api from '@/api/client'
 import { useCatalogStore } from '@/stores/catalog'
 
+const { t } = useI18n()
 const catalog = useCatalogStore()
 const route = useRoute()
 const router = useRouter()
@@ -194,17 +196,12 @@ const brandBox = ref(null)
 let searchDebounce = null
 let loadSeq = 0
 
-const categories = [
-  { value: '', label: 'All' },
-  { value: 'race', label: 'Race' },
-  { value: 'aero', label: 'Aero' },
-  { value: 'endurance', label: 'Endurance' },
-  { value: 'gravel', label: 'Gravel' },
-  { value: 'mtb', label: 'Mountain' },
-]
+const categories = ['', 'race', 'aero', 'endurance', 'gravel', 'mtb'].map((value) => ({ value }))
 
 function catLabel(c) {
-  return categories.find((x) => x.value === c)?.label ?? c
+  if (c === '') return t('cat.all')
+  const key = `common.category.${c}`
+  return categories.some((x) => x.value === c) || c === 'road' ? t(key) : c
 }
 
 function categoryCount(v) {
@@ -227,7 +224,7 @@ const yearOptions = computed(() => {
 
 const brandSummary = computed(() => {
   const b = catalog.brands
-  if (!b.length) return 'All'
+  if (!b.length) return t('cat.all')
   if (b.length <= 2) return b.join(', ')
   return `${b[0]} +${b.length - 1}`
 })
@@ -236,7 +233,7 @@ const activeFilters = computed(() => {
   const out = []
   if (catalog.category) out.push({ key: 'c', label: catLabel(catalog.category), remove: () => setCategory('') })
   for (const b of catalog.brands) out.push({ key: 'b' + b, label: b, remove: () => toggleBrand(b) })
-  if (catalog.year) out.push({ key: 'y', label: `Model year ${catalog.year}`, remove: () => { catalog.year = ''; refresh() } })
+  if (catalog.year) out.push({ key: 'y', label: t('cat.modelYear', { year: catalog.year }), remove: () => { catalog.year = ''; refresh() } })
   if (catalog.search.trim()) out.push({ key: 's', label: `"${catalog.search.trim()}"`, remove: () => { catalog.search = ''; refresh() } })
   return out
 })
@@ -269,15 +266,7 @@ function clearAll() {
 
 function catalogIntroLine(category) {
   const c = (category || 'road').toLowerCase()
-  const lines = {
-    race: 'Lightweight race geometry tuned for speed and response.',
-    aero: 'Sleek aero profile built to cut drag and hold speed.',
-    endurance: 'Stable, comfortable geometry for long days in the saddle.',
-    road: 'Versatile road platform for training and everyday miles.',
-    gravel: 'Wide tyre clearance and relaxed handling for mixed surfaces.',
-    mtb: 'Full-suspension trail geometry for climbing and descending off-road.',
-  }
-  return lines[c] ?? lines.road
+  return t(`cat.intro.${['race', 'aero', 'endurance', 'gravel', 'mtb'].includes(c) ? c : 'road'}`)
 }
 
 function filterParams() {
@@ -352,7 +341,7 @@ async function load() {
     const raw = e.response?.data
     const fromJson = typeof raw === 'object' && raw !== null && raw.error
     const htmlErr = typeof raw === 'string' && raw.includes('<')
-    error.value = fromJson ? raw.error : htmlErr ? 'Server error — API did not return JSON.' : 'Failed to load bikes'
+    error.value = fromJson ? raw.error : htmlErr ? t('common.serverError') : t('cat.loadFailed')
   } finally {
     if (seq === loadSeq) loading.value = false
   }

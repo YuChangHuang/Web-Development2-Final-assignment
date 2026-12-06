@@ -1,0 +1,15 @@
+{
+  "legal": "Mentions légales",
+  "updated": "Dernière mise à jour : {date}",
+  "intro": "{name} participe à des programmes d'affiliation. Quand tu cliques sur un bouton {btn} puis achètes quelque chose, la boutique peut verser une commission à {name}. Ton prix reste le même.",
+  "meansH": "Ce que cela signifie pour toi",
+  "means": [
+    "Les liens boutique sont les boutons « Voir le prix ». Ils sont marqués comme sponsorisés et s'ouvrent dans un nouvel onglet.",
+    "Les scores, classements et comparaisons sont calculés uniquement à partir de la géométrie et de tes mesures. Qu'un vélo ait un lien affilié, ou ce que paie une boutique, n'y change rien.",
+    "Tous les liens ne nous rapportent pas d'argent. Certains mènent directement au site d'une marque, sans commission.",
+    "Les prix et les stocks sont fixés par les boutiques et peuvent changer à tout moment. Vérifie toujours le prix final sur le site de la boutique."
+  ],
+  "programsH": "Programmes avec lesquels nous travaillons",
+  "programs": "Nous travaillons avec des magasins de vélo et des marques via des réseaux d'affiliation. Cette page les listera au fur et à mesure.",
+  "email": "E-mail : {email}."
+}

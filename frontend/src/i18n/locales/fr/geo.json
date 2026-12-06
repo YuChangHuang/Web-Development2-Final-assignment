@@ -1,0 +1,127 @@
+{
+  "stack": "Stack",
+  "reach": "Reach",
+  "htaShort": "AD",
+  "rows": {
+    "stack_mm": {
+      "label": "Stack",
+      "help": "Hauteur du haut du tube de direction au-dessus du boîtier de pédalier."
+    },
+    "reach_mm": {
+      "label": "Reach",
+      "help": "Distance horizontale entre le boîtier de pédalier et le haut du tube de direction."
+    },
+    "str": {
+      "label": "Stack ÷ reach",
+      "help": "Au-dessus de 1,5 c'est redressé, en dessous de 1,4 c'est sportif."
+    },
+    "top_tube_eff_mm": {
+      "label": "Tube horizontal",
+      "sub": "effectif",
+      "help": "Distance horizontale entre la ligne du tube de selle et le haut du tube de direction."
+    },
+    "seat_tube_mm": {
+      "label": "Tube de selle",
+      "help": "Longueur le long du tube de selle depuis le boîtier."
+    },
+    "seat_tube_angle": {
+      "label": "Angle de selle",
+      "help": "Plus droit, il avance tes hanches au-dessus des pédales."
+    },
+    "head_tube_mm": {
+      "label": "Tube de direction",
+      "help": "Un tube de direction plus long relève le cintre."
+    },
+    "standover_mm": {
+      "label": "Hauteur d'enjambement",
+      "help": "Hauteur du tube horizontal au-dessus du sol."
+    },
+    "head_tube_angle": {
+      "label": "Angle de direction",
+      "help": "Plus ouvert, c'est plus calme ; plus droit, plus vif."
+    },
+    "fork_offset_mm": {
+      "label": "Déport de fourche",
+      "help": "Distance entre l'axe avant et l'axe de direction."
+    },
+    "trail_mm": {
+      "label": "Chasse",
+      "help": "Plus de chasse donne une direction plus stable. Les vélos de route sont vers 55–62 mm."
+    },
+    "flop_mm": {
+      "label": "Wheel flop",
+      "help": "À quel point la roue avant veut tomber dans le virage à basse vitesse."
+    },
+    "wheelbase_mm": {
+      "label": "Empattement",
+      "help": "Plus long, c'est plus stable ; plus court, plus agile."
+    },
+    "front_center_mm": {
+      "label": "Front center",
+      "help": "Boîtier à axe avant ; trop court, ton pied peut toucher la roue en virage."
+    },
+    "chainstay_length_mm": {
+      "label": "Base",
+      "help": "Boîtier de pédalier à axe arrière."
+    },
+    "bb_drop_mm": {
+      "label": "Drop du boîtier",
+      "help": "De combien le boîtier est sous les axes."
+    },
+    "bb_height_mm": {
+      "label": "Hauteur du boîtier",
+      "help": "Boîtier au-dessus du sol avec les pneus d'origine."
+    },
+    "fork_length_mm": {
+      "label": "Longueur de fourche",
+      "sub": "axe à té",
+      "help": "Axe avant jusqu'au bas du tube de direction."
+    },
+    "tyre_mm": {
+      "label": "Pneu d'origine",
+      "help": "Largeur du pneu avec lequel le vélo est vendu."
+    },
+    "tyre_max_mm": {
+      "label": "Passage de pneu",
+      "help": "Pneu le plus large accepté selon la marque."
+    }
+  },
+  "groups": {
+    "fit": {
+      "title": "Position",
+      "blurb": "Où arrivent tes mains et tes hanches"
+    },
+    "handling": {
+      "title": "Comportement",
+      "blurb": "Direction vive ou calme"
+    },
+    "bb": {
+      "title": "Boîtier & roues",
+      "blurb": "Hauteur, fourche et pneus"
+    }
+  },
+  "measure": {
+    "ct": "axe au sommet",
+    "cc": "axe à axe",
+    "ctt": "au centre du tube horizontal"
+  },
+  "showDim": "Afficher une cote sur le dessin",
+  "caption": "Géométrie de chaque taille. Valeurs publiées en texte normal, valeurs calculées par Ride Lab soulignées en pointillé.",
+  "size": "Taille",
+  "calcTitle": "Calculé par Ride Lab à partir des valeurs publiées",
+  "notPublished": "Non publié",
+  "swipe": "Fais défiler pour plus de tailles →",
+  "keyPub": "publié par la marque",
+  "keyCalc": "calculé par Ride Lab à partir de ces valeurs",
+  "keyNone": "non publié",
+  "keyBar": "augmente avec la taille",
+  "overlayNote": "Schéma d'après stack, reach et angles ; le point est le haut du tube de direction.",
+  "overlayAria": "Superposition des géométries :",
+  "overlayItem": "{name} stack {stack} mm reach {reach} mm",
+  "calculated": "calculé",
+  "toScale": "Dessiné à l'échelle d'après le tableau de cette taille",
+  "dashed": "Tubes en pointillé : longueur non publiée, dessinée avec des valeurs typiques.",
+  "allPublished": "Chaque tube dessiné d'après les valeurs publiées.",
+  "drawingAria": "Dessin de la taille {size} : stack {stack} mm, reach {reach} mm",
+  "drawingShowing": ", montrant {label} {value}"
+}

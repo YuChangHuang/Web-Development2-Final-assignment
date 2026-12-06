@@ -1,0 +1,168 @@
+{
+  "fields": {
+    "height_cm": {
+      "label": "Altura",
+      "help": "Descalzo, de pie contra una pared."
+    },
+    "inseam_cm": {
+      "label": "Entrepierna",
+      "help": "Del suelo a la parte superior de un libro subido entre las piernas."
+    },
+    "shoulder_width_cm": {
+      "label": "Ancho de hombros",
+      "help": "Entre los puntos óseos de arriba de ambos hombros. Determina el ancho del manillar."
+    },
+    "weight_kg": {
+      "label": "Peso",
+      "help": "Solo se usa para la presión de los neumáticos."
+    }
+  },
+  "choices": {
+    "riding_style": {
+      "label": "Estilo",
+      "help": "Cuánto te gusta ir estirado y bajo en la bici.",
+      "options": {
+        "race": {
+          "title": "Competición",
+          "sub": "Estirado y bajo"
+        },
+        "sport": {
+          "title": "Deportivo",
+          "sub": "Intermedio"
+        },
+        "comfort": {
+          "title": "Confort",
+          "sub": "Erguido"
+        }
+      }
+    },
+    "experience": {
+      "label": "Experiencia",
+      "help": "En bici de carretera, gravel o montaña.",
+      "options": {
+        "new": {
+          "title": "Nuevo",
+          "sub": "Es mi primera"
+        },
+        "some": {
+          "title": "Algo",
+          "sub": "Una temporada o más"
+        },
+        "experienced": {
+          "title": "Con experiencia",
+          "sub": "Varios años"
+        }
+      }
+    },
+    "flexibility": {
+      "label": "Flexibilidad",
+      "help": "De pie con las piernas rectas, ¿hasta dónde llegas?",
+      "options": {
+        "low": {
+          "title": "Rodillas o espinillas",
+          "sub": "Rígido"
+        },
+        "medium": {
+          "title": "Tobillos o dedos",
+          "sub": "Normal"
+        },
+        "high": {
+          "title": "Palmas en el suelo",
+          "sub": "Flexible"
+        }
+      }
+    }
+  },
+  "pain": {
+    "back": "Zona lumbar",
+    "neck": "Cuello u hombros",
+    "hands": "Manos o muñecas (entumecimiento, dolor)",
+    "knees": "Rodillas",
+    "saddle": "Zona del sillín (dolor, entumecimiento)"
+  },
+  "tips": {
+    "default": {
+      "title": "Haz clic en un campo para empezar",
+      "text": "El dibujo te sigue por el formulario y muestra exactamente qué medir. Quítate los zapatos y mide todo dos veces; si dos resultados difieren más de 1 cm, mide una tercera vez."
+    },
+    "height_cm": {
+      "title": "Altura",
+      "steps": [
+        "Quítate los zapatos. Ponte con talones, espalda y cabeza contra una pared.",
+        "Apoya un libro plano sobre tu cabeza, tocando la pared, y marca su parte inferior.",
+        "Mide desde el suelo hasta la marca."
+      ]
+    },
+    "inseam_cm": {
+      "title": "Entrepierna: la que más importa",
+      "steps": [
+        "Descalzo, espalda contra la pared, pies separados unos 15 cm.",
+        "Pon un libro de tapa dura entre las piernas, con el lomo hacia arriba, y súbelo con firmeza como haría un sillín.",
+        "Marca la parte superior del lomo en la pared y mide desde el suelo hasta la marca."
+      ]
+    },
+    "shoulder_width_cm": {
+      "title": "Ancho de hombros",
+      "steps": [
+        "Busca el punto óseo en la parte superior exterior de cada hombro. Levanta un poco el brazo y palpa el borde.",
+        "Mide en línea recta entre los dos puntos. Es más fácil si alguien mide por detrás."
+      ]
+    },
+    "weight_kg": {
+      "title": "Peso",
+      "text": "Solo se usa para sugerir la presión de los neumáticos. Nunca cambia tu talla."
+    },
+    "riding_style": {
+      "title": "Estilo",
+      "text": "Competición baja el manillar y lo aleja; confort lo sube y lo acerca. Elige cómo quieres rodar, no lo rápido que vas."
+    },
+    "experience": {
+      "title": "Experiencia",
+      "text": "Los ciclistas nuevos suelen sentirse más seguros un poco más erguidos. Siempre puedes bajar el manillar más adelante."
+    },
+    "flexibility": {
+      "title": "Flexibilidad",
+      "text": "Ponte de pie con las piernas rectas y baja las manos. Cuanto más llegues, más estirada y baja será la posición que puedes mantener."
+    },
+    "pain": {
+      "title": "Dolor o lesiones antiguas",
+      "text": "El dolor de espalda, cuello y manos te lleva a una posición más erguida. Cada uno añade también consejos a tu resultado."
+    }
+  },
+  "eyebrow": "Paso 01 · Tu cuerpo",
+  "title": "Medidas corporales",
+  "savedAccount": "Guardado en tu cuenta. Solo la altura y la entrepierna son obligatorias.",
+  "noAccount": "Sin necesidad de cuenta. Tus medidas se guardan solo en este navegador.",
+  "otherDevices": "para tenerlas en otros dispositivos.",
+  "filled": "Hemos rellenado las medidas guardadas en este navegador. Pulsa Guardar para conservarlas en tu cuenta.",
+  "s1": "Tu cuerpo",
+  "s1sub": "Descalzo, en centímetros. Solo la altura y la entrepierna son obligatorias.",
+  "optional": "Opcional",
+  "requiredTag": "Obligatorio",
+  "s2": "Cómo ruedas",
+  "s2sub": "Esto determina lo estirada y baja que es la posición.",
+  "s3": "Dolor o lesiones antiguas",
+  "s3sub": "Opcional. Para el dolor de espalda, cuello y manos elegimos una posición más erguida y añadimos consejos a tu resultado.",
+  "consent": "Guardar mis medidas (y el dolor que he marcado) en mi cuenta para usarlas más tarde. Puedo eliminarlas cuando quiera.",
+  "howHandle": "Cómo las tratamos",
+  "seeFit": "Ver qué bicis te quedan bien",
+  "requiredFilled": "obligatorios rellenados",
+  "howTo": "Cómo medir",
+  "live": "En vivo",
+  "consentErr": "Marca la casilla para que podamos guardar tus medidas en tu cuenta.",
+  "checkFields": "Revisa los campos marcados.",
+  "savedBrowser": "Guardado en este navegador.",
+  "blocked": "Tu navegador bloqueó el guardado. Aun así puedes ver los resultados esta vez.",
+  "updated": "Actualizado.",
+  "saved": "Guardado.",
+  "saveFailed": "Error al guardar",
+  "confirmDelete": "¿Eliminar tus medidas?",
+  "deletedBrowser": "Eliminado de este navegador.",
+  "deleted": "Eliminado.",
+  "deleteFailed": "Error al eliminar",
+  "required": "Obligatorio.",
+  "between": "Debe estar entre {lo} y {hi}.",
+  "inseamMistake": "Una entrepierna del {pct} % de tu altura es casi seguro un error de medida. La mayoría de la gente está entre el 43 % y el 49 %.",
+  "inseamOdd": "Tu entrepierna es el {pct} % de tu altura; la mayoría está entre el 43 % y el 49 %. Vuelve a medir para asegurarte.",
+  "armOdd": "La envergadura suele estar a pocos cm de tu altura. Vuelve a medir para asegurarte."
+}

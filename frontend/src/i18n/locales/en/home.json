@@ -1,0 +1,106 @@
+{
+  "hero": {
+    "eyebrow": "Bike sizing from real geometry",
+    "title": "Find the size{br}that {fits}",
+    "fits": "fits.",
+    "lead": "Height and inseam in. The right size of 20 road, gravel and mountain bikes out, from the brands' own geometry. Free, no account needed.",
+    "bikeAlt": "Illustration of a modern aero road bike, with its stack and reach marked"
+  },
+  "ticker": [
+    "20 bikes",
+    "Brands' own geometry",
+    "Stack and reach",
+    "Free, no account"
+  ],
+  "tools": {
+    "eyebrow": "01 — The toolkit",
+    "title": "Everything for the right fit"
+  },
+  "cards": {
+    "size": "The best size of every bike for your body, with the reasons.",
+    "start": "Start",
+    "compare": "Two or three bikes side by side, and how each one fits you.",
+    "tyre": "Front and rear starting pressure for your weight, tyres and roads.",
+    "calculate": "Calculate",
+    "catalogue": "Geometry for every size, straight from the manufacturers.",
+    "browse": "Browse",
+    "myBikes": "Keep track of your own bikes and their setup.",
+    "viewMyBikes": "View my bikes"
+  },
+  "quick": {
+    "eyebrow": "02 — Quick fit",
+    "title": "What size{br}am I?",
+    "submit": "Show my sizes →",
+    "savedLocal": "Saved in this browser only.",
+    "howMeasure": "How to measure your inseam",
+    "signedIn": "We use the measurements saved in your account.",
+    "update": "Update my measurements"
+  },
+  "report": {
+    "sheetTitle": "SIZING REPORT",
+    "yourBike": "Your bike",
+    "stamp": "FITS",
+    "eyebrow": "03 — Sizing report",
+    "title": "Your full fit,{br}on one page",
+    "text": "Stem length, spacers, saddle height, setback, bar width and crank length for every bike that fits you. A PDF to take to the shop.",
+    "one": "One report",
+    "pass": "6 months unlimited",
+    "cta": "Get the report",
+    "rows": [
+      "Stem length",
+      "Spacers",
+      "Saddle height",
+      "Saddle setback",
+      "Bar width",
+      "Crank length"
+    ]
+  },
+  "why": {
+    "title": "Why Ride Lab",
+    "lede": "Every size we recommend is calculated, not guessed: published frame geometry, your measurements and joint angles measured in recent bike-fit research. Here is the method in short; the full version, with every formula and a live model, is on its own page.",
+    "numbers": {
+      "title": "Brands' own numbers",
+      "text": "Every size uses the geometry chart the manufacturer publishes, with the source and the date we checked it."
+    },
+    "stack": {
+      "title": "Stack and reach first",
+      "text": "Not the sticker size. Size names differ between brands; stack and reach, measured from the bottom bracket, do not."
+    },
+    "noPaid": {
+      "title": "No paid placement",
+      "text": "Affiliate links never change which size we recommend. The score comes only from geometry and your body."
+    }
+  },
+  "method": {
+    "title": "The method",
+    "tag": "Virtual-rider model · 4 steps",
+    "builtOn": "Built on",
+    "note": "A well-founded starting point, not a replacement for a professional bike fit: saddle, shoes and how your body moves can change the right setup by a few millimetres.",
+    "full": "The full method",
+    "steps": {
+      "A": {
+        "title": "Saddle height",
+        "text": "A leg model built from your height and inseam finds the saddle height that bends your knee 36° at the bottom of the stroke, so crank length, seat angle and foot length all count."
+      },
+      "B": {
+        "title": "Saddle position",
+        "text": "On road and gravel bikes the saddle sits along the frame's own seat angle. Mountain bikes use a fixed 76.5°, because brands measure their seat angles at very different saddle heights."
+      },
+      "C": {
+        "title": "Hand position",
+        "text": "Reach as a share of your height and drop as a share of saddle height, the measures of a 2021 study of 50 trained cyclists, moved by riding style, flexibility, experience and pain."
+      },
+      "D": {
+        "title": "Frame check",
+        "text": "For each size we try every stem length (10 mm steps) and spacer stack (5 mm steps) along the real head angle. Good fit: hands within about 12 mm of the target with normal parts."
+      }
+    }
+  },
+  "figures": {
+    "models": "Bike models",
+    "sizes": "Frame sizes",
+    "setups": "Setups tested per size",
+    "upTo": "up to {n}",
+    "knee": "Knee angle target"
+  }
+}

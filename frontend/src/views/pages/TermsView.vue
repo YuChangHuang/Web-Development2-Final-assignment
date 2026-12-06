@@ -1,6 +1,7 @@
 <template>
-  <PageHeader compact eyebrow="Legal" title="Terms of use" :lead="'Last updated: ' + SITE.legalLastUpdated" />
+  <PageHeader compact :eyebrow="$t('aff.legal')" :title="$t('footer.terms')" :lead="$t('aff.updated', { date: SITE.legalLastUpdated })" />
   <article class="legal-page">
+    <EnglishOnlyNote />
     <!-- GUESS: a plain-language starting point, not legal advice. Have it checked before launch. -->
 
     <p>By using {{ SITE.name }} you agree to these terms. If you do not agree, please do not use the site.</p>
@@ -74,5 +75,6 @@
 </template>
 
 <script setup>
+import EnglishOnlyNote from '@/components/EnglishOnlyNote.vue'
 import { SITE } from '@/siteInfo'
 </script>

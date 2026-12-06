@@ -1,0 +1,14 @@
+{
+  "geoLegend": "Geometria del telaio (mm / °)",
+  "geoHelp": "Lascia vuoto per usare la tabella pubblicata della taglia scelta. Compila solo per correggerla o se la tua bici non è in elenco.",
+  "partsLegend": "Componenti della tua bici (usati dal report sulla taglia)",
+  "partsHelp": "Scegliendo la versione che hai comprato si compila ciò con cui è arrivata la bici. Hai cambiato qualcosa? Modifica quel campo: lo segniamo come modificato e il report usa il tuo valore. “Ripristina di serie” rimette il componente originale.",
+  "dates": "Date",
+  "purchase": "Data di acquisto",
+  "lastService": "Ultimo tagliando",
+  "nickname": "Soprannome",
+  "nickPh": "es. Bici di tutti i giorni, bici da gara",
+  "notes": "Note",
+  "notesPh": "Pressione gomme, ritocchi all'assetto, eventi…",
+  "nickHelp": "Mostrato nel tuo elenco e nelle classifiche."
+}

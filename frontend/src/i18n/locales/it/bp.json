@@ -1,0 +1,16 @@
+{
+  "choose": "Scegli",
+  "notListed": "Non in elenco",
+  "typeOwn": "Inserisci qui sotto stack e reach del tuo telaio (dalla tabella geometrie del marchio) e indica ogni componente tu stesso.",
+  "askAdd": "Puoi anche {link}.",
+  "askLink": "chiederci di aggiungere la tua bici",
+  "version": "Versione acquistata",
+  "versionHint": "I marchi vendono ogni modello in più versioni (per esempio Comp, Expert, Pro, S-Works) con componenti diversi. Scegli la tua e inseriamo i componenti di serie, in taglia {size}.",
+  "frameset": "Kit telaio o montaggio personale",
+  "noStock": "Non abbiamo ancora i componenti di serie della {name}.",
+  "enterParts": "Inserisci i componenti della tua bici nell'elenco qui sotto (lunghezza attacco, larghezza manubrio e lunghezza pedivelle contano di più per il report). La geometria è già compilata.",
+  "loaded": "Componenti di serie caricati",
+  "loadedFrom": "{build}, taglia {size}, dalla {link} (verificato il {date}). Modifica qui sotto ogni componente diverso sulla tua bici.",
+  "specPage": "scheda tecnica {brand}",
+  "noGeo": "Abbiamo i componenti per questa taglia ma non ancora la tabella geometrie: inserisci qui sotto stack e reach."
+}

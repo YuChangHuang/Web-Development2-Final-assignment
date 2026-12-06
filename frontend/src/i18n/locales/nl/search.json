@@ -1,0 +1,15 @@
+{
+  "label": "Fietsen zoeken",
+  "placeholder": "Merk, model of jaar — bv. Tarmac SL8, Canyon 2024, gravel",
+  "loadError": "De fietslijst kon niet worden geladen. Probeer het zo opnieuw.",
+  "loading": "Fietsen worden geladen…",
+  "byBrand": "Bladeren per merk",
+  "tip": "Tip",
+  "tipText": "Typ een deel van de naam. Voeg een jaar toe voor die generatie (“Tarmac 2020”), of een type (“gravel”, “aero”).",
+  "noMatch": "Geen fiets gevonden voor “{q}”. Controleer de spelling, of",
+  "browse": "blader door de catalogus",
+  "inCompare": "· in je vergelijking",
+  "sizesOf": "Maten van {name}",
+  "foot": "Kies een framemaat om hem toe te voegen. Je kunt de maat later wijzigen.",
+  "addBike": "Fiets toevoegen"
+}

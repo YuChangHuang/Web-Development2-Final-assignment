@@ -1,35 +1,35 @@
 <template>
   <PageHeader
     v-if="bike"
-    :eyebrow="`${bike.category} · ${bikeYears(bike) || 'year n/a'} · ${bike.wheel_size || 'geometry'}`"
+    :eyebrow="`${catName(bike.category)} · ${bikeYears(bike) || t('bike.yearNa')} · ${bike.wheel_size || t('bike.geometry')}`"
   >
     <template #title>
       <span class="bd-brand">{{ bike.brand }}</span>
       {{ bike.model }}
     </template>
     <template #aside>
-      <router-link to="/bikes" class="bd-back">← All bikes</router-link>
+      <router-link to="/bikes" class="bd-back">{{ t('bike.allBikes') }}</router-link>
     </template>
   </PageHeader>
   <div>
-    <p v-if="loading" class="text-secondary">Loading…</p>
+    <p v-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <article v-else-if="bike">
       <div class="row g-4 g-lg-5">
         <div class="col-lg-7 min-w-0">
           <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
-            <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
+            <span class="bd-media__tag">{{ t('bike.size', { size: bike.frame_size ?? '—' }) }}</span>
             <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" fetchpriority="high" decoding="async" />
           </div>
         </div>
         <div class="col-lg-5">
           <div class="bike-size-row">
-            <span class="bd-label">Frame size</span>
+            <span class="bd-label">{{ t('bike.frameSize') }}</span>
             <div
               v-if="hasMultipleSizes"
               class="d-flex flex-wrap gap-1 mt-2 bike-size-buttons"
               role="group"
-              aria-label="Frame size"
+              :aria-label="t('bike.frameSize')"
             >
               <button
                 v-for="opt in sizeOptions"
@@ -45,77 +45,77 @@
             </div>
             <p v-else class="bd-single">{{ bike.frame_size ?? '—' }}</p>
             <p v-if="hasMultipleSizes" class="small text-secondary mt-2 mb-0">
-              Tap a size to update the geometry below.
+              {{ t('bike.tapSize') }}
             </p>
             <div class="bd-compare">
               <CompareButton :bike="bike" exact variant="detail" />
               <router-link v-if="compare.count" :to="{ path: '/compare', query: { ids: compare.ids.join(',') } }" class="bd-compare__open">
-                Open compare ({{ compare.count }}) →
+                {{ t('cmp.open') }} ({{ compare.count }}) →
               </router-link>
             </div>
           </div>
           <section class="bd-fit" aria-live="polite">
-            <span class="bd-label">Your size</span>
-            <p v-if="fitLoading" class="small text-secondary mt-2 mb-0">Working out your size…</p>
+            <span class="bd-label">{{ t('bike.yourSize') }}</span>
+            <p v-if="fitLoading" class="small text-secondary mt-2 mb-0">{{ t('bike.working') }}</p>
             <template v-else-if="fit && fit.best_id">
               <div class="bd-fit__result">
                 <span class="bd-fit__size">{{ fit.best_size }}</span>
                 <FitVerdict :verdict="fit.best_verdict" />
               </div>
               <p class="small mb-2">
-                <template v-if="isSizeActive(fit.best_id)">This is the size that fits you best.</template>
+                <template v-if="isSizeActive(fit.best_id)">{{ t('bike.bestHere') }}</template>
                 <template v-else>
-                  You are looking at size {{ bike.frame_size }}.
+                  {{ t('bike.lookingAt', { size: bike.frame_size }) }}
                   <button type="button" class="btn-link-inline" @click="selectSize(fit.best_id)">
-                    Show size {{ fit.best_size }}
+                    {{ t('bike.showSize', { size: fit.best_size }) }}
                   </button>
                 </template>
               </p>
               <ul v-if="bestReasons.length" class="bd-fit__reasons small text-secondary">
-                <li v-for="r in bestReasons" :key="r">{{ r }}</li>
+                <li v-for="r in bestReasons" :key="r">{{ $srv(r) }}</li>
               </ul>
               <p class="small mb-0">
-                <router-link :to="{ path: '/premium' }">Get the stem, spacers and saddle height for this bike</router-link>
-                · <button type="button" class="btn-link-inline" @click="editMeasurements">Change my measurements</button>
+                <router-link :to="{ path: '/premium' }">{{ t('bike.getSetup') }}</router-link>
+                · <button type="button" class="btn-link-inline" @click="editMeasurements">{{ t('bike.changeMeasurements') }}</button>
               </p>
             </template>
             <template v-else-if="fit">
-              <p class="small mt-2 mb-0">This model has no size we can score for you. Try the <router-link to="/ranking">size finder</router-link>.</p>
+              <i18n-t keypath="bike.noScore" tag="p" class="small mt-2 mb-0" scope="global"><template #link><router-link to="/ranking">{{ t('bike.sizeFinder') }}</router-link></template></i18n-t>
             </template>
             <form v-else class="bd-fit__form" @submit.prevent="submitQuickFit">
-              <p class="small text-secondary mt-1 mb-2">Enter your height and inseam to see which size of this bike fits you. Free, no account.</p>
+              <p class="small text-secondary mt-1 mb-2">{{ t('bike.enterPrompt') }}</p>
               <div class="d-flex gap-2 align-items-end flex-wrap">
                 <label class="bd-fit__field">
-                  <span>Height (cm)</span>
+                  <span>{{ t('common.heightCm') }}</span>
                   <input v-model.number="quick.height_cm" type="number" inputmode="decimal" min="120" max="220" required class="form-control" />
                 </label>
                 <label class="bd-fit__field">
-                  <span>Inseam (cm)</span>
+                  <span>{{ t('common.inseamCm') }}</span>
                   <input v-model.number="quick.inseam_cm" type="number" inputmode="decimal" min="50" max="110" required class="form-control" />
                 </label>
-                <button type="submit" class="btn btn-accent">Show my size</button>
+                <button type="submit" class="btn btn-accent">{{ t('bike.showMySize') }}</button>
               </div>
               <p v-if="quickError" class="small text-danger mt-2 mb-0">{{ quickError }}</p>
               <p class="small text-secondary mt-2 mb-0">
-                Not sure how to measure your inseam? <router-link to="/body-measurements">See the guide</router-link>.
+                {{ t('bike.notSureInseam') }} <router-link to="/body-measurements">{{ t('bike.seeGuide') }}</router-link>.
               </p>
             </form>
           </section>
           <div v-if="offers.length" class="bd-buy">
-            <h2 class="bd-label mb-2">Where to buy</h2>
+            <h2 class="bd-label mb-2">{{ t('bike.whereBuy') }}</h2>
             <ShopLinks :offers="offers" source="detail" />
           </div>
-          <dl class="bd-specs" :aria-label="`Key numbers, size ${bike.frame_size ?? ''}`">
+          <dl class="bd-specs" :aria-label="t('bike.keyNumbers', { size: bike.frame_size ?? '' })">
             <div v-for="row in specs" :key="row.label" class="bd-specs__tile" :class="{ 'is-calc': row.calc }">
               <dt>{{ row.label }}</dt>
               <dd>{{ row.value }}<small v-if="row.unit">{{ row.unit }}</small></dd>
             </div>
           </dl>
           <p class="bd-specs__more small text-secondary">
-            Size {{ bike.frame_size }}. <a href="#geometry" @click.prevent="scrollToChart">Full chart with every size ↓</a>
+            {{ t('bike.size', { size: bike.frame_size }) }}. <a href="#geometry" @click.prevent="scrollToChart">{{ t('bike.fullChart') }}</a>
           </p>
           <router-link :to="{ path: '/ranking', query: { type: discipline } }" class="btn btn-outline-dark w-100 mt-3">
-            Compare your size across all {{ disciplineLabel }} bikes →
+            {{ t('bike.compareAll.' + discipline) }}
           </router-link>
           <FitFeedback
             v-if="sizeOptions.length"
@@ -124,26 +124,26 @@
             :sizes="sizeOptions"
             :predicted-id="fit?.best_id ?? null"
           />
-          <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">Note: {{ bike.data_note }}</p>
+          <p v-if="bike.data_note" class="small text-secondary mt-3 mb-1">{{ t('bike.note') }} {{ bike.data_note }}</p>
           <p class="small text-secondary mt-2 mb-0">
-            A dash means the brand does not publish this value.
+            {{ t('bike.dash') }}
             <template v-if="safeSourceUrl">
-              Geometry source:
+              {{ t('bike.source') }}
               <a :href="safeSourceUrl" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a><template v-if="checkedOn">,
-                checked {{ checkedOn }}</template>.
+                {{ t('bike.checked', { date: checkedOn }) }}</template>.
             </template>
             <template v-if="detailSourceUrl && detailSourceUrl !== safeSourceUrl">
-              Full chart from <a :href="detailSourceUrl" target="_blank" rel="noopener nofollow">{{ hostOf(detailSourceUrl) }}</a>.
+              {{ t('bike.chartFrom') }} <a :href="detailSourceUrl" target="_blank" rel="noopener nofollow">{{ hostOf(detailSourceUrl) }}</a>.
             </template>
-            Brands sometimes change geometry between model years, so check the brand's own chart before you buy.
+            {{ t('bike.changeYears') }}
           </p>
         </div>
       </div>
       <section v-if="variants.length" id="geometry" class="bd-all">
-        <span class="rl-eyebrow">Geometry chart</span>
-        <h2 class="bd-all__title">{{ title }}, every number</h2>
+        <span class="rl-eyebrow">{{ t('bike.chartEyebrow') }}</span>
+        <h2 class="bd-all__title">{{ t('bike.everyNumber', { name: title }) }}</h2>
         <p class="bd-all__lede">
-          Point at a row to see it on the drawing. Tap a size to redraw the frame at that size.
+          {{ t('bike.pointRow') }}
         </p>
         <GeometryChart
           :variants="variants"
@@ -151,16 +151,17 @@
           :your-id="fit?.best_id ?? null"
           @select="selectSize"
         />
-        <p class="small text-secondary mt-3 mb-0">
-          Not sure which size? See the <router-link :to="`/size-guide/${slugify(bike.brand + ' ' + bike.model)}`">{{ title }} size guide by height</router-link>,
-          or <router-link to="/ranking">find my size</router-link> to compare your body with every size.
-        </p>
+        <i18n-t keypath="bike.notSure" tag="p" class="small text-secondary mt-3 mb-0" scope="global">
+          <template #guide><router-link :to="`/size-guide/${slugify(bike.brand + ' ' + bike.model)}`">{{ t('bike.guideLink', { name: title }) }}</router-link></template>
+          <template #find><router-link to="/ranking">{{ t('bike.findLink') }}</router-link></template>
+        </i18n-t>
       </section>
     </article>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { bikeYears } from '@/utils/catalogueBikeLabel'
 import { bikePath, setPageMeta, slugify } from '@/utils/seo'
@@ -176,6 +177,9 @@ import { checkMeasurements, loadGuestMeasurements, measurementParams, saveGuestM
 import { track } from '@/utils/track'
 import CompareButton from '@/components/CompareButton.vue'
 import { useCompareStore } from '@/stores/compare'
+import { localeTag } from '@/i18n'
+
+const { t, te, locale } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -186,7 +190,7 @@ const offers = ref([])
 const sizeOptions = ref([])
 const loading = ref(true)
 const error = ref('')
-/** Avoid full-page "Loading…" when switching size in-place (router.replace). */
+/** Avoid full-page t('common.loading') when switching size in-place (router.replace). */
 const skipLoadingOnce = ref(false)
 
 const auth = useAuthStore()
@@ -201,7 +205,7 @@ const discipline = computed(() => {
   const c = bike.value?.category
   return c === 'gravel' || c === 'mtb' ? c : 'road'
 })
-const disciplineLabel = computed(() => ({ road: 'road', gravel: 'gravel', mtb: 'mountain' })[discipline.value])
+const catName = (c) => (c && te(`common.category.${c}`) ? t(`common.category.${c}`) : c)
 
 const bestReasons = computed(() => {
   const best = fit.value?.sizes?.find((s) => Number(s.id) === Number(fit.value.best_id))
@@ -294,7 +298,7 @@ const checkedOn = computed(() => {
   const d = bike.value?.checked_on
   if (!d) return ''
   const date = new Date(d + 'T00:00:00')
-  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(localeTag(), { day: 'numeric', month: 'short', year: 'numeric' })
 })
 
 const sourceHost = computed(() => {
@@ -381,7 +385,7 @@ async function loadBike() {
     bike.value = null
     variants.value = []
     sizeOptions.value = []
-    error.value = e.response?.data?.error || 'Not found'
+    error.value = e.response?.data?.error || t('common.notFound')
   } finally {
     loading.value = false
   }
@@ -415,7 +419,7 @@ watch(
 
 // Readable URL, title and description once the bike is known. Every size of a model points
 // search engines at the model's first size, so the model is listed once.
-watch([bike, sizeOptions], ([b]) => {
+watch([bike, sizeOptions, locale], ([b]) => {
   if (!b) return
   const path = bikePath(b)
   if (route.path !== path) router.replace({ path, query: route.query, hash: route.hash })
@@ -423,10 +427,11 @@ watch([bike, sizeOptions], ([b]) => {
   const canonical = first && first.id !== b.id ? bikePath({ ...b, id: first.id, frame_size: first.frame_size }) : path
   const sizes = sizeOptions.value.map((s) => s.frame_size).filter(Boolean)
   setPageMeta({
-    title: `${b.brand} ${b.model} geometry${b.frame_size ? ', size ' + b.frame_size : ''}`,
-    description: `${b.brand} ${b.model}${b.year ? ' (' + bikeYears(b) + ')' : ''} geometry: stack, reach and angles${
-      sizes.length > 1 ? ' for sizes ' + sizes.join(', ') : ''
-    }. Check which size fits you.`,
+    title: t('bike.metaTitle', { name: `${b.brand} ${b.model}` }) + (b.frame_size ? t('bike.metaSize', { size: b.frame_size }) : ''),
+    description: t(sizes.length > 1 ? 'bike.metaDescSizes' : 'bike.metaDesc', {
+      name: `${b.brand} ${b.model}${b.year ? ' (' + bikeYears(b) + ')' : ''}`,
+      sizes: sizes.join(', '),
+    }),
     path: canonical,
   })
 })

@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Garage",
+  "lead": "Je fietsen zoals ze echt zijn: de standaardonderdelen plus elk onderdeel dat je hebt vervangen. Het maatrapport controleert ze onderdeel voor onderdeel.",
+  "passLimit": "Met je pas: tot 10 opgeslagen setups.",
+  "freeLimit": "Gratis: tot 3 setups. De pas van 6 maanden staat er 10 toe.",
+  "addSetup": "Setup toevoegen",
+  "newSetup": "Nieuwe setup",
+  "newHelp": "Vul je echte maten en datums in. Lege velden blijven leeg; gekoppelde cataloguswaarden worden alleen gebruikt waar je zelf niets invult (zie effectieve geometrie op de detailpagina).",
+  "saveSetup": "Setup opslaan",
+  "loadingSetups": "Je setups worden geladen…",
+  "none": "Nog geen setups. Gebruik {btn} om je eerste fiets op te slaan.",
+  "noImage": "Geen afbeelding",
+  "untitled": "Naamloos",
+  "changed": "{n} gewijzigd",
+  "stock": "Standaard",
+  "standalone": "Losstaand — voeg geometrie toe of koppel een catalogusfiets voor de volledige context.",
+  "frame": "Frame {size}",
+  "purchased": "Gekocht {date}",
+  "service": "Onderhoud {date}",
+  "loadFailed": "Laden mislukt",
+  "createFailed": "Aanmaken mislukt",
+  "confirmDelete": "Deze setup verwijderen?"
+}

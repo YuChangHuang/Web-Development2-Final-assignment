@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Garage",
+  "lead": "Tes vélos tels qu'ils sont vraiment : les pièces d'origine, plus chaque pièce que tu as changée. Le rapport de taille les vérifie pièce par pièce.",
+  "passLimit": "Avec ton pass : jusqu'à 10 réglages enregistrés.",
+  "freeLimit": "Gratuit : jusqu'à 3 réglages. Le pass de 6 mois en permet 10.",
+  "addSetup": "Ajouter un réglage",
+  "newSetup": "Nouveau réglage",
+  "newHelp": "Ajoute tes mesures réelles et tes dates. Les champs laissés vides restent vides ; les données du catalogue liées ne servent que là où tu ne saisis rien (voir la géométrie effective sur la page détail).",
+  "saveSetup": "Enregistrer le réglage",
+  "loadingSetups": "Chargement de tes réglages…",
+  "none": "Pas encore de réglage. Utilise {btn} pour enregistrer ton premier vélo.",
+  "noImage": "Pas d'image",
+  "untitled": "Sans titre",
+  "changed": "{n} modifié(s)",
+  "stock": "Origine",
+  "standalone": "Indépendant — ajoute une géométrie ou lie un vélo du catalogue pour le contexte complet.",
+  "frame": "Cadre {size}",
+  "purchased": "Acheté le {date}",
+  "service": "Entretien le {date}",
+  "loadFailed": "Échec du chargement",
+  "createFailed": "Création impossible",
+  "confirmDelete": "Supprimer ce réglage ?"
+}

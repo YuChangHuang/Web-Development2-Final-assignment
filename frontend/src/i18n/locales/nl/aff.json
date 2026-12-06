@@ -1,0 +1,15 @@
+{
+  "legal": "Juridisch",
+  "updated": "Laatst bijgewerkt: {date}",
+  "intro": "{name} neemt deel aan affiliateprogramma's. Als je op een {btn}-knop klikt en daarna iets koopt, betaalt de winkel {name} mogelijk een commissie. De prijs die jij betaalt blijft gelijk.",
+  "meansH": "Wat dit voor jou betekent",
+  "means": [
+    "Winkellinks zijn de knoppen 'Prijs bekijken'. Ze zijn gemarkeerd als gesponsord en openen in een nieuw tabblad.",
+    "Pasvormscores, ranglijsten en vergelijkingen worden alleen berekend uit de fietsgeometrie en jouw maten. Of een fiets een affiliatelink heeft, of hoeveel een winkel betaalt, verandert daar niets aan.",
+    "Niet elke link levert ons geld op. Sommige gaan zonder commissie rechtstreeks naar de website van een merk.",
+    "Prijzen en voorraad worden door de winkels bepaald en kunnen altijd veranderen. Controleer altijd de eindprijs op de site van de winkel."
+  ],
+  "programsH": "Programma's waarmee we werken",
+  "programs": "We werken via affiliatenetwerken samen met fietsenwinkels en merken. Deze pagina zet ze op een rij zodra we deelnemen.",
+  "email": "E-mail {email}."
+}

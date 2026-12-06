@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Tu garaje, pieza a pieza",
+  "title": "Añade la bici que ya usas. Cargamos cada pieza de serie y tú nos dices qué has cambiado.",
+  "lead": "Elige marca, modelo, año y talla. La potencia, el manillar, las bielas, el sillín y las ruedas de serie salen de la ficha técnica de la marca. ¿Cambiaste la potencia o el manillar? Cambia esa pieza y tu informe revisará la bici tal como es.",
+  "createFree": "Crear una cuenta gratuita",
+  "small": "Gratis: hasta 3 bicis. Vuelves aquí directamente después de entrar.",
+  "loaded": "Montaje de serie cargado",
+  "s1": "Elige tu bici",
+  "s1t": "Marca, modelo, año y talla de cuadro. Su geometría sale de la tabla de la marca.",
+  "s2": "Se cargan las piezas de serie",
+  "s2t": "Longitud y ángulo de potencia, ancho, reach y drop del manillar, longitud de bielas, sillín, tija, ruedas y neumáticos, con un enlace a la fuente.",
+  "s3": "Edita lo que cambiaste",
+  "s3t": "Todos los campos se pueden editar. Las piezas cambiadas se marcan y «Volver a serie» recupera la original.",
+  "s4": "Recibe consejos para tu bici",
+  "s4t": "El {link} revisa tu bici pieza a pieza: mantener, ajustar gratis o cambiar.",
+  "reportLink": "informe de talla",
+  "soFar": "Montajes de serie disponibles:",
+  "more": "Estamos añadiendo más marcas. ¿Tu bici no aparece? Puedes introducir su geometría y sus piezas tú mismo."
+}

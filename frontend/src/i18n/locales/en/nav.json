@@ -1,0 +1,18 @@
+{
+  "skip": "Skip to content",
+  "main": "Main",
+  "toggle": "Toggle navigation",
+  "findSize": "Find my size",
+  "measurements": "My measurements",
+  "catalogue": "Catalogue",
+  "compare": "Compare",
+  "bikesCount": "{n} bike | {n} bikes",
+  "tyre": "Tyre pressure",
+  "report": "Sizing report",
+  "myBikes": "My bikes",
+  "admin": "Admin",
+  "login": "Log in",
+  "register": "Register",
+  "account": "Your account",
+  "logout": "Log out"
+}

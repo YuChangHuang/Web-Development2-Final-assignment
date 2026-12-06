@@ -1,0 +1,22 @@
+{
+  "title": "Über {name}",
+  "lead": "{name} hilft dir, ein Rad zu finden, das zu deinem Körper passt, bevor du Tausende dafür ausgibst.",
+  "whatH": "Was wir tun",
+  "what": "Du gibst ein paar Körpermaße ein, und {name} vergleicht sie Größe für Größe mit der Rahmengeometrie (Stack, Reach und Winkel) beliebter Rennräder, Gravelbikes und Mountainbikes. Du kannst bis zu drei Räder nebeneinander vergleichen, ein Ranking der Rahmen sehen, die dir am besten passen, Notizen zu deinen eigenen Rädern führen und einen Startwert für den Reifendruck berechnen.",
+  "numbersH": "Woher die Zahlen kommen",
+  "numbers": "Die Geometrie stammt aus den veröffentlichten Geometrietabellen der Hersteller. Jede Radseite verlinkt die Quelle. Wenn ein Wert nicht veröffentlicht ist, zeigen wir k. A., statt zu raten.",
+  "paidH": "Wie {name} finanziert wird",
+  "paid": "Die Grundwerkzeuge sind kostenlos. Wir verdienen auf zwei Arten Geld:",
+  "checkPrice": "Preis prüfen",
+  "checkPriceText": "-Buttons. Manche sind Affiliate-Links: Wenn du nach einem Klick etwas kaufst, zahlt uns der Shop eventuell eine kleine Provision. Du zahlst denselben Preis.",
+  "report": "Der persönliche Größenbericht",
+  "reportText": ", eine optionale Einmalzahlung: 9,99 € für einen Bericht oder 19 € für einen 6-Monats-Pass.",
+  "neither": "Beides ändert nichts an unseren Passwerten oder Rankings, die nur aus den Geometriedaten und deinen Maßen entstehen. Details in der {link}.",
+  "disclosureLink": "Affiliate-Offenlegung",
+  "scoresH": "Hinweis zu den Passwerten",
+  "scores": "Die Ergebnisse stammen aus einer Kontaktpunkt-Methode: Sie berechnet, wo Sattel und Hände sein müssen und ob jeder Rahmen sie mit normalen Teilen dorthin bringt.",
+  "readHow": "Genau nachlesen, wie es funktioniert",
+  "scores2": "Sie ersetzen kein professionelles Bikefitting und keine Probefahrt. Prüfe vor dem Kauf immer die Größentabelle der Marke.",
+  "contactH": "Kontakt",
+  "contact": "Fragen, Korrekturen oder Partnerschaftsanfragen:"
+}

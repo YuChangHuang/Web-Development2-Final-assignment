@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Ton garage, pièce par pièce",
+  "title": "Ajoute le vélo que tu as déjà. Nous chargeons chaque pièce d'origine, tu nous dis ce que tu as changé.",
+  "lead": "Choisis la marque, le modèle, l'année et la taille. La potence, le cintre, les manivelles, la selle et les roues d'origine viennent de la fiche technique de la marque. Tu as changé la potence ou le cintre ? Modifie cette pièce, et ton rapport vérifie le vélo tel qu'il est vraiment.",
+  "createFree": "Créer un compte gratuit",
+  "small": "Gratuit : jusqu'à 3 vélos. Tu reviens ici directement après la connexion.",
+  "loaded": "Montage d'origine chargé",
+  "s1": "Choisis ton vélo",
+  "s1t": "Marque, modèle, année et taille de cadre. Sa géométrie vient du tableau de la marque.",
+  "s2": "Les pièces d'origine se chargent",
+  "s2t": "Longueur et angle de potence, largeur, reach et drop du cintre, longueur de manivelle, selle, tige de selle, roues et pneus, avec un lien vers la source.",
+  "s3": "Modifie ce que tu as changé",
+  "s3t": "Chaque champ est modifiable. Les pièces changées sont marquées, et « Revenir à l'origine » remet la pièce d'origine.",
+  "s4": "Obtiens des conseils pour ton vélo",
+  "s4t": "Le {link} vérifie ton vélo pièce par pièce : garder, régler gratuitement ou remplacer.",
+  "reportLink": "rapport de taille",
+  "soFar": "Montages d'origine disponibles :",
+  "more": "D'autres marques arrivent. Ton vélo n'est pas listé ? Tu peux quand même saisir sa géométrie et ses pièces toi-même."
+}

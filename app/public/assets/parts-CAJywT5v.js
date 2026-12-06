@@ -1,0 +1,1 @@
+const s="Potencia",t="Espaciadores",e="Altura de sillín",a="Ancho de manillar",c="Retroceso",n="Bielas",o="Retroceso de sillín",d="Longitud de bielas",l={stem:s,spacers:t,saddleHeight:e,barWidth:a,setback:c,crank:n,saddleSetback:o,crankLength:d};export{a as barWidth,n as crank,d as crankLength,l as default,e as saddleHeight,o as saddleSetback,c as setback,t as spacers,s as stem};

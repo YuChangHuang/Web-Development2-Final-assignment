@@ -1,0 +1,16 @@
+{
+  "thanks": "Dank je. Antwoorden zoals de jouwe laten ons zien waar ons maatadvies klopt en waar niet.",
+  "ask": "Vertel ons je maat en of die past. Zo kunnen we ons maatadvies toetsen aan echte rijders.",
+  "mySize": "Mijn maat",
+  "pick": "Kies",
+  "how": "Hoe past hij?",
+  "anon": "Anoniem.",
+  "includes": "We bewaren je lengte en binnenbeenlengte (afgerond), niet je naam.",
+  "answer": {
+    "fits": "Past goed",
+    "too_small": "Te klein",
+    "too_big": "Te groot",
+    "unsure": "Weet ik niet"
+  },
+  "title": "Rijd je al op een {model}?"
+}

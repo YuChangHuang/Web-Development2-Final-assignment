@@ -1,14 +1,14 @@
 <template>
   <figure v-if="g" class="gd">
     <figcaption class="gd__head">
-      <span class="gd__size">Size {{ bike.frame_size ?? '—' }}</span>
+      <span class="gd__size">{{ t('bike.size', { size: bike.frame_size ?? '—' }) }}</span>
       <span class="gd__dim">
         <template v-if="active">
           {{ active.label }}
           <strong>{{ active.value }}</strong>
-          <em v-if="active.calc">calculated</em>
+          <em v-if="active.calc">{{ t('geo.calculated') }}</em>
         </template>
-        <template v-else>Drawn to scale from this size's chart</template>
+        <template v-else>{{ t('geo.toScale') }}</template>
       </span>
     </figcaption>
     <svg :viewBox="viewBox" class="gd__svg" role="img" :aria-label="ariaLabel">
@@ -60,15 +60,18 @@
       </g>
     </svg>
     <p class="gd__foot">
-      <span v-if="assumedAny">Dashed tubes: length not published, drawn from typical values.</span>
-      <span v-else>Every tube drawn from the published numbers.</span>
+      <span v-if="assumedAny">{{ t('geo.dashed') }}</span>
+      <span v-else>{{ t('geo.allPublished') }}</span>
     </p>
   </figure>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 import { cellValue, derived, formatValue, GEOMETRY_GROUPS, num, rad, rimBsd } from '@/utils/geometry'
+
+const { t } = useI18n()
 
 /**
  * A to-scale side view of one frame size, drawn from its geometry chart, with the
@@ -158,7 +161,7 @@ const active = computed(() => {
   if (!row) return null
   const d = derived(props.bike)
   const c = cellValue(props.bike, row, d)
-  return { label: row.label, value: c.v === null ? 'not published' : formatValue(c.v, row) + (row.unit ? ' ' + row.unit : ''), calc: c.calc, raw: c.v, row }
+  return { label: row.label, value: c.v === null ? t('geo.keyNone') : formatValue(c.v, row) + (row.unit ? ' ' + row.unit : ''), calc: c.calc, raw: c.v, row }
 })
 
 /** Builds a straight dimension: line between a and b, pushed out by `off` along normal n, with end bars. */
@@ -275,8 +278,8 @@ const dims = computed(() => {
 
 const ariaLabel = computed(() => {
   const b = props.bike
-  return `Geometry drawing of size ${b?.frame_size ?? ''}: stack ${b?.stack_mm ?? 'n/a'} mm, reach ${b?.reach_mm ?? 'n/a'} mm` +
-    (active.value ? `, showing ${active.value.label} ${active.value.value}` : '')
+  return t('geo.drawingAria', { size: b?.frame_size ?? '', stack: b?.stack_mm ?? 'n/a', reach: b?.reach_mm ?? 'n/a' }) +
+    (active.value ? t('geo.drawingShowing', { label: active.value.label, value: active.value.value }) : '')
 })
 </script>
 

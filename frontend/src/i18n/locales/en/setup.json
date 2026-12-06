@@ -1,0 +1,14 @@
+{
+  "geoLegend": "Frame geometry (mm / °)",
+  "geoHelp": "Leave empty to use the published chart of the size you picked. Fill in only to correct it, or if your bike is not listed.",
+  "partsLegend": "Parts on your bike (used by the sizing report)",
+  "partsHelp": "Picking the version you bought fills in what the bike came with. Changed something? Edit that field: we mark it as changed and the report uses your value. “Reset to stock” puts the original part back.",
+  "dates": "Dates",
+  "purchase": "Purchase date",
+  "lastService": "Last service",
+  "nickname": "Nickname",
+  "nickPh": "e.g. Daily driver, race bike",
+  "notes": "Notes",
+  "notesPh": "Tyres pressure, fit tweaks, events…",
+  "nickHelp": "Shown in your list and rankings."
+}

@@ -1,0 +1,1 @@
+const e="Attacco",t="Spessori",a="Altezza sella",s="Larghezza manubrio",c="Arretramento",n="Pedivella",o="Arretramento sella",r="Lunghezza pedivelle",l={stem:e,spacers:t,saddleHeight:a,barWidth:s,setback:c,crank:n,saddleSetback:o,crankLength:r};export{s as barWidth,n as crank,r as crankLength,l as default,a as saddleHeight,o as saddleSetback,c as setback,t as spacers,e as stem};

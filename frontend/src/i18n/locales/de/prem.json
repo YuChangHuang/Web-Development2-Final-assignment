@@ -1,0 +1,80 @@
+{
+  "plans": {
+    "single": {
+      "title": "Ein Bericht",
+      "short": "einen Bericht",
+      "sub": "Einmalzahlung.",
+      "features": [
+        "Ein Teil-für-Teil-Check des Rads, das du heute fährst",
+        "Behalten, einstellen oder ersetzen für Rahmengröße, Sattel, Vorbau, Lenker und Kurbeln",
+        "Genaue Zielwerte, z. B. Vorbau 110 → 90 mm, Lenker 42 → 40 cm, und warum",
+        "Eine Teileliste in der Reihenfolge der Änderungen; druckfertig"
+      ]
+    },
+    "pass": {
+      "title": "6-Monats-Pass",
+      "short": "den Pass",
+      "sub": "Einmalzahlung für 6 Monate. Verlängert sich nicht.",
+      "features": [
+        "So viele Berichte, wie du willst, z. B. für jedes deiner Räder oder nach einem Teiletausch",
+        "Setup-Werte bei jedem Ergebnis von „Größe finden“ und „Vergleich“",
+        "Bis zu 10 Räder unter „Meine Räder“ (statt 3)",
+        "Neue Räder im Katalog inklusive"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Reicht der kostenlose Größencheck nicht?",
+      "a": "Er sagt dir, welche Größe jedes Rads passt. Der Bericht schaut sich das Rad, das du schon hast, Teil für Teil an: was du behältst, was du kostenlos einstellst, was du ersetzt und womit – und ob der Rahmen selbst die richtige Größe hat."
+    },
+    {
+      "q": "Wie genau ist er?",
+      "a": "Er nutzt die veröffentlichte Geometrie der Marken und eine Kontaktpunkt-Methode (Sattelhöhe aus der Schrittlänge, Handposition aus Körpergröße, Beweglichkeit und Fahrstil). Er ist ein starker Ausgangspunkt, kein Ersatz für ein professionelles Bikefitting."
+    },
+    {
+      "q": "Was, wenn mein Rad nicht im Katalog ist?",
+      "a": "Füge es unter „Meine Räder“ mit Stack und Reach (aus der Geometrietabelle der Marke) sowie deinen Werten für Vorbau, Lenker, Kurbel und Sattel hinzu. Der Bericht prüft es dann genauso."
+    },
+    {
+      "q": "Verlängert es sich?",
+      "a": "Nein. Beides sind Einmalzahlungen. Der Pass endet einfach nach 6 Monaten."
+    },
+    {
+      "q": "Was, wenn ich nicht zufrieden bin?",
+      "a": "Schreib uns innerhalb von 30 Tagen, und wir erstatten den vollen Betrag, ohne Fragen."
+    }
+  ],
+  "eyebrow": "Größenbericht · Premium",
+  "title": "Fein abstimmen",
+  "lead": "Der kostenlose Größencheck sagt dir, welche Größe passt. Der Bericht geht um das Rad, das du heute fährst: Teil für Teil, was du behältst, was du kostenlos einstellst und was du ersetzt – mit genauem Zielwert und Begründung. Sattelhöhe und -versatz, Vorbau, Spacer, Lenkerbreite und Kurbellänge, und ob der Rahmen selbst die richtige Größe hat.",
+  "paid": "Zahlung erhalten, danke.",
+  "cancelled": "Der Bezahlvorgang wurde abgebrochen. Dir wurde nichts berechnet.",
+  "ready": "Bereit für deinen Bericht",
+  "passUntil": "Dein Pass läuft bis {date}: Erstelle so viele Berichte, wie du willst.",
+  "credits": "Du hast {n} Bericht verfügbar. | Du hast {n} Berichte verfügbar.",
+  "uses": "Er nutzt die in {profile} gespeicherten Maße und dein Rad unter {bikes} (Modell, Größe und das Setup von Vorbau, Lenker, Kurbel und Sattel).",
+  "yourProfile": "deinem Profil",
+  "making": "Dein Bericht wird erstellt…",
+  "make": "Meinen Bericht erstellen",
+  "seeBefore": "Vor dem Kauf ansehen",
+  "sampleText": "Öffne einen vollständigen Beispielbericht für einen Fahrer auf seinem eigenen Trek Domane: Rahmengröße, Sattelhöhe und -versatz, Vorbau, Lenkerbreite und Kurbellänge, jeweils mit behalten, einstellen oder ersetzen, dem Zielwert und der Begründung.",
+  "openSample": "Beispielbericht öffnen →",
+  "bestValue": "Bestes Angebot",
+  "opening": "Bezahlseite wird geöffnet…",
+  "buy": "{what} kaufen",
+  "loginToBuy": "Zum Kaufen anmelden",
+  "agree": "Ich stimme den {terms} zu und verlange, dass mein Kauf sofort beginnt. Mir ist bewusst, dass ich damit das gesetzliche 14-tägige Widerrufsrecht verliere; die 30-Tage-Geld-zurück-Garantie unten gilt weiterhin.",
+  "terms": "Bedingungen",
+  "moneyBack": "30-Tage-Geld-zurück-Garantie.",
+  "moneyBackText": "Nicht zufrieden mit deinem Bericht? Schreib an {email} innerhalb von 30 Tagen nach der Zahlung, und wir erstatten den vollen Betrag.",
+  "oneTime": "Einmalzahlungen über Stripe. Nichts verlängert sich automatisch. Wer den Pass kauft, während einer läuft, verlängert das Enddatum um 6 Monate.",
+  "estimate": "Der Bericht ist eine Schätzung aus deinen Maßen und der veröffentlichten Geometrie der Marken, kein professionelles Bikefitting.",
+  "questions": "Fragen",
+  "before": "Vor dem Kauf",
+  "yourReports": "Deine Berichte",
+  "canNow": "Du kannst deinen Bericht jetzt erstellen.",
+  "notConfirmed": "Wir konnten die Zahlung noch nicht bestätigen. Lade die Seite in einer Minute neu.",
+  "noPayPage": "Die Bezahlseite konnte nicht geöffnet werden. Bitte versuche es später erneut.",
+  "makeFailed": "Der Bericht konnte nicht erstellt werden."
+}

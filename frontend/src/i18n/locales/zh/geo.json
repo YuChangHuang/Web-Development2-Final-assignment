@@ -1,0 +1,127 @@
+{
+  "stack": "Stack",
+  "reach": "Reach",
+  "htaShort": "头管角",
+  "rows": {
+    "stack_mm": {
+      "label": "Stack",
+      "help": "头管顶部到五通的垂直高度。"
+    },
+    "reach_mm": {
+      "label": "Reach",
+      "help": "头管顶部到五通的水平前伸距离。"
+    },
+    "str": {
+      "label": "Stack ÷ Reach",
+      "help": "高于 1.5 偏直立，低于 1.4 偏竞赛。"
+    },
+    "top_tube_eff_mm": {
+      "label": "上管",
+      "sub": "等效",
+      "help": "座管中心线到头管顶部的水平距离。"
+    },
+    "seat_tube_mm": {
+      "label": "座管",
+      "help": "从五通沿座管量的长度。"
+    },
+    "seat_tube_angle": {
+      "label": "座管角",
+      "help": "越陡，臀部越靠前、越接近踏板正上方。"
+    },
+    "head_tube_mm": {
+      "label": "头管",
+      "help": "头管越长，车把越高。"
+    },
+    "standover_mm": {
+      "label": "跨高",
+      "help": "上管离地面的高度。"
+    },
+    "head_tube_angle": {
+      "label": "头管角",
+      "help": "越缓（越小）越稳，越陡越灵活。"
+    },
+    "fork_offset_mm": {
+      "label": "前叉偏移",
+      "help": "前轴在转向轴前方的距离。"
+    },
+    "trail_mm": {
+      "label": "拖曳距",
+      "help": "拖曳距越大，转向越稳。公路车一般在 55–62 mm。"
+    },
+    "flop_mm": {
+      "label": "前轮倾倒量",
+      "help": "低速时前轮向弯内倾倒的倾向。"
+    },
+    "wheelbase_mm": {
+      "label": "轴距",
+      "help": "越长越稳定，越短越灵活。"
+    },
+    "front_center_mm": {
+      "label": "前中心",
+      "help": "五通到前轴的距离；太短的话转弯时可能碰到脚尖。"
+    },
+    "chainstay_length_mm": {
+      "label": "后下叉",
+      "help": "五通到后轴的距离。"
+    },
+    "bb_drop_mm": {
+      "label": "五通下沉",
+      "help": "五通低于前后轴连线的距离。"
+    },
+    "bb_height_mm": {
+      "label": "五通高度",
+      "help": "装原厂轮胎时五通离地面的高度。"
+    },
+    "fork_length_mm": {
+      "label": "前叉长度",
+      "sub": "轴到冠",
+      "help": "前轴到头管底部的距离。"
+    },
+    "tyre_mm": {
+      "label": "原厂轮胎",
+      "help": "整车出厂时配的轮胎宽度。"
+    },
+    "tyre_max_mm": {
+      "label": "最大胎宽",
+      "help": "品牌标称能装下的最宽轮胎。"
+    }
+  },
+  "groups": {
+    "fit": {
+      "title": "合身",
+      "blurb": "双手和臀部的位置"
+    },
+    "handling": {
+      "title": "操控",
+      "blurb": "转向是灵活还是沉稳"
+    },
+    "bb": {
+      "title": "五通与车轮",
+      "blurb": "离地高度、前叉和轮胎"
+    }
+  },
+  "measure": {
+    "ct": "中心到顶端",
+    "cc": "中心到中心",
+    "ctt": "到上管中心"
+  },
+  "showDim": "在图上显示某项尺寸",
+  "caption": "所有尺码的几何数据。普通字体为品牌公布的数值，虚线下划线为 Ride Lab 计算的数值。",
+  "size": "尺码",
+  "calcTitle": "由 Ride Lab 根据公布的数据计算",
+  "notPublished": "未公布",
+  "swipe": "滑动查看更多尺码 →",
+  "keyPub": "品牌公布",
+  "keyCalc": "由 Ride Lab 根据这些数据计算",
+  "keyNone": "未公布",
+  "keyBar": "随车架尺码增大",
+  "overlayNote": "根据 Stack、Reach 和角度绘制的示意图；圆点是头管顶部。",
+  "overlayAria": "车架几何叠加图：",
+  "overlayItem": "{name}：Stack {stack} mm，Reach {reach} mm",
+  "calculated": "计算值",
+  "toScale": "按此尺码的几何表等比例绘制",
+  "dashed": "虚线管：长度未公布，按典型值绘制。",
+  "allPublished": "所有管件均按公布的数据绘制。",
+  "drawingAria": "{size} 码几何图：Stack {stack} mm，Reach {reach} mm",
+  "drawingShowing": "，当前显示 {label} {value}"
+}

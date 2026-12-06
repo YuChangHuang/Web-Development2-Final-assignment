@@ -1,0 +1,1 @@
+const t="Stuurpen",e="Spacers",s="Zadelhoogte",a="Stuurbreedte",c="Setback",n="Crank",o="Zadelsetback",r="Cranklengte",d={stem:t,spacers:e,saddleHeight:s,barWidth:a,setback:c,crank:n,saddleSetback:o,crankLength:r};export{a as barWidth,n as crank,r as crankLength,d as default,s as saddleHeight,o as saddleSetback,c as setback,e as spacers,t as stem};

@@ -1,0 +1,16 @@
+{
+  "choose": "Auswählen",
+  "notListed": "Nicht gelistet",
+  "typeOwn": "Gib unten Stack und Reach deines Rahmens ein (aus der Geometrietabelle der Marke) und trage jedes Teil selbst ein.",
+  "askAdd": "Du kannst auch {link}.",
+  "askLink": "uns bitten, dein Rad aufzunehmen",
+  "version": "Gekaufte Ausstattung",
+  "versionHint": "Marken verkaufen jedes Modell in mehreren Ausstattungen (zum Beispiel Comp, Expert, Pro, S-Works) mit unterschiedlichen Teilen. Wähle deine, und wir tragen die Serienteile in Größe {size} ein.",
+  "frameset": "Rahmenset oder eigener Aufbau",
+  "noStock": "Für das {name} haben wir die Serienteile noch nicht.",
+  "enterParts": "Trage die Teile deines Rads in die Liste unten ein (Vorbaulänge, Lenkerbreite und Kurbellänge sind für den Größenbericht am wichtigsten). Deine Geometrie ist bereits ausgefüllt.",
+  "loaded": "Serienteile geladen",
+  "loadedFrom": "{build}, Größe {size}, von der {link} (geprüft am {date}). Ändere jedes Teil unten, das bei dir abweicht.",
+  "specPage": "{brand}-Datenblattseite",
+  "noGeo": "Wir haben die Teile für diese Größe, aber noch nicht ihre Geometrietabelle: Gib Stack und Reach unten ein."
+}

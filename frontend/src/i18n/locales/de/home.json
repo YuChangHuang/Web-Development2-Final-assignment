@@ -1,0 +1,106 @@
+{
+  "hero": {
+    "eyebrow": "Radgrößen aus echter Geometrie",
+    "title": "Finde die Größe,{br}die {fits}",
+    "fits": "passt.",
+    "lead": "Körpergröße und Schrittlänge rein. Die richtige Größe von 20 Rennrädern, Gravelbikes und Mountainbikes raus – aus der Geometrie der Hersteller. Kostenlos, ohne Konto.",
+    "bikeAlt": "Illustration eines modernen Aero-Rennrads mit markiertem Stack und Reach"
+  },
+  "ticker": [
+    "20 Räder",
+    "Herstellergeometrie",
+    "Stack und Reach",
+    "Kostenlos, ohne Konto"
+  ],
+  "tools": {
+    "eyebrow": "01 — Die Werkzeuge",
+    "title": "Alles für die richtige Passform"
+  },
+  "cards": {
+    "size": "Die beste Größe jedes Rads für deinen Körper, mit Begründung.",
+    "start": "Starten",
+    "compare": "Zwei oder drei Räder nebeneinander, und wie jedes dir passt.",
+    "tyre": "Startdruck vorn und hinten für dein Gewicht, deine Reifen und Straßen.",
+    "calculate": "Berechnen",
+    "catalogue": "Geometrie für jede Größe, direkt von den Herstellern.",
+    "browse": "Durchsuchen",
+    "myBikes": "Behalte deine eigenen Räder und ihr Setup im Blick.",
+    "viewMyBikes": "Meine Räder ansehen"
+  },
+  "quick": {
+    "eyebrow": "02 — Schnellcheck",
+    "title": "Welche Größe{br}brauche ich?",
+    "submit": "Meine Größen zeigen →",
+    "savedLocal": "Nur in diesem Browser gespeichert.",
+    "howMeasure": "So misst du die Schrittlänge",
+    "signedIn": "Wir nutzen die in deinem Konto gespeicherten Maße.",
+    "update": "Meine Maße aktualisieren"
+  },
+  "report": {
+    "sheetTitle": "GRÖSSENBERICHT",
+    "yourBike": "Dein Rad",
+    "stamp": "PASST",
+    "eyebrow": "03 — Größenbericht",
+    "title": "Deine ganze Passform{br}auf einer Seite",
+    "text": "Vorbaulänge, Spacer, Sattelhöhe, Sattelversatz, Lenkerbreite und Kurbellänge für jedes Rad, das dir passt. Ein PDF für den Radladen.",
+    "one": "Ein Bericht",
+    "pass": "6 Monate unbegrenzt",
+    "cta": "Bericht holen",
+    "rows": [
+      "Vorbaulänge",
+      "Spacer",
+      "Sattelhöhe",
+      "Sattelversatz",
+      "Lenkerbreite",
+      "Kurbellänge"
+    ]
+  },
+  "why": {
+    "title": "Warum Ride Lab",
+    "lede": "Jede Größe, die wir empfehlen, ist berechnet, nicht geraten: veröffentlichte Rahmengeometrie, deine Maße und Gelenkwinkel aus aktueller Bikefitting-Forschung. Hier die Methode in Kürze; die vollständige Version mit jeder Formel und einem Live-Modell steht auf einer eigenen Seite.",
+    "numbers": {
+      "title": "Werte der Hersteller",
+      "text": "Jede Größe nutzt die Geometrietabelle des Herstellers, mit Quelle und Prüfdatum."
+    },
+    "stack": {
+      "title": "Stack und Reach zuerst",
+      "text": "Nicht die Größe auf dem Aufkleber. Größenbezeichnungen unterscheiden sich zwischen Marken; Stack und Reach, gemessen vom Tretlager, nicht."
+    },
+    "noPaid": {
+      "title": "Keine bezahlten Platzierungen",
+      "text": "Affiliate-Links ändern nie, welche Größe wir empfehlen. Der Wert kommt nur aus Geometrie und deinem Körper."
+    }
+  },
+  "method": {
+    "title": "Die Methode",
+    "tag": "Virtuelles Fahrermodell · 4 Schritte",
+    "builtOn": "Basiert auf",
+    "note": "Ein fundierter Ausgangspunkt, kein Ersatz für ein professionelles Bikefitting: Sattel, Schuhe und deine Bewegung können das richtige Setup um ein paar Millimeter verändern.",
+    "full": "Die vollständige Methode",
+    "steps": {
+      "A": {
+        "title": "Sattelhöhe",
+        "text": "Ein Beinmodell aus Körpergröße und Schrittlänge findet die Sattelhöhe, bei der dein Knie am unteren Totpunkt 36° gebeugt ist – Kurbellänge, Sitzwinkel und Fußlänge fließen alle ein."
+      },
+      "B": {
+        "title": "Sattelposition",
+        "text": "Bei Rennrädern und Gravelbikes sitzt der Sattel entlang des Sitzwinkels des Rahmens. Mountainbikes nutzen feste 76,5°, weil Marken ihre Sitzwinkel bei sehr unterschiedlichen Sattelhöhen messen."
+      },
+      "C": {
+        "title": "Handposition",
+        "text": "Reach als Anteil deiner Körpergröße und Überhöhung als Anteil der Sattelhöhe – die Maße einer Studie von 2021 mit 50 trainierten Radfahrern –, angepasst an Fahrstil, Beweglichkeit, Erfahrung und Schmerzen."
+      },
+      "D": {
+        "title": "Rahmencheck",
+        "text": "Für jede Größe testen wir jede Vorbaulänge (10-mm-Schritte) und Spacerhöhe (5-mm-Schritte) entlang des echten Lenkwinkels. Gute Passform: Hände mit normalen Teilen innerhalb von etwa 12 mm vom Ziel."
+      }
+    }
+  },
+  "figures": {
+    "models": "Radmodelle",
+    "sizes": "Rahmengrößen",
+    "setups": "Getestete Setups pro Größe",
+    "upTo": "bis zu {n}",
+    "knee": "Ziel-Kniewinkel"
+  }
+}

@@ -1,0 +1,1 @@
+const e="Potence",t="Entretoises",s="Hauteur de selle",c="Largeur de cintre",n="Recul",a="Manivelle",l="Recul de selle",o="Longueur de manivelle",r={stem:e,spacers:t,saddleHeight:s,barWidth:c,setback:n,crank:a,saddleSetback:l,crankLength:o};export{c as barWidth,a as crank,o as crankLength,r as default,s as saddleHeight,l as saddleSetback,n as setback,t as spacers,e as stem};

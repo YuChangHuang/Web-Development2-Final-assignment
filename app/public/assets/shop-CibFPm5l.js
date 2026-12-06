@@ -1,0 +1,1 @@
+const t="（アフィリエイトリンク、新しいタブでショップを開きます）",c="アフィリエイトリンク · 手数料を受け取る場合があります",o="追加費用はかからず、おすすめのサイズが変わることもありません。",s="{shop}で{price}",n="{shop}で価格をチェック",h="理由",a={aria:t,tag:c,nothingExtra:o,priceAt:s,checkPrice:n,why:"理由"};export{t as aria,n as checkPrice,a as default,o as nothingExtra,s as priceAt,c as tag,h as why};

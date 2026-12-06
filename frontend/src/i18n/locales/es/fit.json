@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Paso 02 · Tus resultados",
+  "title": "Qué bicis te quedan bien",
+  "lead": "Cada modelo aparece en la talla que mejor te queda según tus medidas, tu estilo y tu flexibilidad. Las puntuaciones son un punto de partida: prueba la bici antes de comprar.",
+  "matches": "{n} resultado · mejores primero | {n} resultados · mejores primero",
+  "needs": "Primero añade tu altura y tu entrepierna (sin cuenta) y luego vuelve aquí.",
+  "addMeasurements": "Añadir medidas",
+  "noGeo": "Todavía no hay bicis con geometría publicada en este grupo.",
+  "basedOn": "Según tus respuestas",
+  "bestForYou": "Mejor talla para ti",
+  "scoreTitle": "Puntuación {score} de 100",
+  "usingLocal": "Usamos las medidas guardadas en este navegador.",
+  "createAccount": "Crea una cuenta",
+  "toKeep": "para conservarlas.",
+  "wantSetup": "¿Quieres la longitud de potencia, espaciadores, altura y retroceso de sillín, ancho de manillar y longitud de bielas para cada bici?",
+  "getReport": "Obtén tu informe de talla personal",
+  "shopNote": "Los botones de tienda son enlaces a comercios. Podemos ganar una comisión si compras a través de ellos, sin coste extra para ti. Los rankings nunca se ven afectados.",
+  "loadFailed": "No se pudo cargar la lista",
+  "verdict": {
+    "recommended": "Buena talla",
+    "adjust": "Queda con ajustes",
+    "not_recommended": "Mala talla",
+    "unknown": "Sin datos de geometría"
+  },
+  "disclaimer": "Este consejo de talla es una estimación a partir de tus medidas y la geometría publicada por las marcas. No es un estudio biomecánico profesional ni consejo médico. Si tienes dolor, una lesión o una afección que influya en cómo pedaleas, consulta a un especialista en biomecánica o a un fisioterapeuta antes de comprar.",
+  "howWeWork": "Cómo lo calculamos"
+}

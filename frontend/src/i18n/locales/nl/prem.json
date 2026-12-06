@@ -1,0 +1,80 @@
+{
+  "plans": {
+    "single": {
+      "title": "Eén rapport",
+      "short": "één rapport",
+      "sub": "Eenmalige betaling.",
+      "features": [
+        "Een controle onderdeel voor onderdeel van de fiets waar je nu op rijdt",
+        "Houden, afstellen of vervangen voor framemaat, zadel, stuurpen, stuur en cranks",
+        "Exacte doelen, bv. stuurpen 110 → 90 mm, stuur 42 → 40 cm, en waarom",
+        "Een onderdelenlijst in de volgorde van de wijzigingen; klaar om te printen"
+      ]
+    },
+    "pass": {
+      "title": "Pas van 6 maanden",
+      "short": "de pas",
+      "sub": "Eenmalige betaling voor 6 maanden. Wordt niet verlengd.",
+      "features": [
+        "Zoveel rapporten als je wilt, bv. voor elk van je fietsen of na het wisselen van onderdelen",
+        "Afstelwaarden bij elk resultaat van Vind mijn maat en Vergelijken",
+        "Tot 10 fietsen onder Mijn fietsen (in plaats van 3)",
+        "Nieuwe fietsen in de catalogus inbegrepen"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Is de gratis maatcheck niet genoeg?",
+      "a": "Die vertelt je welke maat van elke fiets past. Het rapport kijkt onderdeel voor onderdeel naar de fiets die je al hebt: wat je houdt, wat je gratis afstelt, wat je vervangt en waardoor, en of het frame zelf de juiste maat heeft."
+    },
+    {
+      "q": "Hoe nauwkeurig is het?",
+      "a": "Het gebruikt de gepubliceerde geometrie van de merken en een contactpuntmethode (zadelhoogte uit binnenbeenlengte, handpositie uit lengte, lenigheid en rijstijl). Het is een sterk startpunt, geen vervanging voor een professionele bikefit."
+    },
+    {
+      "q": "Wat als mijn fiets niet in de catalogus staat?",
+      "a": "Voeg hem toe onder Mijn fietsen met stack en reach (uit de geometrietabel van het merk) en je waarden voor stuurpen, stuur, crank en zadel. Het rapport controleert hem dan op dezelfde manier."
+    },
+    {
+      "q": "Wordt het verlengd?",
+      "a": "Nee. Beide zijn eenmalige betalingen. De pas stopt gewoon na 6 maanden."
+    },
+    {
+      "q": "Wat als ik niet tevreden ben?",
+      "a": "Mail ons binnen 30 dagen en we betalen je het volledige bedrag terug, zonder vragen."
+    }
+  ],
+  "eyebrow": "Maatrapport · Premium",
+  "title": "Stel het perfect af",
+  "lead": "De gratis maatcheck vertelt je welke maat past. Het rapport gaat over de fiets waar je nu op rijdt: onderdeel voor onderdeel, wat je houdt, wat je gratis afstelt en wat je vervangt, met het exacte doel en de reden. Zadelhoogte en setback, stuurpen, spacers, stuurbreedte en cranklengte, en of het frame zelf de juiste maat heeft.",
+  "paid": "Betaling ontvangen, dank je.",
+  "cancelled": "Het afrekenen is geannuleerd. Er is niets afgeschreven.",
+  "ready": "Klaar om je rapport te maken",
+  "passUntil": "Je pas loopt tot {date}: maak er zoveel als je wilt.",
+  "credits": "Je hebt {n} rapport te gebruiken. | Je hebt {n} rapporten te gebruiken.",
+  "uses": "Het gebruikt de maten in {profile} en je fiets onder {bikes} (model, maat en de afstelling van stuurpen, stuur, crank en zadel).",
+  "yourProfile": "je profiel",
+  "making": "Je rapport wordt gemaakt…",
+  "make": "Maak mijn rapport",
+  "seeBefore": "Bekijk het voor je koopt",
+  "sampleText": "Open een volledig voorbeeldrapport voor een rijder op zijn eigen Trek Domane: framemaat, zadelhoogte en setback, stuurpen, stuurbreedte en cranklengte, elk met houden, afstellen of vervangen, het doel en waarom.",
+  "openSample": "Open het voorbeeldrapport →",
+  "bestValue": "Beste koop",
+  "opening": "Afrekenen wordt geopend…",
+  "buy": "Koop {what}",
+  "loginToBuy": "Log in om te kopen",
+  "agree": "Ik ga akkoord met de {terms} en vraag dat mijn aankoop direct begint. Ik begrijp dat ik daarmee het wettelijke herroepingsrecht van 14 dagen verlies; de geld-terug-belofte van 30 dagen hieronder blijft gelden.",
+  "terms": "voorwaarden",
+  "moneyBack": "30 dagen geld-terug-belofte.",
+  "moneyBackText": "Niet tevreden met je rapport? Mail {email} binnen 30 dagen na betaling en we betalen je het volledige bedrag terug.",
+  "oneTime": "Eenmalige betalingen via Stripe. Niets wordt automatisch verlengd. Koop je de pas terwijl er een loopt, dan schuift de einddatum 6 maanden op.",
+  "estimate": "Het rapport is een schatting op basis van je maten en de gepubliceerde geometrie van de merken, geen professionele bikefit.",
+  "questions": "Vragen",
+  "before": "Voor je koopt",
+  "yourReports": "Je rapporten",
+  "canNow": "Je kunt je rapport nu maken.",
+  "notConfirmed": "We konden de betaling nog niet bevestigen. Ververs deze pagina over een minuut.",
+  "noPayPage": "De betaalpagina kon niet worden geopend. Probeer het later opnieuw.",
+  "makeFailed": "Het rapport kon niet worden gemaakt."
+}

@@ -12,6 +12,7 @@
       </div>
     </dl>
   </PageHeader>
+  <EnglishOnlyNote class="mt-3" />
 
   <div class="m">
     <!-- Contents -->
@@ -349,6 +350,7 @@
 </template>
 
 <script setup>
+import EnglishOnlyNote from '@/components/EnglishOnlyNote.vue'
 import { computed, reactive } from 'vue'
 import { FIT_REFERENCES as references, REPORT_EVIDENCE as reportEvidence } from '@/utils/fitResearch'
 import { HIP_ABOVE_SADDLE_MM, PEDAL_STACK_MM, saddleHeight } from '@/utils/riderModel'

@@ -1,0 +1,18 @@
+{
+  "eyebrow": "几何对比",
+  "vs": "{a} 对比 {b}",
+  "back": "← 尺码指南",
+  "overlay": "叠加图",
+  "onTop": "两个车架叠在一起",
+  "for178": "各自适合 178 cm 骑手的尺码，以五通对齐。",
+  "byHeight": "按身高",
+  "whichSize": "各选哪个尺码",
+  "assumes": "假设身体比例为平均水平：{a}",
+  "seeBoth": "看看两辆车对你是否合身",
+  "head": "头管角 °",
+  "seat": "座管角 °",
+  "metaTitle": "{a} 对比 {b}：几何与尺码比较",
+  "metaDesc": "{a} 对比 {b} 几何：Stack、Reach，以及按身高各选哪个尺码。",
+  "cannot": "无法比较这两辆车。",
+  "loadFailed": "无法加载对比。"
+}

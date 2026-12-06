@@ -1,0 +1,33 @@
+{
+  "title": "Welche Größe brauche ich?",
+  "indexLead": "Größentabellen nach Körpergröße für beliebte Rennräder, Gravelbikes und Mountainbikes, berechnet aus der Geometrie der Marken.",
+  "useFind": "Für deine genaue Größe nutze {link}.",
+  "models": "{n} Modell | {n} Modelle",
+  "sizes": "{n} Größe | {n} Größen",
+  "loadFailed": "Der Größenratgeber konnte nicht geladen werden.",
+  "guide": "Größenratgeber",
+  "modelGuide": "{model} Größenratgeber",
+  "lead": "Welche Größe des {name} brauchst du? Die beste Größe nach Körpergröße, berechnet aus der veröffentlichten Geometrie von {brand}.",
+  "back": "← Alle Größenratgeber",
+  "byHeight": "Größe nach Körpergröße",
+  "forHeight": "Welche Größe für deine Körpergröße",
+  "riderHeight": "Körpergröße",
+  "or": "oder {size}",
+  "assumes": "Angenommen werden durchschnittliche Körperproportionen: {a} Lange Beine, ein kurzer Oberkörper oder geringe Beweglichkeit können dich eine Größe verschieben.",
+  "sizesTitle": "Größen",
+  "geoBySize": "{name} Geometrie nach Größe",
+  "questions": "Fragen zur Größe des {name}",
+  "exact": "Deine genaue Größe",
+  "withYours": "Mit deinen Maßen:",
+  "avgNote": "Die Tabelle nutzt durchschnittliche Proportionen. Gib deine eigene Körpergröße und Schrittlänge ein, um deine Größe dieses und jedes anderen Rads zu sehen.",
+  "checkMy": "Meine Größe des {model} prüfen",
+  "compareAll": {
+    "road": "Alle Rennräder vergleichen",
+    "gravel": "Alle Gravelbikes vergleichen",
+    "mtb": "Alle Mountainbikes vergleichen"
+  },
+  "compareWith": "Das {model} vergleichen mit",
+  "metaTitle": "{name} Größenratgeber: welche Größe für deine Körpergröße?",
+  "metaDesc": "{name} Größentabelle nach Körpergröße, berechnet aus der Geometrie der Marke. Prüfe deine genaue Größe kostenlos.",
+  "noGuide": "Für dieses Rad haben wir keinen Größenratgeber."
+}
