@@ -46,6 +46,10 @@
         </ul>
 
         <div v-if="selected" class="bv__sheet">
+          <figure v-if="sheetPhoto" class="bv__photo">
+            <img :src="sheetPhoto" :alt="selected.build_name" loading="lazy" decoding="async" />
+            <figcaption v-if="!selected.image_url">Photo of the frame; no photo of this version yet.</figcaption>
+          </figure>
           <header class="bv__sheethead">
             <div>
               <span class="bv__sheetyear">{{ yearLabel(selected) }} · size {{ frameSize }}</span>
@@ -98,7 +102,11 @@ const props = defineProps({
   modelKey: { type: String, required: true }, // brand|model|year: reload only when the frame changes
   modelName: { type: String, default: '' },
   frameSize: { type: String, default: '' },
+  /** The model photo, shown when a version has no photo of its own. */
+  fallbackImage: { type: String, default: '' },
 })
+/** `select`: the version on show ({ build_key, build_name, image_url }), or null, so the page can swap its main photo. */
+const emit = defineEmits(['select'])
 
 const loaded = ref(false)
 const builds = ref([])
@@ -142,6 +150,8 @@ function pickYear(y) {
   if (!list.find((b) => b.build_key === selectedKey.value)) selectedKey.value = yearBuilds.value[0]?.build_key ?? null
 }
 const selected = computed(() => builds.value.find((b) => b.build_key === selectedKey.value) ?? null)
+const sheetPhoto = computed(() => selected.value?.image_url || props.fallbackImage || '')
+watch(selected, (b) => emit('select', b ? { build_key: b.build_key, build_name: b.build_name, image_url: b.image_url || null } : null), { immediate: true })
 const sizeParts = computed(() => selected.value?.sizes?.[props.frameSize] ?? null)
 
 function anySize(b) {
@@ -314,6 +324,28 @@ const host = computed(() => {
   background: var(--rl-ink);
   color: var(--rl-on-dark);
   padding: 20px 22px 18px;
+}
+.bv__photo {
+  margin: -20px -22px 16px;
+  background: #fff;
+  aspect-ratio: 8 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.bv__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bv__photo figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  color: #6b6f68;
 }
 .bv__sheetyear {
   font-family: var(--rl-font-mono);

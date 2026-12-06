@@ -69,7 +69,7 @@ class BikeBuildService
             $b ??= [
                 'build_key' => $r['build_key'], 'build_name' => $r['build_name'], 'year' => $r['year'], 'year_to' => $r['year_to'],
                 'source_url' => $r['source_url'], 'data_note' => $r['data_note'], 'unverified' => $r['unverified'],
-                'checked_on' => $r['checked_on'], 'sizes' => [],
+                'checked_on' => $r['checked_on'], 'image_url' => $r['image_url'] ?? null, 'sizes' => [],
             ];
             $b['sizes'][(string) $r['frame_size']] = ['parts' => $r['parts'], 'estimated' => $r['estimated'] ?? []];
             unset($b);
@@ -84,7 +84,7 @@ class BikeBuildService
      * How many versions are sold on this frame and their trim levels, cheapest first
      * (e.g. 22, [Comp, Expert, Pro, S-Works]) for the catalogue cards.
      *
-     * @return array{count: int, tiers: list<string>}
+     * @return array{count: int, tiers: list<string>, groupsets: list<string>, photos: array<string, string>} photos: chip -> newest version photo
      */
     public function versionSummary(BikeModel $bike): array
     {
@@ -99,25 +99,37 @@ class BikeBuildService
         $count = 0;
         $tiers = [];
         $groups = [];
+        $photos = [];      // chip (trim or groupset) -> photo of its newest version
+        $photoYear = [];  // chip -> rank of the version its photo comes from
         foreach ($this->summaries[$bike->brand . '|' . $bike->model] ?? [] as $r) {
             if ((int) $r['year_to'] < $from || (int) $r['year'] > $to) {
                 continue;
             }
             $count++;
+            $photo = $r['image_url'] ?? null;
+            // Rank for the chip photo: a regular version beats a limited edition, then the newer model year wins.
+            $rank = (preg_match('/\\bLTD\\b|limited|replica/i', (string) $r['build_name']) ? 0 : 10000) + (int) $r['year'];
+            $newer = static fn (string $chip): bool => $photo && (!isset($photoYear[$chip]) || $rank > $photoYear[$chip]);
             $t = self::tier((string) $r['build_name'], (string) $r['model']);
             if ($t !== null) {
                 $tiers[$t] = self::TIER_ORDER[strtolower($t)] ?? 50;
+                if ($newer($t)) {
+                    [$photos[$t], $photoYear[$t]] = [$photo, $rank];
+                }
             }
             foreach (self::GROUPSETS as $i => $g) {
                 if (preg_match('/\\b' . preg_quote($g, '/') . '\\b/i', (string) ($r['groupset'] ?? '') . ' ' . $r['build_name'])) {
                     $groups[$g] = $i;
+                    if ($newer($g)) {
+                        [$photos[$g], $photoYear[$g]] = [$photo, $rank];
+                    }
                     break;
                 }
             }
         }
         asort($tiers);
         asort($groups);
-        return ['count' => $count, 'tiers' => array_keys($tiers), 'groupsets' => array_keys($groups)];
+        return ['count' => $count, 'tiers' => array_keys($tiers), 'groupsets' => array_keys($groups), 'photos' => $photos];
     }
 
     /** Groupset families, most expensive first. */

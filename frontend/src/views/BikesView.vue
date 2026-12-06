@@ -108,7 +108,7 @@
         <router-link v-for="(b, i) in items" :key="b.id" :to="bikePath(b)" class="cat-card">
           <div class="cat-card__media" :class="{ 'cat-card__media--xray': isIllustration(b.image_url) }">
             <span class="cat-card__index">{{ String((meta?.page - 1 || 0) * 24 + i + 1).padStart(3, '0') }}</span>
-            <img v-if="b.image_url" :src="b.image_url" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" />
+            <img v-if="cardPhoto(b)" :src="cardPhoto(b)" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" />
           </div>
           <div class="cat-card__body">
             <span class="cat-card__tag">{{ catLabel(b.category) }}</span>
@@ -118,7 +118,14 @@
             </h2>
             <p v-if="b.versions?.count" class="cat-card__versions">
               <span class="cat-card__vcount">{{ b.versions.count }} {{ b.versions.count === 1 ? 'version' : 'versions' }}</span>
-              <span v-for="t in versionChips(b)" :key="t" class="cat-card__vchip">{{ t }}</span>
+              <span
+                v-for="t in versionChips(b)"
+                :key="t"
+                class="cat-card__vchip"
+                :class="{ 'cat-card__vchip--photo': b.versions.photos?.[t], 'is-on': hoverChip.id === b.id && hoverChip.t === t }"
+                @mouseenter="hoverChip = { id: b.id, t }"
+                @mouseleave="hoverChip = {}"
+              >{{ t }}</span>
             </p>
             <p v-else class="cat-card__line">{{ catalogIntroLine(b.category) }}</p>
             <dl class="cat-card__geo">
@@ -223,6 +230,13 @@ const activeFilters = computed(() => {
   if (catalog.search.trim()) out.push({ key: 's', label: `"${catalog.search.trim()}"`, remove: () => { catalog.search = ''; refresh() } })
   return out
 })
+
+// Pointing at a version chip on a card shows that version's photo (its newest one), if we have it.
+const hoverChip = ref({})
+function cardPhoto(b) {
+  const h = hoverChip.value
+  return (h.id === b.id && b.versions?.photos?.[h.t]) || b.image_url
+}
 
 /** Trim levels (S-Works, Pro…) if the brand names them, else the groupsets the versions come with. */
 function versionChips(b) {
@@ -444,6 +458,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   border: 1px solid var(--rl-line);
   padding: 1px 6px;
   color: var(--rl-muted);
+}
+.cat-card__vchip--photo.is-on {
+  border-color: var(--rl-ink);
+  color: var(--rl-ink);
 }
 .cat-chip__n {
   margin-left: 8px;

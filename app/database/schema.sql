@@ -88,6 +88,7 @@ CREATE TABLE IF NOT EXISTS bike_builds (
     estimated VARCHAR(500) NULL,     -- part.field names the brand does not publish, filled with a typical value for the size
     data_note VARCHAR(1000) NULL,
     checked_on DATE NULL,
+    image_url VARCHAR(255) NULL,     -- photo of this version (data/build_photos.csv); NULL = use the model photo
     UNIQUE KEY uq_build_size (build_key, frame_size),
     INDEX idx_builds_model (brand, model)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

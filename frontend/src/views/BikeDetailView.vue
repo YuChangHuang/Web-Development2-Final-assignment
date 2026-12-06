@@ -17,16 +17,22 @@
     <article v-else-if="bike">
       <div class="row g-4 g-lg-5">
         <div class="col-lg-7 min-w-0">
-          <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
+          <div class="bd-media" :class="{ 'bd-media--xray': mainPhoto?.includes('/illustrations/') }">
             <span class="bd-media__tag">Size {{ bike.frame_size ?? '—' }}</span>
-            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" fetchpriority="high" decoding="async" />
+            <img v-if="mainPhoto" :key="mainPhoto" :src="mainPhoto" :alt="mainPhotoAlt" class="bd-media__img" fetchpriority="high" decoding="async" />
+            <span v-if="shownVersion" class="bd-media__version">{{ shownVersion }}</span>
           </div>
         </div>
         <div class="col-lg-5">
           <a v-if="versionSummary?.count" href="#versions" class="bd-versions" @click.prevent="scrollTo('versions')">
             <span class="bd-versions__n">{{ versionSummary.count }} {{ versionSummary.count === 1 ? 'version' : 'versions' }}</span>
             <span class="bd-versions__chips">
-              <span v-for="t in (versionSummary.tiers?.length ? versionSummary.tiers : versionSummary.groupsets).slice(0, 6)" :key="t">{{ t }}</span>
+              <span
+                v-for="t in (versionSummary.tiers?.length ? versionSummary.tiers : versionSummary.groupsets).slice(0, 6)"
+                :key="t"
+                @mouseenter="chipHover = t"
+                @mouseleave="chipHover = null"
+              >{{ t }}</span>
             </span>
             <span class="bd-versions__go">Pick yours and see its stock parts ↓</span>
           </a>
@@ -146,6 +152,8 @@
         :model-key="`${bike.brand}|${bike.model}|${bike.year}`"
         :model-name="title"
         :frame-size="String(bike.frame_size ?? '')"
+        :fallback-image="bike.image_url || ''"
+        @select="versionPick = $event"
       />
       <section v-if="variants.length" id="geometry" class="bd-all">
         <span class="rl-eyebrow">Geometry chart</span>
@@ -188,6 +196,19 @@ const route = useRoute()
 const router = useRouter()
 const bike = ref(null)
 const versionSummary = ref(null)
+// Main photo: the version picked under "Versions & stock parts" (or a version chip being pointed at),
+// else the model photo when that version has no photo of its own.
+const versionPick = ref(null)
+const chipHover = ref(null)
+const mainPhoto = computed(() => {
+  const hover = chipHover.value && versionSummary.value?.photos?.[chipHover.value]
+  return hover || versionPick.value?.image_url || bike.value?.image_url || ''
+})
+const shownVersion = computed(() => {
+  if (chipHover.value && versionSummary.value?.photos?.[chipHover.value]) return chipHover.value
+  return versionPick.value?.image_url ? versionPick.value.build_name : ''
+})
+const mainPhotoAlt = computed(() => (shownVersion.value ? `${title.value}, ${shownVersion.value}` : title.value))
 const variants = ref([])
 /** Shop links are per brand + model, so they stay the same when the size changes. */
 const offers = ref([])
@@ -488,6 +509,17 @@ watch([bike, sizeOptions], ([b]) => {
   max-width: none;
   object-fit: cover;
   mix-blend-mode: normal;
+}
+.bd-media__version {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #4a4e48;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 8px;
 }
 .bd-media--xray .bd-media__tag {
   top: auto;
