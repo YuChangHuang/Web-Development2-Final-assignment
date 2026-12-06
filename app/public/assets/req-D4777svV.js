@@ -1,0 +1,1 @@
+const n="缺少某辆车？",o="告诉我们是哪一辆",t="谢谢！我们会优先添加请求最多的车。",d="型号",e="年份或备注（选填）",s="例如 Canyon",c="例如 Endurace CF 7",a="匿名提交：我们只保存你填写的车。",l={eyebrow:n,title:o,thanks:t,model:"型号",note:e,brandPh:s,modelPh:c,anon:a};export{a as anon,s as brandPh,l as default,n as eyebrow,d as model,c as modelPh,e as note,t as thanks,o as title};

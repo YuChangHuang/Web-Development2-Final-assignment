@@ -2,7 +2,7 @@
   <div class="d-flex flex-column min-vh-100">
     <a href="#main" class="visually-hidden-focusable rl-skip">{{ $t('nav.skip') }}</a>
     <header class="rl-header" :class="{ 'rl-header--overlay': isHome }">
-      <nav class="navbar navbar-expand-lg" :aria-label="$t('nav.main')">
+      <nav class="navbar navbar-expand-xl" :aria-label="$t('nav.main')">
         <div class="container-fluid">
           <router-link class="rl-brand" to="/">Ride Lab</router-link>
           <button
@@ -17,7 +17,7 @@
             <span class="navbar-toggler-icon" />
           </button>
           <div id="navbarNav" class="collapse navbar-collapse">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto mb-2 mb-xl-0">
               <li class="nav-item">
                 <router-link class="nav-link" to="/ranking">{{ $t('nav.findSize') }}</router-link>
               </li>
@@ -45,7 +45,7 @@
                 <router-link class="nav-link" to="/admin/stats">{{ $t('nav.admin') }}</router-link>
               </li>
             </ul>
-            <ul class="navbar-nav ms-auto align-items-lg-center">
+            <ul class="navbar-nav ms-auto align-items-xl-center">
               <li class="nav-item">
                 <LanguageSwitcher />
               </li>
@@ -54,7 +54,7 @@
                   <router-link class="nav-link" to="/login">{{ $t('nav.login') }}</router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link class="btn btn-accent btn-sm ms-lg-2 mt-2 mt-lg-0 d-inline-block" to="/register">{{ $t('nav.register') }}</router-link>
+                  <router-link class="btn btn-accent btn-sm ms-xl-2 mt-2 mt-xl-0 d-inline-block" to="/register">{{ $t('nav.register') }}</router-link>
                 </li>
               </template>
               <template v-else>

@@ -1,0 +1,1 @@
+const t="（联盟链接，在新标签页中打开商店）",c="联盟链接 · 我们可能获得佣金",o="你不需要多付钱，也绝不会改变我们推荐的尺码。",s="{shop} 售价 {price}",n="在 {shop} 查看价格",h="原因",a={aria:t,tag:c,nothingExtra:o,priceAt:s,checkPrice:n,why:"原因"};export{t as aria,n as checkPrice,a as default,o as nothingExtra,s as priceAt,c as tag,h as why};
