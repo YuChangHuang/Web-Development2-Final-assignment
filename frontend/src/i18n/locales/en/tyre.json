@@ -30,5 +30,6 @@
     "trail": "Dirt trail",
     "rocky": "Rocks and roots"
   },
-  "failed": "Calculation failed"
+  "failed": "Calculation failed",
+  "bikeWeightHint": "Leave empty for a typical {kg} kg."
 }

@@ -31,7 +31,7 @@
             <div class="col-sm-4">
               <label for="tp-bike" class="form-label">{{ t('tyre.bikeWeight') }}</label>
               <input id="tp-bike" v-model.number="form.bike_weight_kg" type="number" min="4" max="40" step="0.1" class="form-control" :placeholder="defaultBikeWeight" />
-              <div class="form-text">Leave empty for a typical {{ defaultBikeWeight }} kg.</div>
+              <div class="form-text">{{ t('tyre.bikeWeightHint', { kg: defaultBikeWeight }) }}</div>
             </div>
             <div class="col-sm-4">
               <label for="tp-luggage" class="form-label">{{ t('tyre.luggage') }}</label>

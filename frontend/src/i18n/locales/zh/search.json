@@ -1,0 +1,15 @@
+{
+  "label": "搜索单车",
+  "placeholder": "品牌、型号或年份，例如 Tarmac SL8、Canyon 2024、gravel",
+  "loadError": "无法加载单车列表，请稍后再试。",
+  "loading": "正在加载单车…",
+  "byBrand": "按品牌浏览",
+  "tip": "提示",
+  "tipText": "输入名称的任意部分。加上年份可以找到那一代（“Tarmac 2020”），也可以输入类型（“gravel”、“aero”）。",
+  "noMatch": "没有与“{q}”匹配的单车。请检查拼写，或",
+  "browse": "浏览单车目录",
+  "inCompare": "· 已在对比中",
+  "sizesOf": "{name} 的尺码",
+  "foot": "选择一个车架尺码即可添加，之后可以更改。",
+  "addBike": "添加单车"
+}

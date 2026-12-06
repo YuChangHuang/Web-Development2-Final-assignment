@@ -2,7 +2,7 @@
   <PageHeader
     class="d-print-none"
     compact
-    :eyebrow="isSample ? 'Premium · Sample report' : 'Premium · Sizing report'"
+    :eyebrow="isSample ? t('rep.eyebrowSample') : t('rep.eyebrowReport')"
     :title="isSample ? t('meta.sample-report.title') : t('rep.yours')"
     :lead="report ? t('rep.madeOn', { date: formatDate(report.created_at) }) + ' · Ride Lab' : ''"
   >

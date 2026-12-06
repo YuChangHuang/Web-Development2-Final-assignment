@@ -31,5 +31,7 @@
   "notGiven": "not given",
   "none": "none",
   "notFound": "Report not found.",
-  "loadFailed": "Could not load the report."
+  "loadFailed": "Could not load the report.",
+  "eyebrowSample": "Premium · Sample report",
+  "eyebrowReport": "Premium · Sizing report"
 }

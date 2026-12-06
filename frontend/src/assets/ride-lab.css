@@ -45,6 +45,21 @@
     --bs-border-radius-lg: 0;
     --bs-secondary-color: var(--rl-muted-2);
 }
+/* Chinese and Japanese: the Latin fonts have no CJK glyphs, so name good system CJK fonts right after them
+   (Latin text keeps Barlow/Inter/Space Mono). */
+:root:lang(zh) {
+    --rl-cjk: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+}
+:root:lang(ja) {
+    --rl-cjk: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+}
+:root:lang(zh),
+:root:lang(ja) {
+    --rl-font-display: 'Barlow Condensed', var(--rl-cjk);
+    --rl-font-body: 'Inter', var(--rl-cjk);
+    --rl-font-mono: 'Space Mono', var(--rl-cjk);
+}
+
 
 body {
     font-family: var(--rl-font-body);
