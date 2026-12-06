@@ -1,4 +1,233 @@
 build_key,file,source_url,note
+bianchi-oltre-comp-5-ywb26,bikes/versions/bianchi-oltre-comp-5-ywb26.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-comp-5/,
+bianchi-oltre-comp-6-ywb25,bikes/versions/bianchi-oltre-comp-6-ywb25.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-comp-6/,
+bianchi-oltre-race-2-ytb37,bikes/versions/bianchi-oltre-race-2-ytb37.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-race-2/,
+bianchi-oltre-race-3-ytb8d,bikes/versions/bianchi-oltre-race-3-ytb8d.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-race-3/,
+bianchi-oltre-rc-new-2-ywb21,bikes/versions/bianchi-oltre-rc-new-2-ywb21.webp,https://www.bianchi.com/shop/bikes/road/aero/oltre/oltre-rc-new-2/,
+bianchi-specialissima-2027-2-ywb6s,bikes/versions/bianchi-specialissima-2027-2-ywb6s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-comp-new/specialissima-2027-2/,
+bianchi-specialissima-2027-3-ywb8s,bikes/versions/bianchi-specialissima-2027-3-ywb8s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-comp-new/specialissima-2027-3/,
+bianchi-specialissima-2027-ywb7s,bikes/versions/bianchi-specialissima-2027-ywb7s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-comp-new/specialissima-2027/,
+bianchi-specialissima-pro-2027-2-ywb5s,bikes/versions/bianchi-specialissima-pro-2027-2-ywb5s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-pro-new/specialissima-pro-2027-2/,
+bianchi-specialissima-pro-2027-ywb4s,bikes/versions/bianchi-specialissima-pro-2027-ywb4s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-pro-new/specialissima-pro-2027/,
+bianchi-specialissima-rc-2027-2-ywb2s,bikes/versions/bianchi-specialissima-rc-2027-2-ywb2s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-rc-new/specialissima-rc-2027-2/,
+bianchi-specialissima-rc-2027-ywb1s,bikes/versions/bianchi-specialissima-rc-2027-ywb1s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-rc-new/specialissima-rc-2027/,
+bianchi-specialissima-tour-de-france-ywb9s,bikes/versions/bianchi-specialissima-tour-de-france-ywb9s.webp,https://www.bianchi.com/shop/bikes/road/all-rounder/specialissima-new/specialissima-rc-new/specialissima-tour-de-france/,
+bmc-roadmachine-01-one-2027,bikes/versions/bmc-roadmachine-01-one-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/roadmachine-01-one-bikes-bmc-27a-000016,
+bmc-roadmachine-01-three-2027,bikes/versions/bmc-roadmachine-01-three-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/roadmachine-01-three-bikes-bmc-27a-000014,
+bmc-roadmachine-01-two-2027,bikes/versions/bmc-roadmachine-01-two-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/roadmachine-01-two-bikes-bmc-27a-000015,
+bmc-teammachine-r-01-five-2027,bikes/versions/bmc-teammachine-r-01-five-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-r-01-five-bikes-bmc-27a-000043,
+bmc-teammachine-r-01-four-2027,bikes/versions/bmc-teammachine-r-01-four-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-r-01-four-bikes-bmc-27a-000044,
+bmc-teammachine-r-01-one-2027,bikes/versions/bmc-teammachine-r-01-one-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-r-01-one-bikes-bmc-27a-000050,
+bmc-teammachine-r-01-three-2027,bikes/versions/bmc-teammachine-r-01-three-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-r-01-three-bikes-bmc-27a-000051,
+bmc-teammachine-r-01-two-2027,bikes/versions/bmc-teammachine-r-01-two-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-r-01-two-bikes-bmc-27a-000052,
+bmc-teammachine-slr-01-five-2027,bikes/versions/bmc-teammachine-slr-01-five-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-five-bikes-bmc-27a-000019,
+bmc-teammachine-slr-01-four-2027,bikes/versions/bmc-teammachine-slr-01-four-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-four-bikes-bmc-27a-000024,
+bmc-teammachine-slr-01-one-2027,bikes/versions/bmc-teammachine-slr-01-one-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-one-bikes-bmc-27a-000030,
+bmc-teammachine-slr-01-seven-2027,bikes/versions/bmc-teammachine-slr-01-seven-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-seven-bikes-bmc-27a-000031,
+bmc-teammachine-slr-01-six-2027-red-glitter-carbon,bikes/versions/bmc-teammachine-slr-01-six-2027-red-glitter-carbon.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-six-bikes-bmc-27a-000033,
+bmc-teammachine-slr-01-six-2027-stealth-white,bikes/versions/bmc-teammachine-slr-01-six-2027-stealth-white.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-six-bikes-bmc-27a-000032,
+bmc-teammachine-slr-01-three-2027,bikes/versions/bmc-teammachine-slr-01-three-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-three-bikes-bmc-27a-000034,
+bmc-teammachine-slr-01-two-2027,bikes/versions/bmc-teammachine-slr-01-two-2027.webp,https://bmc-switzerland.com/collections/road-bikes/products/teammachine-slr-01-two-bikes-bmc-27a-000035,
+bmc-teammachine-slr01-four-2026,bikes/versions/bmc-teammachine-slr01-four-2026.webp,https://bmc-switzerland.com/products/teammachine-slr-01-four-bikes-bmc-26a-000066,
+cannondale-2019-synapse-carbon-105,bikes/versions/cannondale-2019-synapse-carbon-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 49"
+cannondale-2019-synapse-carbon-disc-105,bikes/versions/cannondale-2019-synapse-carbon-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 48"
+cannondale-2019-synapse-carbon-disc-dura-ace,bikes/versions/cannondale-2019-synapse-carbon-disc-dura-ace.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 48"
+cannondale-2019-synapse-carbon-disc-red-etap,bikes/versions/cannondale-2019-synapse-carbon-disc-red-etap.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 47"
+cannondale-2019-synapse-carbon-disc-ultegra,bikes/versions/cannondale-2019-synapse-carbon-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 48"
+cannondale-2019-synapse-carbon-disc-ultegra-di2,bikes/versions/cannondale-2019-synapse-carbon-disc-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 48"
+cannondale-2019-synapse-carbon-disc-womens-105,bikes/versions/cannondale-2019-synapse-carbon-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 50"
+cannondale-2019-synapse-carbon-disc-womens-ultegra,bikes/versions/cannondale-2019-synapse-carbon-disc-womens-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 49"
+cannondale-2019-synapse-carbon-disc-womens-ultegra-di2,bikes/versions/cannondale-2019-synapse-carbon-disc-womens-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 49"
+cannondale-2019-synapse-disc-105,bikes/versions/cannondale-2019-synapse-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 52"
+cannondale-2019-synapse-disc-sora,bikes/versions/cannondale-2019-synapse-disc-sora.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 52"
+cannondale-2019-synapse-disc-tiagra,bikes/versions/cannondale-2019-synapse-disc-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 52"
+cannondale-2019-synapse-disc-womens-105,bikes/versions/cannondale-2019-synapse-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 52"
+cannondale-2019-synapse-disc-womens-sora,bikes/versions/cannondale-2019-synapse-disc-womens-sora.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 53"
+cannondale-2019-synapse-disc-womens-tiagra,bikes/versions/cannondale-2019-synapse-disc-womens-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 53"
+cannondale-2019-synapse-hi-mod-disc-dura-ace,bikes/versions/cannondale-2019-synapse-hi-mod-disc-dura-ace.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 47"
+cannondale-2019-synapse-hi-mod-disc-dura-ace-di2,bikes/versions/cannondale-2019-synapse-hi-mod-disc-dura-ace-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 47"
+cannondale-2019-synapse-hi-mod-disc-red-etap,bikes/versions/cannondale-2019-synapse-hi-mod-disc-red-etap.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 47"
+cannondale-2019-synapse-hi-mod-disc-womens-red-etap,bikes/versions/cannondale-2019-synapse-hi-mod-disc-womens-red-etap.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 49"
+cannondale-2019-systemsix-carbon-dura-ace,bikes/versions/cannondale-2019-systemsix-carbon-dura-ace.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 29"
+cannondale-2019-systemsix-carbon-ultegra,bikes/versions/cannondale-2019-systemsix-carbon-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 29"
+cannondale-2019-systemsix-hi-mod-dura-ace-di2,bikes/versions/cannondale-2019-systemsix-hi-mod-dura-ace-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 29"
+cannondale-2019-systemsix-hi-mod-dura-ace-womens,bikes/versions/cannondale-2019-systemsix-hi-mod-dura-ace-womens.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 30"
+cannondale-2019-systemsix-hi-mod-ultegra-di2,bikes/versions/cannondale-2019-systemsix-hi-mod-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/2019_c_dealerbook.ashx,"photo from Cannondale 2019 dealer book, page 29"
+cannondale-2020-caad13-disc-105,bikes/versions/cannondale-2020-caad13-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 15"
+cannondale-2020-caad13-disc-105-2,bikes/versions/cannondale-2020-caad13-disc-105-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 15"
+cannondale-2020-caad13-disc-force-etap-axs,bikes/versions/cannondale-2020-caad13-disc-force-etap-axs.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 14"
+cannondale-2020-caad13-disc-ultegra,bikes/versions/cannondale-2020-caad13-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 14"
+cannondale-2020-caad13-disc-womens-105,bikes/versions/cannondale-2020-caad13-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 16"
+cannondale-2020-caad13-ultegra,bikes/versions/cannondale-2020-caad13-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 14"
+cannondale-2020-caad13-ultegra-2,bikes/versions/cannondale-2020-caad13-ultegra-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 14"
+cannondale-2020-caad13-womens-105,bikes/versions/cannondale-2020-caad13-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 16"
+cannondale-2020-supersix-evo-carbon-105,bikes/versions/cannondale-2020-supersix-evo-carbon-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 10"
+cannondale-2020-supersix-evo-carbon-105-2,bikes/versions/cannondale-2020-supersix-evo-carbon-105-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 10"
+cannondale-2020-supersix-evo-carbon-disc-105,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 10"
+cannondale-2020-supersix-evo-carbon-disc-105-2,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-105-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 10"
+cannondale-2020-supersix-evo-carbon-disc-force-etap-axs,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-force-etap-axs.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 9"
+cannondale-2020-supersix-evo-carbon-disc-ultegra,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 9"
+cannondale-2020-supersix-evo-carbon-disc-ultegra-2,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-ultegra-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 9"
+cannondale-2020-supersix-evo-carbon-disc-womens-105,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 11"
+cannondale-2020-supersix-evo-carbon-disc-womens-105-2,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-womens-105-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 11"
+cannondale-2020-supersix-evo-carbon-disc-womens-ultegra,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-womens-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 11"
+cannondale-2020-supersix-evo-carbon-disc-womens-ultegra-2,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-womens-ultegra-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 11"
+cannondale-2020-supersix-evo-carbon-disc-womens-ultegra-di2,bikes/versions/cannondale-2020-supersix-evo-carbon-disc-womens-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 11"
+cannondale-2020-supersix-evo-carbon-ultegra-2,bikes/versions/cannondale-2020-supersix-evo-carbon-ultegra-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 9"
+cannondale-2020-supersix-evo-carbon-womens-105,bikes/versions/cannondale-2020-supersix-evo-carbon-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 12"
+cannondale-2020-supersix-evo-hi-mod-disc-dura-ace,bikes/versions/cannondale-2020-supersix-evo-hi-mod-disc-dura-ace.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 8"
+cannondale-2020-supersix-evo-hi-mod-disc-dura-ace-di2,bikes/versions/cannondale-2020-supersix-evo-hi-mod-disc-dura-ace-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 8"
+cannondale-2020-supersix-evo-hi-mod-disc-ultegra,bikes/versions/cannondale-2020-supersix-evo-hi-mod-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 8"
+cannondale-2020-supersix-evo-hi-mod-disc-ultegra-di2,bikes/versions/cannondale-2020-supersix-evo-hi-mod-disc-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 8"
+cannondale-2020-synapse-carbon-disc-105,bikes/versions/cannondale-2020-synapse-carbon-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 21"
+cannondale-2020-synapse-carbon-disc-dura-ace,bikes/versions/cannondale-2020-synapse-carbon-disc-dura-ace.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 20"
+cannondale-2020-synapse-carbon-disc-tiagra,bikes/versions/cannondale-2020-synapse-carbon-disc-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 21"
+cannondale-2020-synapse-carbon-disc-ultegra,bikes/versions/cannondale-2020-synapse-carbon-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 21"
+cannondale-2020-synapse-carbon-disc-ultegra-di2,bikes/versions/cannondale-2020-synapse-carbon-disc-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 21"
+cannondale-2020-synapse-carbon-disc-womens-105,bikes/versions/cannondale-2020-synapse-carbon-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 22"
+cannondale-2020-synapse-carbon-disc-womens-tiagra,bikes/versions/cannondale-2020-synapse-carbon-disc-womens-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 22"
+cannondale-2020-synapse-carbon-disc-womens-ultegra,bikes/versions/cannondale-2020-synapse-carbon-disc-womens-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 22"
+cannondale-2020-synapse-carbon-hi-mod-disc-record,bikes/versions/cannondale-2020-synapse-carbon-hi-mod-disc-record.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 20"
+cannondale-2020-synapse-carbon-hi-mod-disc-ultegra-di2,bikes/versions/cannondale-2020-synapse-carbon-hi-mod-disc-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 20"
+cannondale-2020-synapse-carbon-hi-mod-red-etap-axs,bikes/versions/cannondale-2020-synapse-carbon-hi-mod-red-etap-axs.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 20"
+cannondale-2020-synapse-carbon-hi-mod-womens-ultegra-di2,bikes/versions/cannondale-2020-synapse-carbon-hi-mod-womens-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 22"
+cannondale-2020-synapse-disc-105,bikes/versions/cannondale-2020-synapse-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 24"
+cannondale-2020-synapse-disc-sora,bikes/versions/cannondale-2020-synapse-disc-sora.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 24"
+cannondale-2020-synapse-disc-tiagra,bikes/versions/cannondale-2020-synapse-disc-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 24"
+cannondale-2020-synapse-disc-womens-105,bikes/versions/cannondale-2020-synapse-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 25"
+cannondale-2020-synapse-disc-womens-sora,bikes/versions/cannondale-2020-synapse-disc-womens-sora.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 25"
+cannondale-2020-synapse-disc-womens-tiagra,bikes/versions/cannondale-2020-synapse-disc-womens-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 25"
+cannondale-2020-systemsix-carbon-ultegra,bikes/versions/cannondale-2020-systemsix-carbon-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 5"
+cannondale-2020-systemsix-carbon-ultegra-di2,bikes/versions/cannondale-2020-systemsix-carbon-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 5"
+cannondale-2020-systemsix-carbon-womens-ultegra-di2,bikes/versions/cannondale-2020-systemsix-carbon-womens-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 6"
+cannondale-2020-systemsix-hi-mod-dura-ace-di2,bikes/versions/cannondale-2020-systemsix-hi-mod-dura-ace-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 5"
+cannondale-2020-systemsix-hi-mod-red-etap-axs,bikes/versions/cannondale-2020-systemsix-hi-mod-red-etap-axs.webp,https://www.cannondale.com/-/media/files/manual-uploads/manuals/my20_cannondale_dealerbook.ashx,"photo from Cannondale 2020 dealer book, page 5"
+cannondale-2021-caad13-disc-105,bikes/versions/cannondale-2021-caad13-disc-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 18"
+cannondale-2021-caad13-disc-105-2,bikes/versions/cannondale-2021-caad13-disc-105-2.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 18"
+cannondale-2021-caad13-disc-tiagra,bikes/versions/cannondale-2021-caad13-disc-tiagra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 20"
+cannondale-2021-caad13-disc-ultegra,bikes/versions/cannondale-2021-caad13-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 18"
+cannondale-2021-caad13-disc-womens-105,bikes/versions/cannondale-2021-caad13-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 19"
+cannondale-2021-supersix-evo-carbon-disc-ultegra,bikes/versions/cannondale-2021-supersix-evo-carbon-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 12"
+cannondale-2021-supersix-evo-carbon-disc-ultegra-di2,bikes/versions/cannondale-2021-supersix-evo-carbon-disc-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 12"
+cannondale-2021-supersix-evo-carbon-disc-womens-105,bikes/versions/cannondale-2021-supersix-evo-carbon-disc-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 13"
+cannondale-2021-supersix-evo-hi-mod-disc-dura-ace-di2,bikes/versions/cannondale-2021-supersix-evo-hi-mod-disc-dura-ace-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 10"
+cannondale-2021-supersix-evo-hi-mod-disc-red-etap-axs,bikes/versions/cannondale-2021-supersix-evo-hi-mod-disc-red-etap-axs.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 10"
+cannondale-2021-supersix-evo-hi-mod-disc-ultegra,bikes/versions/cannondale-2021-supersix-evo-hi-mod-disc-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 11"
+cannondale-2021-supersix-evo-hi-mod-disc-ultegra-di2,bikes/versions/cannondale-2021-supersix-evo-hi-mod-disc-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 11"
+cannondale-2021-synapse-carbon-105,bikes/versions/cannondale-2021-synapse-carbon-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 27"
+cannondale-2021-synapse-carbon-ultegra,bikes/versions/cannondale-2021-synapse-carbon-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 26"
+cannondale-2021-synapse-carbon-ultegra-di2,bikes/versions/cannondale-2021-synapse-carbon-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 26"
+cannondale-2021-synapse-carbon-womens-105,bikes/versions/cannondale-2021-synapse-carbon-womens-105.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 28"
+cannondale-2021-synapse-carbon-womens-ultegra,bikes/versions/cannondale-2021-synapse-carbon-womens-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 27"
+cannondale-2021-systemsix-carbon-ultegra,bikes/versions/cannondale-2021-systemsix-carbon-ultegra.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 7"
+cannondale-2021-systemsix-hi-mod-red-etap-axs,bikes/versions/cannondale-2021-systemsix-hi-mod-red-etap-axs.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 6"
+cannondale-2021-systemsix-hi-mod-ultegra-di2,bikes/versions/cannondale-2021-systemsix-hi-mod-ultegra-di2.webp,https://www.cannondale.com/-/media/files/manual-uploads/my21/cannondale-2021-collectionoct200914.ashx,"photo from Cannondale 2021 dealer book, page 6"
+cannondale-2022-supersix-evo-carbon-105,bikes/versions/cannondale-2022-supersix-evo-carbon-105.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 6"
+cannondale-2022-supersix-evo-carbon-force-axs,bikes/versions/cannondale-2022-supersix-evo-carbon-force-axs.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 5"
+cannondale-2022-supersix-evo-carbon-rival-axs,bikes/versions/cannondale-2022-supersix-evo-carbon-rival-axs.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 5"
+cannondale-2022-supersix-evo-carbon-ultegra,bikes/versions/cannondale-2022-supersix-evo-carbon-ultegra.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 6"
+cannondale-2022-supersix-evo-carbon-womens-105,bikes/versions/cannondale-2022-supersix-evo-carbon-womens-105.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 7"
+cannondale-2022-synapse-carbon-1-rle,bikes/versions/cannondale-2022-synapse-carbon-1-rle.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 12"
+cannondale-2022-synapse-carbon-2-rle,bikes/versions/cannondale-2022-synapse-carbon-2-rle.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 13"
+cannondale-2022-synapse-carbon-3-l,bikes/versions/cannondale-2022-synapse-carbon-3-l.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 13"
+cannondale-2022-synapse-carbon-4,bikes/versions/cannondale-2022-synapse-carbon-4.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 14"
+cannondale-2022-synapse-carbon-ltd-rle,bikes/versions/cannondale-2022-synapse-carbon-ltd-rle.webp,https://dorelrl.widen.net/s/pkrf2dp5kr/cy22_cannondale_dealerbook_usa,"photo from Cannondale 2022 dealer book, page 12"
+cannondale-2023-supersix-evo-1,bikes/versions/cannondale-2023-supersix-evo-1.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 8"
+cannondale-2023-supersix-evo-2,bikes/versions/cannondale-2023-supersix-evo-2.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 8"
+cannondale-2023-supersix-evo-3,bikes/versions/cannondale-2023-supersix-evo-3.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 9"
+cannondale-2023-supersix-evo-hi-mod-1,bikes/versions/cannondale-2023-supersix-evo-hi-mod-1.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 6"
+cannondale-2023-supersix-evo-hi-mod-2,bikes/versions/cannondale-2023-supersix-evo-hi-mod-2.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 6"
+cannondale-2023-synapse-2,bikes/versions/cannondale-2023-synapse-2.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 17"
+cannondale-2023-synapse-3,bikes/versions/cannondale-2023-synapse-3.webp,https://dorelrl.widen.net/s/pbqxw9nrj5/cy23_cannondale_dealerbook_na,"photo from Cannondale 2023 dealer book, page 17"
+cannondale-2024-supersix-evo-2,bikes/versions/cannondale-2024-supersix-evo-2.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 37"
+cannondale-2024-supersix-evo-3,bikes/versions/cannondale-2024-supersix-evo-3.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 38"
+cannondale-2024-supersix-evo-4,bikes/versions/cannondale-2024-supersix-evo-4.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 39"
+cannondale-2024-supersix-evo-hi-mod-1,bikes/versions/cannondale-2024-supersix-evo-hi-mod-1.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 35"
+cannondale-2024-supersix-evo-hi-mod-2,bikes/versions/cannondale-2024-supersix-evo-hi-mod-2.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 35"
+cannondale-2024-synapse-1,bikes/versions/cannondale-2024-synapse-1.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 43"
+cannondale-2024-synapse-2,bikes/versions/cannondale-2024-synapse-2.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 44"
+cannondale-2024-synapse-3,bikes/versions/cannondale-2024-synapse-3.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 44"
+cannondale-2024-topstone-carbon-2-l,bikes/versions/cannondale-2024-topstone-carbon-2-l.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 30"
+cannondale-2024-topstone-carbon-3-l-700c,bikes/versions/cannondale-2024-topstone-carbon-3-l-700c.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 31"
+cannondale-2024-topstone-carbon-4,bikes/versions/cannondale-2024-topstone-carbon-4.webp,https://dorelrl.widen.net/s/sxp9jzlpmg/cy24_cannondale_dealerbook_na,"photo from Cannondale 2024 dealer book, page 31"
+cannondale-supersix-evo-1-2026,bikes/versions/cannondale-supersix-evo-1-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-1,
+cannondale-supersix-evo-1-sl-2026,bikes/versions/cannondale-supersix-evo-1-sl-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-1-sl,
+cannondale-supersix-evo-2-gen5,bikes/versions/cannondale-supersix-evo-2-gen5.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-2,
+cannondale-supersix-evo-3-2026,bikes/versions/cannondale-supersix-evo-3-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-3,
+cannondale-supersix-evo-4-2026,bikes/versions/cannondale-supersix-evo-4-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-4,
+cannondale-supersix-evo-4-smu-2026,bikes/versions/cannondale-supersix-evo-4-smu-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-4-smu,
+cannondale-supersix-evo-5-2026,bikes/versions/cannondale-supersix-evo-5-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-5,
+cannondale-supersix-evo-5-smu-2026,bikes/versions/cannondale-supersix-evo-5-smu-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-5-smu,
+cannondale-supersix-evo-6-2026,bikes/versions/cannondale-supersix-evo-6-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-6,
+cannondale-supersix-evo-lab71-2026,bikes/versions/cannondale-supersix-evo-lab71-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-lab71,
+cannondale-supersix-evo-lab71-sl-2026,bikes/versions/cannondale-supersix-evo-lab71-sl-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-lab71-sl,
+cannondale-supersix-evo-lab71-team-c11105u-2026,bikes/versions/cannondale-supersix-evo-lab71-team-c11105u-2026.webp,https://www.cannondale.com/en-us/bikes/road/race/supersix-evo/supersix-evo-lab71-team-c11105u,
+cannondale-synapse-carbon-1-2026,bikes/versions/cannondale-synapse-carbon-1-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-1,
+cannondale-synapse-carbon-2-2026,bikes/versions/cannondale-synapse-carbon-2-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-2,
+cannondale-synapse-carbon-2-smartsense-2026,bikes/versions/cannondale-synapse-carbon-2-smartsense-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-2-smartsense,
+cannondale-synapse-carbon-3-smartsense-2026,bikes/versions/cannondale-synapse-carbon-3-smartsense-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-3-smartsense,
+cannondale-synapse-carbon-4-2026,bikes/versions/cannondale-synapse-carbon-4-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-4,
+cannondale-synapse-carbon-5-2026,bikes/versions/cannondale-synapse-carbon-5-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-carbon-5,
+cannondale-synapse-lab71-smartsense-2026,bikes/versions/cannondale-synapse-lab71-smartsense-2026.webp,https://www.cannondale.com/en-us/bikes/road/endurance/synapse-carbon/synapse-lab71-smartsense,
+canyon-aeroad-cf-slx-7-axs-4530,bikes/versions/canyon-aeroad-cf-slx-7-axs-4530.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-7-axs/4530.html,
+canyon-aeroad-cf-slx-7-axs-nsw,bikes/versions/canyon-aeroad-cf-slx-7-axs-nsw.webp,https://www.canyon.com/en-gb/aeroad-cf-slx-7-axs-nsw/4495.html,
+canyon-aeroad-cf-slx-7-di2-4531,bikes/versions/canyon-aeroad-cf-slx-7-di2-4531.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-7-di2/4531.html,
+canyon-aeroad-cf-slx-8-axs-4532,bikes/versions/canyon-aeroad-cf-slx-8-axs-4532.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-8-axs/4532.html,
+canyon-aeroad-cf-slx-8-di2-4533,bikes/versions/canyon-aeroad-cf-slx-8-di2-4533.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-8-di2/4533.html,
+canyon-aeroad-cfr-axs-4478,bikes/versions/canyon-aeroad-cfr-axs-4478.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cfr/aeroad-cfr-axs/4478.html,
+canyon-aeroad-cfr-di2-4039,bikes/versions/canyon-aeroad-cfr-di2-4039.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cfr/aeroad-cfr-di2/4039.html,
+canyon-aeroad-cfr-di2-4480,bikes/versions/canyon-aeroad-cfr-di2-4480.webp,https://www.canyon.com/en-us/road-bikes/aero-bikes/aeroad/cfr/aeroad-cfr-di2/4480.html,
+canyon-endurace-cf-6-4426,bikes/versions/canyon-endurace-cf-6-4426.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-6/4426.html,
+canyon-endurace-cf-7-4627,bikes/versions/canyon-endurace-cf-7-4627.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4627.html,
+canyon-endurace-cf-7-axs-4422,bikes/versions/canyon-endurace-cf-7-axs-4422.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7-axs/4422.html,
+canyon-endurace-cf-7-di2-4421,bikes/versions/canyon-endurace-cf-7-di2-4421.webp,https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7-di2/4421.html,
+canyon-ultimate-cf-7-4612,bikes/versions/canyon-ultimate-cf-7-4612.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-7/4612.html,
+canyon-ultimate-cf-7-di2-4419,bikes/versions/canyon-ultimate-cf-7-di2-4419.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-7-di2/4419.html,
+canyon-ultimate-cf-slx-8-di2-4372,bikes/versions/canyon-ultimate-cf-slx-8-di2-4372.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cf-slx/ultimate-cf-slx-8-di2/4372.html,
+canyon-ultimate-cfr-axs-4071,bikes/versions/canyon-ultimate-cfr-axs-4071.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cfr/ultimate-cfr-axs/4071.html,
+canyon-ultimate-cfr-di2-3325,bikes/versions/canyon-ultimate-cfr-di2-3325.webp,https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/cfr/ultimate-cfr-di2/3325.html,
+cervelo-caledonia-5-dura-ace-di2-2027,bikes/versions/cervelo-caledonia-5-dura-ace-di2-2027.webp,https://www.cervelo.com/products/caledonia-5-dura-ace-di2-2027,
+cervelo-caledonia-5-force-axs-2027,bikes/versions/cervelo-caledonia-5-force-axs-2027.webp,https://www.cervelo.com/products/caledonia-5-force-axs-2027,
+cervelo-caledonia-5-red-axs-2027,bikes/versions/cervelo-caledonia-5-red-axs-2027.webp,https://www.cervelo.com/products/caledonia-5-red-axs-2027,
+cervelo-caledonia-5-rival-axs-2027,bikes/versions/cervelo-caledonia-5-rival-axs-2027.webp,https://www.cervelo.com/products/caledonia-5-rival-axs-2027,
+cervelo-caledonia-5-ultegra-di2-2027,bikes/versions/cervelo-caledonia-5-ultegra-di2-2027.webp,https://www.cervelo.com/products/caledonia-5-ultegra-di2-2027,
+cervelo-r5-dura-ace-di2-2027,bikes/versions/cervelo-r5-dura-ace-di2-2027.webp,https://www.cervelo.com/products/r5-dura-ace-di2-2027,
+cervelo-r5-force-axs-2027,bikes/versions/cervelo-r5-force-axs-2027.webp,https://www.cervelo.com/products/r5-force-axs-2027,
+cervelo-r5-red-axs-2027,bikes/versions/cervelo-r5-red-axs-2027.webp,https://www.cervelo.com/products/r5-red-axs-2027,
+cervelo-r5-red-xplr-axs-1-2027,bikes/versions/cervelo-r5-red-xplr-axs-1-2027.webp,https://www.cervelo.com/products/r5-red-xplr-axs-1-2027,
+cervelo-r5-ultegra-di2-2027,bikes/versions/cervelo-r5-ultegra-di2-2027.webp,https://www.cervelo.com/products/r5-ultegra-di2-2027,
+cervelo-s5-dura-ace-di2-2027,bikes/versions/cervelo-s5-dura-ace-di2-2027.webp,https://www.cervelo.com/products/s5-dura-ace-di2-2027,
+cervelo-s5-force-axs-2027,bikes/versions/cervelo-s5-force-axs-2027.webp,https://www.cervelo.com/products/s5-force-axs-2027,
+cervelo-s5-red-axs-1-2027,bikes/versions/cervelo-s5-red-axs-1-2027.webp,https://www.cervelo.com/products/s5-red-axs-1-2027,
+cervelo-s5-red-axs-2027,bikes/versions/cervelo-s5-red-axs-2027.webp,https://www.cervelo.com/products/s5-red-axs-2027,
+cervelo-s5-ultegra-di2-2027,bikes/versions/cervelo-s5-ultegra-di2-2027.webp,https://www.cervelo.com/products/s5-ultegra-di2-2027,
+cervelo-soloist-force-axs-2027,bikes/versions/cervelo-soloist-force-axs-2027.webp,https://www.cervelo.com/products/soloist-force-axs-2027,
+cervelo-soloist-force-xplr-axs-1-2027,bikes/versions/cervelo-soloist-force-xplr-axs-1-2027.webp,https://www.cervelo.com/products/soloist-force-xplr-axs-1-2027,
+cervelo-soloist-red-axs-2027,bikes/versions/cervelo-soloist-red-axs-2027.webp,https://www.cervelo.com/products/soloist-red-axs-2027,
+cervelo-soloist-rival-axs-2027,bikes/versions/cervelo-soloist-rival-axs-2027.webp,https://www.cervelo.com/products/soloist-rival-axs-2027,
+cervelo-soloist-ultegra-di2-2027,bikes/versions/cervelo-soloist-ultegra-di2-2027.webp,https://www.cervelo.com/products/soloist-ultegra-di2-2027,
+cube-agree-c-62-ex,bikes/versions/cube-agree-c-62-ex.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-ex-glacier-n-black/1132100,
+cube-agree-c-62-one,bikes/versions/cube-agree-c-62-one.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-one-midnightteal-n-sea/1132000,
+cube-agree-c-62-pro,bikes/versions/cube-agree-c-62-pro.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-pro-carbon-n-black/1132200,
+cube-agree-c-62-race,bikes/versions/cube-agree-c-62-race.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-race-chromeblue-n-liquidblue/1132300,
+cube-agree-c-62-slt-axs,bikes/versions/cube-agree-c-62-slt-axs.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-slt-axs-blackpearl-n-switchwhite/1132920,
+cube-agree-c-62-slt-di2,bikes/versions/cube-agree-c-62-slt-di2.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-slt-di2-blackpearl-n-switchwhite/1132900,
+cube-agree-c-62-slx,bikes/versions/cube-agree-c-62-slx.webp,https://www.cube.eu/nl-nl/cube-agree-c-62-slx-slategrey-n-chrome/1132600,
+cube-attain-c-62-race,bikes/versions/cube-attain-c-62-race.webp,https://www.cube.eu/nl-nl/cube-attain-c-62-race-carbon-n-coalchrome/1131300,
+cube-attain-c-62-slt,bikes/versions/cube-attain-c-62-slt.webp,https://www.cube.eu/nl-nl/cube-attain-c-62-slt-carbon-n-white/1131900,
+cube-attain-c-62-slx,bikes/versions/cube-attain-c-62-slx.webp,https://www.cube.eu/nl-nl/cube-attain-c-62-slx-bali-n-blue/1131610,
+cube-attain-pro,bikes/versions/cube-attain-pro.webp,https://www.cube.eu/nl-nl/cube-attain-pro-surfblue-n-black/1130200,
+cube-attain-race,bikes/versions/cube-attain-race.webp,https://www.cube.eu/nl-nl/cube-attain-race-glacier-n-black/1130300,
+cube-attain-slx,bikes/versions/cube-attain-slx.webp,https://www.cube.eu/nl-nl/cube-attain-slx-black-n-chrome/1130600,
+cube-litening-aero-c-68x-orbit,bikes/versions/cube-litening-aero-c-68x-orbit.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-orbit-digitalcarbon-n-prizm/1133650,
+cube-litening-aero-c-68x-pro,bikes/versions/cube-litening-aero-c-68x-pro.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-pro-chalky-n-black/1133200,
+cube-litening-aero-c-68x-race,bikes/versions/cube-litening-aero-c-68x-race.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-race-carbon-n-chrome/1133300,
+cube-litening-aero-c-68x-slt,bikes/versions/cube-litening-aero-c-68x-slt.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-slt-slategrey-n-prizm/1133900,
+cube-litening-aero-c-68x-slx,bikes/versions/cube-litening-aero-c-68x-slx.webp,https://www.cube.eu/nl-nl/cube-litening-aero-c-68x-slx-oceanfibre-n-prizm/1133600,
+cube-litening-air-c-68x-pro,bikes/versions/cube-litening-air-c-68x-pro.webp,https://www.cube.eu/nl-nl/cube-litening-air-c-68x-pro-chalkyfibre-n-gold/1134200,
+cube-litening-air-c-68x-race,bikes/versions/cube-litening-air-c-68x-race.webp,https://www.cube.eu/nl-nl/cube-litening-air-c-68x-race-bluetwister-n-prizm/1134310,
+cube-litening-air-c-68x-slt,bikes/versions/cube-litening-air-c-68x-slt.webp,https://www.cube.eu/nl-nl/cube-litening-air-c-68x-slt-beamfibre-n-black/1134910,
+cube-litening-air-c-68x-slx,bikes/versions/cube-litening-air-c-68x-slx.webp,https://www.cube.eu/nl-nl/cube-litening-air-c-68x-slx-liquidblue-n-crisscross/1134600,
 giant-2019-defy-advanced-1,bikes/versions/giant-2019-defy-advanced-1.webp,https://www.giant-bicycles.com/us/defy-advanced-1-2019,
 giant-2019-defy-advanced-2,bikes/versions/giant-2019-defy-advanced-2.webp,https://www.giant-bicycles.com/us/defy-advanced-2-2019,
 giant-2019-defy-advanced-3,bikes/versions/giant-2019-defy-advanced-3.webp,https://www.giant-bicycles.com/us/defy-advanced-3-2019,
@@ -176,6 +405,185 @@ giant-tcr-advanced-pro-1-di2-2025,bikes/versions/giant-tcr-advanced-pro-1-di2-20
 giant-tcr-advanced-pro-dura-ace-2027,bikes/versions/giant-tcr-advanced-pro-dura-ace-2027.webp,https://www.giant-bicycles.com/us/tcr-advanced-pro--dura-ace--2027,
 giant-tcr-advanced-sl-0-dura-ace-2027,bikes/versions/giant-tcr-advanced-sl-0-dura-ace-2027.webp,https://www.giant-bicycles.com/us/tcr-advanced-sl-0--dura-ace-,
 giant-tcr-advanced-sl-0-red-2027,bikes/versions/giant-tcr-advanced-sl-0-red-2027.webp,https://www.giant-bicycles.com/us/tcr-advanced-sl-0--red-,
+lapierre-pulsium-40-lpsua,bikes/versions/lapierre-pulsium-40-lpsua.webp,https://lapierrebikes.com/en-int/products/pulsium-40-lpsua,
+lapierre-pulsium-50-lpnta,bikes/versions/lapierre-pulsium-50-lpnta.webp,https://lapierrebikes.com/en-int/products/pulsium-50-lpnta,
+lapierre-pulsium-60-axs-lppuc,bikes/versions/lapierre-pulsium-60-axs-lppuc.webp,https://lapierrebikes.com/en-int/products/pulsium-60-axs-lppuc,
+lapierre-pulsium-60-lpptb,bikes/versions/lapierre-pulsium-60-lpptb.webp,https://lapierrebikes.com/en-int/products/pulsium-60-lpptb,
+lapierre-pulsium-70-lpqtb,bikes/versions/lapierre-pulsium-70-lpqtb.webp,https://lapierrebikes.com/en-int/products/pulsium-70-lpqtb,
+lapierre-pulsium-80-axs-lptua,bikes/versions/lapierre-pulsium-80-axs-lptua.webp,https://lapierrebikes.com/en-int/products/pulsium-80-axs-lptua,
+lapierre-pulsium-80-lprta,bikes/versions/lapierre-pulsium-80-lprta.webp,https://lapierrebikes.com/en-int/products/pulsium-80-lprta,
+lapierre-xelius-drs-60-axs-lxbuc,bikes/versions/lapierre-xelius-drs-60-axs-lxbuc.webp,https://lapierrebikes.com/en-int/products/xelius-drs-60-axs-lxbuc,
+lapierre-xelius-drs-60-lxbta,bikes/versions/lapierre-xelius-drs-60-lxbta.webp,https://lapierrebikes.com/en-int/products/xelius-drs-60-lxbta,
+lapierre-xelius-drs-70-lxcta,bikes/versions/lapierre-xelius-drs-70-lxcta.webp,https://lapierrebikes.com/en-int/products/xelius-drs-70-lxcta,
+lapierre-xelius-drs-80-axs-lxduc,bikes/versions/lapierre-xelius-drs-80-axs-lxduc.webp,https://lapierrebikes.com/en-int/products/xelius-drs-80-axs-lxduc,
+lapierre-xelius-drs-80-lxdtb,bikes/versions/lapierre-xelius-drs-80-lxdtb.webp,https://lapierrebikes.com/en-int/products/xelius-drs-80-lxdtb,
+lapierre-xelius-drs-90-lxeub,bikes/versions/lapierre-xelius-drs-90-lxeub.webp,https://lapierrebikes.com/en-int/products/xelius-drs-90-lxeub,
+lapierre-xelius-drs-se-lxgua,bikes/versions/lapierre-xelius-drs-se-lxgua.webp,https://lapierrebikes.com/en-int/products/xelius-drs-se-lxgua,
+lapierre-xelius-drs-team-replica-lxhua,bikes/versions/lapierre-xelius-drs-team-replica-lxhua.webp,https://lapierrebikes.com/en-int/products/xelius-drs-team-replica-lxhua,
+merida-2019-reacto-300,bikes/versions/merida-2019-reacto-300.webp,https://www.merida-bikes.com/en/bike/archive/89/reacto-300,
+merida-2019-reacto-400,bikes/versions/merida-2019-reacto-400.webp,https://www.merida-bikes.com/en/bike/archive/88/reacto-400,
+merida-2019-reacto-500,bikes/versions/merida-2019-reacto-500.webp,https://www.merida-bikes.com/en/bike/archive/87/reacto-500,
+merida-2019-reacto-8000-e,bikes/versions/merida-2019-reacto-8000-e.webp,https://www.merida-bikes.com/en/bike/archive/82/reacto-8000-e,
+merida-2019-reacto-disc-8000-e,bikes/versions/merida-2019-reacto-disc-8000-e.webp,https://www.merida-bikes.com/en/bike/archive/91/reacto-disc-8000-e,
+merida-2019-reacto-disc-team-e,bikes/versions/merida-2019-reacto-disc-team-e.webp,https://www.merida-bikes.com/en/bike/archive/90/reacto-disc-team-e,
+merida-2019-reacto-team-e,bikes/versions/merida-2019-reacto-team-e.webp,https://www.merida-bikes.com/en/bike/archive/81/reacto-team-e,
+merida-2019-scultura-disc-200,bikes/versions/merida-2019-scultura-disc-200.webp,https://www.merida-bikes.com/en/bike/archive/121/scultura-disc-200,
+merida-2019-scultura-disc-400,bikes/versions/merida-2019-scultura-disc-400.webp,https://www.merida-bikes.com/en/bike/archive/119/scultura-disc-400,
+merida-2019-scultura-disc-400-juliet,bikes/versions/merida-2019-scultura-disc-400-juliet.webp,https://www.merida-bikes.com/en/bike/archive/120/scultura-disc-400-juliet,
+merida-2019-scultura-disc-4000,bikes/versions/merida-2019-scultura-disc-4000.webp,https://www.merida-bikes.com/en/bike/archive/116/scultura-disc-4000,
+merida-2019-scultura-disc-4000-juliet,bikes/versions/merida-2019-scultura-disc-4000-juliet.webp,https://www.merida-bikes.com/en/bike/archive/117/scultura-disc-4000-juliet,
+merida-2019-scultura-disc-500,bikes/versions/merida-2019-scultura-disc-500.webp,https://www.merida-bikes.com/en/bike/archive/118/scultura-disc-500,
+merida-2019-scultura-disc-5000,bikes/versions/merida-2019-scultura-disc-5000.webp,https://www.merida-bikes.com/en/bike/archive/115/scultura-disc-5000,
+merida-2019-scultura-disc-6000,bikes/versions/merida-2019-scultura-disc-6000.webp,https://www.merida-bikes.com/en/bike/archive/114/scultura-disc-6000,
+merida-2019-scultura-disc-7000-e,bikes/versions/merida-2019-scultura-disc-7000-e.webp,https://www.merida-bikes.com/en/bike/archive/113/scultura-disc-7000-e,
+merida-2020-reacto-400,bikes/versions/merida-2020-reacto-400.webp,https://www.merida-bikes.com/en/bike/archive/599/reacto-400,
+merida-2020-reacto-8000-e,bikes/versions/merida-2020-reacto-8000-e.webp,https://www.merida-bikes.com/en/bike/archive/596/reacto-8000-e,
+merida-2020-reacto-disc-10k-e,bikes/versions/merida-2020-reacto-disc-10k-e.webp,https://www.merida-bikes.com/en/bike/archive/600/reacto-disc-10k-e,
+merida-2020-reacto-disc-8000-e,bikes/versions/merida-2020-reacto-disc-8000-e.webp,https://www.merida-bikes.com/en/bike/archive/602/reacto-disc-8000-e,
+merida-2020-reacto-disc-9000-e,bikes/versions/merida-2020-reacto-disc-9000-e.webp,https://www.merida-bikes.com/en/bike/archive/601/reacto-disc-9000-e,
+merida-2020-scultura-disc-200,bikes/versions/merida-2020-scultura-disc-200.webp,https://www.merida-bikes.com/en/bike/archive/630/scultura-disc-200,
+merida-2020-scultura-disc-300,bikes/versions/merida-2020-scultura-disc-300.webp,https://www.merida-bikes.com/en/bike/archive/629/scultura-disc-300,
+merida-2020-scultura-disc-400,bikes/versions/merida-2020-scultura-disc-400.webp,https://www.merida-bikes.com/en/bike/archive/628/scultura-disc-400,
+merida-2020-scultura-disc-4000,bikes/versions/merida-2020-scultura-disc-4000.webp,https://www.merida-bikes.com/en/bike/archive/627/scultura-disc-4000,
+merida-2020-scultura-disc-5000,bikes/versions/merida-2020-scultura-disc-5000.webp,https://www.merida-bikes.com/en/bike/archive/626/scultura-disc-5000,
+merida-2020-scultura-disc-6000,bikes/versions/merida-2020-scultura-disc-6000.webp,https://www.merida-bikes.com/en/bike/archive/625/scultura-disc-6000,
+merida-2020-scultura-disc-7000-e,bikes/versions/merida-2020-scultura-disc-7000-e.webp,https://www.merida-bikes.com/en/bike/archive/623/scultura-disc-7000-e,
+merida-2020-scultura-disc-force-edition,bikes/versions/merida-2020-scultura-disc-force-edition.webp,https://www.merida-bikes.com/en/bike/archive/622/scultura-disc-force-edition,
+merida-2021-reacto-4000,bikes/versions/merida-2021-reacto-4000.webp,https://www.merida-bikes.com/en/bike/archive/2022/reacto-4000,
+merida-2021-reacto-5000,bikes/versions/merida-2021-reacto-5000.webp,https://www.merida-bikes.com/en/bike/archive/2021/reacto-5000,
+merida-2021-reacto-6000,bikes/versions/merida-2021-reacto-6000.webp,https://www.merida-bikes.com/en/bike/archive/2020/reacto-6000,
+merida-2021-reacto-7000-e,bikes/versions/merida-2021-reacto-7000-e.webp,https://www.merida-bikes.com/en/bike/archive/2019/reacto-7000-e,
+merida-2021-reacto-8000-e,bikes/versions/merida-2021-reacto-8000-e.webp,https://www.merida-bikes.com/en/bike/archive/2017/reacto-8000-e,
+merida-2021-reacto-9000-e,bikes/versions/merida-2021-reacto-9000-e.webp,https://www.merida-bikes.com/en/bike/archive/2016/reacto-9000-e,
+merida-2021-reacto-force-edition,bikes/versions/merida-2021-reacto-force-edition.webp,https://www.merida-bikes.com/en/bike/archive/2018/reacto-force-edition,
+merida-2021-reacto-team-e,bikes/versions/merida-2021-reacto-team-e.webp,https://www.merida-bikes.com/en/bike/archive/2015/reacto-team-e,
+merida-2021-scultura-200,bikes/versions/merida-2021-scultura-200.webp,https://www.merida-bikes.com/en/bike/archive/2037/scultura-200,
+merida-2021-scultura-300,bikes/versions/merida-2021-scultura-300.webp,https://www.merida-bikes.com/en/bike/archive/2036/scultura-300,
+merida-2021-scultura-400,bikes/versions/merida-2021-scultura-400.webp,https://www.merida-bikes.com/en/bike/archive/2035/scultura-400,
+merida-2021-scultura-4000,bikes/versions/merida-2021-scultura-4000.webp,https://www.merida-bikes.com/en/bike/archive/2034/scultura-4000,
+merida-2021-scultura-5000,bikes/versions/merida-2021-scultura-5000.webp,https://www.merida-bikes.com/en/bike/archive/2033/scultura-5000,
+merida-2021-scultura-6000,bikes/versions/merida-2021-scultura-6000.webp,https://www.merida-bikes.com/en/bike/archive/2032/scultura-6000,
+merida-2021-scultura-7000-e,bikes/versions/merida-2021-scultura-7000-e.webp,https://www.merida-bikes.com/en/bike/archive/2031/scultura-7000-e,
+merida-2021-scultura-endurance-4000,bikes/versions/merida-2021-scultura-endurance-4000.webp,https://www.merida-bikes.com/en/bike/archive/2041/scultura-endurance-4000,
+merida-2021-scultura-endurance-5000,bikes/versions/merida-2021-scultura-endurance-5000.webp,https://www.merida-bikes.com/en/bike/archive/2040/scultura-endurance-5000,
+merida-2021-scultura-endurance-6000,bikes/versions/merida-2021-scultura-endurance-6000.webp,https://www.merida-bikes.com/en/bike/archive/2039/scultura-endurance-6000,
+merida-2021-scultura-endurance-7000-e,bikes/versions/merida-2021-scultura-endurance-7000-e.webp,https://www.merida-bikes.com/en/bike/archive/2038/scultura-endurance-7000-e,
+merida-2021-scultura-force-edition,bikes/versions/merida-2021-scultura-force-edition.webp,https://www.merida-bikes.com/en/bike/archive/2030/scultura-force-edition,
+merida-2022-reacto-4000,bikes/versions/merida-2022-reacto-4000.webp,https://www.merida-bikes.com/en/bike/archive/3088/reacto-4000,
+merida-2022-reacto-5000,bikes/versions/merida-2022-reacto-5000.webp,https://www.merida-bikes.com/en/bike/archive/3087/reacto-5000,
+merida-2022-reacto-6000,bikes/versions/merida-2022-reacto-6000.webp,https://www.merida-bikes.com/en/bike/archive/3086/reacto-6000,
+merida-2022-reacto-7000,bikes/versions/merida-2022-reacto-7000.webp,https://www.merida-bikes.com/en/bike/archive/3083/reacto-7000,
+merida-2022-reacto-8000,bikes/versions/merida-2022-reacto-8000.webp,https://www.merida-bikes.com/en/bike/archive/3082/reacto-8000,
+merida-2022-reacto-9000,bikes/versions/merida-2022-reacto-9000.webp,https://www.merida-bikes.com/en/bike/archive/3081/reacto-9000,
+merida-2022-reacto-limited,bikes/versions/merida-2022-reacto-limited.webp,https://www.merida-bikes.com/en/bike/archive/3085/reacto-limited,
+merida-2022-reacto-rival-edition,bikes/versions/merida-2022-reacto-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/3084/reacto-rival-edition,
+merida-2022-reacto-team,bikes/versions/merida-2022-reacto-team.webp,https://www.merida-bikes.com/en/bike/archive/3080/reacto-team,
+merida-2022-scultura-10k,bikes/versions/merida-2022-scultura-10k.webp,https://www.merida-bikes.com/en/bike/archive/3093/scultura-10k,
+merida-2022-scultura-4000,bikes/versions/merida-2022-scultura-4000.webp,https://www.merida-bikes.com/en/bike/archive/3102/scultura-4000,
+merida-2022-scultura-5000,bikes/versions/merida-2022-scultura-5000.webp,https://www.merida-bikes.com/en/bike/archive/3101/scultura-5000,
+merida-2022-scultura-6000,bikes/versions/merida-2022-scultura-6000.webp,https://www.merida-bikes.com/en/bike/archive/3100/scultura-6000,
+merida-2022-scultura-7000,bikes/versions/merida-2022-scultura-7000.webp,https://www.merida-bikes.com/en/bike/archive/3097/scultura-7000,
+merida-2022-scultura-8000,bikes/versions/merida-2022-scultura-8000.webp,https://www.merida-bikes.com/en/bike/archive/3096/scultura-8000,
+merida-2022-scultura-9000,bikes/versions/merida-2022-scultura-9000.webp,https://www.merida-bikes.com/en/bike/archive/3095/scultura-9000,
+merida-2022-scultura-endurance-4000,bikes/versions/merida-2022-scultura-endurance-4000.webp,https://www.merida-bikes.com/en/bike/archive/3111/scultura-endurance-4000,
+merida-2022-scultura-endurance-5000,bikes/versions/merida-2022-scultura-endurance-5000.webp,https://www.merida-bikes.com/en/bike/archive/3110/scultura-endurance-5000,
+merida-2022-scultura-endurance-6000,bikes/versions/merida-2022-scultura-endurance-6000.webp,https://www.merida-bikes.com/en/bike/archive/3109/scultura-endurance-6000,
+merida-2022-scultura-endurance-8000,bikes/versions/merida-2022-scultura-endurance-8000.webp,https://www.merida-bikes.com/en/bike/archive/3107/scultura-endurance-8000,
+merida-2022-scultura-endurance-9000,bikes/versions/merida-2022-scultura-endurance-9000.webp,https://www.merida-bikes.com/en/bike/archive/3106/scultura-endurance-9000,
+merida-2022-scultura-endurance-rival-edition,bikes/versions/merida-2022-scultura-endurance-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/3108/scultura-endurance-rival-edition,
+merida-2022-scultura-limited,bikes/versions/merida-2022-scultura-limited.webp,https://www.merida-bikes.com/en/bike/archive/3099/scultura-limited,
+merida-2022-scultura-rival-edition,bikes/versions/merida-2022-scultura-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/3098/scultura-rival-edition,
+merida-2022-scultura-team,bikes/versions/merida-2022-scultura-team.webp,https://www.merida-bikes.com/en/bike/archive/3094/scultura-team,
+merida-2023-reacto-6000,bikes/versions/merida-2023-reacto-6000.webp,https://www.merida-bikes.com/en/bike/archive/3253/reacto-6000,
+merida-2023-scultura-6000,bikes/versions/merida-2023-scultura-6000.webp,https://www.merida-bikes.com/en/bike/archive/3254/scultura-6000,
+merida-2023-scultura-endurance-6000,bikes/versions/merida-2023-scultura-endurance-6000.webp,https://www.merida-bikes.com/en/bike/archive/3255/scultura-endurance-6000,
+merida-2024-reacto-4000,bikes/versions/merida-2024-reacto-4000.webp,https://www.merida-bikes.com/en/bike/archive/4134/reacto-4000,
+merida-2024-reacto-6000,bikes/versions/merida-2024-reacto-6000.webp,https://www.merida-bikes.com/en/bike/archive/4132/reacto-6000,
+merida-2024-reacto-7000,bikes/versions/merida-2024-reacto-7000.webp,https://www.merida-bikes.com/en/bike/archive/4130/reacto-7000,
+merida-2024-reacto-8000,bikes/versions/merida-2024-reacto-8000.webp,https://www.merida-bikes.com/en/bike/archive/4129/reacto-8000,
+merida-2024-reacto-9000,bikes/versions/merida-2024-reacto-9000.webp,https://www.merida-bikes.com/en/bike/archive/4128/reacto-9000,
+merida-2024-reacto-rival-edition,bikes/versions/merida-2024-reacto-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/4131/reacto-rival-edition,
+merida-2024-reacto-team,bikes/versions/merida-2024-reacto-team.webp,https://www.merida-bikes.com/en/bike/archive/4180/reacto-team,
+merida-2024-scultura-10k,bikes/versions/merida-2024-scultura-10k.webp,https://www.merida-bikes.com/en/bike/archive/4138/scultura-10k,
+merida-2024-scultura-4000,bikes/versions/merida-2024-scultura-4000.webp,https://www.merida-bikes.com/en/bike/archive/4146/scultura-4000,
+merida-2024-scultura-6000,bikes/versions/merida-2024-scultura-6000.webp,https://www.merida-bikes.com/en/bike/archive/4144/scultura-6000,
+merida-2024-scultura-7000,bikes/versions/merida-2024-scultura-7000.webp,https://www.merida-bikes.com/en/bike/archive/4142/scultura-7000,
+merida-2024-scultura-8000,bikes/versions/merida-2024-scultura-8000.webp,https://www.merida-bikes.com/en/bike/archive/4141/scultura-8000,
+merida-2024-scultura-9000,bikes/versions/merida-2024-scultura-9000.webp,https://www.merida-bikes.com/en/bike/archive/4140/scultura-9000,
+merida-2024-scultura-endurance-4000,bikes/versions/merida-2024-scultura-endurance-4000.webp,https://www.merida-bikes.com/en/bike/archive/4154/scultura-endurance-4000,
+merida-2024-scultura-endurance-6000,bikes/versions/merida-2024-scultura-endurance-6000.webp,https://www.merida-bikes.com/en/bike/archive/4153/scultura-endurance-6000,
+merida-2024-scultura-endurance-8000,bikes/versions/merida-2024-scultura-endurance-8000.webp,https://www.merida-bikes.com/en/bike/archive/4151/scultura-endurance-8000,
+merida-2024-scultura-endurance-9000,bikes/versions/merida-2024-scultura-endurance-9000.webp,https://www.merida-bikes.com/en/bike/archive/4150/scultura-endurance-9000,
+merida-2024-scultura-endurance-gr-5000,bikes/versions/merida-2024-scultura-endurance-gr-5000.webp,https://www.merida-bikes.com/en/bike/archive/4158/scultura-endurance-gr-5000,
+merida-2024-scultura-endurance-gr-8000,bikes/versions/merida-2024-scultura-endurance-gr-8000.webp,https://www.merida-bikes.com/en/bike/archive/4157/scultura-endurance-gr-8000,
+merida-2024-scultura-endurance-rival-edition,bikes/versions/merida-2024-scultura-endurance-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/4152/scultura-endurance-rival-edition,
+merida-2024-scultura-rival-edition,bikes/versions/merida-2024-scultura-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/4143/scultura-rival-edition,
+merida-2024-scultura-team,bikes/versions/merida-2024-scultura-team.webp,https://www.merida-bikes.com/en/bike/archive/4139/scultura-team,
+merida-2025-reacto-4000,bikes/versions/merida-2025-reacto-4000.webp,https://www.merida-bikes.com/en/bike/archive/4856/reacto-4000,
+merida-2025-reacto-5000,bikes/versions/merida-2025-reacto-5000.webp,https://www.merida-bikes.com/en/bike/archive/4855/reacto-5000,
+merida-2025-reacto-6000,bikes/versions/merida-2025-reacto-6000.webp,https://www.merida-bikes.com/en/bike/archive/4854/reacto-6000,
+merida-2025-reacto-7000,bikes/versions/merida-2025-reacto-7000.webp,https://www.merida-bikes.com/en/bike/archive/4853/reacto-7000,
+merida-2025-reacto-8000,bikes/versions/merida-2025-reacto-8000.webp,https://www.merida-bikes.com/en/bike/archive/4852/reacto-8000,
+merida-2025-reacto-9000,bikes/versions/merida-2025-reacto-9000.webp,https://www.merida-bikes.com/en/bike/archive/4851/reacto-9000,
+merida-2025-reacto-team,bikes/versions/merida-2025-reacto-team.webp,https://www.merida-bikes.com/en/bike/archive/4850/reacto-team,
+merida-2025-scultura-10k,bikes/versions/merida-2025-scultura-10k.webp,https://www.merida-bikes.com/en/bike/archive/4857/scultura-10k,
+merida-2025-scultura-4000,bikes/versions/merida-2025-scultura-4000.webp,https://www.merida-bikes.com/en/bike/archive/4864/scultura-4000,
+merida-2025-scultura-5000,bikes/versions/merida-2025-scultura-5000.webp,https://www.merida-bikes.com/en/bike/archive/4863/scultura-5000,
+merida-2025-scultura-6000,bikes/versions/merida-2025-scultura-6000.webp,https://www.merida-bikes.com/en/bike/archive/4862/scultura-6000,
+merida-2025-scultura-7000,bikes/versions/merida-2025-scultura-7000.webp,https://www.merida-bikes.com/en/bike/archive/4861/scultura-7000,
+merida-2025-scultura-8000,bikes/versions/merida-2025-scultura-8000.webp,https://www.merida-bikes.com/en/bike/archive/4860/scultura-8000,
+merida-2025-scultura-9000,bikes/versions/merida-2025-scultura-9000.webp,https://www.merida-bikes.com/en/bike/archive/4859/scultura-9000,
+merida-2025-scultura-endurance-4000,bikes/versions/merida-2025-scultura-endurance-4000.webp,https://www.merida-bikes.com/en/bike/archive/4869/scultura-endurance-4000,
+merida-2025-scultura-endurance-6000,bikes/versions/merida-2025-scultura-endurance-6000.webp,https://www.merida-bikes.com/en/bike/archive/4868/scultura-endurance-6000,
+merida-2025-scultura-endurance-8000,bikes/versions/merida-2025-scultura-endurance-8000.webp,https://www.merida-bikes.com/en/bike/archive/4866/scultura-endurance-8000,
+merida-2025-scultura-endurance-9000,bikes/versions/merida-2025-scultura-endurance-9000.webp,https://www.merida-bikes.com/en/bike/archive/4865/scultura-endurance-9000,
+merida-2025-scultura-endurance-gr-5000,bikes/versions/merida-2025-scultura-endurance-gr-5000.webp,https://www.merida-bikes.com/en/bike/archive/4873/scultura-endurance-gr-5000,
+merida-2025-scultura-endurance-gr-8000,bikes/versions/merida-2025-scultura-endurance-gr-8000.webp,https://www.merida-bikes.com/en/bike/archive/4872/scultura-endurance-gr-8000,
+merida-2025-scultura-endurance-rival-edition,bikes/versions/merida-2025-scultura-endurance-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/4867/scultura-endurance-rival-edition,
+merida-2025-scultura-team,bikes/versions/merida-2025-scultura-team.webp,https://www.merida-bikes.com/en/bike/archive/4858/scultura-team,
+merida-2026-reacto-4000,bikes/versions/merida-2026-reacto-4000.webp,https://www.merida-bikes.com/en/bike/archive/5636/reacto-4000,
+merida-2026-reacto-5000,bikes/versions/merida-2026-reacto-5000.webp,https://www.merida-bikes.com/en/bike/archive/5635/reacto-5000,
+merida-2026-reacto-6000,bikes/versions/merida-2026-reacto-6000.webp,https://www.merida-bikes.com/en/bike/archive/5634/reacto-6000,
+merida-2026-reacto-7000,bikes/versions/merida-2026-reacto-7000.webp,https://www.merida-bikes.com/en/bike/archive/5632/reacto-7000,
+merida-2026-reacto-8000,bikes/versions/merida-2026-reacto-8000.webp,https://www.merida-bikes.com/en/bike/archive/5631/reacto-8000,
+merida-2026-reacto-9000,bikes/versions/merida-2026-reacto-9000.webp,https://www.merida-bikes.com/en/bike/archive/5630/reacto-9000,
+merida-2026-reacto-team,bikes/versions/merida-2026-reacto-team.webp,https://www.merida-bikes.com/en/bike/archive/5629/reacto-team,
+merida-2026-scultura-10k,bikes/versions/merida-2026-scultura-10k.webp,https://www.merida-bikes.com/en/bike/archive/5637/scultura-10k,
+merida-2026-scultura-4000,bikes/versions/merida-2026-scultura-4000.webp,https://www.merida-bikes.com/en/bike/archive/5645/scultura-4000,
+merida-2026-scultura-5000,bikes/versions/merida-2026-scultura-5000.webp,https://www.merida-bikes.com/en/bike/archive/5644/scultura-5000,
+merida-2026-scultura-6000,bikes/versions/merida-2026-scultura-6000.webp,https://www.merida-bikes.com/en/bike/archive/5643/scultura-6000,
+merida-2026-scultura-7000,bikes/versions/merida-2026-scultura-7000.webp,https://www.merida-bikes.com/en/bike/archive/5641/scultura-7000,
+merida-2026-scultura-8000,bikes/versions/merida-2026-scultura-8000.webp,https://www.merida-bikes.com/en/bike/archive/5640/scultura-8000,
+merida-2026-scultura-9000,bikes/versions/merida-2026-scultura-9000.webp,https://www.merida-bikes.com/en/bike/archive/5639/scultura-9000,
+merida-2026-scultura-endurance-4000,bikes/versions/merida-2026-scultura-endurance-4000.webp,https://www.merida-bikes.com/en/bike/archive/5651/scultura-endurance-4000,
+merida-2026-scultura-endurance-6000,bikes/versions/merida-2026-scultura-endurance-6000.webp,https://www.merida-bikes.com/en/bike/archive/5650/scultura-endurance-6000,
+merida-2026-scultura-endurance-8000,bikes/versions/merida-2026-scultura-endurance-8000.webp,https://www.merida-bikes.com/en/bike/archive/5648/scultura-endurance-8000,
+merida-2026-scultura-endurance-9000,bikes/versions/merida-2026-scultura-endurance-9000.webp,https://www.merida-bikes.com/en/bike/archive/5647/scultura-endurance-9000,
+merida-2026-scultura-endurance-rival-edition,bikes/versions/merida-2026-scultura-endurance-rival-edition.webp,https://www.merida-bikes.com/en/bike/archive/5649/scultura-endurance-rival-edition,
+merida-2026-scultura-team,bikes/versions/merida-2026-scultura-team.webp,https://www.merida-bikes.com/en/bike/archive/5638/scultura-team,
+orbea-orca-m11eltd-pwr-2026,bikes/versions/orbea-orca-m11eltd-pwr-2026.webp,https://www.orbea.com/en-gb/orca-m11eltd-pwr,
+orbea-orca-m20iltd-pwr-2026,bikes/versions/orbea-orca-m20iltd-pwr-2026.webp,https://www.orbea.com/en-gb/orca-m20iltd-pwr,
+orbea-orca-m20iteam-2026,bikes/versions/orbea-orca-m20iteam-2026.webp,https://www.orbea.com/en-gb/orca-m20iteam,
+orbea-orca-m21eltd-pwr-2026,bikes/versions/orbea-orca-m21eltd-pwr-2026.webp,https://www.orbea.com/en-gb/orca-m21eltd-pwr,
+orbea-orca-m21eteam-2026,bikes/versions/orbea-orca-m21eteam-2026.webp,https://www.orbea.com/en-gb/orca-m21eteam,
+orbea-orca-m22-ltd-pwr-2026,bikes/versions/orbea-orca-m22-ltd-pwr-2026.webp,https://www.orbea.com/en-gb/orca-m22-ltd-pwr,
+orbea-orca-m22-team-2026,bikes/versions/orbea-orca-m22-team-2026.webp,https://www.orbea.com/en-gb/orca-m22-team,
+orbea-orca-m30-2026,bikes/versions/orbea-orca-m30-2026.webp,https://www.orbea.com/en-gb/orca-m30,
+orbea-orca-m30i-2026,bikes/versions/orbea-orca-m30i-2026.webp,https://www.orbea.com/en-gb/orca-m30i,
+orbea-orca-m30i-ltd-pwr-2026,bikes/versions/orbea-orca-m30i-ltd-pwr-2026.webp,https://www.orbea.com/en-gb/orca-m30i-ltd-pwr,
+orbea-orca-m35i-2026,bikes/versions/orbea-orca-m35i-2026.webp,https://www.orbea.com/en-gb/orca-m35i,
+scott-addict-rc-10-2026,bikes/versions/scott-addict-rc-10-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-rc-10-bike,
+scott-addict-rc-20-2026,bikes/versions/scott-addict-rc-20-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-rc-20-bike,
+scott-addict-rc-25-2026,bikes/versions/scott-addict-rc-25-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-rc-25-bike,
+scott-addict-rc-pro-2026,bikes/versions/scott-addict-rc-pro-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-rc-pro-bike,
+scott-addict-rc-team-2026,bikes/versions/scott-addict-rc-team-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-rc-team-bike,
+scott-addict-rc-ultimate-2026,bikes/versions/scott-addict-rc-ultimate-2026.webp,https://www.scott-sports.com/za/en/product/scott-addict-rc-ultimate-bike,
+scott-foil-rc-10-2026,bikes/versions/scott-foil-rc-10-2026.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-10-bike,
+scott-foil-rc-20-2026,bikes/versions/scott-foil-rc-20-2026.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-20-bike,
+scott-foil-rc-pro-2026,bikes/versions/scott-foil-rc-pro-2026.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-pro-bike,
+scott-foil-rc-team-2026,bikes/versions/scott-foil-rc-team-2026.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-team-bike,
+scott-foil-rc-team-replica-2026,bikes/versions/scott-foil-rc-team-replica-2026.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-team-replica-bike,
+scott-foil-rc-ultimate-2026,bikes/versions/scott-foil-rc-ultimate-2026.webp,https://www.scott-sports.com/za/en/product/scott-foil-rc-ultimate-bike,
 specialized-2019-allez,bikes/versions/specialized-2019-allez.webp,https://www.specialized.com/us/en/allez/p/154231,
 specialized-2019-allez-elite,bikes/versions/specialized-2019-allez-elite.webp,https://www.specialized.com/us/en/allez-elite/p/159280,
 specialized-2019-allez-sport,bikes/versions/specialized-2019-allez-sport.webp,https://www.specialized.com/us/en/allez-sport/p/154238,
