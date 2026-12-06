@@ -86,7 +86,7 @@ import FitVerdict from '@/components/FitVerdict.vue'
 import GeometryOverlay from '@/components/GeometryOverlay.vue'
 import { setPageMeta } from '@/utils/seo'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -114,11 +114,6 @@ async function load() {
       return
     }
     c.value = data.data
-    setPageMeta({
-      title: t('mc.metaTitle', { a: c.value.a.name, b: c.value.b.name }),
-      description: t('mc.metaDesc', { a: c.value.a.name, b: c.value.b.name }),
-      path: `/compare/${c.value.pair}`,
-    })
   } catch (e) {
     c.value = null
     error.value = e.response?.status === 404 ? t('mc.cannot') : t('mc.loadFailed')
@@ -128,6 +123,16 @@ async function load() {
 }
 
 watch(() => route.params.pair, load, { immediate: true })
+
+// Title and description follow the data and the chosen language.
+watch([c, locale], ([v]) => {
+  if (!v) return
+  setPageMeta({
+    title: t('mc.metaTitle', { a: v.a.name, b: v.b.name }),
+    description: t('mc.metaDesc', { a: v.a.name, b: v.b.name }),
+    path: `/compare/${v.pair}`,
+  })
+})
 </script>
 
 <style scoped>

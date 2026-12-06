@@ -1,0 +1,1 @@
+import{_ as a,u as o,h as s,a as t,c as l,f as c,t as r,x as _}from"./index-CIpVITne.js";const p={key:0,class:"rl-en-only small",lang:"en"},m=["lang"],i={__name:"EnglishOnlyNote",setup(g){const{locale:e}=o();return(n,h)=>s(e)!=="en"?(t(),l("p",p,[c("span",{lang:s(e)},r(n.$t("common.englishOnly")),9,m)])):_("",!0)}},d=a(i,[["__scopeId","data-v-34612e48"]]);export{d as E};

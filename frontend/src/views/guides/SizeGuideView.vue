@@ -126,7 +126,7 @@ import { bikePath, setPageMeta } from '@/utils/seo'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 
-const { t, te } = useI18n()
+const { t, te, locale } = useI18n()
 
 const route = useRoute()
 const auth = useAuthStore()
@@ -161,6 +161,16 @@ async function loadYourSize(bikeId) {
   }
 }
 
+// Title and description follow the data and the chosen language.
+watch([g, locale], ([v]) => {
+  if (!v) return
+  setPageMeta({
+    title: t('sg.metaTitle', { name: v.name }),
+    description: t('sg.metaDesc', { name: v.name }),
+    path: `/size-guide/${v.slug}`,
+  })
+})
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -169,11 +179,6 @@ async function load() {
   try {
     const { data } = await api.get(`/api/size-guides/${encodeURIComponent(route.params.slug)}`)
     g.value = data.data
-    setPageMeta({
-      title: t('sg.metaTitle', { name: g.value.name }),
-      description: t('sg.metaDesc', { name: g.value.name }),
-      path: `/size-guide/${g.value.slug}`,
-    })
     loadYourSize(g.value.bike_id)
   } catch (e) {
     g.value = null
