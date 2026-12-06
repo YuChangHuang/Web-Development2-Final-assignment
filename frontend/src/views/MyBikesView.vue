@@ -1,9 +1,8 @@
 <template>
-  <PageHeader eyebrow="Garage" title="My bikes">
-    <template #lead>Your bikes as they really are: the stock parts they came with, plus every part you changed. The sizing
-        report checks them part by part.
+  <PageHeader :eyebrow="t('mb.eyebrow')" :title="t('nav.myBikes')">
+    <template #lead>{{ t('mb.lead') }}
         <span v-if="auth.user" class="d-block mt-1">
-          {{ auth.isPremium ? 'With your pass: up to 10 saved setups.' : 'Free: up to 3 setups. The 6-month pass allows 10.' }}
+          {{ auth.isPremium ? t('mb.passLimit') : t('mb.freeLimit') }}
         </span></template>
   </PageHeader>
   <MyBikesGuest v-if="!auth.user" />
@@ -12,16 +11,15 @@
 
       <div class="mb-4">
         <button type="button" class="btn btn-primary" @click="showForm = !showForm">
-          {{ showForm ? 'Cancel' : 'Add setup' }}
+          {{ showForm ? t('common.cancel') : t('mb.addSetup') }}
         </button>
       </div>
 
       <form v-if="showForm" class="card mb-4" @submit.prevent="create">
         <div class="card-body">
-          <h2 class="h6 mb-2">New setup</h2>
+          <h2 class="h6 mb-2">{{ t('mb.newSetup') }}</h2>
           <p class="small text-secondary mb-3">
-            Add your real-world measurements and dates. Fields you leave empty stay blank; linked catalogue data is used
-            only where you do not enter your own values (see effective geometry on the detail page).
+            {{ t('mb.newHelp') }}
           </p>
           <MyBikeSetupFields
             v-model="form"
@@ -30,18 +28,18 @@
             :disabled="false"
           />
           <div v-if="formError" class="alert alert-danger py-2 mt-3">{{ formError }}</div>
-          <button type="submit" class="btn btn-primary mt-2" :disabled="catalogueLoading">Save setup</button>
+          <button type="submit" class="btn btn-primary mt-2" :disabled="catalogueLoading">{{ t('mb.saveSetup') }}</button>
         </div>
       </form>
 
       <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
-      <p v-if="loading" class="text-secondary mb-4">Loading your setups…</p>
+      <p v-if="loading" class="text-secondary mb-4">{{ t('mb.loadingSetups') }}</p>
       <p
         v-else-if="!error && items.length === 0"
         class="text-secondary border border-secondary border-opacity-25 p-4 mb-0"
       >
-        No setups yet. Use <strong>Add setup</strong> to save your first bike.
+        <i18n-t keypath="mb.none" scope="global"><template #btn><strong>{{ t('mb.addSetup') }}</strong></template></i18n-t>
       </p>
 
       <ul v-else-if="items.length > 0" class="list-unstyled mb-0">
@@ -64,7 +62,7 @@
                   v-else
                   class="d-flex align-items-center justify-content-center h-100 text-secondary small px-1 text-center"
                 >
-                  No image
+                  {{ t('mb.noImage') }}
                 </div>
               </router-link>
             </div>
@@ -72,17 +70,17 @@
               <div class="card-body d-flex flex-wrap justify-content-between align-items-start gap-3">
                 <div class="min-w-0 flex-grow-1">
                   <router-link :to="'/my-bikes/' + m.id" class="text-decoration-none text-dark">
-                    <h2 class="h6 mb-2">{{ m.nickname || 'Untitled' }}</h2>
+                    <h2 class="h6 mb-2">{{ m.nickname || t('mb.untitled') }}</h2>
                   </router-link>
                   <p v-if="m.bike" class="small text-secondary mb-1 fw-medium">{{ m.bike.brand }} {{ m.bike.model }}</p>
                   <p v-if="m.build" class="small mb-1">
                     {{ m.build.build_name }}
-                    <span v-if="m.modified_count" class="badge ms-1" style="background:#d9480f">{{ m.modified_count }} changed</span>
-                    <span v-else class="badge text-bg-light ms-1">Stock</span>
+                    <span v-if="m.modified_count" class="badge ms-1" style="background:#d9480f">{{ t('mb.changed', { n: m.modified_count }) }}</span>
+                    <span v-else class="badge text-bg-light ms-1">{{ t('mb.stock') }}</span>
                   </p>
                   <p v-if="bikeSpecLine(m)" class="small text-secondary mb-1">{{ bikeSpecLine(m) }}</p>
                   <p v-else-if="!m.bike" class="small text-secondary mb-1">
-                    Standalone — add geometry or link a catalogue bike for full context.
+                    {{ t('mb.standalone') }}
                   </p>
                   <p v-if="bikeDateLine(m)" class="small text-secondary mb-1">{{ bikeDateLine(m) }}</p>
                   <p v-if="m.notes" class="small text-secondary mb-0">{{ m.notes }}</p>
@@ -92,7 +90,7 @@
                   class="btn btn-outline-danger btn-sm flex-shrink-0"
                   @click.prevent="del(m.id)"
                 >
-                  Delete
+                  {{ t('common.delete') }}
                 </button>
               </div>
             </div>
@@ -104,6 +102,7 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { bikeYears } from '@/utils/catalogueBikeLabel'
 import api from '@/api/client'
@@ -111,6 +110,8 @@ import MyBikeSetupFields from '@/components/MyBikeSetupFields.vue'
 import MyBikesGuest from '@/components/MyBikesGuest.vue'
 import { useAuthStore } from '@/stores/auth'
 import { emptyMyBikeForm, myBikeFormToPayload } from '@/utils/myBikeForm'
+
+const { t, te } = useI18n()
 
 const auth = useAuthStore()
 const items = ref([])
@@ -146,18 +147,18 @@ function bikeSpecLine(m) {
   const bk = m.bike
   if (bk?.category) {
     const c = String(bk.category).replace(/_/g, ' ')
-    parts.push(c.charAt(0).toUpperCase() + c.slice(1).toLowerCase())
+    parts.push(te(`common.category.${bk.category}`) ? t(`common.category.${bk.category}`) : c.charAt(0).toUpperCase() + c.slice(1).toLowerCase())
   }
   if (bk?.year != null) parts.push(bikeYears(bk))
-  if (bk?.frame_size) parts.push(`Frame ${bk.frame_size}`)
+  if (bk?.frame_size) parts.push(t('mb.frame', { size: bk.frame_size }))
   const stack = m.effective_stack_mm ?? m.stack_mm ?? bk?.stack_mm
   const reach = m.effective_reach_mm ?? m.reach_mm ?? bk?.reach_mm
   if (stack != null && reach != null) {
-    parts.push(`Stack ${stack} mm / Reach ${reach} mm`)
+    parts.push(`${t('geo.stack')} ${stack} mm / ${t('geo.reach')} ${reach} mm`)
   } else if (stack != null) {
-    parts.push(`Stack ${stack} mm`)
+    parts.push(`${t('geo.stack')} ${stack} mm`)
   } else if (reach != null) {
-    parts.push(`Reach ${reach} mm`)
+    parts.push(`${t('geo.reach')} ${reach} mm`)
   }
   return parts.join(' · ')
 }
@@ -165,8 +166,8 @@ function bikeSpecLine(m) {
 function bikeDateLine(m) {
   if (!m) return ''
   const p = []
-  if (m.purchased_on) p.push(`Purchased ${m.purchased_on}`)
-  if (m.last_service_on) p.push(`Service ${m.last_service_on}`)
+  if (m.purchased_on) p.push(t('mb.purchased', { date: m.purchased_on }))
+  if (m.last_service_on) p.push(t('mb.service', { date: m.last_service_on }))
   return p.join(' · ')
 }
 
@@ -178,7 +179,7 @@ async function load() {
     const { data } = await api.get('/api/my-bikes')
     items.value = data.data
   } catch (e) {
-    error.value = e.response?.data?.error || 'Failed to load'
+    error.value = e.response?.data?.error || t('mb.loadFailed')
   } finally {
     loading.value = false
   }
@@ -193,12 +194,12 @@ async function create() {
     await load()
     await auth.fetchMe()
   } catch (e) {
-    formError.value = e.response?.data?.error || 'Could not create'
+    formError.value = e.response?.data?.error || t('mb.createFailed')
   }
 }
 
 async function del(id) {
-  if (!confirm('Delete this setup?')) return
+  if (!confirm(t('mb.confirmDelete'))) return
   await api.delete(`/api/my-bikes/${id}`)
   await load()
 }

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { serverText } from '@/i18n/serverText'
 
 const TOKEN_KEY = 'ride_lab_token'
 
@@ -28,3 +29,17 @@ api.interceptors.request.use((config) => {
 })
 
 export default api
+
+// Error messages from the API are English; show them in the visitor's language where we know the sentence.
+api.interceptors.response.use(undefined, (error) => {
+  const data = error?.response?.data
+  if (data && typeof data === 'object') {
+    if (typeof data.error === 'string') data.error = serverText(data.error)
+    if (data.errors && typeof data.errors === 'object') {
+      for (const k of Object.keys(data.errors)) {
+        if (typeof data.errors[k] === 'string') data.errors[k] = serverText(data.errors[k])
+      }
+    }
+  }
+  return Promise.reject(error)
+})

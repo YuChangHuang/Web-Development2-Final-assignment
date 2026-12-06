@@ -40,7 +40,7 @@ class AuthApiController extends ApiController
             $this->jsonError('Please enter a valid email address', 400);
         }
         if (strlen($password) < self::MIN_PASSWORD) {
-            $this->jsonError('Password must be at least ' . self::MIN_PASSWORD . ' characters', 400);
+            $this->jsonError(sprintf('Password must be at least %d characters', self::MIN_PASSWORD), 400);
         }
 
         $user = $this->userService->register($username, $email, $password);
@@ -118,7 +118,7 @@ class AuthApiController extends ApiController
         $token = (string) ($body['token'] ?? '');
         $password = (string) ($body['password'] ?? '');
         if (strlen($password) < self::MIN_PASSWORD) {
-            $this->jsonError('Password must be at least ' . self::MIN_PASSWORD . ' characters', 400);
+            $this->jsonError(sprintf('Password must be at least %d characters', self::MIN_PASSWORD), 400);
         }
         $resets = new PasswordResetRepository();
         $userId = preg_match('/^[a-f0-9]{64}$/', $token) ? $resets->findUserId(hash('sha256', $token)) : null;

@@ -1,0 +1,30 @@
+{
+  "part": {
+    "stem": "Stem",
+    "bar": "Handlebar",
+    "crank": "Crankset"
+  },
+  "modified": "Modified",
+  "length": "Length",
+  "angle": "Angle",
+  "width": "Width",
+  "stockVal": "stock {v}",
+  "changedByYou": "Changed by you",
+  "ownValue": "Your value (brand does not publish it)",
+  "usedByReport": "used by the sizing report",
+  "yourParts": "Your parts",
+  "notFilled": "Not filled in",
+  "chooseLib": "Choose from the library: {part}",
+  "swap": "Swap for…",
+  "resetStock": "Reset to stock",
+  "usedTitle": "Used by the sizing report",
+  "unverifiedTitle": "The brand's page does not state this clearly: check it on your bike",
+  "unverified": "unverified",
+  "estimateTitle": "The brand does not publish this for your size. This is a typical value for the size: measure it on your bike and correct it if it differs.",
+  "estimate": "estimate · check",
+  "brandModel": "Brand and model",
+  "stockIs": "Stock: {v}",
+  "reset": "reset",
+  "madeIn": "Made in: {list}",
+  "notListed": "not listed"
+}

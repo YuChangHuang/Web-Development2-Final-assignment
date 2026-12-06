@@ -25,12 +25,12 @@
       <router-link to="/body-measurements">{{ t('fit.addMeasurements') }}</router-link>
     </div>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
-    <p v-else-if="loading" class="text-secondary">Loading…</p>
+    <p v-else-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
     <p v-else-if="!rows.length" class="text-secondary">{{ t('fit.noGeo') }}</p>
     <div v-if="!loading && !error && tips.length" class="border p-3 mb-3 small">
       <h2 class="h6 mb-2">{{ t('fit.basedOn') }}</h2>
       <ul class="mb-0 ps-3">
-        <li v-for="(tip, i) in tips" :key="i" class="mb-1">{{ tip }}</li>
+        <li v-for="(tip, i) in tips" :key="i" class="mb-1">{{ $srv(tip) }}</li>
       </ul>
     </div>
     <ol v-if="!loading && !error && !needsMeasurements && rows.length" class="rk-list">
@@ -55,7 +55,7 @@
           </div>
           <div class="mt-2"><FitVerdict :verdict="r.verdict" /></div>
           <ul v-if="r.reasons?.length" class="rk-reasons">
-            <li v-for="(reason, j) in r.reasons" :key="j">{{ reason }}</li>
+            <li v-for="(reason, j) in r.reasons" :key="j">{{ $srv(reason) }}</li>
           </ul>
           <dl v-if="r.setup" class="rk-setup">
             <div><dt>{{ t('parts.stem') }}</dt><dd>{{ r.setup.stem_mm }} mm</dd></div>

@@ -12,7 +12,7 @@
     </template>
   </PageHeader>
   <div>
-    <p v-if="loading" class="text-secondary">Loading…</p>
+    <p v-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <article v-else-if="bike">
       <div class="row g-4 g-lg-5">
@@ -24,7 +24,7 @@
         </div>
         <div class="col-lg-5">
           <div class="bike-size-row">
-            <span class="bd-label">Frame size</span>
+            <span class="bd-label">{{ t('bike.frameSize') }}</span>
             <div
               v-if="hasMultipleSizes"
               class="d-flex flex-wrap gap-1 mt-2 bike-size-buttons"
@@ -72,7 +72,7 @@
                 </template>
               </p>
               <ul v-if="bestReasons.length" class="bd-fit__reasons small text-secondary">
-                <li v-for="r in bestReasons" :key="r">{{ r }}</li>
+                <li v-for="r in bestReasons" :key="r">{{ $srv(r) }}</li>
               </ul>
               <p class="small mb-0">
                 <router-link :to="{ path: '/premium' }">{{ t('bike.getSetup') }}</router-link>

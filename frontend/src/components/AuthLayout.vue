@@ -18,16 +18,17 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+import { computed } from 'vue'
+import { tl } from '@/i18n'
 /** Split sign-in / sign-up layout: dark panel with what an account gives you, form on the right. */
 defineProps({
   eyebrow: { type: String, default: '' },
   title: { type: String, default: '' },
 })
-const points = [
-  'Keep your measurements on every device',
-  'Save up to 3 of your own bikes and setups',
-  'Sizing reports stay in your account',
-]
+const points = computed(() => tl('auth.points'))
 </script>
 
 <style scoped>

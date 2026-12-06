@@ -1,0 +1,15 @@
+{
+  "legal": "Legal",
+  "updated": "Last updated: {date}",
+  "intro": "{name} takes part in affiliate programs. When you click a {btn} button and then buy something, the shop may pay {name} a commission. The price you pay stays the same.",
+  "meansH": "What this means for you",
+  "means": [
+    "Shop links are the Check price buttons. They are marked as sponsored and open in a new tab.",
+    "Fit scores, rankings and comparisons are calculated from bike geometry and your measurements only. Whether a bike has an affiliate link, or how much a shop pays, does not change them.",
+    "Not every link earns us money. Some go straight to a brand's website without any commission.",
+    "Prices and stock are set by the shops and can change at any time. Always check the final price on the shop's site."
+  ],
+  "programsH": "Programs we work with",
+  "programs": "We work with bike shops and brands through affiliate networks. This page will list them as we join.",
+  "email": "Email {email}."
+}

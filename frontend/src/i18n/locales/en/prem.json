@@ -1,0 +1,80 @@
+{
+  "plans": {
+    "single": {
+      "title": "One report",
+      "short": "one report",
+      "sub": "One-time payment.",
+      "features": [
+        "A part-by-part check of the bike you ride today",
+        "Keep, adjust or replace for frame size, saddle, stem, bar and cranks",
+        "Exact targets, e.g. stem 110 → 90 mm, bar 42 → 40 cm, and why",
+        "A parts list in the order to make the changes; ready to print"
+      ]
+    },
+    "pass": {
+      "title": "6-month pass",
+      "short": "the pass",
+      "sub": "One-time payment for 6 months. Does not renew.",
+      "features": [
+        "As many reports as you like, e.g. for each of your bikes or after changing parts",
+        "Setup numbers on every Find my size and Compare result",
+        "Up to 10 bikes under My bikes (instead of 3)",
+        "New bikes in the catalogue included"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Is the free size check not enough?",
+      "a": "It tells you which size of each bike fits. The report looks at the bike you already own, part by part: what to keep, what to adjust for free, what to replace and with what, and whether the frame itself is the right size."
+    },
+    {
+      "q": "How accurate is it?",
+      "a": "It uses the brands' published geometry and a contact-point method (saddle height from inseam, hand position from your height, flexibility and riding style). It is a strong starting point, not a replacement for a professional bike fit."
+    },
+    {
+      "q": "What if my bike is not in the catalogue?",
+      "a": "Add it under My bikes with its stack and reach (on the brand's geometry chart) and your stem, bar, crank and saddle numbers. The report then checks it the same way."
+    },
+    {
+      "q": "Does it renew?",
+      "a": "No. Both are one-time payments. The pass simply stops after 6 months."
+    },
+    {
+      "q": "What if I am not happy with it?",
+      "a": "Email us within 30 days and we refund you in full, no questions asked."
+    }
+  ],
+  "eyebrow": "Sizing report · Premium",
+  "title": "Dial it in",
+  "lead": "The free size check tells you which size fits. The report is about the bike you ride today: part by part, what to keep, what to adjust for free and what to replace, with the exact target and the reason. Saddle height and setback, stem, spacers, bar width and crank length, and whether the frame itself is the right size.",
+  "paid": "Payment received, thank you.",
+  "cancelled": "Checkout was cancelled. You have not been charged.",
+  "ready": "Ready to make your report",
+  "passUntil": "Your pass runs until {date}: make as many as you like.",
+  "credits": "You have {n} report to use. | You have {n} reports to use.",
+  "uses": "It uses the measurements saved in {profile} and your bike under {bikes} (model, size, and the stem, bar, crank and saddle setup).",
+  "yourProfile": "your profile",
+  "making": "Making your report…",
+  "make": "Make my report",
+  "seeBefore": "See before you buy",
+  "sampleText": "Open a full sample report for an example rider on their own Trek Domane: frame size, saddle height and setback, stem, bar width and crank length, each with keep, adjust or replace, the target and why.",
+  "openSample": "Open the sample report →",
+  "bestValue": "Best value",
+  "opening": "Opening checkout…",
+  "buy": "Buy {what}",
+  "loginToBuy": "Log in to buy",
+  "agree": "I agree to the {terms} and ask for my purchase to start straight away. I understand that I then lose the legal 14-day right of withdrawal; the 30-day money-back promise below still applies.",
+  "terms": "terms",
+  "moneyBack": "30-day money-back promise.",
+  "moneyBackText": "Not happy with your report? Email {email} within 30 days of paying and we refund you in full.",
+  "oneTime": "One-time payments through Stripe. Nothing renews automatically. Buying the pass while one is running adds 6 months to the end date.",
+  "estimate": "The report is an estimate from your measurements and the brands' published geometry, not a professional bike fit.",
+  "questions": "Questions",
+  "before": "Before you buy",
+  "yourReports": "Your reports",
+  "canNow": "You can make your report now.",
+  "notConfirmed": "We could not confirm the payment yet. Refresh this page in a minute.",
+  "noPayPage": "Could not open the payment page. Please try again later.",
+  "makeFailed": "Could not make the report."
+}

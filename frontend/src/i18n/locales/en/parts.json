@@ -4,5 +4,7 @@
   "saddleHeight": "Saddle height",
   "barWidth": "Bar width",
   "setback": "Setback",
-  "crank": "Crank"
+  "crank": "Crank",
+  "saddleSetback": "Saddle setback",
+  "crankLength": "Crank length"
 }

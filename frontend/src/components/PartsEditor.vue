@@ -1,28 +1,28 @@
 <template>
   <div class="parts-editor">
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2 small">
-      <span><span class="pe-dot pe-dot--stock"></span> Stock</span>
-      <span><span class="pe-dot pe-dot--modified"></span> Changed by you</span>
-      <span><span class="pe-dot pe-dot--own"></span> Your value (brand does not publish it)</span>
-      <span class="text-secondary"><span class="pe-report">R</span> used by the sizing report</span>
+      <span><span class="pe-dot pe-dot--stock"></span> {{ t('mb.stock') }}</span>
+      <span><span class="pe-dot pe-dot--modified"></span> {{ t('pe.changedByYou') }}</span>
+      <span><span class="pe-dot pe-dot--own"></span> {{ t('pe.ownValue') }}</span>
+      <span class="text-secondary"><span class="pe-report">R</span> {{ t('pe.usedByReport') }}</span>
     </div>
 
     <div v-for="part in schema" :key="part.key" class="pe-part" :class="{ 'pe-part--modified': partModified(part) }">
       <div class="pe-part__head">
-        <h3 class="h6 mb-0">{{ part.label }}</h3>
-        <span v-if="partModified(part)" class="badge pe-badge--modified">Modified · {{ changes(part) }}</span>
-        <span v-else-if="partHasStock(part)" class="badge pe-badge--stock">Stock</span>
-        <span v-else-if="partHasValues(part)" class="badge pe-badge--own">Your parts</span>
-        <span v-else class="badge text-bg-light text-secondary">Not filled in</span>
+        <h3 class="h6 mb-0">{{ $srv(part.label) }}</h3>
+        <span v-if="partModified(part)" class="badge pe-badge--modified">{{ t('pe.modified') }} · {{ changes(part) }}</span>
+        <span v-else-if="partHasStock(part)" class="badge pe-badge--stock">{{ t('mb.stock') }}</span>
+        <span v-else-if="partHasValues(part)" class="badge pe-badge--own">{{ t('pe.yourParts') }}</span>
+        <span v-else class="badge text-bg-light text-secondary">{{ t('pe.notFilled') }}</span>
         <div class="ms-auto d-flex gap-2 align-items-center">
           <select
             v-if="libraryFor(part.key).length"
             class="form-select form-select-sm pe-lib"
             :disabled="disabled"
-            :aria-label="'Choose a ' + part.label.toLowerCase() + ' from the library'"
+            :aria-label="t('pe.chooseLib', { part: $srv(part.label) })"
             @change="useLibrary(part.key, $event)"
           >
-            <option value="">Swap for…</option>
+            <option value="">{{ t('pe.swap') }}</option>
             <option v-for="(e, i) in libraryFor(part.key)" :key="i" :value="i">{{ e.model }}</option>
           </select>
           <button
@@ -32,7 +32,7 @@
             :disabled="disabled"
             @click="resetPart(part.key)"
           >
-            Reset to stock
+            {{ t('pe.resetStock') }}
           </button>
         </div>
       </div>
@@ -41,14 +41,14 @@
         <div v-for="f in part.fields" :key="f.key" :class="f.type === 'text' ? 'col-12 col-md-6' : 'col-6 col-md-3'">
           <label class="form-label small mb-1 d-flex align-items-center gap-1" :for="id(part, f)">
             <span class="pe-dot" :class="'pe-dot--' + status(part.key, f.key)"></span>
-            {{ f.label }}<template v-if="f.unit"> ({{ f.unit }})</template>
-            <span v-if="f.used_by_report" class="pe-report" title="Used by the sizing report">R</span>
-            <span v-if="isUnverified(part.key, f.key)" class="pe-unverified" title="The brand's page does not state this clearly: check it on your bike">unverified</span>
+            {{ $srv(f.label) }}<template v-if="f.unit"> ({{ f.unit }})</template>
+            <span v-if="f.used_by_report" class="pe-report" :title="t('pe.usedTitle')">R</span>
+            <span v-if="isUnverified(part.key, f.key)" class="pe-unverified" :title="t('pe.unverifiedTitle')">{{ t('pe.unverified') }}</span>
             <span
               v-if="isEstimated(part.key, f.key)"
               class="pe-estimated"
-              title="The brand does not publish this for your size. This is a typical value for the size: measure it on your bike and correct it if it differs."
-            >estimate · check</span>
+              :title="t('pe.estimateTitle')"
+            >{{ t('pe.estimate') }}</span>
           </label>
           <select
             v-if="f.type === 'select'"
@@ -58,8 +58,8 @@
             :disabled="disabled"
             @change="set(part.key, f.key, $event.target.value)"
           >
-            <option value="">Not sure</option>
-            <option v-for="(label, k) in f.options" :key="k" :value="k">{{ label }}</option>
+            <option value="">{{ t('fb.answer.unsure') }}</option>
+            <option v-for="(label, k) in f.options" :key="k" :value="k">{{ $srv(label) }}</option>
           </select>
           <input
             v-else
@@ -70,18 +70,18 @@
             :max="f.max"
             :step="f.step"
             :value="value(part.key, f.key) ?? ''"
-            :placeholder="f.type === 'number' ? '—' : 'Brand and model'"
+            :placeholder="f.type === 'number' ? '—' : t('pe.brandModel')"
             :disabled="disabled"
             @change="set(part.key, f.key, $event.target.value)"
           />
           <div v-if="status(part.key, f.key) === 'modified'" class="form-text pe-was">
-            Stock: {{ fmt(stockOf(part.key, f.key), f) }}
+            {{ t('pe.stockIs', { v: fmt(stockOf(part.key, f.key), f) }) }}
             <button type="button" class="btn btn-link btn-sm p-0 align-baseline" :disabled="disabled" @click="resetField(part.key, f.key)">
-              reset
+              {{ t('pe.reset') }}
             </button>
           </div>
           <div v-else-if="optionHint(part.key, f.key)" class="form-text">{{ optionHint(part.key, f.key) }}</div>
-          <div v-else-if="f.hint && f.type === 'number'" class="form-text">{{ f.hint }}</div>
+          <div v-else-if="f.hint && f.type === 'number'" class="form-text">{{ $srv(f.hint) }}</div>
         </div>
       </div>
     </div>
@@ -89,7 +89,11 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+import { serverText } from '@/i18n/serverText'
 import { ref } from 'vue'
+
+const { t } = useI18n()
 
 /**
  * Every part of the bike, filled with the stock build and editable field by field. Only what the rider
@@ -176,12 +180,12 @@ function useLibrary(p, ev) {
 function optionHint(p, f) {
   const e = libChoice.value[p]
   const opts = e?.options?.[f]
-  return opts && value(p, 'model') === e.model ? `Made in: ${opts.join(', ')}` : ''
+  return opts && value(p, 'model') === e.model ? t('pe.madeIn', { list: opts.join(', ') }) : ''
 }
 
 function fmt(v, f) {
-  if (v === null || v === undefined) return 'not listed'
-  if (f.type === 'select') return f.options?.[v] ?? v
+  if (v === null || v === undefined) return t('pe.notListed')
+  if (f.type === 'select') return serverText(f.options?.[v] ?? v)
   return f.unit ? `${v} ${f.unit}` : String(v)
 }
 </script>

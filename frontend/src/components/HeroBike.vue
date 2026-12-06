@@ -4,7 +4,7 @@
     :class="{ 'hero-bike--animate': animate }"
     viewBox="60 0 1580 1070"
     role="img"
-    aria-label="Illustration of a modern aero road bike, with its stack and reach marked"
+    :aria-label="$t('home.hero.bikeAlt')"
   >
     <!--
       Traced from a side-on photo of a modern carbon aero road bike (disc brakes, deep-section

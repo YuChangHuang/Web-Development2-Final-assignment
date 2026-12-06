@@ -1,0 +1,20 @@
+{
+  "lead": "Your details, sizing pass and saved data.",
+  "pass": "Sizing pass",
+  "until": "until {date}",
+  "none": "None",
+  "toUse": "Reports to use",
+  "download": "Download your data",
+  "downloadText": "A file with everything we store about you: your account, measurements, bikes and payments.",
+  "preparing": "Preparing…",
+  "downloadBtn": "Download my data",
+  "deleteH": "Delete your account",
+  "deleteText": "This deletes your account, measurements and bikes straight away and cannot be undone. Payment records are kept, without your name or email, because tax law requires it.",
+  "noRefund": "Pass time you have left is not refunded.",
+  "confirmPw": "Enter your password to confirm",
+  "deleting": "Deleting…",
+  "deleteBtn": "Delete my account",
+  "exportFailed": "Could not prepare your data. Please try again.",
+  "confirmDelete": "Delete your account and all its data? This cannot be undone.",
+  "deleteFailed": "Could not delete your account."
+}

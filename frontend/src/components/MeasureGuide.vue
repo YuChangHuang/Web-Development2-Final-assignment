@@ -33,8 +33,8 @@
             <path d="M175 270 l5 -5 l5 5 M175 280 l5 -5 l5 5" class="mg-push" />
             <line x1="38" y1="236" x2="156" y2="236" class="mg-ext" />
             <line x1="60" y1="236" x2="68" y2="236" class="mg-mark" />
-            <text x="72" y="219" class="mg-note">TOP OF</text>
-            <text x="72" y="230" class="mg-note">BOOK</text>
+            <text x="72" y="219" class="mg-note">{{ up('mg.topOf') }}</text>
+            <text x="72" y="230" class="mg-note">{{ up('mg.book') }}</text>
             <line x1="44" y1="392" x2="44" y2="236" pathLength="1" class="mg-dim mg-draw" /><path d="M38 236h12M38 392h12M40.5 239.5l7 -7M40.5 395.5l7 -7" class="mg-dim" />
             <text class="mg-label" transform="translate(34 314) rotate(-90)" text-anchor="middle">{{ up('mg.inseam') }}<tspan v-if="shown('inseam_cm')" class="mg-value" dx="10">{{ shown('inseam_cm') }}</tspan></text>
           </g>

@@ -53,7 +53,7 @@ class MyBikesApiController extends ApiController
         $limit = $premium ? Config::premiumMyBikeLimit() : Config::freeMyBikeLimit();
         if ($this->service->countByUserId($uid) >= $limit) {
             $this->jsonError(
-                $premium ? 'Maximum of ' . $limit . ' bike setups reached' : 'Free accounts may save up to ' . $limit . ' bike setups. The 6-month pass allows ' . Config::premiumMyBikeLimit() . '.',
+                $premium ? sprintf('Maximum of %d bike setups reached', $limit) : sprintf('Free accounts may save up to %d bike setups. The 6-month pass allows %d.', $limit, Config::premiumMyBikeLimit()),
                 403
             );
         }

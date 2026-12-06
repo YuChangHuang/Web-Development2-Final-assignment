@@ -3,5 +3,6 @@
   "tag": "Affiliate link · we may earn a commission | Affiliate links · we may earn a commission",
   "nothingExtra": "It costs you nothing extra and never changes which size we recommend.",
   "priceAt": "{price} at {shop}",
-  "checkPrice": "Check price at {shop}"
+  "checkPrice": "Check price at {shop}",
+  "why": "why"
 }

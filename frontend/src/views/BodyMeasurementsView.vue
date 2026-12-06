@@ -128,7 +128,7 @@
     <div class="col-lg-5 order-1 order-lg-2 bm-col-guide">
       <aside class="bm-aside" :aria-label="t('meas.howTo')">
         <div class="bm-aside__head">
-          <span class="bm-aside__eyebrow">How to measure</span>
+          <span class="bm-aside__eyebrow">{{ t('meas.howTo') }}</span>
           <span class="bm-aside__live"><span class="bm-dot" aria-hidden="true" />{{ t('meas.live') }}</span>
         </div>
         <MeasureGuide :active="active" :values="form" />

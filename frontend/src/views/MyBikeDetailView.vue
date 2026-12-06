@@ -1,18 +1,18 @@
 <template>
-  <PageHeader compact eyebrow="Garage · My bike" :title="item ? item.nickname || 'Untitled setup' : 'My bike'">
+  <PageHeader compact :eyebrow="t('mbd.eyebrow')" :title="item ? item.nickname || t('mbd.untitled') : t('mbd.myBike')">
     <template #aside>
-      <router-link to="/my-bikes" class="rl-back">← Back to My bikes</router-link>
+      <router-link to="/my-bikes" class="rl-back">{{ t('mbd.back') }}</router-link>
     </template>
   </PageHeader>
   <div class="row">
     <div class="col-lg-10">
 
-      <div v-if="loading" class="text-secondary">Loading…</div>
+      <div v-if="loading" class="text-secondary">{{ t('common.loading') }}</div>
       <div v-else-if="err" class="alert alert-danger">{{ err }}</div>
 
       <template v-else-if="item">
         <p v-if="item.bike" class="small text-secondary mb-3">
-          Catalogue baseline:
+          {{ t('mbd.baseline') }}
           <router-link :to="bikePath(item.bike)" class="text-decoration-none">
             {{ item.bike.brand }} {{ item.bike.model }}
           </router-link>
@@ -20,30 +20,30 @@
 
         <div class="card mb-4">
           <div class="card-body">
-            <h2 class="h6 mb-3">Your bike at a glance</h2>
+            <h2 class="h6 mb-3">{{ t('mbd.glance') }}</h2>
             <dl class="row small mb-0">
-              <dt class="col-sm-4 text-secondary">Build</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.build') }}</dt>
               <dd class="col-sm-8 mb-2">
                 <template v-if="item.build">
                   {{ item.build.build_name }}, size {{ item.build.frame_size }}
-                  <span v-if="item.modified_count" class="badge ms-1" style="background:#d9480f">{{ item.modified_count }} part{{ item.modified_count > 1 ? 's' : '' }} changed</span>
-                  <span v-else class="badge text-bg-light ms-1">All stock</span>
+                  <span v-if="item.modified_count" class="badge ms-1" style="background:#d9480f">{{ t('mbd.partsChanged', { n: item.modified_count }, item.modified_count) }}</span>
+                  <span v-else class="badge text-bg-light ms-1">{{ t('mbd.allStock') }}</span>
                 </template>
-                <template v-else>Parts entered by you</template>
+                <template v-else>{{ t('mbd.byYou') }}</template>
               </dd>
-              <dt class="col-sm-4 text-secondary">Effective stack</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.effStack') }}</dt>
               <dd class="col-sm-8 mb-2">{{ fmtMm(item.effective_stack_mm) }}</dd>
-              <dt class="col-sm-4 text-secondary">Effective reach</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.effReach') }}</dt>
               <dd class="col-sm-8 mb-2">{{ fmtMm(item.effective_reach_mm) }}</dd>
-              <dt class="col-sm-4 text-secondary">Head / seat angle</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.angles') }}</dt>
               <dd class="col-sm-8 mb-2">{{ fmtAngles(item) }}</dd>
-              <dt class="col-sm-4 text-secondary">Purchase / service</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.dates') }}</dt>
               <dd class="col-sm-8 mb-2">{{ fmtDates(item) }}</dd>
-              <dt class="col-sm-4 text-secondary">Weight</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.weight') }}</dt>
               <dd class="col-sm-8 mb-2">{{ item.weight_kg != null ? `${item.weight_kg} kg` : '—' }}</dd>
-              <dt class="col-sm-4 text-secondary">Groupset / wheels</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.groupset') }}</dt>
               <dd class="col-sm-8 mb-2">{{ fmtParts(item) }}</dd>
-              <dt class="col-sm-4 text-secondary">Fit (crank / stem / bar)</dt>
+              <dt class="col-sm-4 text-secondary">{{ t('mbd.fit') }}</dt>
               <dd class="col-sm-8 mb-0">{{ fmtFit(item) }}</dd>
             </dl>
           </div>
@@ -54,16 +54,15 @@
             <img
               v-if="item.display_image_url"
               :src="item.display_image_url"
-              :alt="item.nickname || 'Bike'"
+              :alt="item.nickname || t('rep.bike')"
               class="detail-photo-img"
             />
-            <span v-else class="text-secondary">No image</span>
+            <span v-else class="text-secondary">{{ t('mb.noImage') }}</span>
           </div>
         </div>
 
         <p class="small text-secondary mb-2">
-          Upload your own photo (max 5MB, JPEG/PNG/GIF/WebP). It overrides the catalogue image. Remove it to use the
-          catalogue photo again.
+          {{ t('mbd.upload') }}
         </p>
         <div class="mb-4">
           <input
@@ -78,16 +77,15 @@
         </div>
         <div v-if="item.image_url" class="mb-4">
           <button type="button" class="btn btn-outline-secondary btn-sm" :disabled="saving" @click="removeCustomImage">
-            Remove my photo (use catalogue image)
+            {{ t('mbd.removePhoto') }}
           </button>
         </div>
 
         <form class="card mb-4" @submit.prevent="save">
           <div class="card-body">
-            <h2 class="h6 mb-2">Edit setup</h2>
+            <h2 class="h6 mb-2">{{ t('mbd.edit') }}</h2>
             <p class="small text-secondary mb-3">
-              Update measurements, components, and dates. Values you enter here are stored on this setup; effective geometry
-              above uses your values when set, otherwise the linked catalogue bike.
+              {{ t('mbd.editHelp') }}
             </p>
             <MyBikeSetupFields
               v-model="form"
@@ -96,12 +94,12 @@
               :disabled="saving"
             />
             <div v-if="saveErr" class="alert alert-danger py-2 mt-3">{{ saveErr }}</div>
-            <button type="submit" class="btn btn-primary mt-2" :disabled="saving || catalogueLoading">Save changes</button>
+            <button type="submit" class="btn btn-primary mt-2" :disabled="saving || catalogueLoading">{{ t('mbd.saveChanges') }}</button>
           </div>
         </form>
 
         <button type="button" class="btn btn-outline-danger btn-sm" :disabled="saving" @click="removeSetup">
-          Delete this setup
+          {{ t('mbd.deleteSetup') }}
         </button>
       </template>
     </div>
@@ -109,12 +107,15 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { bikePath } from '@/utils/seo'
 import { reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
 import MyBikeSetupFields from '@/components/MyBikeSetupFields.vue'
 import { emptyMyBikeForm, myBikeFormToPayload, syncMyBikeFormFromApi } from '@/utils/myBikeForm'
+
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -147,8 +148,8 @@ function fmtAngles(it) {
 
 function fmtDates(it) {
   const p = []
-  if (it.purchased_on) p.push(`Purchased ${it.purchased_on}`)
-  if (it.last_service_on) p.push(`Service ${it.last_service_on}`)
+  if (it.purchased_on) p.push(t('mb.purchased', { date: it.purchased_on }))
+  if (it.last_service_on) p.push(t('mb.service', { date: it.last_service_on }))
   return p.length ? p.join(' · ') : '—'
 }
 
@@ -162,9 +163,9 @@ function fmtParts(it) {
 
 function fmtFit(it) {
   const p = []
-  if (it.crank_length_mm != null) p.push(`Crank ${it.crank_length_mm} mm`)
-  if (it.stem_length_mm != null) p.push(`Stem ${it.stem_length_mm} mm`)
-  if (it.handlebar_width_mm != null) p.push(`Bar ${it.handlebar_width_mm} mm`)
+  if (it.crank_length_mm != null) p.push(`${t('parts.crank')} ${it.crank_length_mm} mm`)
+  if (it.stem_length_mm != null) p.push(`${t('parts.stem')} ${it.stem_length_mm} mm`)
+  if (it.handlebar_width_mm != null) p.push(`${t('mbd.bar')} ${it.handlebar_width_mm} mm`)
   return p.length ? p.join(' · ') : '—'
 }
 
@@ -197,7 +198,7 @@ async function load() {
     syncFormFromItem()
     await loadCatalogue()
   } catch (e) {
-    err.value = e.response?.data?.error || 'Failed to load'
+    err.value = e.response?.data?.error || t('mb.loadFailed')
   } finally {
     loading.value = false
   }
@@ -215,7 +216,7 @@ async function uploadFile(e) {
     item.value = data
     syncFormFromItem()
   } catch (e) {
-    uploadErr.value = e.response?.data?.error || 'Upload failed'
+    uploadErr.value = e.response?.data?.error || t('mbd.uploadFailed')
   } finally {
     uploading.value = false
     e.target.value = ''
@@ -230,7 +231,7 @@ async function removeCustomImage() {
     item.value = data
     syncFormFromItem()
   } catch (e) {
-    saveErr.value = e.response?.data?.error || 'Could not remove photo'
+    saveErr.value = e.response?.data?.error || t('mbd.removeFailed')
   } finally {
     saving.value = false
   }
@@ -245,20 +246,20 @@ async function save() {
     item.value = data
     syncFormFromItem()
   } catch (e) {
-    saveErr.value = e.response?.data?.error || 'Save failed'
+    saveErr.value = e.response?.data?.error || t('meas.saveFailed')
   } finally {
     saving.value = false
   }
 }
 
 async function removeSetup() {
-  if (!confirm('Delete this setup?')) return
+  if (!confirm(t('mb.confirmDelete'))) return
   saving.value = true
   try {
     await api.delete(`/api/my-bikes/${route.params.id}`)
     router.push('/my-bikes')
   } catch (e) {
-    saveErr.value = e.response?.data?.error || 'Delete failed'
+    saveErr.value = e.response?.data?.error || t('meas.deleteFailed')
   } finally {
     saving.value = false
   }

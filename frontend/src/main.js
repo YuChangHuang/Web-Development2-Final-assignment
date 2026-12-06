@@ -4,6 +4,7 @@ import App from './App.vue'
 import PageHeader from './components/PageHeader.vue'
 import router from './router'
 import { i18n, setLocale, detectLocale } from './i18n'
+import { serverText } from './i18n/serverText'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
@@ -23,5 +24,7 @@ app.component('PageHeader', PageHeader)
 app.use(createPinia())
 app.use(router)
 app.use(i18n)
+// $srv(text): an English sentence from the API, in the visitor's language (see i18n/serverText.js).
+app.config.globalProperties.$srv = serverText
 // Load the visitor's language before the first paint so the page doesn't flash in English.
 setLocale(detectLocale(), { remember: false }).finally(() => app.mount('#app'))

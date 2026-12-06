@@ -37,7 +37,7 @@ class CompareApiController extends ApiController
         foreach ($ids as $id) {
             $b = $this->bikeService->findById($id);
             if ($b === null) {
-                $this->jsonError('Bike not found: ' . $id, 404);
+                $this->jsonError(sprintf('Bike not found: %d', $id), 404);
             }
             $bikes[] = $b;
         }

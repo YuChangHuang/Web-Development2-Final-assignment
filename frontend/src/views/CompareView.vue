@@ -128,7 +128,7 @@
                 <span v-if="b.id === result.fit_analysis.best_fit_bike_id && bikes.length > 1" class="cmp-best">{{ t('cmp.bestFit') }}</span>
               </p>
               <ul v-if="fitById[b.id].reasons?.length" class="cmp-reasons">
-                <li v-for="(r, k) in fitById[b.id].reasons" :key="k">{{ r }}</li>
+                <li v-for="(r, k) in fitById[b.id].reasons" :key="k">{{ $srv(r) }}</li>
               </ul>
               <dl v-if="fitById[b.id].setup" class="cmp-setup">
                 <div><dt>{{ t('parts.stem') }}</dt><dd>{{ fitById[b.id].setup.stem_mm }} mm</dd></div>
@@ -148,7 +148,7 @@
         </div>
         <FitDisclaimer v-if="fitById" class="mt-3" />
         <p v-if="result?.fit_analysis?.upgrade_hint" class="small text-secondary mb-0 mt-2">
-          {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">{{ t('cmp.seeReport') }}</router-link>
+          {{ $srv(result.fit_analysis.upgrade_hint) }} <router-link to="/premium">{{ t('cmp.seeReport') }}</router-link>
         </p>
       </section>
 

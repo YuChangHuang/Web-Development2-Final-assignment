@@ -2,18 +2,16 @@
   <div class="mbg">
     <section class="mbg-hero">
       <div class="mbg-hero__text">
-        <p class="mbg-eyebrow">Your garage, part by part</p>
-        <h2 class="mbg-title">Add the bike you already ride. We load every stock part, you tell us what you changed.</h2>
+        <p class="mbg-eyebrow">{{ t('mbg.eyebrow') }}</p>
+        <h2 class="mbg-title">{{ t('mbg.title') }}</h2>
         <p class="mbg-lead">
-          Pick the brand, model, year and size. The stem, bar, cranks, saddle and wheels it came with load from the
-          brand's own spec sheet. Swapped the stem or the bar? Change that part, and your sizing report checks the bike
-          as it really is.
+          {{ t('mbg.lead') }}
         </p>
         <div class="d-flex flex-wrap gap-2 mt-3">
-          <router-link class="btn btn-accent" :to="{ path: '/register', query: { redirect: '/my-bikes' } }">Create a free account</router-link>
-          <router-link class="btn btn-outline-dark" :to="{ path: '/login', query: { redirect: '/my-bikes' } }">Log in</router-link>
+          <router-link class="btn btn-accent" :to="{ path: '/register', query: { redirect: '/my-bikes' } }">{{ t('mbg.createFree') }}</router-link>
+          <router-link class="btn btn-outline-dark" :to="{ path: '/login', query: { redirect: '/my-bikes' } }">{{ t('nav.login') }}</router-link>
         </div>
-        <p class="mbg-small">Free: up to 3 bikes. You come straight back here after logging in.</p>
+        <p class="mbg-small">{{ t('mbg.small') }}</p>
       </div>
 
       <!-- A small, static preview of the parts editor (not a form). -->
@@ -21,19 +19,19 @@
         <div class="mbg-demo__bar">
           <span>Giant</span><span>TCR Advanced Pro</span><span>2025</span><span>M</span>
         </div>
-        <div class="mbg-demo__note"><b>Stock build loaded</b> TCR Advanced Pro 1 Di2, size M</div>
+        <div class="mbg-demo__note"><b>{{ t('mbg.loaded') }}</b> TCR Advanced Pro 1 Di2, {{ t('rep.sizeLower', { size: 'M' }) }}</div>
         <div class="mbg-demo__part mbg-demo__part--mod">
-          <div class="mbg-demo__head">STEM <i class="mbg-tag mbg-tag--mod">Modified</i></div>
-          <div class="mbg-demo__row"><span>Length</span><b>90 mm</b><em>stock 100 mm</em></div>
-          <div class="mbg-demo__row"><span>Angle</span><b>−10°</b></div>
+          <div class="mbg-demo__head">{{ t('pe.part.stem').toLocaleUpperCase() }} <i class="mbg-tag mbg-tag--mod">{{ t('pe.modified') }}</i></div>
+          <div class="mbg-demo__row"><span>{{ t('pe.length') }}</span><b>90 mm</b><em>{{ t('pe.stockVal', { v: '100 mm' }) }}</em></div>
+          <div class="mbg-demo__row"><span>{{ t('pe.angle') }}</span><b>−10°</b></div>
         </div>
         <div class="mbg-demo__part">
-          <div class="mbg-demo__head">HANDLEBAR <i class="mbg-tag">Stock</i></div>
-          <div class="mbg-demo__row"><span>Width</span><b>420 mm</b></div>
+          <div class="mbg-demo__head">{{ t('pe.part.bar').toLocaleUpperCase() }} <i class="mbg-tag">{{ t('mb.stock') }}</i></div>
+          <div class="mbg-demo__row"><span>{{ t('pe.width') }}</span><b>420 mm</b></div>
         </div>
         <div class="mbg-demo__part">
-          <div class="mbg-demo__head">CRANKSET <i class="mbg-tag">Stock</i></div>
-          <div class="mbg-demo__row"><span>Length</span><b>172.5 mm</b></div>
+          <div class="mbg-demo__head">{{ t('pe.part.crank').toLocaleUpperCase() }} <i class="mbg-tag">{{ t('mb.stock') }}</i></div>
+          <div class="mbg-demo__row"><span>{{ t('pe.length') }}</span><b>172.5 mm</b></div>
         </div>
       </div>
     </section>
@@ -41,36 +39,38 @@
     <ol class="mbg-steps">
       <li>
         <span class="mbg-num">01</span>
-        <h3>Pick your bike</h3>
-        <p>Brand, model, year and frame size. Its geometry comes from the brand's chart.</p>
+        <h3>{{ t('mbg.s1') }}</h3>
+        <p>{{ t('mbg.s1t') }}</p>
       </li>
       <li>
         <span class="mbg-num">02</span>
-        <h3>Stock parts load</h3>
-        <p>Stem length and angle, bar width, reach and drop, crank length, saddle, seatpost, wheels and tyres, with a link to the source.</p>
+        <h3>{{ t('mbg.s2') }}</h3>
+        <p>{{ t('mbg.s2t') }}</p>
       </li>
       <li>
         <span class="mbg-num">03</span>
-        <h3>Edit what you changed</h3>
-        <p>Every field can be edited. Changed parts are marked, and "Reset to stock" puts the original back.</p>
+        <h3>{{ t('mbg.s3') }}</h3>
+        <p>{{ t('mbg.s3t') }}</p>
       </li>
       <li>
         <span class="mbg-num">04</span>
-        <h3>Get advice for your bike</h3>
-        <p>The <router-link to="/premium">sizing report</router-link> checks your bike part by part: keep, adjust for free, or replace.</p>
+        <h3>{{ t('mbg.s4') }}</h3>
+        <i18n-t keypath="mbg.s4t" tag="p" scope="global"><template #link><router-link to="/premium">{{ t('mbg.reportLink') }}</router-link></template></i18n-t>
       </li>
     </ol>
 
     <p v-if="brands.length" class="mbg-brands">
-      Stock builds so far: <strong>{{ brands.join(', ') }}</strong>. More brands are being added. Bike not listed?
-      You can still enter its geometry and parts yourself.
+      {{ t('mbg.soFar') }} <strong>{{ brands.join(', ') }}</strong>. {{ t('mbg.more') }}
     </p>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { onMounted, ref } from 'vue'
 import api from '@/api/client'
+
+const { t } = useI18n()
 
 const brands = ref([])
 

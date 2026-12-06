@@ -18,7 +18,7 @@
     <!-- Dutch Reclame Code / ACM: say it is an affiliate link right where the link is. -->
     <p class="shop-links__tag mt-1 mb-0">
       {{ t('shop.tag', safeOffers.length) }}
-      <router-link v-if="compact" to="/affiliate-disclosure">(why)</router-link>
+      <router-link v-if="compact" to="/affiliate-disclosure">({{ t('shop.why') }})</router-link>
     </p>
     <p v-if="!compact" class="small text-secondary mt-2 mb-0">
       {{ t('shop.nothingExtra') }}

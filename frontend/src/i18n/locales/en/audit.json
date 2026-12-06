@@ -1,0 +1,59 @@
+{
+  "eyebrow": "Your bike, part by part",
+  "told": "What you told us:",
+  "estimated": "Estimated:",
+  "estimatedText": "the brand does not publish the {what} for this size, so the report uses a typical value for the size. Measure it on your bike and enter it in My bikes to make this check exact.",
+  "checkFrame": "How we check the frame",
+  "seeSize": "See size {size} of this model",
+  "now": "Now",
+  "target": "Target",
+  "howWork": "How we work it out",
+  "partsList": "Parts list",
+  "onlyWhat": "Only what the checks above call for. Take the specs to any shop; the buttons search one we work with.",
+  "findPart": "Find this part",
+  "affNote": "Affiliate links · we may earn a commission. It costs you nothing extra and never changes what we recommend.",
+  "assumed": "Assumed:",
+  "addReal": "Add the real number under {link} for a sharper report.",
+  "status": {
+    "keep": "Keep",
+    "adjust": "Adjust, free",
+    "replace": "Replace",
+    "later": "Next upgrade",
+    "check": "Measure it"
+  },
+  "frameStatus": {
+    "keep": "Keep the frame",
+    "replace": "Wrong size"
+  },
+  "why": {
+    "good": "Why it is good",
+    "change": "Why change it",
+    "later": "Why change it later",
+    "matters": "Why it matters",
+    "default": "Why"
+  },
+  "kind": {
+    "study": "Study",
+    "rule": "Rule of thumb",
+    "geometry": "Geometry"
+  },
+  "changes": "What it changes for you",
+  "evidence": "Evidence",
+  "nextUpgrade": "At your next upgrade",
+  "est": {
+    "stemLength": "stem length",
+    "barWidth": "bar width",
+    "crankLength": "crank length"
+  },
+  "g": {
+    "stem": "{mm} mm stem",
+    "at": "at {deg}°",
+    "spacers": "{mm} mm spacers",
+    "bar": "{cm} cm bar",
+    "reach": "{mm} mm bar reach",
+    "cranks": "{mm} mm cranks",
+    "saddle": "saddle {mm} mm high",
+    "setback": "{mm} mm setback",
+    "onePiece": "one-piece cockpit"
+  }
+}

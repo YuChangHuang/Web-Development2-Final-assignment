@@ -2,47 +2,46 @@
   <div class="bike-picker">
     <div class="row g-2">
       <div class="col-6 col-md">
-        <label class="form-label small" for="bp-brand">Brand</label>
+        <label class="form-label small" for="bp-brand">{{ t('cat.brand') }}</label>
         <select id="bp-brand" v-model="brand" class="form-select form-select-sm" :disabled="disabled || loading">
-          <option value="">{{ loading ? 'Loading…' : 'Choose' }}</option>
+          <option value="">{{ loading ? t('common.loading') : t('bp.choose') }}</option>
           <option v-for="b in brands" :key="b" :value="b">{{ b }}</option>
-          <option value="__none">Not listed</option>
+          <option value="__none">{{ t('bp.notListed') }}</option>
         </select>
       </div>
       <div class="col-6 col-md">
-        <label class="form-label small" for="bp-model">Model</label>
+        <label class="form-label small" for="bp-model">{{ t('req.model') }}</label>
         <select id="bp-model" v-model="model" class="form-select form-select-sm" :disabled="disabled || !models.length">
-          <option value="">Choose</option>
+          <option value="">{{ t('bp.choose') }}</option>
           <option v-for="m in models" :key="m.model" :value="m.model">{{ m.model }}</option>
         </select>
       </div>
       <div class="col-6 col-md">
-        <label class="form-label small" for="bp-year">Year</label>
+        <label class="form-label small" for="bp-year">{{ t('cat.year') }}</label>
         <select id="bp-year" v-model="year" class="form-select form-select-sm" :disabled="disabled || !years.length">
-          <option value="">Choose</option>
+          <option value="">{{ t('bp.choose') }}</option>
           <option v-for="y in years" :key="y.year" :value="String(y.year)">{{ y.year }}</option>
         </select>
       </div>
       <div class="col-6 col-md">
-        <label class="form-label small" for="bp-size">Size</label>
+        <label class="form-label small" for="bp-size">{{ t('geo.size') }}</label>
         <select id="bp-size" v-model="size" class="form-select form-select-sm" :disabled="disabled || !sizes.length">
-          <option value="">Choose</option>
+          <option value="">{{ t('bp.choose') }}</option>
           <option v-for="s in sizes" :key="s.frame_size" :value="s.frame_size">{{ s.frame_size }}</option>
         </select>
       </div>
     </div>
 
     <p v-if="brand === '__none'" class="form-text mb-0 mt-2">
-      Type your frame's stack and reach below (from the brand's geometry chart) and enter each part yourself.
-      You can also <router-link to="/bikes">ask us to add your bike</router-link>.
+      {{ t('bp.typeOwn') }}
+      <i18n-t keypath="bp.askAdd" scope="global"><template #link><router-link to="/bikes">{{ t('bp.askLink') }}</router-link></template></i18n-t>
     </p>
 
     <!-- Which version of the bike: it decides the stock parts (stem, bar, cranks…). Shown once a size is picked. -->
     <section v-else-if="size" class="bp-version mt-3" aria-labelledby="bp-version-title">
-      <h3 id="bp-version-title" class="bp-version__title">Version you bought</h3>
+      <h3 id="bp-version-title" class="bp-version__title">{{ t('bp.version') }}</h3>
       <p class="bp-version__hint">
-        Brands sell each model in several versions (for example Comp, Expert, Pro, S-Works) with different parts.
-        Pick yours and we fill in the parts it came with, in size {{ size }}.
+        {{ t('bp.versionHint', { size }) }}
       </p>
 
       <div v-if="builds.length" class="bp-versions" role="radiogroup" aria-labelledby="bp-version-title">
@@ -68,31 +67,31 @@
           :disabled="disabled"
           @click="buildKey = ''"
         >
-          Frameset or my own build
+          {{ t('bp.frameset') }}
         </button>
       </div>
       <div v-else class="bp-empty">
-        <strong>We don't have the stock parts for the {{ model }} {{ year }} yet.</strong>
-        Enter the parts on your bike in the list below (stem length, bar width and crank length matter most for the
-        sizing report). Your geometry is already filled in.
+        <strong>{{ t('bp.noStock', { name: `${model} ${year}` }) }}</strong>
+        {{ t('bp.enterParts') }}
       </div>
 
       <div v-if="selectedBuild" class="build-source small mt-2">
-        <span class="badge text-bg-dark me-1">Stock parts loaded</span>
-        {{ selectedBuild.build_name }}, size {{ size }}, from the
-        <a :href="selectedBuild.source_url" target="_blank" rel="noopener nofollow">{{ brand }} spec page</a>
-        (checked {{ selectedBuild.checked_on }}). Change any part below if yours differs.
+        <span class="badge text-bg-dark me-1">{{ t('bp.loaded') }}</span>
+        <i18n-t keypath="bp.loadedFrom" scope="global"><template #build>{{ selectedBuild.build_name }}</template><template #size>{{ size }}</template><template #link><a :href="selectedBuild.source_url" target="_blank" rel="noopener nofollow">{{ t('bp.specPage', { brand }) }}</a></template><template #date>{{ selectedBuild.checked_on }}</template></i18n-t>
         <span v-if="selectedBuild.data_note" class="d-block text-secondary mt-1">{{ selectedBuild.data_note }}</span>
       </div>
       <p v-if="!geometryKnown" class="form-text mb-0 mt-2">
-        We have the parts for this size but not its geometry chart yet: type the stack and reach below.
+        {{ t('bp.noGeo') }}
       </p>
     </section>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
+
+const { t } = useI18n()
 
 /**
  * Brand → model → year → size → stock build. Writes bike_id (geometry), build_key and build_size

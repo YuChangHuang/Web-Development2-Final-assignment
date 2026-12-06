@@ -1,35 +1,34 @@
 <template>
   <section class="audit report-block mb-5">
     <header class="audit__head">
-      <span class="rl-eyebrow">Your bike, part by part</span>
+      <span class="rl-eyebrow">{{ t('audit.eyebrow') }}</span>
       <h2 class="audit__title">{{ bike.name }}</h2>
-      <p class="audit__headline">{{ bike.headline }}</p>
+      <p class="audit__headline">{{ srv(bike.headline) }}</p>
       <ul class="audit__counts">
         <li v-for="c in countChips" :key="c.status"><StatusTag :status="c.status" /> × {{ c.n }}</li>
       </ul>
     </header>
 
     <p v-if="givenText" class="audit__given small">
-      <strong>What you told us:</strong> {{ givenText }}.
+      <strong>{{ t('audit.told') }}</strong> {{ givenText }}.
     </p>
     <p v-if="estimatedText" class="audit__given small audit__estimated">
-      <strong>Estimated:</strong> the brand does not publish the {{ estimatedText }} for this size, so the report uses a
-      typical value for the size. Measure it on your bike and enter it in My bikes to make this check exact.
+      <strong>{{ t('audit.estimated') }}</strong> {{ t('audit.estimatedText', { what: estimatedText }) }}
     </p>
 
     <article class="part part--frame" :class="'part--' + bike.frame.status">
       <div class="part__num">00</div>
       <div class="part__main">
         <div class="part__top">
-          <h3 class="part__name">{{ bike.frame.part }}</h3>
+          <h3 class="part__name">{{ srv(bike.frame.part) }}</h3>
           <StatusTag :status="bike.frame.status" frame />
         </div>
-        <p class="part__headline">{{ bike.frame.headline }}</p>
+        <p class="part__headline">{{ srv(bike.frame.headline) }}</p>
         <PartDetail :item="bike.frame" />
         <p class="part__src">
-          <router-link to="/methodology#frame">How we check the frame</router-link>
+          <router-link to="/methodology#frame">{{ t('audit.checkFrame') }}</router-link>
           <template v-if="bike.frame.better_size_bike_id">
-            · <router-link :to="'/bikes/' + bike.frame.better_size_bike_id">See size {{ bike.frame.better_size }} of this model</router-link>
+            · <router-link :to="'/bikes/' + bike.frame.better_size_bike_id">{{ t('audit.seeSize', { size: bike.frame.better_size }) }}</router-link>
           </template>
         </p>
       </div>
@@ -39,40 +38,40 @@
       <div class="part__num">{{ String(i + 1).padStart(2, '0') }}</div>
       <div class="part__main">
         <div class="part__top">
-          <h3 class="part__name">{{ item.part }}</h3>
+          <h3 class="part__name">{{ srv(item.part) }}</h3>
           <StatusTag :status="item.status" />
         </div>
-        <p class="part__headline">{{ item.headline }}</p>
+        <p class="part__headline">{{ srv(item.headline) }}</p>
         <div class="part__values">
           <div>
-            <span class="part__label">Now</span>
-            <strong>{{ item.current }}</strong>
+            <span class="part__label">{{ t('audit.now') }}</span>
+            <strong>{{ srv(item.current) }}</strong>
           </div>
           <span class="part__arrow" aria-hidden="true">→</span>
           <div>
-            <span class="part__label">Target</span>
-            <strong>{{ item.target }}</strong>
+            <span class="part__label">{{ t('audit.target') }}</span>
+            <strong>{{ srv(item.target) }}</strong>
           </div>
         </div>
         <PartDetail :item="item" />
         <p class="part__src">
-          <router-link :to="'/methodology#' + (ANCHOR[item.key] || 'own-bike')">How we work it out</router-link>
+          <router-link :to="'/methodology#' + (ANCHOR[item.key] || 'own-bike')">{{ t('audit.howWork') }}</router-link>
         </p>
       </div>
     </article>
 
     <section v-if="shopNow.length || shopLater.length" class="shopping">
-      <h3 class="shopping__title">Parts list</h3>
+      <h3 class="shopping__title">{{ t('audit.partsList') }}</h3>
       <p class="small text-secondary mb-3">
-        Only what the checks above call for. Take the specs to any shop; the buttons search one we work with.
+        {{ t('audit.onlyWhat') }}
       </p>
       <template v-for="group in shopGroups" :key="group.label">
         <h4 v-if="group.items.length" class="shopping__group">{{ group.label }}</h4>
         <div v-for="p in group.items" :key="p.key" class="shopping__row">
           <div>
-            <strong>{{ p.part }}</strong>
-            <div>{{ p.spec }}</div>
-            <div v-if="p.note" class="small text-secondary">{{ p.note }}</div>
+            <strong>{{ srv(p.part) }}</strong>
+            <div>{{ srv(p.spec) }}</div>
+            <div v-if="p.note" class="small text-secondary">{{ srv(p.note) }}</div>
           </div>
           <a
             v-if="isPartLink(p.url)"
@@ -80,27 +79,32 @@
             class="btn btn-sm btn-outline-dark shopping__btn d-print-none"
             target="_blank"
             rel="sponsored nofollow noopener"
-            :aria-label="`Find a ${p.part.toLowerCase()} (affiliate link, opens the shop in a new tab)`"
-          >Find this part</a>
+            :aria-label="`${t('audit.findPart')}: ${srv(p.part)} ${t('shop.aria')}`"
+          >{{ t('audit.findPart') }}</a>
         </div>
       </template>
       <p class="shop-tag mt-2 mb-0 d-print-none">
-        Affiliate links · we may earn a commission. It costs you nothing extra and never changes what we recommend.
-        <router-link to="/affiliate-disclosure">How this works</router-link>.
+        {{ t('audit.affNote') }}
+        <router-link to="/affiliate-disclosure">{{ t('common.howThisWorks') }}</router-link>.
       </p>
     </section>
 
     <p v-if="bike.assumptions?.length" class="small text-secondary mt-3 mb-0">
-      <strong class="text-body">Assumed:</strong> {{ bike.assumptions.join(' ') }} Add the real number under
-      <router-link to="/my-bikes">My bikes</router-link> for a sharper report.
+      <strong class="text-body">{{ t('audit.assumed') }}</strong> {{ bike.assumptions.map(srv).join(' ') }}
+      <i18n-t keypath="audit.addReal" scope="global"><template #link><router-link to="/my-bikes">{{ t('nav.myBikes') }}</router-link></template></i18n-t>
     </p>
   </section>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+import { serverText } from '@/i18n/serverText'
 import { computed, defineComponent, h } from 'vue'
 import { RouterLink } from 'vue-router'
 import { FIT_REFERENCES, REPORT_EVIDENCE } from '@/utils/fitResearch'
+
+const { t, te } = useI18n()
+const srv = serverText
 
 const props = defineProps({
   bike: { type: Object, required: true },
@@ -109,25 +113,18 @@ const props = defineProps({
 const REF = Object.fromEntries([...FIT_REFERENCES, ...REPORT_EVIDENCE].map((r) => [r.id, r.short]))
 const ANCHOR = { saddle_height: 'saddle', saddle_setback: 'own-bike', stem: 'bar', bar_reach: 'own-bike', bar_width: 'parts', crank: 'parts' }
 
-const LABELS = {
-  keep: 'Keep',
-  adjust: 'Adjust, free',
-  replace: 'Replace',
-  later: 'Next upgrade',
-  check: 'Measure it',
-}
-const FRAME_LABELS = { keep: 'Keep the frame', replace: 'Wrong size' }
+const STATUSES = ['keep', 'adjust', 'replace', 'later', 'check']
 
 const StatusTag = defineComponent({
   props: { status: { type: String, required: true }, frame: { type: Boolean, default: false } },
   setup(p) {
     return () =>
-      h('span', { class: ['status-tag', 'status-tag--' + p.status] }, (p.frame && FRAME_LABELS[p.status]) || LABELS[p.status] || p.status)
+      h('span', { class: ['status-tag', 'status-tag--' + p.status] }, p.frame && te(`audit.frameStatus.${p.status}`) ? t(`audit.frameStatus.${p.status}`) : STATUSES.includes(p.status) ? t(`audit.status.${p.status}`) : p.status)
   },
 })
 
-const WHY_TITLE = { keep: 'Why it is good', adjust: 'Why change it', replace: 'Why change it', later: 'Why change it later', check: 'Why it matters' }
-const KIND = { study: 'Study', rule: 'Rule of thumb', geometry: 'Geometry' }
+const WHY = { keep: 'good', adjust: 'change', replace: 'change', later: 'later', check: 'matters' }
+const KINDS = ['study', 'rule', 'geometry']
 
 // Reasons for this rider, what the part changes, and the evidence behind it.
 const PartDetail = defineComponent({
@@ -136,22 +133,22 @@ const PartDetail = defineComponent({
     return () => {
       const it = p.item
       const out = [
-        h('div', { class: 'detail__title' }, WHY_TITLE[it.status] || 'Why'),
-        h('ul', { class: 'part__why' }, (it.why || []).map((w) => h('li', w))),
+        h('div', { class: 'detail__title' }, t(`audit.why.${WHY[it.status] || 'default'}`)),
+        h('ul', { class: 'part__why' }, (it.why || []).map((w) => h('li', srv(w)))),
       ]
       if (it.effects?.length) {
         out.push(h('div', { class: 'detail__effects' }, [
-          h('span', { class: 'detail__title detail__title--inline' }, 'What it changes for you'),
-          ...it.effects.map((e) => h('span', { class: 'effect' }, e)),
+          h('span', { class: 'detail__title detail__title--inline' }, t('audit.changes')),
+          ...it.effects.map((e) => h('span', { class: 'effect' }, srv(e))),
         ]))
       }
       if (it.evidence?.length) {
-        out.push(h('div', { class: 'detail__title' }, 'Evidence'))
+        out.push(h('div', { class: 'detail__title' }, t('audit.evidence')))
         out.push(h('ul', { class: 'evidence' }, it.evidence.map((ev) =>
           h('li', { class: 'evidence__item' }, [
-            h('span', { class: ['evidence__kind', 'evidence__kind--' + ev.kind] }, KIND[ev.kind] || ev.kind),
+            h('span', { class: ['evidence__kind', 'evidence__kind--' + ev.kind] }, KINDS.includes(ev.kind) ? t(`audit.kind.${ev.kind}`) : ev.kind),
             h('span', { class: 'evidence__text' }, [
-              ev.text,
+              srv(ev.text),
               ev.ref && REF[ev.ref]
                 ? [' ', h(RouterLink, { to: '/methodology#ref-' + ev.ref, class: 'evidence__ref' }, () => '[' + REF[ev.ref] + ']')]
                 : null,
@@ -173,31 +170,31 @@ const statusOfShop = (key) => props.bike.items.find((i) => i.shop === key)?.stat
 const shopNow = computed(() => (props.bike.shopping || []).filter((p) => statusOfShop(p.key) !== 'later'))
 const shopLater = computed(() => (props.bike.shopping || []).filter((p) => statusOfShop(p.key) === 'later'))
 const shopGroups = computed(() => [
-  { label: 'Now', items: shopNow.value },
-  { label: 'At your next upgrade', items: shopLater.value },
+  { label: t('audit.now'), items: shopNow.value },
+  { label: t('audit.nextUpgrade'), items: shopLater.value },
 ])
 
 // Only our own /go/part redirect, never a URL from anywhere else.
 const isPartLink = (url) => typeof url === 'string' && /^\/go\/part\?[\w=%&.+-]*$/.test(url)
 
-const ESTIMATE_LABELS = { stem_mm: 'stem length', bar_width_mm: 'bar width', crank_mm: 'crank length' }
+const ESTIMATE_LABELS = { stem_mm: 'stemLength', bar_width_mm: 'barWidth', crank_mm: 'crankLength' }
 const estimatedText = computed(() => {
-  const names = (props.bike.setup_estimated || []).map((k) => ESTIMATE_LABELS[k]).filter(Boolean)
-  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0] || ''
+  const names = (props.bike.setup_estimated || []).map((k) => ESTIMATE_LABELS[k]).filter(Boolean).map((k) => t(`audit.est.${k}`))
+  return names.length > 1 ? names.slice(0, -1).join(', ') + t('cmp.sum.and') + names[names.length - 1] : names[0] || ''
 })
 
 const givenText = computed(() => {
   const g = props.bike.setup_given || {}
   const parts = []
-  if (props.bike.model && props.bike.frame_size) parts.push(`${props.bike.model}, size ${props.bike.frame_size}`)
-  if (g.stem_mm) parts.push(`${g.stem_mm} mm stem${g.stem_angle_deg != null ? ` at ${g.stem_angle_deg > 0 ? '+' : ''}${Number(g.stem_angle_deg)}°` : ''}`)
-  if (g.spacers_mm != null) parts.push(`${g.spacers_mm} mm spacers`)
-  if (g.bar_width_mm) parts.push(`${g.bar_width_mm / 10} cm bar`)
-  if (g.bar_reach_mm) parts.push(`${g.bar_reach_mm} mm bar reach`)
-  if (g.crank_mm) parts.push(`${Number(g.crank_mm)} mm cranks`)
-  if (g.saddle_height_mm) parts.push(`saddle ${g.saddle_height_mm} mm high`)
-  if (g.saddle_setback_mm != null) parts.push(`${g.saddle_setback_mm} mm setback`)
-  if (g.cockpit === 'integrated') parts.push('one-piece cockpit')
+  if (props.bike.model && props.bike.frame_size) parts.push(`${props.bike.model}, ${t('rep.sizeLower', { size: props.bike.frame_size })}`)
+  if (g.stem_mm) parts.push(t('audit.g.stem', { mm: g.stem_mm }) + (g.stem_angle_deg != null ? ' ' + t('audit.g.at', { deg: `${g.stem_angle_deg > 0 ? '+' : ''}${Number(g.stem_angle_deg)}` }) : ''))
+  if (g.spacers_mm != null) parts.push(t('audit.g.spacers', { mm: g.spacers_mm }))
+  if (g.bar_width_mm) parts.push(t('audit.g.bar', { cm: g.bar_width_mm / 10 }))
+  if (g.bar_reach_mm) parts.push(t('audit.g.reach', { mm: g.bar_reach_mm }))
+  if (g.crank_mm) parts.push(t('audit.g.cranks', { mm: Number(g.crank_mm) }))
+  if (g.saddle_height_mm) parts.push(t('audit.g.saddle', { mm: g.saddle_height_mm }))
+  if (g.saddle_setback_mm != null) parts.push(t('audit.g.setback', { mm: g.saddle_setback_mm }))
+  if (g.cockpit === 'integrated') parts.push(t('audit.g.onePiece'))
   return parts.join(', ')
 })
 </script>

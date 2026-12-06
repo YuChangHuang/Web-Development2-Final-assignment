@@ -1,0 +1,33 @@
+{
+  "title": "Which size do I need?",
+  "indexLead": "Size charts by rider height for popular road, gravel and mountain bikes, worked out from the brands' own geometry.",
+  "useFind": "For your exact size, use {link}.",
+  "models": "{n} model | {n} models",
+  "sizes": "{n} size | {n} sizes",
+  "loadFailed": "Could not load the size guide.",
+  "guide": "Size guide",
+  "modelGuide": "{model} size guide",
+  "lead": "Which size {name} do you need? The best size by rider height, worked out from {brand}'s published geometry.",
+  "back": "← All size guides",
+  "byHeight": "Size by height",
+  "forHeight": "Which size for your height",
+  "riderHeight": "Rider height",
+  "or": "or {size}",
+  "assumes": "Assumes average body proportions: {a} Long legs, a short torso or low flexibility can move you a size.",
+  "sizesTitle": "Sizes",
+  "geoBySize": "{name} geometry by size",
+  "questions": "{name} sizing questions",
+  "exact": "Your exact size",
+  "withYours": "With your measurements:",
+  "avgNote": "The table uses average proportions. Enter your own height and inseam for your size of this bike and every other.",
+  "checkMy": "Check my size of the {model}",
+  "compareAll": {
+    "road": "Compare all road bikes",
+    "gravel": "Compare all gravel bikes",
+    "mtb": "Compare all mountain bikes"
+  },
+  "compareWith": "Compare the {model} with",
+  "metaTitle": "{name} size guide: which size for your height?",
+  "metaDesc": "{name} size chart by height, worked out from the brand's geometry. Check your exact size free.",
+  "noGuide": "We have no size guide for this bike."
+}

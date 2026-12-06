@@ -1,28 +1,28 @@
 <template>
-  <PageHeader v-if="g" :eyebrow="`Size guide · ${g.category}${g.year ? ' · ' + g.year : ''}`">
+  <PageHeader v-if="g" :eyebrow="`${t('sg.guide')} · ${te('common.category.' + g.category) ? t('common.category.' + g.category) : g.category}${g.year ? ' · ' + g.year : ''}`">
     <template #title>
       <span class="sg-brand">{{ g.brand }}</span>
-      {{ g.model }} size guide
+      {{ t('sg.modelGuide', { model: g.model }) }}
     </template>
-    <template #lead>Which size {{ g.name }} do you need? The best size by rider height, worked out from {{ g.brand }}'s published geometry.</template>
+    <template #lead>{{ t('sg.lead', { name: g.name, brand: g.brand }) }}</template>
     <template #aside>
-      <router-link to="/size-guide" class="sg-back">← All size guides</router-link>
+      <router-link to="/size-guide" class="sg-back">{{ t('sg.back') }}</router-link>
     </template>
   </PageHeader>
   <div>
-    <p v-if="loading" class="text-secondary">Loading…</p>
+    <p v-if="loading" class="text-secondary">{{ t('common.loading') }}</p>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
     <article v-else-if="g" class="row g-4 g-lg-5">
       <div class="col-lg-7 min-w-0">
-        <span class="rl-eyebrow">Size by height</span>
-        <h2 class="sg-h2">Which size for your height</h2>
+        <span class="rl-eyebrow">{{ t('sg.byHeight') }}</span>
+        <h2 class="sg-h2">{{ t('sg.forHeight') }}</h2>
         <div class="table-responsive">
           <table class="table table-sm align-middle sg-table">
             <thead>
               <tr>
-                <th scope="col">Rider height</th>
-                <th scope="col">Size</th>
-                <th scope="col">Fit</th>
+                <th scope="col">{{ t('sg.riderHeight') }}</th>
+                <th scope="col">{{ t('geo.size') }}</th>
+                <th scope="col">{{ t('rep.fit') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -30,7 +30,7 @@
                 <th scope="row">{{ r.height_cm }} cm</th>
                 <td>
                   <strong>{{ r.size ?? '—' }}</strong>
-                  <span v-if="r.alternative" class="text-secondary"> or {{ r.alternative }}</span>
+                  <span v-if="r.alternative" class="text-secondary"> {{ t('sg.or', { size: r.alternative }) }}</span>
                 </td>
                 <td><FitVerdict :verdict="r.verdict" /></td>
               </tr>
@@ -38,29 +38,28 @@
           </table>
         </div>
         <p class="small text-secondary">
-          Assumes average body proportions: {{ g.assumptions.toLowerCase() }} Long legs, a short torso or low flexibility
-          can move you a size. <router-link to="/methodology">How we work this out</router-link>.
+          {{ t('sg.assumes', { a: $srv(g.assumptions) }) }} <router-link to="/methodology">{{ t('fit.howWeWork') }}</router-link>.
         </p>
 
-        <span class="rl-eyebrow mt-4 d-block">Sizes</span>
-        <h2 class="sg-h2">{{ g.name }} geometry by size</h2>
+        <span class="rl-eyebrow mt-4 d-block">{{ t('sg.sizesTitle') }}</span>
+        <h2 class="sg-h2">{{ t('sg.geoBySize', { name: g.name }) }}</h2>
         <div class="table-responsive">
           <table class="table table-sm small align-middle sg-table">
             <thead>
               <tr>
-                <th scope="col">Size</th>
-                <th scope="col">Rider height</th>
-                <th scope="col" class="text-end">Stack (mm)</th>
-                <th scope="col" class="text-end">Reach (mm)</th>
-                <th scope="col" class="text-end">Head angle (°)</th>
-                <th scope="col" class="text-end">Seat angle (°)</th>
+                <th scope="col">{{ t('geo.size') }}</th>
+                <th scope="col">{{ t('sg.riderHeight') }}</th>
+                <th scope="col" class="text-end">{{ t('geo.stack') }} (mm)</th>
+                <th scope="col" class="text-end">{{ t('geo.reach') }} (mm)</th>
+                <th scope="col" class="text-end">{{ t('geo.rows.head_tube_angle.label') }} (°)</th>
+                <th scope="col" class="text-end">{{ t('geo.rows.seat_tube_angle.label') }} (°)</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="s in g.sizes" :key="s.id" :class="{ 'sg-row--yours': yourSizeId === s.id }">
                 <th scope="row">
                   <router-link :to="bikePath({ id: s.id, brand: g.brand, model: g.model, frame_size: s.frame_size })">{{ s.frame_size }}</router-link>
-                  <span v-if="yourSizeId === s.id" class="sg-yours">Your size</span>
+                  <span v-if="yourSizeId === s.id" class="sg-yours">{{ t('bike.yourSize') }}</span>
                 </th>
                 <td>{{ s.height_from_cm ? `${s.height_from_cm}–${s.height_to_cm} cm` : '—' }}</td>
                 <td class="text-end">{{ s.stack_mm ?? 'N/A' }}</td>
@@ -72,15 +71,15 @@
           </table>
         </div>
         <p v-if="sourceHost" class="small text-secondary">
-          Geometry source: <a :href="g.source_url" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a><template v-if="g.checked_on">, checked {{ g.checked_on }}</template>.
+          {{ t('bike.source') }} <a :href="g.source_url" target="_blank" rel="noopener nofollow">{{ sourceHost }}</a><template v-if="g.checked_on">, {{ t('bike.checked', { date: g.checked_on }) }}</template>.
         </p>
 
         <section class="mt-5">
-          <span class="rl-eyebrow">Questions</span>
-          <h2 class="sg-h2">{{ g.name }} sizing questions</h2>
+          <span class="rl-eyebrow">{{ t('prem.questions') }}</span>
+          <h2 class="sg-h2">{{ t('sg.questions', { name: g.name }) }}</h2>
           <details v-for="f in g.faq" :key="f.q" class="sg-faq" open>
-            <summary>{{ f.q }}</summary>
-            <p class="mb-0">{{ f.a }}</p>
+            <summary>{{ $srv(f.q) }}</summary>
+            <p class="mb-0">{{ $srv(f.a) }}</p>
           </details>
         </section>
       </div>
@@ -88,21 +87,21 @@
       <aside class="col-lg-5">
         <div class="sg-side">
           <img v-if="g.image_url" :src="g.image_url" :alt="g.name" class="sg-img" :class="{ 'sg-img--xray': g.image_url.includes('/illustrations/') }" loading="lazy" />
-          <h2 class="bd-label mt-3">Your exact size</h2>
+          <h2 class="bd-label mt-3">{{ t('sg.exact') }}</h2>
           <p v-if="yourSize" class="mb-2">
-            With your measurements: <strong class="sg-your-size">{{ yourSize }}</strong>
+            {{ t('sg.withYours') }} <strong class="sg-your-size">{{ yourSize }}</strong>
           </p>
           <p class="small text-secondary">
-            The table uses average proportions. Enter your own height and inseam for your size of this bike and every other.
+            {{ t('sg.avgNote') }}
           </p>
-          <router-link :to="g.bike_path" class="btn btn-accent w-100 mb-2">Check my size of the {{ g.model }}</router-link>
-          <router-link to="/ranking" class="btn btn-outline-dark w-100">Compare all {{ g.discipline === 'mtb' ? 'mountain' : g.discipline }} bikes</router-link>
+          <router-link :to="g.bike_path" class="btn btn-accent w-100 mb-2">{{ t('sg.checkMy', { model: g.model }) }}</router-link>
+          <router-link to="/ranking" class="btn btn-outline-dark w-100">{{ t('sg.compareAll.' + (g.discipline || 'road')) }}</router-link>
           <div v-if="g.offers?.length" class="mt-4">
-            <h2 class="bd-label mb-2">Where to buy</h2>
+            <h2 class="bd-label mb-2">{{ t('bike.whereBuy') }}</h2>
             <ShopLinks :offers="g.offers" source="guide" />
           </div>
           <div v-if="g.compare_with?.length" class="mt-4">
-            <h2 class="bd-label mb-2">Compare the {{ g.model }} with</h2>
+            <h2 class="bd-label mb-2">{{ t('sg.compareWith', { model: g.model }) }}</h2>
             <ul class="sg-links">
               <li v-for="c in g.compare_with" :key="c.pair">
                 <router-link :to="`/compare/${c.pair}`">{{ c.name }}</router-link>
@@ -116,6 +115,7 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import api from '@/api/client'
@@ -125,6 +125,8 @@ import ShopLinks from '@/components/ShopLinks.vue'
 import { bikePath, setPageMeta } from '@/utils/seo'
 import { useAuthStore } from '@/stores/auth'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
+
+const { t, te } = useI18n()
 
 const route = useRoute()
 const auth = useAuthStore()
@@ -168,14 +170,14 @@ async function load() {
     const { data } = await api.get(`/api/size-guides/${encodeURIComponent(route.params.slug)}`)
     g.value = data.data
     setPageMeta({
-      title: `${g.value.name} size guide: which size for your height?`,
-      description: `${g.value.name} size chart by height, worked out from the brand's geometry. Check your exact size free.`,
+      title: t('sg.metaTitle', { name: g.value.name }),
+      description: t('sg.metaDesc', { name: g.value.name }),
       path: `/size-guide/${g.value.slug}`,
     })
     loadYourSize(g.value.bike_id)
   } catch (e) {
     g.value = null
-    error.value = e.response?.status === 404 ? 'We have no size guide for this bike.' : 'Could not load the size guide.'
+    error.value = e.response?.status === 404 ? t('sg.noGuide') : t('sg.loadFailed')
   } finally {
     loading.value = false
   }
