@@ -1,18 +1,18 @@
 <template>
   <section class="fit-fb">
-    <h2 class="fit-fb__title">Ride a {{ model }} already?</h2>
-    <p v-if="sent" class="small mb-0">Thank you. Answers like yours tell us where our sizing is right and where it is not.</p>
+    <h2 class="fit-fb__title">{{ t('fb.title', { model }) }}</h2>
+    <p v-if="sent" class="small mb-0">{{ t('fb.thanks') }}</p>
     <form v-else @submit.prevent="send">
-      <p class="small text-secondary mb-2">Tell us your size and whether it fits. It helps us check our sizing against real riders.</p>
+      <p class="small text-secondary mb-2">{{ t('fb.ask') }}</p>
       <div class="d-flex flex-wrap gap-2 align-items-end">
         <label class="fit-fb__field">
-          <span>My size</span>
+          <span>{{ t('fb.mySize') }}</span>
           <select v-model="bikeId" class="form-select form-select-sm" required>
-            <option :value="null" disabled>Pick</option>
+            <option :value="null" disabled>{{ t('fb.pick') }}</option>
             <option v-for="s in sizes" :key="s.id" :value="s.id">{{ s.frame_size }}</option>
           </select>
         </label>
-        <div class="d-flex flex-wrap gap-1" role="group" aria-label="How does it fit?">
+        <div class="d-flex flex-wrap gap-1" role="group" :aria-label="t('fb.how')">
           <button
             v-for="a in ANSWERS"
             :key="a.value"
@@ -21,12 +21,12 @@
             :disabled="!bikeId || sending"
             @click="answer = a.value"
           >
-            {{ a.label }}
+            {{ t('fb.answer.' + a.value) }}
           </button>
         </div>
       </div>
       <p class="small text-secondary mt-2 mb-0">
-        Anonymous. <template v-if="hasMeasurements">We include your height and inseam (rounded), not your name.</template>
+        {{ t('fb.anon') }} <template v-if="hasMeasurements">{{ t('fb.includes') }}</template>
       </p>
       <p v-if="error" class="small text-danger mt-1 mb-0">{{ error }}</p>
     </form>
@@ -34,9 +34,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
 import api from '@/api/client'
 import { loadGuestMeasurements } from '@/utils/measurements'
+
+const { t } = useI18n()
 
 const props = defineProps({
   model: { type: String, required: true },
@@ -75,7 +78,7 @@ async function send() {
     })
     sent.value = true
   } catch (e) {
-    error.value = e.response?.data?.error || 'Could not send. Please try again.'
+    error.value = e.response?.data?.error || t('common.sendFailed')
   } finally {
     sending.value = false
   }

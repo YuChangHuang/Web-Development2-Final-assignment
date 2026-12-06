@@ -3,7 +3,7 @@
     <div class="mg-stage">
       <Transition name="mg-swap" mode="out-in">
         <svg v-if="pose === 'stand'" key="stand" viewBox="0 0 360 420" role="img" aria-labelledby="mg-stand-title" class="mg-plate">
-          <title id="mg-stand-title">Measuring inseam and height: stand barefoot with your back to a wall, pull a book up firmly between your legs with the spine up, and measure from the floor to the top of the book. Height is floor to the top of the head.</title>
+          <title id="mg-stand-title">{{ t('mg.standTitle') }}</title>
           <defs>
             <pattern id="mg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="mg-grid" /></pattern>
             <g id="mg-standing">
@@ -36,18 +36,18 @@
             <text x="72" y="219" class="mg-note">TOP OF</text>
             <text x="72" y="230" class="mg-note">BOOK</text>
             <line x1="44" y1="392" x2="44" y2="236" pathLength="1" class="mg-dim mg-draw" /><path d="M38 236h12M38 392h12M40.5 239.5l7 -7M40.5 395.5l7 -7" class="mg-dim" />
-            <text class="mg-label" transform="translate(34 314) rotate(-90)" text-anchor="middle">INSEAM<tspan v-if="shown('inseam_cm')" class="mg-value" dx="10">{{ shown('inseam_cm') }}</tspan></text>
+            <text class="mg-label" transform="translate(34 314) rotate(-90)" text-anchor="middle">{{ up('mg.inseam') }}<tspan v-if="shown('inseam_cm')" class="mg-value" dx="10">{{ shown('inseam_cm') }}</tspan></text>
           </g>
 
           <g :key="'h-' + active" class="mg-set" :class="state('height_cm')">
             <line x1="198" y1="60.5" x2="330" y2="60.5" class="mg-ext" />
             <line x1="318" y1="392" x2="318" y2="60.5" pathLength="1" class="mg-dim mg-draw" /><path d="M312 60.5h12M312 392h12M314.5 64.0l7 -7M314.5 395.5l7 -7" class="mg-dim" />
-            <text class="mg-label" transform="translate(334 226) rotate(90)" text-anchor="middle">HEIGHT<tspan v-if="shown('height_cm')" class="mg-value" dx="10">{{ shown('height_cm') }}</tspan></text>
+            <text class="mg-label" transform="translate(334 226) rotate(90)" text-anchor="middle">{{ up('mg.height') }}<tspan v-if="shown('height_cm')" class="mg-value" dx="10">{{ shown('height_cm') }}</tspan></text>
           </g>
         </svg>
 
         <svg v-else key="span" viewBox="0 0 360 260" role="img" aria-labelledby="mg-span-title" class="mg-plate">
-          <title id="mg-span-title">Measuring shoulder width: across the bony points at the top of the shoulders, arms held out.</title>
+          <title id="mg-span-title">{{ t('mg.spanTitle') }}</title>
           <defs>
             <pattern id="mg-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="mg-grid" /></pattern>
             <linearGradient id="mg-fade-g" x1="0" y1="0" x2="0" y2="1">
@@ -79,9 +79,9 @@
               <circle cx="146" cy="114" r="3.2" class="mg-point" />
               <circle cx="214" cy="114" r="3.2" class="mg-point" />
               <line x1="146" y1="180" x2="214" y2="180" pathLength="1" class="mg-dim mg-draw" /><path d="M146 174v12M214 174v12M142.5 183.5l7 -7M210.5 183.5l7 -7" class="mg-dim" />
-              <text x="180" y="202" class="mg-label mg-knock" text-anchor="middle">SHOULDER WIDTH</text>
+              <text x="180" y="202" class="mg-label mg-knock" text-anchor="middle">{{ up('mg.shoulder') }}</text>
               <text v-if="shown('shoulder_width_cm')" x="180" y="218" class="mg-label mg-value mg-knock" text-anchor="middle">{{ shown('shoulder_width_cm') }}</text>
-              <text x="222" y="104" class="mg-note">BONY POINT</text>
+              <text x="222" y="104" class="mg-note">{{ up('mg.bony') }}</text>
             </g>
           </g>
         </svg>
@@ -90,7 +90,7 @@
 
     <dl class="mg-readout">
       <div v-for="r in READOUT" :key="r.key" class="mg-readout__cell" :class="{ 'is-active': active === r.key }">
-        <dt>{{ r.label }}</dt>
+        <dt>{{ t(r.label) }}</dt>
         <dd>
           <template v-if="valid(r.key)">{{ values[r.key] }}<small> {{ r.unit }}</small></template>
           <template v-else>&mdash;</template>
@@ -101,9 +101,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 // Live measuring plate for the measurements form. `active` is the field the rider is filling
 // in; its dimension is drawn in, the others fade back. `values` echoes what they typed.
 import { computed } from 'vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   active: { type: String, default: null },
@@ -112,19 +115,20 @@ const props = defineProps({
 
 const DIMS = ['height_cm', 'inseam_cm', 'shoulder_width_cm']
 const READOUT = [
-  { key: 'height_cm', label: 'Height', unit: 'cm' },
-  { key: 'inseam_cm', label: 'Inseam', unit: 'cm' },
-  { key: 'shoulder_width_cm', label: 'Shoulders', unit: 'cm' },
-  { key: 'weight_kg', label: 'Weight', unit: 'kg' },
+  { key: 'height_cm', label: 'mg.height', unit: 'cm' },
+  { key: 'inseam_cm', label: 'mg.inseam', unit: 'cm' },
+  { key: 'shoulder_width_cm', label: 'mg.shoulders', unit: 'cm' },
+  { key: 'weight_kg', label: 'mg.weight', unit: 'kg' },
 ]
+const up = (key) => t(key).toLocaleUpperCase()
 const KICKERS = {
-  height_cm: '01 / HEIGHT',
-  inseam_cm: '02 / INSEAM',
-  shoulder_width_cm: '03 / SHOULDER WIDTH',
+  height_cm: () => '01 / ' + up('mg.height'),
+  inseam_cm: () => '02 / ' + up('mg.inseam'),
+  shoulder_width_cm: () => '03 / ' + up('mg.shoulder'),
 }
 
 const pose = computed(() => (props.active === 'shoulder_width_cm' ? 'span' : 'stand'))
-const kicker = computed(() => KICKERS[props.active] ?? (pose.value === 'span' ? 'SHOULDER WIDTH' : 'INSEAM + HEIGHT'))
+const kicker = computed(() => KICKERS[props.active]?.() ?? (pose.value === 'span' ? up('mg.shoulder') : up('mg.inseam') + ' + ' + up('mg.height')))
 
 function valid(key) {
   const v = props.values?.[key]

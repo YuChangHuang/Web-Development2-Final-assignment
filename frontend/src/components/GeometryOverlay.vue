@@ -20,13 +20,16 @@
         {{ f.label }}: stack {{ f.stack }} · reach {{ f.reach }} mm
         <template v-if="i > 0">({{ diff(f.stack - frames[0].stack) }} / {{ diff(f.reach - frames[0].reach) }})</template>
       </span>
-      <span class="geo-overlay__note">Schematic from stack, reach and angles; the dot is the top of the head tube.</span>
+      <span class="geo-overlay__note">{{ t('geo.overlayNote') }}</span>
     </figcaption>
   </figure>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
+
+const { t } = useI18n()
 
 /**
  * Side view of up to three frames drawn from their published geometry, lined up at the
@@ -82,7 +85,7 @@ const box = computed(() => {
 // SVG y points down; the group is flipped, so the box is mirrored here.
 const viewBox = computed(() => `${box.value.x0} ${-box.value.y1} ${box.value.x1 - box.value.x0} ${box.value.y1 - box.value.y0}`)
 
-const ariaLabel = computed(() => 'Frame geometry overlay: ' + frames.value.map((f) => `${f.label} stack ${f.stack} mm reach ${f.reach} mm`).join('; '))
+const ariaLabel = computed(() => t('geo.overlayAria') + ' ' + frames.value.map((f) => t('geo.overlayItem', { name: f.label, stack: f.stack, reach: f.reach })).join('; '))
 
 function pts(list) {
   return list.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')

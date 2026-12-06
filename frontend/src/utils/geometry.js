@@ -1,3 +1,5 @@
+import { t } from '@/i18n'
+
 /**
  * Full geometry chart: which numbers we show, how they are grouped, and the few values
  * Ride Lab works out itself from the published ones (always labelled as calculated).
@@ -68,43 +70,43 @@ export function derived(b) {
 export const GEOMETRY_GROUPS = [
   {
     id: 'fit',
-    title: 'Fit',
-    blurb: 'Where your hands and hips end up',
+    get title() { return t('geo.groups.fit.title') },
+    get blurb() { return t('geo.groups.fit.blurb') },
     rows: [
-      { key: 'stack_mm', label: 'Stack', unit: 'mm', dim: 'stack', help: 'Height of the head tube top above the bottom bracket.' },
-      { key: 'reach_mm', label: 'Reach', unit: 'mm', dim: 'reach', help: 'How far forward the head tube top sits from the bottom bracket.' },
-      { key: 'str', label: 'Stack ÷ reach', unit: '', dim: 'str', calc: true, digits: 2, help: 'Above 1.5 is upright, below 1.4 is racy.' },
-      { key: 'top_tube_eff_mm', label: 'Top tube', sub: 'effective', unit: 'mm', dim: 'ett', help: 'Horizontal distance from the seat-tube line to the head tube top.' },
-      { key: 'seat_tube_mm', label: 'Seat tube', unit: 'mm', dim: 'stl', measure: true, help: 'Length along the seat tube from the bottom bracket.' },
-      { key: 'seat_tube_angle', label: 'Seat angle', unit: '°', dim: 'sta', digits: 2, help: 'Steeper puts your hips further forward over the pedals.' },
-      { key: 'head_tube_mm', label: 'Head tube', unit: 'mm', dim: 'htl', help: 'A longer head tube raises the bars.' },
-      { key: 'standover_mm', label: 'Standover', unit: 'mm', dim: 'standover', help: 'Height of the top tube above the ground.' },
+      { key: 'stack_mm', get label() { return t('geo.rows.stack_mm.label') }, unit: 'mm', dim: 'stack', get help() { return t('geo.rows.stack_mm.help') } },
+      { key: 'reach_mm', get label() { return t('geo.rows.reach_mm.label') }, unit: 'mm', dim: 'reach', get help() { return t('geo.rows.reach_mm.help') } },
+      { key: 'str', get label() { return t('geo.rows.str.label') }, unit: '', dim: 'str', calc: true, digits: 2, get help() { return t('geo.rows.str.help') } },
+      { key: 'top_tube_eff_mm', get label() { return t('geo.rows.top_tube_eff_mm.label') }, get sub() { return t('geo.rows.top_tube_eff_mm.sub') }, unit: 'mm', dim: 'ett', get help() { return t('geo.rows.top_tube_eff_mm.help') } },
+      { key: 'seat_tube_mm', get label() { return t('geo.rows.seat_tube_mm.label') }, unit: 'mm', dim: 'stl', measure: true, get help() { return t('geo.rows.seat_tube_mm.help') } },
+      { key: 'seat_tube_angle', get label() { return t('geo.rows.seat_tube_angle.label') }, unit: '°', dim: 'sta', digits: 2, get help() { return t('geo.rows.seat_tube_angle.help') } },
+      { key: 'head_tube_mm', get label() { return t('geo.rows.head_tube_mm.label') }, unit: 'mm', dim: 'htl', get help() { return t('geo.rows.head_tube_mm.help') } },
+      { key: 'standover_mm', get label() { return t('geo.rows.standover_mm.label') }, unit: 'mm', dim: 'standover', get help() { return t('geo.rows.standover_mm.help') } },
     ],
   },
   {
     id: 'handling',
-    title: 'Handling',
-    blurb: 'How quick or calm the bike steers',
+    get title() { return t('geo.groups.handling.title') },
+    get blurb() { return t('geo.groups.handling.blurb') },
     rows: [
-      { key: 'head_tube_angle', label: 'Head angle', unit: '°', dim: 'hta', digits: 2, help: 'Slacker (lower) is calmer, steeper is quicker.' },
-      { key: 'fork_offset_mm', label: 'Fork offset', unit: 'mm', dim: 'offset', help: 'How far the front axle sits ahead of the steering axis.' },
-      { key: 'trail_mm', label: 'Trail', unit: 'mm', dim: 'trail', digits: 1, help: 'More trail steers more steadily. Road bikes sit around 55–62 mm.' },
-      { key: 'flop_mm', label: 'Wheel flop', unit: 'mm', dim: 'trail', calc: true, digits: 1, help: 'How much the front wheel wants to fall into a turn at low speed.' },
-      { key: 'wheelbase_mm', label: 'Wheelbase', unit: 'mm', dim: 'wb', help: 'Longer is more stable, shorter is more agile.' },
-      { key: 'front_center_mm', label: 'Front centre', unit: 'mm', dim: 'fc', help: 'Bottom bracket to front axle; short ones can touch your toe in turns.' },
-      { key: 'chainstay_length_mm', label: 'Chainstay', unit: 'mm', dim: 'cs', help: 'Bottom bracket to rear axle.' },
+      { key: 'head_tube_angle', get label() { return t('geo.rows.head_tube_angle.label') }, unit: '°', dim: 'hta', digits: 2, get help() { return t('geo.rows.head_tube_angle.help') } },
+      { key: 'fork_offset_mm', get label() { return t('geo.rows.fork_offset_mm.label') }, unit: 'mm', dim: 'offset', get help() { return t('geo.rows.fork_offset_mm.help') } },
+      { key: 'trail_mm', get label() { return t('geo.rows.trail_mm.label') }, unit: 'mm', dim: 'trail', digits: 1, get help() { return t('geo.rows.trail_mm.help') } },
+      { key: 'flop_mm', get label() { return t('geo.rows.flop_mm.label') }, unit: 'mm', dim: 'trail', calc: true, digits: 1, get help() { return t('geo.rows.flop_mm.help') } },
+      { key: 'wheelbase_mm', get label() { return t('geo.rows.wheelbase_mm.label') }, unit: 'mm', dim: 'wb', get help() { return t('geo.rows.wheelbase_mm.help') } },
+      { key: 'front_center_mm', get label() { return t('geo.rows.front_center_mm.label') }, unit: 'mm', dim: 'fc', get help() { return t('geo.rows.front_center_mm.help') } },
+      { key: 'chainstay_length_mm', get label() { return t('geo.rows.chainstay_length_mm.label') }, unit: 'mm', dim: 'cs', get help() { return t('geo.rows.chainstay_length_mm.help') } },
     ],
   },
   {
     id: 'bb',
-    title: 'Bottom bracket & wheels',
-    blurb: 'Ride height, fork and tyres',
+    get title() { return t('geo.groups.bb.title') },
+    get blurb() { return t('geo.groups.bb.blurb') },
     rows: [
-      { key: 'bb_drop_mm', label: 'BB drop', unit: 'mm', dim: 'drop', digits: 1, help: 'How far the bottom bracket sits below the axles.' },
-      { key: 'bb_height_mm', label: 'BB height', unit: 'mm', dim: 'bbh', help: 'Bottom bracket above the ground with the stock tyres.' },
-      { key: 'fork_length_mm', label: 'Fork length', sub: 'axle to crown', unit: 'mm', dim: 'fork', help: 'Front axle to the bottom of the head tube.' },
-      { key: 'tyre_mm', label: 'Stock tyre', unit: 'mm', dim: 'tyre', help: 'Width of the tyre the bike is sold with.' },
-      { key: 'tyre_max_mm', label: 'Tyre clearance', unit: 'mm', dim: 'tyre', help: 'Widest tyre the brand says fits.' },
+      { key: 'bb_drop_mm', get label() { return t('geo.rows.bb_drop_mm.label') }, unit: 'mm', dim: 'drop', digits: 1, get help() { return t('geo.rows.bb_drop_mm.help') } },
+      { key: 'bb_height_mm', get label() { return t('geo.rows.bb_height_mm.label') }, unit: 'mm', dim: 'bbh', get help() { return t('geo.rows.bb_height_mm.help') } },
+      { key: 'fork_length_mm', get label() { return t('geo.rows.fork_length_mm.label') }, get sub() { return t('geo.rows.fork_length_mm.sub') }, unit: 'mm', dim: 'fork', get help() { return t('geo.rows.fork_length_mm.help') } },
+      { key: 'tyre_mm', get label() { return t('geo.rows.tyre_mm.label') }, unit: 'mm', dim: 'tyre', get help() { return t('geo.rows.tyre_mm.help') } },
+      { key: 'tyre_max_mm', get label() { return t('geo.rows.tyre_max_mm.label') }, unit: 'mm', dim: 'tyre', get help() { return t('geo.rows.tyre_max_mm.help') } },
     ],
   },
 ]
@@ -129,7 +131,7 @@ export function formatValue(v, row) {
   return String(Math.round(v))
 }
 
-const MEASURE_LABEL = { 'c-t': 'centre to top', 'c-c': 'centre to centre', 'c-tt': 'to top tube centre' }
+const MEASURE_KEY = { 'c-t': 'ct', 'c-c': 'cc', 'c-tt': 'ctt' }
 export function measureLabel(m) {
-  return MEASURE_LABEL[m] ?? ''
+  return MEASURE_KEY[m] ? t(`geo.measure.${MEASURE_KEY[m]}`) : ''
 }

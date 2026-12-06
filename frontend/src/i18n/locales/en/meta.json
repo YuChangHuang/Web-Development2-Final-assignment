@@ -1,0 +1,73 @@
+{
+  "tyre-pressure": {
+    "title": "Tyre pressure calculator",
+    "description": "Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free."
+  },
+  "methodology": {
+    "title": "The Ride Lab method: how we work out your bike size",
+    "description": "Knee-angle saddle height, reach and drop from a 2021 study of 50 cyclists, and the frame check behind every Ride Lab size, with formulas, a live model and the research."
+  },
+  "about": {
+    "title": "About"
+  },
+  "affiliate-disclosure": {
+    "title": "Affiliate disclosure"
+  },
+  "privacy": {
+    "title": "Privacy policy"
+  },
+  "terms": {
+    "title": "Terms of use"
+  },
+  "login": {
+    "title": "Log in"
+  },
+  "forgot-password": {
+    "title": "Forgot password"
+  },
+  "reset-password": {
+    "title": "Choose a new password"
+  },
+  "register": {
+    "title": "Create an account"
+  },
+  "body-measurements": {
+    "title": "My measurements",
+    "description": "How to measure your height and inseam for bike sizing, and save them."
+  },
+  "my-bikes": {
+    "title": "My bikes"
+  },
+  "premium": {
+    "title": "Personal sizing report",
+    "description": "Stem length, spacers, saddle height and bar width for every bike that fits you. One report or a 6-month pass."
+  },
+  "sample-report": {
+    "title": "Sample sizing report",
+    "description": "A full Ride Lab sizing report for an example rider: best sizes, stem, spacers, saddle height, bar width and crank length for every bike."
+  },
+  "report": {
+    "title": "Sizing report"
+  },
+  "ranking": {
+    "title": "Find my bike size",
+    "description": "Which size of each bike fits you? Enter your height and inseam and get the best size of 20 road, gravel and mountain bikes, with reasons."
+  },
+  "not-found": {
+    "title": "Page not found"
+  },
+  "bikes": {
+    "title": "Bike geometry catalogue",
+    "description": "Stack, reach and angles for every size of 20 popular road, gravel and mountain bikes, copied from the manufacturers."
+  },
+  "size-guides": {
+    "title": "Bike size guides by height",
+    "description": "Which frame size do you need? Size charts by rider height for popular road, gravel and mountain bikes, worked out from the brands' own geometry."
+  },
+  "compare": {
+    "title": "Compare bike geometry",
+    "description": "Put two or three bikes side by side: stack, reach, angles, and how each one fits you."
+  },
+  "defaultTitle": "find the bike size that fits you",
+  "defaultDescription": "Find the bike size that fits you. Enter your height and inseam and see the best size of popular road, gravel and mountain bikes, using real manufacturer geometry. Free."
+}

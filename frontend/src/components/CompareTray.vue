@@ -1,22 +1,22 @@
 <template>
   <Transition name="tray">
-    <aside v-if="visible" class="tray" aria-label="Bikes to compare">
+    <aside v-if="visible" class="tray" :aria-label="t('cmp.tray')">
       <div class="tray__inner">
-        <span class="tray__label">Compare <b>{{ compare.count }}/{{ COMPARE_MAX }}</b></span>
+        <span class="tray__label">{{ t('nav.compare') }} <b>{{ compare.count }}/{{ COMPARE_MAX }}</b></span>
         <ul class="tray__items">
           <li v-for="(it, i) in slots" :key="i" class="tray__item" :class="{ 'tray__item--empty': !it }">
             <template v-if="it">
               <img v-if="it.image_url" :src="it.image_url" alt="" class="tray__img" />
               <span class="tray__name"><b>{{ it.brand }}</b> {{ it.model }}<small v-if="it.frame_size"> · {{ it.frame_size }}</small></span>
-              <button type="button" class="tray__x" :aria-label="`Remove ${it.brand} ${it.model}`" @click="compare.removeAt(i)">×</button>
+              <button type="button" class="tray__x" :aria-label="t('cmp.remove', { name: `${it.brand} ${it.model}` })" @click="compare.removeAt(i)">×</button>
             </template>
             <span v-else class="tray__plus" aria-hidden="true">+</span>
           </li>
         </ul>
         <div class="tray__actions">
-          <button type="button" class="tray__clear" @click="compare.clear()">Clear</button>
+          <button type="button" class="tray__clear" @click="compare.clear()">{{ t('cmp.clear') }}</button>
           <router-link :to="{ path: '/compare', query: { ids: compare.ids.join(',') } }" class="btn btn-accent tray__go">
-            {{ compare.count > 1 ? 'Compare now' : 'Open compare' }} <span aria-hidden="true">→</span>
+            {{ compare.count > 1 ? t('cmp.now') : t('cmp.open') }} <span aria-hidden="true">→</span>
           </router-link>
         </div>
       </div>
@@ -25,9 +25,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { COMPARE_MAX, useCompareStore } from '@/stores/compare'
+
+const { t } = useI18n()
 
 /** Cart-like bar at the bottom of every page while bikes are waiting to be compared. */
 const compare = useCompareStore()

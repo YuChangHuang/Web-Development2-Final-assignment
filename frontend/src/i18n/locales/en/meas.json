@@ -1,0 +1,168 @@
+{
+  "fields": {
+    "height_cm": {
+      "label": "Height",
+      "help": "Barefoot, standing against a wall."
+    },
+    "inseam_cm": {
+      "label": "Inseam",
+      "help": "Floor to the top of a book pulled up between your legs."
+    },
+    "shoulder_width_cm": {
+      "label": "Shoulder width",
+      "help": "Across the bony points on top of both shoulders. Sets the bar width."
+    },
+    "weight_kg": {
+      "label": "Weight",
+      "help": "Only used for tyre pressure."
+    }
+  },
+  "choices": {
+    "riding_style": {
+      "label": "Riding style",
+      "help": "How long and low you like to sit on the bike.",
+      "options": {
+        "race": {
+          "title": "Racing",
+          "sub": "Long and low"
+        },
+        "sport": {
+          "title": "Sporty",
+          "sub": "In between"
+        },
+        "comfort": {
+          "title": "Comfort",
+          "sub": "Upright"
+        }
+      }
+    },
+    "experience": {
+      "label": "Riding experience",
+      "help": "On road, gravel or mountain bikes.",
+      "options": {
+        "new": {
+          "title": "New",
+          "sub": "This is my first one"
+        },
+        "some": {
+          "title": "Some",
+          "sub": "A season or more"
+        },
+        "experienced": {
+          "title": "Experienced",
+          "sub": "Several years"
+        }
+      }
+    },
+    "flexibility": {
+      "label": "Flexibility",
+      "help": "Standing with straight legs, how far can you reach down?",
+      "options": {
+        "low": {
+          "title": "Knees or shins",
+          "sub": "Stiff"
+        },
+        "medium": {
+          "title": "Ankles or toes",
+          "sub": "Average"
+        },
+        "high": {
+          "title": "Palms on floor",
+          "sub": "Flexible"
+        }
+      }
+    }
+  },
+  "pain": {
+    "back": "Lower back",
+    "neck": "Neck or shoulders",
+    "hands": "Hands or wrists (numbness, pain)",
+    "knees": "Knees",
+    "saddle": "Saddle area (pain, numbness)"
+  },
+  "tips": {
+    "default": {
+      "title": "Click a field to start",
+      "text": "The drawing follows you down the form and shows exactly what to measure. Take off your shoes and measure everything twice; if two results differ by more than 1 cm, measure a third time."
+    },
+    "height_cm": {
+      "title": "Height",
+      "steps": [
+        "Take off your shoes. Stand with heels, back and head against a wall.",
+        "Lay a book flat on top of your head, touching the wall, and mark its underside.",
+        "Measure from the floor to the mark."
+      ]
+    },
+    "inseam_cm": {
+      "title": "Inseam: the one that matters most",
+      "steps": [
+        "Barefoot, back against the wall, feet about 15 cm apart.",
+        "Put a hardback book between your legs, spine up, and pull it up firmly as a saddle would.",
+        "Mark the top of the spine on the wall and measure from the floor to the mark."
+      ]
+    },
+    "shoulder_width_cm": {
+      "title": "Shoulder width",
+      "steps": [
+        "Find the bony point at the outer top of each shoulder. Lift your arm slightly and feel for the edge.",
+        "Measure straight across between the two points. It is easiest if someone measures from behind."
+      ]
+    },
+    "weight_kg": {
+      "title": "Weight",
+      "text": "Only used to suggest tyre pressure. It never changes your size."
+    },
+    "riding_style": {
+      "title": "Riding style",
+      "text": "Racing puts the bars lower and further away; comfort brings them up and closer. Pick how you want to ride, not how fast you are."
+    },
+    "experience": {
+      "title": "Riding experience",
+      "text": "Newer riders usually feel safer a little more upright. You can always lower the bars later."
+    },
+    "flexibility": {
+      "title": "Flexibility",
+      "text": "Stand with straight legs and reach down. The further you reach, the longer and lower a position you can hold."
+    },
+    "pain": {
+      "title": "Pain or old injuries",
+      "text": "Back, neck and hand pain move you to a more upright position. Each one also adds advice to your result."
+    }
+  },
+  "eyebrow": "Step 01 · Your body",
+  "title": "Body measurements",
+  "savedAccount": "Saved to your account. Only height and inseam are required.",
+  "noAccount": "No account needed. Your measurements are kept in this browser only.",
+  "otherDevices": "to keep them on other devices.",
+  "filled": "We filled in the measurements saved in this browser. Press Save to keep them in your account.",
+  "s1": "Your body",
+  "s1sub": "Barefoot, in centimetres. Only height and inseam are required.",
+  "optional": "Optional",
+  "requiredTag": "Required",
+  "s2": "How you ride",
+  "s2sub": "This sets how long and low the position is.",
+  "s3": "Pain or old injuries",
+  "s3sub": "Optional. We set a more upright position for back, neck and hand pain, and add advice to your result.",
+  "consent": "Store my measurements (and any pain I ticked) in my account so I can use them later. I can delete them at any time.",
+  "howHandle": "How we handle them",
+  "seeFit": "See which bikes fit you",
+  "requiredFilled": "required filled",
+  "howTo": "How to measure",
+  "live": "Live",
+  "consentErr": "Tick the box to let us store your measurements in your account.",
+  "checkFields": "Please check the highlighted fields.",
+  "savedBrowser": "Saved in this browser.",
+  "blocked": "Your browser blocked saving. You can still see results on the fit page this time.",
+  "updated": "Updated.",
+  "saved": "Saved.",
+  "saveFailed": "Save failed",
+  "confirmDelete": "Delete your measurements?",
+  "deletedBrowser": "Deleted from this browser.",
+  "deleted": "Deleted.",
+  "deleteFailed": "Delete failed",
+  "required": "Required.",
+  "between": "Must be between {lo} and {hi}.",
+  "inseamMistake": "An inseam of {pct}% of your height is almost certainly a measuring mistake. Most people are between 43% and 49%.",
+  "inseamOdd": "Your inseam is {pct}% of your height; most people are between 43% and 49%. Please measure again to be sure.",
+  "armOdd": "Arm span is usually within a few cm of your height. Please measure again to be sure."
+}

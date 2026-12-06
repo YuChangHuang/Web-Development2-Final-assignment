@@ -14,7 +14,7 @@ class EventsApiController extends ApiController
 {
     /** The funnel, in order, then the other events. */
     public const FUNNEL = ['page_view', 'measurements_entered', 'fit_result', 'shop_click', 'checkout_start', 'purchase'];
-    public const OTHER = ['report_made', 'fit_feedback', 'bike_request'];
+    public const OTHER = ['report_made', 'fit_feedback', 'bike_request', 'language_change'];
     private const KEEP_DAYS = 400;
     private const BOT = '/bot|crawl|spider|slurp|preview|monitor|uptime|headless|lighthouse|curl|wget|python|java\//i';
 

@@ -9,7 +9,7 @@
         :class="{ 'shop-btn--primary': i === 0 }"
         target="_blank"
         rel="sponsored nofollow noopener"
-        :aria-label="`${label(offer)} (affiliate link, opens the shop in a new tab)`"
+        :aria-label="`${label(offer)} ${t('shop.aria')}`"
         @click="track('shop_click', { from: source, offer: offer.id })"
       >
         {{ compact ? offer.retailer : label(offer) }}
@@ -17,19 +17,22 @@
     </div>
     <!-- Dutch Reclame Code / ACM: say it is an affiliate link right where the link is. -->
     <p class="shop-links__tag mt-1 mb-0">
-      Affiliate link<span v-if="safeOffers.length > 1">s</span> · we may earn a commission
+      {{ t('shop.tag', safeOffers.length) }}
       <router-link v-if="compact" to="/affiliate-disclosure">(why)</router-link>
     </p>
     <p v-if="!compact" class="small text-secondary mt-2 mb-0">
-      It costs you nothing extra and never changes which size we recommend.
-      <router-link to="/affiliate-disclosure">How this works</router-link>.
+      {{ t('shop.nothingExtra') }}
+      <router-link to="/affiliate-disclosure">{{ t('common.howThisWorks') }}</router-link>.
     </p>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 import { track } from '@/utils/track'
+
+const { t } = useI18n()
 
 const props = defineProps({
   offers: { type: Array, default: () => [] },
@@ -60,7 +63,7 @@ function formatPrice(price, currency) {
 
 function label(offer) {
   const price = formatPrice(offer.price, offer.currency)
-  return price ? `${price} at ${offer.retailer}` : `Check price at ${offer.retailer}`
+  return price ? t('shop.priceAt', { price, shop: offer.retailer }) : t('shop.checkPrice', { shop: offer.retailer })
 }
 </script>
 

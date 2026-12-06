@@ -1,8 +1,7 @@
 <template>
-  <PageHeader eyebrow="Tool · Side by side" title="Compare bikes">
+  <PageHeader :eyebrow="t('cmp.eyebrow')" :title="t('footer.compareBikes')">
     <template #lead>
-      Search any bike, pick its size and put up to three side by side. You can also tap
-      <strong>+ Compare</strong> on any bike in the <router-link to="/bikes">catalogue</router-link>.
+      <i18n-t keypath="cmp.lead" scope="global"><template #btn><strong>+ {{ t('nav.compare') }}</strong></template><template #cat><router-link to="/bikes">{{ t('cmp.catalogue') }}</router-link></template></i18n-t>
     </template>
   </PageHeader>
 
@@ -11,14 +10,14 @@
     <div ref="slotsEl" class="cmp-cols cmp-slots">
       <div v-for="(it, i) in slots" :key="it ? it.brand + it.model : 'empty' + i" class="cmp-slot" :class="{ 'cmp-slot--empty': !it }">
         <template v-if="it">
-          <button type="button" class="cmp-slot__x" :aria-label="`Remove ${it.brand} ${it.model}`" @click="compare.removeAt(i)">×</button>
+          <button type="button" class="cmp-slot__x" :aria-label="t('cmp.remove', { name: `${it.brand} ${it.model}` })" @click="compare.removeAt(i)">×</button>
           <div class="cmp-slot__media">
             <img v-if="it.image_url" :src="it.image_url" :alt="`${it.brand} ${it.model}`" loading="lazy" />
           </div>
           <p class="cmp-slot__brand">{{ it.brand }}</p>
           <h2 class="cmp-slot__model">{{ it.model }}</h2>
-          <p class="cmp-slot__year">{{ yearsLabel(it) || 'Year n/a' }}</p>
-          <div class="cmp-slot__sizes" role="group" :aria-label="`Frame size of ${it.brand} ${it.model}`">
+          <p class="cmp-slot__year">{{ yearsLabel(it) || t('cmp.yearNa') }}</p>
+          <div class="cmp-slot__sizes" role="group" :aria-label="t('cmp.frameSizeOf', { name: `${it.brand} ${it.model}` })">
             <button
               v-for="s in sizesFor(it)"
               :key="s.id"
@@ -26,19 +25,19 @@
               class="cmp-size"
               :class="{ 'is-on': s.id === it.id, 'is-you': yourSize[keyOf(it)]?.best_id === s.id }"
               :aria-pressed="s.id === it.id"
-              :title="yourSize[keyOf(it)]?.best_id === s.id ? 'Your size' : null"
+              :title="yourSize[keyOf(it)]?.best_id === s.id ? t('bike.yourSize') : null"
               @click="compare.setSize(i, s)"
             >{{ s.frame_size ?? '—' }}</button>
           </div>
           <p v-if="yourSize[keyOf(it)]?.best_id" class="cmp-slot__you">
-            <span class="cmp-dot" aria-hidden="true" /> Your size: {{ yourSize[keyOf(it)].best_size }}
+            <span class="cmp-dot" aria-hidden="true" /> {{ t('cmp.yourSizeIs', { size: yourSize[keyOf(it)].best_size }) }}
           </p>
-          <button type="button" class="cmp-slot__change" @click="openSearch(i)">Change bike</button>
+          <button type="button" class="cmp-slot__change" @click="openSearch(i)">{{ t('cmp.changeBike') }}</button>
         </template>
         <button v-else type="button" class="cmp-add" @click="openSearch(i)">
           <span class="cmp-add__plus" aria-hidden="true">+</span>
-          <span class="cmp-add__text">{{ compare.count === 0 && i === 0 ? 'Choose a bike' : 'Add a bike' }}</span>
-          <span class="cmp-add__hint">Search by brand, model or year</span>
+          <span class="cmp-add__text">{{ compare.count === 0 && i === 0 ? t('cmp.chooseBike') : t('search.addBike') }}</span>
+          <span class="cmp-add__hint">{{ t('cmp.searchHint') }}</span>
         </button>
       </div>
     </div>
@@ -56,44 +55,44 @@
     </div>
 
     <div v-if="compare.count === 0" class="cmp-empty">
-      <p class="cmp-empty__title">Start with any bike</p>
-      <p class="mb-3">Type a name like “Tarmac SL8”, “Canyon 2024” or “gravel”, then tap a frame size.</p>
+      <p class="cmp-empty__title">{{ t('cmp.startAny') }}</p>
+      <p class="mb-3">{{ t('cmp.typeName') }}</p>
       <div class="d-flex flex-wrap gap-2">
-        <button v-for="q in starters" :key="q.label" type="button" class="cmp-starter" @click="startWith(q)">{{ q.label }}</button>
+        <button v-for="q in starters" :key="q.label" type="button" class="cmp-starter" @click="startWith(q)">{{ q.key ? t(q.label) : q.label }}</button>
       </div>
     </div>
 
-    <p v-else-if="compare.count === 1" class="cmp-hint">Add one or two more bikes to see the differences.</p>
+    <p v-else-if="compare.count === 1" class="cmp-hint">{{ t('cmp.addMore') }}</p>
 
     <div v-if="err" class="alert alert-danger mt-3">{{ err }}</div>
 
     <template v-if="bikes.length">
       <!-- Plain-language summary of what changes against the first bike -->
       <section v-if="summaries.length" class="cmp-section">
-        <h3 class="cmp-h">What changes</h3>
+        <h3 class="cmp-h">{{ t('cmp.whatChanges') }}</h3>
         <div class="cmp-cols">
           <div v-for="(s, i) in summaryCols" :key="i" class="cmp-cell cmp-cell--text">
             <template v-if="i === 0 && bikes[0]">
-              <p class="cmp-muted mb-0">The reference. Every difference is measured from this bike.</p>
+              <p class="cmp-muted mb-0">{{ t('cmp.reference') }}</p>
             </template>
             <ul v-else-if="s && s.length" class="cmp-summary">
               <li v-for="line in s" :key="line">{{ line }}</li>
             </ul>
-            <p v-else-if="s" class="cmp-muted mb-0">Almost the same fit and handling as the first bike.</p>
+            <p v-else-if="s" class="cmp-muted mb-0">{{ t('cmp.almostSame') }}</p>
           </div>
         </div>
       </section>
 
       <section v-if="bikes.length >= 1" class="cmp-section">
-        <h3 class="cmp-h">Frames on top of each other</h3>
+        <h3 class="cmp-h">{{ t('cmp.onTop') }}</h3>
         <GeometryOverlay :bikes="bikes.map((b) => ({ ...b, label: `${b.brand} ${b.model} ${b.frame_size ?? ''}`.trim() }))" />
       </section>
 
       <section class="cmp-section">
         <div class="cmp-tablehead">
-          <h3 class="cmp-h mb-0">Geometry</h3>
+          <h3 class="cmp-h mb-0">{{ t('cmp.geometry') }}</h3>
           <label v-if="bikes.length > 1" class="cmp-toggle">
-            <input v-model="onlyDiff" type="checkbox" /> Only show differences
+            <input v-model="onlyDiff" type="checkbox" /> {{ t('cmp.onlyDiff') }}
           </label>
         </div>
         <div v-for="grp in groups" :key="grp.id" class="cmp-group">
@@ -112,55 +111,55 @@
             </div>
           </div>
         </div>
-        <p v-if="!groups.length" class="cmp-muted">These bikes have the same numbers in every published row.</p>
+        <p v-if="!groups.length" class="cmp-muted">{{ t('cmp.sameNumbers') }}</p>
         <p class="cmp-legend">
-          <span class="cmp-num is-calc">58.2</span> calculated by Ride Lab from the brand's numbers ·
-          <span class="cmp-delta">+12</span> difference from the first bike · — not published
+          <span class="cmp-num is-calc">58.2</span> {{ t('cmp.keyCalc') }} ·
+          <span class="cmp-delta">+12</span> {{ t('cmp.keyDelta') }} · — {{ t('geo.keyNone') }}
         </p>
       </section>
 
       <section class="cmp-section">
-        <h3 class="cmp-h">How it fits you</h3>
+        <h3 class="cmp-h">{{ t('cmp.howFits') }}</h3>
         <div v-if="fitById" class="cmp-cols">
           <div v-for="(b, i) in bikeCols" :key="i" class="cmp-cell cmp-cell--text">
             <template v-if="b && fitById[b.id]">
               <p class="d-flex flex-wrap gap-2 align-items-center mb-2">
                 <FitVerdict :verdict="fitById[b.id].verdict" />
-                <span v-if="b.id === result.fit_analysis.best_fit_bike_id && bikes.length > 1" class="cmp-best">Best fit</span>
+                <span v-if="b.id === result.fit_analysis.best_fit_bike_id && bikes.length > 1" class="cmp-best">{{ t('cmp.bestFit') }}</span>
               </p>
               <ul v-if="fitById[b.id].reasons?.length" class="cmp-reasons">
                 <li v-for="(r, k) in fitById[b.id].reasons" :key="k">{{ r }}</li>
               </ul>
               <dl v-if="fitById[b.id].setup" class="cmp-setup">
-                <div><dt>Stem</dt><dd>{{ fitById[b.id].setup.stem_mm }} mm</dd></div>
-                <div><dt>Spacers</dt><dd>{{ fitById[b.id].setup.spacers_mm }} mm</dd></div>
-                <div><dt>Saddle height</dt><dd>{{ fitById[b.id].setup.saddle_height_mm }} mm</dd></div>
-                <div><dt>Bar width</dt><dd>{{ fitById[b.id].setup.bar_width_mm }} mm</dd></div>
-                <div v-if="fitById[b.id].setup.saddle_setback_mm != null"><dt>Setback</dt><dd>{{ fitById[b.id].setup.saddle_setback_mm }} mm</dd></div>
-                <div><dt>Crank</dt><dd>{{ fitById[b.id].setup.crank_length_mm }} mm</dd></div>
+                <div><dt>{{ t('parts.stem') }}</dt><dd>{{ fitById[b.id].setup.stem_mm }} mm</dd></div>
+                <div><dt>{{ t('parts.spacers') }}</dt><dd>{{ fitById[b.id].setup.spacers_mm }} mm</dd></div>
+                <div><dt>{{ t('parts.saddleHeight') }}</dt><dd>{{ fitById[b.id].setup.saddle_height_mm }} mm</dd></div>
+                <div><dt>{{ t('parts.barWidth') }}</dt><dd>{{ fitById[b.id].setup.bar_width_mm }} mm</dd></div>
+                <div v-if="fitById[b.id].setup.saddle_setback_mm != null"><dt>{{ t('parts.setback') }}</dt><dd>{{ fitById[b.id].setup.saddle_setback_mm }} mm</dd></div>
+                <div><dt>{{ t('parts.crank') }}</dt><dd>{{ fitById[b.id].setup.crank_length_mm }} mm</dd></div>
               </dl>
             </template>
           </div>
         </div>
         <div v-else class="cmp-fitcta">
-          <p class="mb-2">Add your height and inseam to see which bike and size fits you best, and to mark your size on each bike.</p>
-          <router-link to="/body-measurements" class="btn btn-accent btn-sm">Add my measurements</router-link>
-          <span class="small text-secondary ms-2">No account needed.</span>
+          <p class="mb-2">{{ t('cmp.addPrompt') }}</p>
+          <router-link to="/body-measurements" class="btn btn-accent btn-sm">{{ t('cmp.addMy') }}</router-link>
+          <span class="small text-secondary ms-2">{{ t('cmp.noAccount') }}</span>
         </div>
         <FitDisclaimer v-if="fitById" class="mt-3" />
         <p v-if="result?.fit_analysis?.upgrade_hint" class="small text-secondary mb-0 mt-2">
-          {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">See the report</router-link>
+          {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">{{ t('cmp.seeReport') }}</router-link>
         </p>
       </section>
 
       <section class="cmp-section">
-        <h3 class="cmp-h">Where to buy</h3>
+        <h3 class="cmp-h">{{ t('bike.whereBuy') }}</h3>
         <div class="cmp-cols">
           <div v-for="(b, i) in bikeCols" :key="i" class="cmp-cell cmp-cell--text">
             <template v-if="b">
               <ShopLinks v-if="b.offers?.length" :offers="b.offers" source="compare" class="mb-2" />
-              <p v-else class="cmp-muted small">No shop link yet.</p>
-              <router-link :to="bikePath(b)" class="cmp-link">Full geometry and sizes →</router-link>
+              <p v-else class="cmp-muted small">{{ t('cmp.noShop') }}</p>
+              <router-link :to="bikePath(b)" class="cmp-link">{{ t('cmp.fullGeo') }}</router-link>
             </template>
           </div>
         </div>
@@ -170,7 +169,7 @@
 
   <BikeSearchPanel
     :open="searchOpen"
-    :title="targetSlot < compare.count ? 'Change bike ' + (targetSlot + 1) : 'Choose bike ' + (targetSlot + 1)"
+    :title="targetSlot < compare.count ? t('cmp.changeN', { n: targetSlot + 1 }) : t('cmp.chooseN', { n: targetSlot + 1 })"
     :initial="searchSeed"
     @close="searchOpen = false"
     @pick="onPick"
@@ -178,6 +177,7 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { bikePath } from '@/utils/seo'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -194,6 +194,8 @@ import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
 import { cellValue, derived, formatValue, GEOMETRY_GROUPS, num } from '@/utils/geometry'
 import { loadLookup, yearsLabel } from '@/utils/bikeSearch'
 import { track } from '@/utils/track'
+
+const { t } = useI18n()
 
 const auth = useAuthStore()
 const compare = useCompareStore()
@@ -221,8 +223,8 @@ const starters = [
   { label: 'Specialized Tarmac', q: 'tarmac' },
   { label: 'Canyon Aeroad', q: 'aeroad' },
   { label: 'Trek Madone', q: 'madone' },
-  { label: 'Endurance bikes', q: 'endurance' },
-  { label: 'Gravel bikes', q: 'gravel' },
+  { label: 'cmp.enduranceBikes', q: 'endurance', key: true },
+  { label: 'cmp.gravelBikes', q: 'gravel', key: true },
 ]
 
 const keyOf = (b) => `${b.brand}|${b.model}`
@@ -297,19 +299,20 @@ function summarise(a, b) {
   const dStack = val(b, db, 'stack_mm') !== null && val(a, da, 'stack_mm') !== null ? val(b, db, 'stack_mm') - val(a, da, 'stack_mm') : null
   const dReach = val(b, db, 'reach_mm') !== null && val(a, da, 'reach_mm') !== null ? val(b, db, 'reach_mm') - val(a, da, 'reach_mm') : null
   const front = []
-  if (dStack !== null && Math.abs(dStack) >= 5) front.push(`${mm(dStack)} ${dStack > 0 ? 'higher' : 'lower'}`)
-  if (dReach !== null && Math.abs(dReach) >= 4) front.push(`${mm(dReach)} ${dReach > 0 ? 'further away' : 'closer'}`)
-  if (front.length) out.push(`Bars sit ${front.join(' and ')}${dStack !== null && dStack < -4 && (dReach ?? 0) > 3 ? ', a lower, more stretched position' : dStack !== null && dStack > 4 && (dReach ?? 0) < -3 ? ', a more upright position' : ''}.`)
-  else if (dStack !== null && dReach !== null) out.push('Bars end up in almost the same place.')
+  if (dStack !== null && Math.abs(dStack) >= 5) front.push(t(dStack > 0 ? 'cmp.sum.higher' : 'cmp.sum.lower', { d: mm(dStack) }))
+  if (dReach !== null && Math.abs(dReach) >= 4) front.push(t(dReach > 0 ? 'cmp.sum.further' : 'cmp.sum.closer', { d: mm(dReach) }))
+  const posKey = dStack !== null && dStack < -4 && (dReach ?? 0) > 3 ? 'cmp.sum.stretched' : dStack !== null && dStack > 4 && (dReach ?? 0) < -3 ? 'cmp.sum.upright' : ''
+  if (front.length) out.push(t('cmp.sum.bars', { parts: front.join(t('cmp.sum.and')), pos: posKey ? t(posKey) : '' }))
+  else if (dStack !== null && dReach !== null) out.push(t('cmp.sum.same'))
   const tA = val(a, da, 'trail_mm')
   const tB = val(b, db, 'trail_mm')
-  if (tA !== null && tB !== null && Math.abs(tB - tA) >= 3) out.push(`Steering is ${tB > tA ? 'calmer' : 'quicker'} (trail ${Math.round(tB)} vs ${Math.round(tA)} mm).`)
+  if (tA !== null && tB !== null && Math.abs(tB - tA) >= 3) out.push(t(tB > tA ? 'cmp.sum.calmer' : 'cmp.sum.quicker', { b: Math.round(tB), a: Math.round(tA) }))
   const wA = val(a, da, 'wheelbase_mm')
   const wB = val(b, db, 'wheelbase_mm')
-  if (wA !== null && wB !== null && Math.abs(wB - wA) >= 10) out.push(`Wheelbase ${mm(wB - wA)} ${wB > wA ? 'longer, more stable' : 'shorter, more agile'}.`)
+  if (wA !== null && wB !== null && Math.abs(wB - wA) >= 10) out.push(t(wB > wA ? 'cmp.sum.longer' : 'cmp.sum.shorter', { d: mm(wB - wA) }))
   const cA = num(a.tyre_max_mm)
   const cB = num(b.tyre_max_mm)
-  if (cA !== null && cB !== null && Math.abs(cB - cA) >= 2) out.push(`Fits tyres ${mm(cB - cA)} ${cB > cA ? 'wider' : 'narrower'} (${cB} vs ${cA} mm).`)
+  if (cA !== null && cB !== null && Math.abs(cB - cA) >= 2) out.push(t(cB > cA ? 'cmp.sum.wider' : 'cmp.sum.narrower', { d: mm(cB - cA), b: cB, a: cA }))
   return out
 }
 const summaryCols = computed(() => {
@@ -341,7 +344,7 @@ async function fetchData() {
     }
     if (seq === reqSeq) result.value = data
   } catch (e) {
-    if (seq === reqSeq) err.value = e.response?.data?.error || 'Could not load these bikes. Try again.'
+    if (seq === reqSeq) err.value = e.response?.data?.error || t('cmp.loadFailed')
   }
 }
 

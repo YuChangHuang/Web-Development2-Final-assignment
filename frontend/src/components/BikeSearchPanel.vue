@@ -1,47 +1,47 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="bsp" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc="$emit('close')">
+    <div v-if="open" class="bsp" role="dialog" aria-modal="true" :aria-label="title || t('search.addBike')" @keydown.esc="$emit('close')">
       <div class="bsp__scrim" @click="$emit('close')" />
       <div class="bsp__panel">
         <div class="bsp__head">
-          <span class="bsp__title">{{ title }}</span>
-          <button type="button" class="bsp__close" aria-label="Close" @click="$emit('close')">×</button>
+          <span class="bsp__title">{{ title || t('search.addBike') }}</span>
+          <button type="button" class="bsp__close" :aria-label="t('common.close')" @click="$emit('close')">×</button>
         </div>
         <label class="bsp__field">
-          <span class="visually-hidden">Search bikes</span>
+          <span class="visually-hidden">{{ t('search.label') }}</span>
           <svg viewBox="0 0 24 24" class="bsp__icon" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg>
           <input
             ref="input"
             v-model="query"
             type="search"
             class="bsp__input"
-            placeholder="Brand, model or year — e.g. Tarmac SL8, Canyon 2024, gravel"
+            :placeholder="t('search.placeholder')"
             autocomplete="off"
             spellcheck="false"
           />
         </label>
 
         <div class="bsp__body">
-          <p v-if="loadError" class="small text-danger">Could not load the bike list. Try again in a moment.</p>
-          <p v-else-if="!models.length" class="small text-secondary">Loading bikes…</p>
+          <p v-if="loadError" class="small text-danger">{{ t('search.loadError') }}</p>
+          <p v-else-if="!models.length" class="small text-secondary">{{ t('search.loading') }}</p>
 
           <template v-else-if="!query.trim()">
-            <p class="bsp__label">Browse by brand</p>
+            <p class="bsp__label">{{ t('search.byBrand') }}</p>
             <div class="bsp__brands">
               <button v-for="b in brands" :key="b.brand" type="button" class="bsp__brand" @click="setQuery(b.brand)">
                 {{ b.brand }} <span>{{ b.count }}</span>
               </button>
             </div>
-            <p class="bsp__label mt-4">Tip</p>
+            <p class="bsp__label mt-4">{{ t('search.tip') }}</p>
             <p class="small text-secondary mb-0">
-              Type any part of the name. Add a year to get that generation (“Tarmac 2020”), or a type (“gravel”, “aero”).
+              {{ t('search.tipText') }}
             </p>
           </template>
 
           <template v-else>
             <p v-if="!results.length" class="small text-secondary">
-              No bike matches “{{ query }}”. Check the spelling, or
-              <router-link to="/bikes" @click="$emit('close')">browse the catalogue</router-link>.
+              {{ t('search.noMatch', { q: query }) }}
+              <router-link to="/bikes" @click="$emit('close')">{{ t('search.browse') }}</router-link>.
             </p>
             <section v-for="g in results" :key="g.brand" class="bsp__group">
               <h3 class="bsp__brandhead">{{ g.brand }}</h3>
@@ -53,11 +53,11 @@
                     <p class="bsp__mname">{{ m.model }}</p>
                     <p class="bsp__meta">
                       {{ yearsLabel(m) || 'Year n/a' }} · {{ m.category }}
-                      <span v-if="inTray(m)" class="bsp__in">· in your compare</span>
+                      <span v-if="inTray(m)" class="bsp__in">{{ t('search.inCompare') }}</span>
                     </p>
                   </div>
                 </div>
-                <div class="bsp__sizes" role="group" :aria-label="`Sizes of ${m.brand} ${m.model}`">
+                <div class="bsp__sizes" role="group" :aria-label="t('search.sizesOf', { name: `${m.brand} ${m.model}` })">
                   <button
                     v-for="s in m.sizes"
                     :key="s.id"
@@ -71,16 +71,19 @@
             </section>
           </template>
         </div>
-        <p class="bsp__foot">Pick a frame size to add it. You can change the size later.</p>
+        <p class="bsp__foot">{{ t('search.foot') }}</p>
       </div>
     </div>
   </Teleport>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useCompareStore } from '@/stores/compare'
 import { loadLookup, searchModels, yearsLabel } from '@/utils/bikeSearch'
+
+const { t } = useI18n()
 
 /**
  * Search the whole catalogue by brand, model or year and pick a frame size, like a
@@ -88,7 +91,7 @@ import { loadLookup, searchModels, yearsLabel } from '@/utils/bikeSearch'
  */
 const props = defineProps({
   open: { type: Boolean, default: false },
-  title: { type: String, default: 'Add a bike' },
+  title: { type: String, default: '' },
   /** Text to start the search with, e.g. from a "Gravel bikes" shortcut. */
   initial: { type: String, default: '' },
 })

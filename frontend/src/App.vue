@@ -1,8 +1,8 @@
 <template>
   <div class="d-flex flex-column min-vh-100">
-    <a href="#main" class="visually-hidden-focusable rl-skip">Skip to content</a>
+    <a href="#main" class="visually-hidden-focusable rl-skip">{{ $t('nav.skip') }}</a>
     <header class="rl-header" :class="{ 'rl-header--overlay': isHome }">
-      <nav class="navbar navbar-expand-lg" aria-label="Main">
+      <nav class="navbar navbar-expand-lg" :aria-label="$t('nav.main')">
         <div class="container-fluid">
           <router-link class="rl-brand" to="/">Ride Lab</router-link>
           <button
@@ -12,56 +12,59 @@
             data-bs-target="#navbarNav"
             aria-controls="navbarNav"
             aria-expanded="false"
-            aria-label="Toggle navigation"
+            :aria-label="$t('nav.toggle')"
           >
             <span class="navbar-toggler-icon" />
           </button>
           <div id="navbarNav" class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <router-link class="nav-link" to="/ranking">Find my size</router-link>
+                <router-link class="nav-link" to="/ranking">{{ $t('nav.findSize') }}</router-link>
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" to="/body-measurements">My measurements</router-link>
+                <router-link class="nav-link" to="/body-measurements">{{ $t('nav.measurements') }}</router-link>
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" to="/bikes">Catalogue</router-link>
+                <router-link class="nav-link" to="/bikes">{{ $t('nav.catalogue') }}</router-link>
               </li>
               <li class="nav-item">
                 <router-link class="nav-link" to="/compare">
-                  Compare<span v-if="compare.count" class="rl-nav-count" :aria-label="`${compare.count} bikes`">{{ compare.count }}</span>
+                  {{ $t('nav.compare') }}<span v-if="compare.count" class="rl-nav-count" :aria-label="$t('nav.bikesCount', { n: compare.count }, compare.count)">{{ compare.count }}</span>
                 </router-link>
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" to="/tyre-pressure">Tyre pressure</router-link>
+                <router-link class="nav-link" to="/tyre-pressure">{{ $t('nav.tyre') }}</router-link>
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" to="/premium">Sizing report</router-link>
+                <router-link class="nav-link" to="/premium">{{ $t('nav.report') }}</router-link>
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" to="/my-bikes">My bikes</router-link>
+                <router-link class="nav-link" to="/my-bikes">{{ $t('nav.myBikes') }}</router-link>
               </li>
               <li v-if="auth.user && auth.isAdmin" class="nav-item">
-                <router-link class="nav-link" to="/admin/stats">Admin</router-link>
+                <router-link class="nav-link" to="/admin/stats">{{ $t('nav.admin') }}</router-link>
               </li>
             </ul>
             <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <LanguageSwitcher />
+              </li>
               <template v-if="!auth.user">
                 <li class="nav-item">
-                  <router-link class="nav-link" to="/login">Log in</router-link>
+                  <router-link class="nav-link" to="/login">{{ $t('nav.login') }}</router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link class="btn btn-accent btn-sm ms-lg-2 mt-2 mt-lg-0 d-inline-block" to="/register">Register</router-link>
+                  <router-link class="btn btn-accent btn-sm ms-lg-2 mt-2 mt-lg-0 d-inline-block" to="/register">{{ $t('nav.register') }}</router-link>
                 </li>
               </template>
               <template v-else>
                 <li class="nav-item">
-                  <router-link to="/account" class="nav-link" title="Your account">
+                  <router-link to="/account" class="nav-link" :title="$t('nav.account')">
                     {{ auth.user.username }}<span v-if="auth.isPremium" class="rl-pass-badge">PASS</span>
                   </router-link>
                 </li>
                 <li class="nav-item">
-                  <button type="button" class="nav-link" @click="onLogout">Log out</button>
+                  <button type="button" class="nav-link" @click="onLogout">{{ $t('nav.logout') }}</button>
                 </li>
               </template>
             </ul>
@@ -85,38 +88,39 @@
           <div>
             <h2>Ride Lab</h2>
             <p class="mb-0" style="max-width: 300px">
-              Find the bike size that fits you, from the brands' own geometry. Free, no account needed.
+              {{ $t('footer.tagline') }}
             </p>
           </div>
           <div>
-            <h2>Tools</h2>
+            <h2>{{ $t('footer.tools') }}</h2>
             <ul>
-              <li><router-link to="/ranking">Find my size</router-link></li>
-              <li><router-link to="/compare">Compare bikes</router-link></li>
-              <li><router-link to="/tyre-pressure">Tyre pressure</router-link></li>
-              <li><router-link to="/bikes">Bike catalogue</router-link></li>
-              <li><router-link to="/size-guide">Size guides</router-link></li>
-              <li><router-link to="/premium">Sizing report</router-link></li>
-              <li><router-link to="/my-bikes">My bikes</router-link></li>
+              <li><router-link to="/ranking">{{ $t('nav.findSize') }}</router-link></li>
+              <li><router-link to="/compare">{{ $t('footer.compareBikes') }}</router-link></li>
+              <li><router-link to="/tyre-pressure">{{ $t('nav.tyre') }}</router-link></li>
+              <li><router-link to="/bikes">{{ $t('footer.catalogue') }}</router-link></li>
+              <li><router-link to="/size-guide">{{ $t('footer.sizeGuides') }}</router-link></li>
+              <li><router-link to="/premium">{{ $t('nav.report') }}</router-link></li>
+              <li><router-link to="/my-bikes">{{ $t('nav.myBikes') }}</router-link></li>
             </ul>
           </div>
           <div>
-            <h2>About</h2>
+            <h2>{{ $t('footer.about') }}</h2>
             <ul>
-              <li><router-link to="/about">About Ride Lab</router-link></li>
-              <li><router-link to="/methodology">How we size bikes</router-link></li>
-              <li><router-link to="/affiliate-disclosure">Affiliate disclosure</router-link></li>
-              <li><router-link to="/privacy">Privacy policy</router-link></li>
-              <li><router-link to="/terms">Terms of use</router-link></li>
-              <li v-if="!auth.user"><router-link to="/login">Log in</router-link></li>
-              <li v-if="!auth.user"><router-link to="/register">Register</router-link></li>
+              <li><router-link to="/about">{{ $t('footer.aboutRideLab') }}</router-link></li>
+              <li><router-link to="/methodology">{{ $t('footer.method') }}</router-link></li>
+              <li><router-link to="/affiliate-disclosure">{{ $t('footer.affiliate') }}</router-link></li>
+              <li><router-link to="/privacy">{{ $t('footer.privacy') }}</router-link></li>
+              <li><router-link to="/terms">{{ $t('footer.terms') }}</router-link></li>
+              <li v-if="!auth.user"><router-link to="/login">{{ $t('nav.login') }}</router-link></li>
+              <li v-if="!auth.user"><router-link to="/register">{{ $t('nav.register') }}</router-link></li>
             </ul>
           </div>
         </div>
+        <LanguageSwitcher inline class="rl-footer__langs" />
         <div class="rl-footer__wordmark" aria-hidden="true">Ride Lab</div>
         <div class="rl-footer__base">
           <span>&copy; {{ year }} Ride Lab</span>
-          <span>Some shop links are affiliate links. They never change which size we recommend.</span>
+          <span>{{ $t('footer.affiliateNote') }}</span>
         </div>
       </div>
     </footer>
@@ -129,6 +133,7 @@ import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useCompareStore } from '@/stores/compare'
 import CompareTray from '@/components/CompareTray.vue'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const auth = useAuthStore()
 const compare = useCompareStore()
@@ -160,6 +165,9 @@ function onLogout() {
   font-size: 11px;
   font-weight: 700;
   vertical-align: 1px;
+}
+.rl-footer__langs {
+  margin: 28px 0 0;
 }
 .rl-skip {
   position: absolute;

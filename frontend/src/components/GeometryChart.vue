@@ -2,7 +2,7 @@
   <div class="gc">
     <div class="gc__plate">
       <GeometryDiagram :bike="diagramBike" :dim="activeDim" />
-      <div class="gc__dims" role="group" aria-label="Show a dimension on the drawing">
+      <div class="gc__dims" role="group" :aria-label="t('geo.showDim')">
         <button
           v-for="d in quickDims"
           :key="d.dim"
@@ -18,7 +18,7 @@
     <div class="gc__tablewrap">
       <div ref="scroller" class="gc__scroll" @scroll="onScroll">
         <table class="gc__table">
-          <caption class="visually-hidden">Geometry of every size. Published numbers in plain type, numbers calculated by Ride Lab underlined with dots.</caption>
+          <caption class="visually-hidden">{{ t('geo.caption') }}</caption>
           <colgroup>
             <col class="gc__col-label" />
             <col v-for="v in variants" :key="v.id" :class="{ 'gc__col--sel': isSel(v), 'gc__col--you': isYou(v) }" />
@@ -26,13 +26,13 @@
           <thead>
             <tr>
               <th scope="col" class="gc__corner">
-                <span class="gc__corner-label">Size</span>
+                <span class="gc__corner-label">{{ t('geo.size') }}</span>
               </th>
               <th v-for="v in variants" :key="v.id" scope="col" class="gc__sizehead" :class="{ 'is-sel': isSel(v), 'is-you': isYou(v) }">
                 <button type="button" class="gc__sizebtn" :aria-pressed="isSel(v)" @click="$emit('select', v.id)">
                   {{ v.frame_size ?? '—' }}
                 </button>
-                <span v-if="isYou(v)" class="gc__you">Your size</span>
+                <span v-if="isYou(v)" class="gc__you">{{ t('bike.yourSize') }}</span>
               </th>
             </tr>
           </thead>
@@ -65,7 +65,7 @@
                 :key="variants[i].id"
                 class="gc__cell"
                 :class="{ 'is-sel': isSel(variants[i]), 'is-you': isYou(variants[i]), 'is-calc': c.calc, 'is-empty': c.v === null }"
-                :title="c.calc ? 'Calculated by Ride Lab from the published numbers' : c.v === null ? 'Not published' : null"
+                :title="c.calc ? t('geo.calcTitle') : c.v === null ? t('geo.notPublished') : null"
               >
                 <span class="gc__num">{{ formatValue(c.v, row) }}</span>
                 <span v-if="row.bar && c.v !== null" class="gc__bar" :style="{ width: barWidth(row, c.v) }" aria-hidden="true" />
@@ -74,21 +74,24 @@
           </tbody>
         </table>
       </div>
-      <p v-if="overflow && !scrolledEnd" class="gc__swipe" aria-hidden="true">Swipe for more sizes →</p>
+      <p v-if="overflow && !scrolledEnd" class="gc__swipe" aria-hidden="true">{{ t('geo.swipe') }}</p>
       <ul class="gc__legend">
-        <li><span class="gc__key gc__key--pub">545</span> published by the brand</li>
-        <li><span class="gc__key gc__key--calc">58.2</span> calculated by Ride Lab from those numbers</li>
-        <li><span class="gc__key">—</span> not published</li>
-        <li><span class="gc__key gc__key--bar" /> grows with frame size</li>
+        <li><span class="gc__key gc__key--pub">545</span> {{ t('geo.keyPub') }}</li>
+        <li><span class="gc__key gc__key--calc">58.2</span> {{ t('geo.keyCalc') }}</li>
+        <li><span class="gc__key">—</span> {{ t('geo.keyNone') }}</li>
+        <li><span class="gc__key gc__key--bar" /> {{ t('geo.keyBar') }}</li>
       </ul>
     </div>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import GeometryDiagram from '@/components/GeometryDiagram.vue'
 import { cellValue, derived, formatValue, GEOMETRY_GROUPS, measureLabel } from '@/utils/geometry'
+
+const { t } = useI18n()
 
 /**
  * The full geometry chart of a model: sizes across, numbers grouped into Fit, Handling and
@@ -156,13 +159,13 @@ function pin(dim) {
 const available = computed(() => new Set(groups.value.flatMap((grp) => grp.rows.map((r) => r.dim))))
 const quickDims = computed(() =>
   [
-    { dim: 'stack', label: 'Stack' },
-    { dim: 'reach', label: 'Reach' },
-    { dim: 'ett', label: 'Top tube' },
-    { dim: 'hta', label: 'Head angle' },
-    { dim: 'trail', label: 'Trail' },
-    { dim: 'wb', label: 'Wheelbase' },
-    { dim: 'bbh', label: 'BB height' },
+    { dim: 'stack', label: t('geo.rows.stack_mm.label') },
+    { dim: 'reach', label: t('geo.rows.reach_mm.label') },
+    { dim: 'ett', label: t('geo.rows.top_tube_eff_mm.label') },
+    { dim: 'hta', label: t('geo.rows.head_tube_angle.label') },
+    { dim: 'trail', label: t('geo.rows.trail_mm.label') },
+    { dim: 'wb', label: t('geo.rows.wheelbase_mm.label') },
+    { dim: 'bbh', label: t('geo.rows.bb_height_mm.label') },
   ].filter((d) => available.value.has(d.dim)),
 )
 

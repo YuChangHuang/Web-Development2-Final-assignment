@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import PageHeader from './components/PageHeader.vue'
 import router from './router'
+import { i18n, setLocale, detectLocale } from './i18n'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
@@ -21,4 +22,6 @@ const app = createApp(App)
 app.component('PageHeader', PageHeader)
 app.use(createPinia())
 app.use(router)
-app.mount('#app')
+app.use(i18n)
+// Load the visitor's language before the first paint so the page doesn't flash in English.
+setLocale(detectLocale(), { remember: false }).finally(() => app.mount('#app'))
