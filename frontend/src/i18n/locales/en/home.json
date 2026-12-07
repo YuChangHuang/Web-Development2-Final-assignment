@@ -4,7 +4,16 @@
     "title": "Find the size{br}that {fits}",
     "fits": "fits.",
     "lead": "Height and inseam in. The right size of 20 road, gravel and mountain bikes out, from the brands' own geometry. Free, no account needed.",
-    "bikeAlt": "Illustration of a modern aero road bike, with its stack and reach marked"
+    "bikeAlt": "Illustration of a modern aero road bike, with its stack and reach marked",
+    "geo": {
+      "reach": "REACH",
+      "stack": "STACK",
+      "saddle": "SADDLE HEIGHT",
+      "head": "HEAD ANGLE",
+      "chainstay": "CHAINSTAY",
+      "front": "FRONT CENTRE",
+      "wheelbase": "WHEELBASE"
+    }
   },
   "ticker": [
     "20 bikes",

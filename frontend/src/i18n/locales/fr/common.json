@@ -2,6 +2,7 @@
   "language": "Langue",
   "chooseLanguage": "Choisir la langue",
   "englishOnly": "Cette page n'est disponible qu'en anglais pour le moment.",
+  "englishPrevails": "Si cette page est affichée dans une autre langue, le texte anglais prévaut.",
   "heightCm": "Taille (cm)",
   "inseamCm": "Entrejambe (cm)",
   "bikeType": "Type de vélo",

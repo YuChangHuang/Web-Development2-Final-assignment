@@ -112,26 +112,26 @@
       <path d="M1600 205 V 716 M1588 205 H 1612 M1588 716 H 1612" class="hb-geo-dim" />
       <path d="M1300 205 H 1588 M1530 716 H 1588" class="hb-geo-ext" />
         <circle cx="1050" cy="205" r="8" class="hb-geo-dot" />
-      <text x="884" y="26" text-anchor="middle" class="hb-geo-label">REACH</text>
-      <text x="1626" y="460" class="hb-geo-label" transform="rotate(90 1626 460)" text-anchor="middle">STACK</text>
+      <text x="884" y="26" text-anchor="middle" class="hb-geo-label">{{ $t('home.hero.geo.reach') }}</text>
+      <text x="1626" y="460" class="hb-geo-label" transform="rotate(90 1626 460)" text-anchor="middle">{{ $t('home.hero.geo.stack') }}</text>
 
       <!-- saddle height: bottom bracket to the top of the saddle, along the seat axis -->
       <path d="M718 716 L 479 82" class="hb-geo-guide" />
       <path d="M706.8 720.2 L 729.2 711.8 M467.8 86.2 L 490.2 77.8" class="hb-geo-dim" />
-      <text x="456" y="226" class="hb-geo-label hb-geo-label--sm" text-anchor="middle" transform="rotate(69.4 456 226)">SADDLE HEIGHT</text>
+      <text x="456" y="226" class="hb-geo-label hb-geo-label--sm" text-anchor="middle" transform="rotate(69.4 456 226)">{{ $t('home.hero.geo.saddle') }}</text>
 
       <!-- head angle: steering axis against the horizontal -->
       <path d="M1050 205 L 1012 80" class="hb-geo-guide" />
       <path d="M992 205 A58 58 0 0 1 1033 149.5" class="hb-geo-dim" />
-      <text x="984" y="178" class="hb-geo-label hb-geo-label--sm" text-anchor="end">HEAD ANGLE</text>
+      <text x="984" y="178" class="hb-geo-label hb-geo-label--sm" text-anchor="end">{{ $t('home.hero.geo.head') }}</text>
 
       <!-- horizontal geometry along the ground -->
       <path d="M375 660 V 1030 M1226 660 V 1030 M718 816 V 975" class="hb-geo-ext" />
       <path d="M375 975 H 1226 M375 965 V 985 M718 965 V 985 M1226 965 V 985" class="hb-geo-dim" />
       <path d="M375 1030 H 1226 M375 1020 V 1040 M1226 1020 V 1040" class="hb-geo-dim" />
-      <text x="546" y="1004" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">CHAINSTAY</text>
-      <text x="972" y="1004" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">FRONT CENTRE</text>
-      <text x="800" y="1062" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">WHEELBASE</text>
+      <text x="546" y="1004" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">{{ $t('home.hero.geo.chainstay') }}</text>
+      <text x="972" y="1004" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">{{ $t('home.hero.geo.front') }}</text>
+      <text x="800" y="1062" class="hb-geo-label hb-geo-label--sm" text-anchor="middle">{{ $t('home.hero.geo.wheelbase') }}</text>
     </g>
   </svg>
 </template>

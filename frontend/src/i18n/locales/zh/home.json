@@ -4,7 +4,16 @@
     "title": "找到{br}{fits}的尺码",
     "fits": "合身",
     "lead": "输入身高和裆高，就能根据品牌官方几何数据，得到 20 款公路车、砾石车和山地车的合适尺码。免费，无需注册。",
-    "bikeAlt": "一辆现代气动公路车的插图，标出了 Stack 和 Reach"
+    "bikeAlt": "一辆现代气动公路车的插图，标出了 Stack 和 Reach",
+    "geo": {
+      "reach": "REACH",
+      "stack": "STACK",
+      "saddle": "座高",
+      "head": "头管角",
+      "chainstay": "后下叉",
+      "front": "前中心",
+      "wheelbase": "轴距"
+    }
   },
   "ticker": [
     "20 款单车",

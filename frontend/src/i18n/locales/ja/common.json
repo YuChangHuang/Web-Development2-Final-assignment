@@ -2,6 +2,7 @@
   "language": "言語",
   "chooseLanguage": "言語を選択",
   "englishOnly": "このページは現在英語のみです。",
+  "englishPrevails": "このページが他の言語で表示される場合、英語の原文が優先されます。",
   "heightCm": "身長（cm）",
   "inseamCm": "股下（cm）",
   "bikeType": "バイクの種類",

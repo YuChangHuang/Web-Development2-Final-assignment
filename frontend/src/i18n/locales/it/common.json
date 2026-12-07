@@ -2,6 +2,7 @@
   "language": "Lingua",
   "chooseLanguage": "Scegli la lingua",
   "englishOnly": "Per ora questa pagina è disponibile solo in inglese.",
+  "englishPrevails": "Se questa pagina è mostrata in un'altra lingua, fa fede il testo inglese.",
   "heightCm": "Altezza (cm)",
   "inseamCm": "Cavallo (cm)",
   "bikeType": "Tipo di bici",

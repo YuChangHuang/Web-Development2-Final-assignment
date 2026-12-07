@@ -2,6 +2,7 @@
   "language": "Sprache",
   "chooseLanguage": "Sprache wählen",
   "englishOnly": "Diese Seite gibt es vorerst nur auf Englisch.",
+  "englishPrevails": "Gibt es diese Seite in einer anderen Sprache, gilt der englische Text.",
   "heightCm": "Körpergröße (cm)",
   "inseamCm": "Schrittlänge (cm)",
   "bikeType": "Radtyp",
