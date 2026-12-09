@@ -313,8 +313,8 @@ function thighPlate() {
   const { T, fig } = sidePlate(pose, ox)
   const seatY = T.y(0.237)
   const kneeFront = T.x(pose.knee[0] + SEG.kneeFront)
-  const kneeTop = T.y(pose.knee[1] + 0.035)
-  const y = kneeTop - 58
+  // dimension line above the head, so it crosses no part of the body
+  const y = T.y(pose.headCentre[1] + 0.066) - 18
   return {
     key: 'thigh',
     wall: WALL,

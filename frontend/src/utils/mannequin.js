@@ -6,6 +6,9 @@
 // a dimension line drawn on the plate ends exactly where the body landmark is: the inseam line ends
 // at the crotch, the sternum line at the notch between the collarbones, and so on.
 //
+// Shapes: each body part is one smooth outline (profile / chain) whose widths follow the muscle
+// contours of an average adult, so the figure reads as a person, about 7.5 heads tall.
+//
 // Coordinates: x forward (to the right on screen), y up, floor at y = 0. The plate turns them into
 // SVG pixels with toSvg().
 
@@ -31,23 +34,8 @@ export const SEG = {
   kneeFront: 0.03, // front of the knee cap ahead of the knee joint
 }
 
-const R = {
-  thighTop: 0.056,
-  thighMid: 0.048,
-  knee: 0.03,
-  calf: 0.034,
-  ankle: 0.016,
-  upperArm: 0.026,
-  elbow: 0.019,
-  forearm: 0.021,
-  wrist: 0.014,
-  fist: 0.021,
-  neck: 0.03,
-}
-
 const rad = (d) => (d * Math.PI) / 180
 const add = (p, len, deg) => [p[0] + len * Math.cos(rad(deg)), p[1] + len * Math.sin(rad(deg))]
-const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 
 /**
  * Joint positions for a side view, from absolute segment directions in degrees (0 = forward,
@@ -84,51 +72,8 @@ export function moveTo(pose, key, target) {
 
 // ---------- outlines ----------
 
-/** A limb between two joints: two circles and the straight lines that touch both. */
-function capsule(a, b, ra, rb) {
-  const dx = b[0] - a[0]
-  const dy = b[1] - a[1]
-  const d = Math.hypot(dx, dy)
-  if (d < 1e-6) return circle(a, Math.max(ra, rb))
-  const ang = Math.atan2(dy, dx)
-  const off = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / d)))
-  const p = (c, r, t) => [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]
-  const a1 = p(a, ra, ang + off)
-  const b1 = p(b, rb, ang + off)
-  const b2 = p(b, rb, ang - off)
-  const a2 = p(a, ra, ang - off)
-  return [
-    `M${f(a1)}`,
-    `L${f(b1)}`,
-    `A${n(rb)} ${n(rb)} 0 ${off > Math.PI / 2 ? 1 : 0} 0 ${f(b2)}`,
-    `L${f(a2)}`,
-    `A${n(ra)} ${n(ra)} 0 ${off < Math.PI / 2 ? 1 : 0} 0 ${f(a1)}`,
-    'Z',
-  ].join(' ')
-}
-
-/** A tapered limb through several points with a radius at each: a chain of capsules. */
-function limb(points, radii) {
-  const parts = []
-  for (let i = 0; i < points.length - 1; i++) parts.push(capsule(points[i], points[i + 1], radii[i], radii[i + 1]))
-  return parts
-}
-
 function circle(c, r) {
   return `M${n(c[0] - r)} ${n(c[1])} A${n(r)} ${n(r)} 0 1 0 ${n(c[0] + r)} ${n(c[1])} A${n(r)} ${n(r)} 0 1 0 ${n(c[0] - r)} ${n(c[1])} Z`
-}
-
-function ellipse(c, rx, ry, rotDeg = 0) {
-  // Drawn as a closed curve of points so it can be rotated without a transform.
-  const pts = []
-  for (let i = 0; i < 24; i++) {
-    const t = (i / 24) * Math.PI * 2
-    const x = rx * Math.cos(t)
-    const y = ry * Math.sin(t)
-    const r = rad(rotDeg)
-    pts.push([c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)])
-  }
-  return smooth(pts, true)
 }
 
 /** Closed smooth curve through points (Catmull-Rom turned into cubic Béziers). */
@@ -158,54 +103,216 @@ function trunkPoint(pose, u, v) {
   return [pose.hip[0] + u * ux + v * vx, pose.hip[1] + u * uy + v * vy]
 }
 
+/**
+ * One smooth outline around a body segment from a to b. Each station is [t, left, right]: t runs
+ * from a (0) to b (1) and may reach past either end; left and right are the half-widths on each
+ * side of the axis (left = turned 90° anticlockwise from a → b). In a side view of a figure facing
+ * right, left is the front (anterior) of a limb drawn from the body outwards.
+ */
+function profile(a, b, stations) {
+  const dx = b[0] - a[0]
+  const dy = b[1] - a[1]
+  const L = Math.hypot(dx, dy) || 1e-6
+  const nx = -dy / L
+  const ny = dx / L
+  const left = []
+  const right = []
+  for (const [t, l, r] of stations) {
+    const c = [a[0] + dx * t, a[1] + dy * t]
+    left.push([c[0] + nx * l, c[1] + ny * l])
+    right.push([c[0] - nx * r, c[1] - ny * r])
+  }
+  return smooth([...left, ...right.reverse()])
+}
+
+/**
+ * Like profile(), along a chain of joints (e.g. hip → knee → ankle), so a whole limb is one smooth
+ * outline. Station positions run 0 … n − 1 (1 = the second joint); near a joint the side direction
+ * blends from one segment to the next.
+ */
+function chain(joints, stations, blend = 0.18) {
+  const segs = []
+  for (let i = 0; i < joints.length - 1; i++) {
+    const a = joints[i]
+    const b = joints[i + 1]
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6
+    segs.push({ a, b, n: [-(b[1] - a[1]) / L, (b[0] - a[0]) / L] })
+  }
+  const left = []
+  const right = []
+  for (const [s, l, r] of stations) {
+    const i = Math.max(0, Math.min(segs.length - 1, Math.floor(s)))
+    const t = s - i
+    const { a, b } = segs[i]
+    const c = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    let nrm = segs[i].n
+    const j = Math.round(s)
+    if (j >= 1 && j <= segs.length - 1 && Math.abs(s - j) < blend) {
+      const w = 0.5 + (s - j) / (2 * blend) // 0 → previous segment, 1 → next
+      const k = w * w * (3 - 2 * w)
+      const p = segs[j - 1].n
+      const q = segs[j].n
+      const m = [p[0] * (1 - k) + q[0] * k, p[1] * (1 - k) + q[1] * k]
+      const ml = Math.hypot(m[0], m[1]) || 1
+      nrm = [m[0] / ml, m[1] / ml]
+    }
+    left.push([c[0] + nrm[0] * l, c[1] + nrm[1] * l])
+    right.push([c[0] - nrm[0] * r, c[1] - nrm[1] * r])
+  }
+  return smooth([...left, ...right.reverse()])
+}
+
+/** Joins the stations of consecutive segments into chain() stations (segment k shifted by k). */
+const joinAll = (...lists) =>
+  lists.flatMap((list, k) =>
+    list.filter(([t]) => (k === 0 || t > 0.03) && (k === lists.length - 1 || t < 0.97)).map(([t, l, r]) => [t + k, l, r]))
+
+/** Same as profile() but with a fixed length along a direction in degrees. */
+function profileDir(a, len, deg, stations) {
+  return profile(a, add(a, len, deg), stations)
+}
+
+// Side-view half-widths [t, front, back] (share of stature), shaped after the muscle contours of an
+// average adult: quadriceps and hamstrings, the kneecap, the calf bulge high at the back, the
+// Achilles tendon, deltoid, biceps and triceps, the forearm swelling below the elbow.
+const SIDE = {
+  thigh: [[-0.12, 0.045, 0.05], [0.02, 0.056, 0.058], [0.25, 0.055, 0.052], [0.5, 0.05, 0.045], [0.75, 0.043, 0.037], [0.92, 0.037, 0.031], [1.02, 0.036, 0.03], [1.1, 0.026, 0.024]],
+  shank: [[-0.06, 0.032, 0.026], [0.04, 0.031, 0.032], [0.18, 0.026, 0.04], [0.32, 0.023, 0.041], [0.5, 0.02, 0.031], [0.72, 0.017, 0.02], [0.9, 0.016, 0.014], [1.0, 0.017, 0.015], [1.12, 0.016, 0.014]],
+  upperArm: [[-0.14, 0.012, 0.014], [-0.07, 0.028, 0.03], [0.06, 0.032, 0.031], [0.3, 0.03, 0.028], [0.55, 0.029, 0.026], [0.8, 0.023, 0.021], [1.0, 0.019, 0.019], [1.1, 0.014, 0.016]],
+  forearm: [[0.0, 0.019, 0.019], [0.08, 0.021, 0.02], [0.25, 0.022, 0.019], [0.5, 0.018, 0.016], [0.8, 0.014, 0.013], [1.0, 0.012, 0.011]],
+  // open hand, back of the hand to the viewer
+  hand: [[0.0, 0.012, 0.011], [0.15, 0.017, 0.015], [0.35, 0.021, 0.019], [0.5, 0.022, 0.021], [0.62, 0.02, 0.02], [0.8, 0.015, 0.016], [0.93, 0.01, 0.011], [1.0, 0.003, 0.004]],
+}
+
+/** Thumb of an open hand seen from the side, lying along the front of the palm. */
+function thumb(wrist, dir) {
+  const base = add(add(wrist, 0.014, dir), 0.01, dir + 90)
+  return profileDir(base, 0.05, dir + 12, [[0, 0.007, 0.007], [0.5, 0.0075, 0.0065], [0.85, 0.0055, 0.0055], [1.0, 0.002, 0.002]])
+}
+
+function fistShape(wrist, dir) {
+  return [profileDir(wrist, 0.064, dir, [[-0.05, 0.013, 0.013], [0.2, 0.019, 0.018], [0.5, 0.023, 0.021], [0.78, 0.022, 0.02], [0.94, 0.016, 0.015], [1.0, 0.006, 0.006]])]
+}
+
 function sideTorso(pose) {
-  // Profile of the trunk around its own axis, from the crotch, up the front, over the neck and down the back.
+  // Profile of the trunk in its own frame (u along hip → shoulder, v forward), from below the
+  // buttock, up the front to the notch, then down the back.
   const pts = [
-    [-0.045, 0.012], // crotch
-    [-0.02, 0.055], // groin
-    [0.06, 0.062], // belly
-    [0.14, 0.068],
-    [0.2, 0.082], // chest
-    [0.245, 0.078],
-    [0.275, 0.058], // upper chest
-    [0.292, 0.04], // notch
-    [0.318, 0.03], // front of the neck
-    [0.318, -0.03], // back of the neck
-    [0.29, -0.052],
-    [0.255, -0.075], // shoulder blade
-    [0.18, -0.07],
-    [0.11, -0.052], // small of the back
-    [0.04, -0.07],
+    [-0.055, 0.0],
+    [-0.035, 0.04], // groin
+    [0.0, 0.056],
+    [0.05, 0.064], // lower belly
+    [0.11, 0.066],
+    [0.16, 0.064], // waist
+    [0.2, 0.07], // lower ribs
+    [0.235, 0.074], // chest
+    [0.262, 0.068],
+    [0.282, 0.055], // collarbone
+    [0.29, 0.044],
+    [0.3, 0.02],
+    [0.305, -0.03],
+    [0.3, -0.05], // base of the neck, behind
+    [0.282, -0.064], // trapezius
+    [0.25, -0.071], // shoulder blade
+    [0.205, -0.068],
+    [0.155, -0.056],
+    [0.1, -0.048], // small of the back
+    [0.05, -0.062],
+    [0.012, -0.08],
     [-0.01, -0.085], // buttock
-    [-0.05, -0.06],
+    [-0.04, -0.076],
+    [-0.06, -0.045], // gluteal fold
   ]
   return smooth(pts.map(([u, v]) => trunkPoint(pose, u, v)))
 }
 
+/** A point in the head's frame: f forward of the head centre, u up along the head. */
+function headPoint(pose, f, u) {
+  return add(add(pose.headCentre, u, pose.headDir), f, pose.headDir - 90)
+}
+
 function sideHead(pose) {
-  const c = pose.headCentre
-  const dir = pose.headDir
-  const parts = [ellipse(c, 0.06, 0.068, dir - 90)]
-  // nose and chin, so the plate shows which way the rider faces
-  const nose = add(add(c, 0.06, dir - 90), -0.004, dir)
-  parts.push(capsule(add(c, 0.045, dir - 90), nose, 0.012, 0.008))
-  return parts
+  // Head in profile: 0.13 of stature from chin to crown (about 7.5 heads tall), skull, brow, nose,
+  // lips and chin. The head centre sits a little in front of the ear.
+  const pts = [
+    [-0.002, 0.066], // crown
+    [0.026, 0.061],
+    [0.045, 0.047],
+    [0.054, 0.03], // forehead
+    [0.057, 0.013], // brow
+    [0.056, 0.002],
+    [0.066, -0.016], // tip of the nose
+    [0.058, -0.024],
+    [0.059, -0.033], // lips
+    [0.055, -0.044],
+    [0.057, -0.055], // chin
+    [0.047, -0.063],
+    [0.03, -0.061],
+    [0.012, -0.054], // under the jaw
+    [-0.006, -0.046], // angle of the jaw
+    [-0.026, -0.04],
+    [-0.042, -0.03], // base of the skull
+    [-0.053, -0.01],
+    [-0.056, 0.014], // back of the head
+    [-0.048, 0.04],
+    [-0.028, 0.059],
+  ]
+  return [smooth(pts.map(([fw, u]) => headPoint(pose, fw, u)))]
+}
+
+function sideNeck(pose) {
+  return smooth([
+    trunkPoint(pose, 0.25, 0.04),
+    trunkPoint(pose, 0.285, 0.046),
+    headPoint(pose, 0.016, -0.056), // throat
+    headPoint(pose, 0.0, -0.02),
+    headPoint(pose, -0.04, -0.028), // nape
+    trunkPoint(pose, 0.302, -0.048),
+    trunkPoint(pose, 0.26, -0.05),
+  ])
 }
 
 function sideFoot(pose) {
-  const { heel, toe, ankle } = pose
-  const up = [ankle[0] - heel[0], ankle[1] - heel[1]]
+  const { heel, toe } = pose
   const len = Math.hypot(toe[0] - heel[0], toe[1] - heel[1])
   const dir = [(toe[0] - heel[0]) / len, (toe[1] - heel[1]) / len]
   const nrm = [-dir[1], dir[0]]
   const at = (s, h) => [heel[0] + dir[0] * s * len + nrm[0] * h, heel[1] + dir[1] * s * len + nrm[1] * h]
-  void up
-  return smooth([at(0.02, 0.0), at(0.5, 0.0), at(0.97, 0.004), at(0.99, 0.014), at(0.8, 0.026), at(0.5, 0.042), at(0.28, 0.062), at(0.08, 0.05), at(0.0, 0.02)])
+  // bare foot from the outside: round heel, flat outer sole, toes, the instep rising to the ankle
+  return smooth([
+    at(0.04, 0.001),
+    at(0.3, 0.002),
+    at(0.62, 0.0),
+    at(0.84, 0.0),
+    at(0.95, 0.002),
+    at(1.0, 0.009),
+    at(0.98, 0.017),
+    at(0.9, 0.021), // toes
+    at(0.78, 0.024),
+    at(0.64, 0.033),
+    at(0.5, 0.045), // instep
+    at(0.4, 0.062),
+    at(0.36, 0.075),
+    at(0.33, 0.095),
+    at(0.17, 0.095),
+    at(0.13, 0.075), // Achilles tendon
+    at(0.1, 0.05),
+    at(0.035, 0.032),
+    at(0.0, 0.016),
+  ])
 }
 
 function handShape(pose) {
-  if (pose.fist) return [circle(pose.fistCentre, R.fist)]
-  return limb([pose.wrist, lerp(pose.wrist, pose.fingertip, 0.45), pose.fingertip], [R.wrist, 0.017, 0.009])
+  return fistShape(pose.wrist, pose.handDir)
+}
+
+function sideLeg(p) {
+  return [chain([p.hip, p.knee, p.ankle], joinAll(SIDE.thigh, SIDE.shank)), sideFoot(p)]
+}
+
+function sideArm(p) {
+  if (p.fist) return [chain([p.shoulder, p.elbow, p.wrist], joinAll(SIDE.upperArm, SIDE.forearm)), ...handShape(p)]
+  return [chain([p.shoulder, p.elbow, p.wrist, p.fingertip], joinAll(SIDE.upperArm, SIDE.forearm, SIDE.hand)), thumb(p.wrist, p.handDir)]
 }
 
 /**
@@ -213,97 +320,118 @@ function handShape(pose) {
  * moved slightly so they show; `near` is everything else.
  */
 export function sideFigure(pose, farPose = null) {
-  const far = []
   const fp = farPose ?? pose
-  far.push(...limb([fp.hip, lerp(fp.hip, fp.knee, 0.4), fp.knee], [R.thighTop, R.thighMid, R.knee]))
-  far.push(...limb([fp.knee, lerp(fp.knee, fp.ankle, 0.3), fp.ankle], [R.knee, R.calf, R.ankle]))
-  far.push(sideFoot(fp))
-  far.push(...limb([fp.shoulder, fp.elbow], [R.upperArm, R.elbow]))
-  far.push(...limb([fp.elbow, fp.wrist], [R.forearm, R.wrist]))
-  far.push(...handShape(fp))
-
-  const body = []
-  body.push(sideTorso(pose))
-  body.push(...sideHead(pose))
-  body.push(capsule(pose.shoulder, add(pose.shoulder, 0.06, pose.trunk), R.neck, R.neck))
-
-  const near = []
-  near.push(...limb([pose.hip, lerp(pose.hip, pose.knee, 0.4), pose.knee], [R.thighTop, R.thighMid, R.knee]))
-  near.push(...limb([pose.knee, lerp(pose.knee, pose.ankle, 0.3), pose.ankle], [R.knee, R.calf, R.ankle]))
-  near.push(sideFoot(pose))
-  const arm = []
-  arm.push(circle(pose.shoulder, 0.034)) // deltoid
-  arm.push(...limb([pose.shoulder, pose.elbow], [R.upperArm + 0.004, R.elbow]))
-  arm.push(...limb([pose.elbow, lerp(pose.elbow, pose.wrist, 0.3), pose.wrist], [R.elbow, R.forearm, R.wrist]))
-  arm.push(...handShape(pose))
-  return { far, body: [...body, ...near], arm }
+  const far = [...sideLeg(fp), ...sideArm(fp)]
+  const body = [sideTorso(pose), sideNeck(pose), ...sideHead(pose), ...sideLeg(pose)]
+  const arm = sideArm(pose)
+  return { far, body, arm }
 }
 
 // ---------- front view ----------
 
 /** Front (or back) view, standing, arms down a little away from the body. */
-export function frontPose({ armsOut = 8 } = {}) {
+export function frontPose({ armsOut = 9 } = {}) {
   const side = (s) => {
+    // acromion (the bony tip of the shoulder, where shoulder width is measured) and the arm's
+    // pivot, which sits about 3 cm inside it
     const shoulder = [s * SEG.shoulderHalf, SEG.shoulder]
-    const elbow = add(shoulder, SEG.upperArm, -90 + s * armsOut)
-    const wrist = add(elbow, SEG.forearm, -90 + s * (armsOut - 2))
-    const fingertip = add(wrist, SEG.hand, -90 + s * (armsOut - 4))
-    const hip = [s * 0.066, SEG.hip - 0.02]
-    const knee = [s * 0.055, SEG.knee]
-    const ankle = [s * 0.052, SEG.ankle]
-    return { shoulder, elbow, wrist, fingertip, hip, knee, ankle }
+    const armRoot = [s * 0.112, SEG.shoulder - 0.012]
+    const elbow = add(armRoot, SEG.upperArm, -90 + s * armsOut)
+    const wrist = add(elbow, SEG.forearm, -90 + s * (armsOut - 3))
+    const fingertip = add(wrist, SEG.hand, -90 + s * (armsOut - 6))
+    const hip = [s * 0.064, SEG.hip - 0.02]
+    const knee = [s * 0.05, SEG.knee]
+    const ankle = [s * 0.05, SEG.ankle]
+    return { shoulder, armRoot, elbow, wrist, fingertip, hip, knee, ankle }
   }
   return {
     view: 'front',
     r: side(1),
     l: side(-1),
-    headCentre: [0, 0.935],
+    headCentre: [0, 0.934],
     notch: [0, SEG.sternalNotch],
     crotch: [0, SEG.crotch],
   }
 }
 
+const mirror = (half) => [...half, ...half.slice().reverse().filter(([x]) => Math.abs(x) > 1e-9).map(([x, y]) => [-x, y])]
+
+/** Stations [t, outer, inner]: turns them into profile() stations for the left or right side. */
+const sided = (st, s) => st.map(([t, o, i]) => (s > 0 ? [t, o, i] : [t, i, o]))
+
 export function frontFigure(pose) {
   const shapes = []
-  const outline = []
-  // torso, right half then mirrored
+  // head: crown, temples, ears, cheekbones, jaw and chin; 0.13 of stature tall, 0.088 wide
+  shapes.push(smooth(mirror([
+    [0.0, 0.868],
+    [0.012, 0.87],
+    [0.025, 0.877],
+    [0.035, 0.89], // jaw
+    [0.041, 0.904],
+    [0.044, 0.912],
+    [0.047, 0.917], // ear
+    [0.0485, 0.929],
+    [0.047, 0.941],
+    [0.045, 0.946],
+    [0.045, 0.962], // temple
+    [0.04, 0.982],
+    [0.026, 0.995],
+    [0.0, 0.9995],
+  ].reverse())))
+  // neck, trapezius sloping to the shoulders, chest, waist and hips, down to the crotch
   const half = [
-    [0.028, 0.874],
-    [0.032, 0.848],
-    [0.08, 0.833],
-    [0.118, 0.822],
-    [0.142, 0.8],
-    [0.14, 0.76],
-    [0.118, 0.735],
-    [0.11, 0.69],
-    [0.098, 0.635],
-    [0.1, 0.59],
-    [0.11, 0.545],
-    [0.112, 0.5],
+    [0.0, SEG.crotch],
+    [0.03, SEG.crotch + 0.006],
+    [0.098, 0.474],
+    [0.111, 0.5],
+    [0.111, 0.53], // hips
+    [0.106, 0.56],
+    [0.097, 0.6],
+    [0.092, 0.625], // waist
+    [0.097, 0.66],
+    [0.104, 0.7],
+    [0.112, 0.735], // chest, below the armpit
+    [0.13, 0.76],
+    [0.145, 0.79], // deltoid
+    [0.141, 0.812],
+    [0.125, 0.825], // top of the shoulder
+    [0.1, 0.832],
+    [0.07, 0.842], // trapezius
+    [0.044, 0.852],
+    [0.031, 0.864], // side of the neck
+    [0.027, 0.884],
+    [0.0, 0.89],
   ]
-  for (const p of half) outline.push(p)
-  outline.push([0.02, SEG.crotch - 0.005], [0, SEG.crotch], [-0.02, SEG.crotch - 0.005])
-  for (let i = half.length - 1; i >= 0; i--) outline.push([-half[i][0], half[i][1]])
-  shapes.push(smooth(outline))
-  shapes.push(capsule([0, 0.84], [0, 0.89], 0.029, 0.027))
-  shapes.push(ellipse(pose.headCentre, 0.05, 0.066))
-  for (const s of [pose.r, pose.l]) {
-    const sgn = Math.sign(s.hip[0])
-    shapes.push(...limb([s.hip, lerp(s.hip, s.knee, 0.35), s.knee], [0.05, 0.046, 0.032]))
-    shapes.push(...limb([s.knee, lerp(s.knee, s.ankle, 0.3), s.ankle], [0.034, 0.036, 0.018]))
-    // foot seen from the front
+  shapes.push(smooth(mirror(half.slice().reverse()).reverse()))
+  for (const sd of [pose.r, pose.l]) {
+    const s = Math.sign(sd.hip[0])
+    // thigh: wide at the hip, the inner thigh meeting its pair at the crotch, the bulge of the
+    // inner quadriceps just above the knee
+    // leg: wide at the hip, the inner thigh meeting its pair at the crotch, the inner quadriceps
+    // bulging above the knee, the inner calf fuller and higher than the outer, the ankle bones
+    const thighF = [[-0.2, 0.02, 0.02], [-0.14, 0.044, 0.05], [0.02, 0.047, 0.06], [0.2, 0.047, 0.06], [0.45, 0.043, 0.047], [0.7, 0.037, 0.039], [0.88, 0.032, 0.036], [1.0, 0.03, 0.031]]
+    const shankF = [[0.0, 0.03, 0.031], [0.1, 0.031, 0.033], [0.24, 0.034, 0.036], [0.38, 0.032, 0.034], [0.6, 0.023, 0.022], [0.85, 0.016, 0.016], [0.97, 0.019, 0.02], [1.08, 0.017, 0.018]]
+    shapes.push(chain([sd.hip, sd.knee, sd.ankle], sided(joinAll(thighF, shankF), s)))
+    // foot from the front, toes turned a little outwards
+    const ax = sd.ankle[0]
     shapes.push(smooth([
-      [s.ankle[0] - 0.024, s.ankle[1]],
-      [s.ankle[0] + 0.024, s.ankle[1]],
-      [s.ankle[0] + sgn * 0.034 + 0.002, 0.012],
-      [s.ankle[0] + sgn * 0.03, 0.0],
-      [s.ankle[0] - sgn * 0.03, 0.0],
-      [s.ankle[0] - sgn * 0.032, 0.012],
+      [ax - s * 0.012, 0.062],
+      [ax - s * 0.021, 0.038], // inner ankle bone
+      [ax - s * 0.021, 0.022],
+      [ax - s * 0.025, 0.009],
+      [ax - s * 0.022, 0.0], // big toe
+      [ax + s * 0.008, 0.0],
+      [ax + s * 0.03, 0.002], // little toe
+      [ax + s * 0.033, 0.007],
+      [ax + s * 0.026, 0.02],
+      [ax + s * 0.021, 0.034], // outer ankle bone
+      [ax + s * 0.011, 0.062],
     ]))
-    shapes.push(circle([s.shoulder[0] - sgn * 0.006, s.shoulder[1] - 0.016], 0.03))
-    shapes.push(...limb([s.shoulder, s.elbow], [0.03, R.elbow]))
-    shapes.push(...limb([s.elbow, lerp(s.elbow, s.wrist, 0.3), s.wrist], [R.elbow, 0.022, R.wrist]))
-    shapes.push(...limb([s.wrist, lerp(s.wrist, s.fingertip, 0.45), s.fingertip], [R.wrist, 0.02, 0.01]))
+    // arm: rounded deltoid, biceps, the forearm swelling below the elbow, hand seen edge-on
+    const upperF = [[-0.1, 0.012, 0.01], [0.0, 0.026, 0.021], [0.12, 0.03, 0.024], [0.35, 0.026, 0.024], [0.6, 0.024, 0.024], [0.85, 0.02, 0.02], [1.0, 0.019, 0.018]]
+    const foreF = [[0.0, 0.019, 0.018], [0.15, 0.022, 0.02], [0.3, 0.022, 0.019], [0.6, 0.017, 0.014], [0.88, 0.0128, 0.0115]]
+    const handF = [[0.0, 0.012, 0.011], [0.2, 0.0145, 0.0125], [0.35, 0.016, 0.015], [0.55, 0.015, 0.012], [0.8, 0.011, 0.009], [0.94, 0.007, 0.006], [1.0, 0.002, 0.002]]
+    shapes.push(chain([sd.armRoot, sd.elbow, sd.wrist, sd.fingertip], sided(joinAll(upperF, foreF, handF), s)))
   }
   return shapes
 }
