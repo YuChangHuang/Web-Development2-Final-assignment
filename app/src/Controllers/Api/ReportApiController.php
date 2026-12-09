@@ -12,7 +12,9 @@ use App\Services\BikeSetupAudit;
 use App\Services\BodyMeasurementService;
 use App\Services\FitAnalysisService;
 use App\Services\MyBikeService;
+use App\Services\OwnBike;
 use App\Services\PremiumHelper;
+use App\Services\VideoFitAdvice;
 
 /**
  * The personal sizing report (what Premium sells). A report is a saved snapshot of the rider's
@@ -206,42 +208,35 @@ class ReportApiController extends ApiController
      *
      * @return list<array<string, mixed>>
      */
-    private function ownBikes(int $userId, array $rider): array
+    private function ownBikes(int $userId, array $rider, bool $full = true): array
     {
-        $bikes = new BikeService();
         $audit = new BikeSetupAudit();
         $out = [];
         $myBikes = new MyBikeService();
+        $bikes = new BikeService();
         foreach ($myBikes->getByUserId($userId) as $mine) {
-            $catalogue = $mine->bike_id ? $bikes->findById((int) $mine->bike_id) : null;
-            $b = new BikeModel();
-            $b->id = 0;
-            $b->brand = $catalogue->brand ?? '';
-            $b->model = $catalogue->model ?? '';
-            $b->category = $catalogue->category ?? 'road';
-            $b->frame_size = $catalogue->frame_size ?? '';
-            $b->stack_mm = $mine->stack_mm ?: ($catalogue->stack_mm ?? null);
-            $b->reach_mm = $mine->reach_mm ?: ($catalogue->reach_mm ?? null);
-            $b->head_tube_angle = $mine->head_tube_angle ?: ($catalogue->head_tube_angle ?? null);
-            $b->seat_tube_angle = $mine->seat_tube_angle ?: ($catalogue->seat_tube_angle ?? null);
-            // The parts on the bike today: the stock build with the rider's changes on top.
-            $parts = $myBikes->partsOf($mine);
-            $setup = BikeParts::auditSetup($parts['effective']);
-            if ($catalogue === null && $parts['build'] !== null) {
-                $b->brand = $parts['build']['brand'];
-                $b->model = $parts['build']['model'];
-                $b->category = $parts['build']['category'];
-                $b->frame_size = $parts['build']['frame_size'];
-            }
-            $sizes = $catalogue ? $this->sizesOf($catalogue->brand, $catalogue->model) : [];
-            $result = $audit->audit($b, $setup, $rider, $sizes);
+            $own = OwnBike::load($mine, $userId, $myBikes, $bikes);
+            $result = $audit->audit($own['bike'], $own['setup'], $rider, $own['sizes']);
             if ($result === null) {
                 continue;
             }
-            $label = trim($b->brand . ' ' . $b->model . ($b->frame_size !== '' ? ', size ' . $b->frame_size : ''));
-            $name = trim((string) ($mine->nickname ?? '')) ?: ($label !== '' ? $label : 'My bike');
-            $out[] = $this->withBike($result, (int) $mine->id, $name, $catalogue, $setup)
-                + ['setup_estimated' => BikeParts::estimatedSetupKeys($parts['parts'])];
+            $entry = $this->withBike($result, (int) $mine->id, $own['name'], $own['catalogue'], $own['setup'])
+                + ['setup_estimated' => BikeParts::estimatedSetupKeys($own['parts']['parts']), 'setup_from_video' => $own['from_video']];
+            if ($own['video'] !== null) {
+                [$crank, $sta] = OwnBike::crankAndSeatAngle($own, $rider);
+                $entry['video'] = [
+                    'id' => $own['video']['id'],
+                    'created_at' => $own['video']['created_at'],
+                    'mode' => $own['video']['mode'],
+                    'angles' => $own['video']['result']['angles'] ?? null,
+                    'series' => $own['video']['result']['series'] ?? null,
+                    'cadence_rpm' => $own['video']['result']['cadence_rpm'] ?? null,
+                    'strokes' => $own['video']['result']['strokes'] ?? null,
+                    'poses' => $own['video']['result']['poses'] ?? null,
+                    'advice' => VideoFitAdvice::advise($own['video']['result'], $rider, $crank, $sta, $full),
+                ];
+            }
+            $out[] = $entry;
         }
         return $out;
     }

@@ -192,6 +192,19 @@ CREATE TABLE IF NOT EXISTS fit_reports (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Video fit checks: only numbers measured in the rider's browser; the video never reaches the server.
+CREATE TABLE IF NOT EXISTS video_checks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    my_bike_id INT NULL,
+    mode VARCHAR(12) NOT NULL DEFAULT 'markerless',  -- markers / markerless
+    result JSON NOT NULL,                             -- angles, positions, quality, angle curves
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_video_checks_user (user_id, my_bike_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (my_bike_id) REFERENCES my_bikes(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Cookie-free funnel counting (POST /api/events). No IP address, user agent, user id or cookie is stored:
 -- only what happened, on which page, and where the visit came from (the referring site's host name).
 CREATE TABLE IF NOT EXISTS site_events (
