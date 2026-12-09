@@ -34,6 +34,15 @@ class AccountRepository extends Repository
                  FROM stripe_payments WHERE user_id = :id ORDER BY id',
                 $userId
             ),
+            // Numbers from video fit checks (angles, curves, positions); the videos are never stored.
+            'video_checks' => array_map(
+                static fn (array $r) => ['result' => json_decode((string) $r['result'], true)] + $r,
+                $this->all(
+                    'SELECT id, my_bike_id, mode, result, created_at
+                     FROM video_checks WHERE user_id = :id ORDER BY id',
+                    $userId
+                )
+            ),
         ];
     }
 

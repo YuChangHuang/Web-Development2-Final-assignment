@@ -165,7 +165,9 @@ let controller = null
 
 const filmSteps = computed(() => (tm('vc.film.items') || []).map((s) => rt(s)))
 const crankMm = computed(() => (auth.isLoggedIn ? setup.value?.crank_mm : guestCrank.value) || 172.5)
-const heightCm = computed(() => (auth.isLoggedIn ? null : guest.height_cm) || 178)
+const savedHeight = ref(null)
+// stature sets the expected marker size in pixels, so it must never be empty
+const heightCm = computed(() => (auth.isLoggedIn ? savedHeight.value : guest.height_cm) || 178)
 
 function bikeLabel(b) {
   const name = [b.bike?.brand, b.bike?.model, b.bike?.frame_size].filter(Boolean).join(' ')
@@ -174,6 +176,7 @@ function bikeLabel(b) {
 
 onMounted(async () => {
   if (!auth.isLoggedIn) return
+  api.get('/api/body-measurements/me').then(({ data }) => (savedHeight.value = Number(data?.height_cm) || null)).catch(() => {})
   try {
     const { data } = await api.get('/api/my-bikes')
     bikes.value = data.data || data

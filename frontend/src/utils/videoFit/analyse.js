@@ -83,7 +83,8 @@ function seek(video, t) {
  *   onProgress  (share 0–1) => void
  *   signal      AbortSignal
  */
-export async function analyseVideo(video, { crankMm = 172.5, markers = false, heightCm = 178, onProgress, signal } = {}) {
+export async function analyseVideo(video, { crankMm = 172.5, markers = false, heightCm: givenHeight, onProgress, signal } = {}) {
+  const heightCm = Number(givenHeight) > 0 ? Number(givenHeight) : 178
   const landmarker = await loadPoseModel()
   const duration = Math.min(video.duration || 0, MAX_SECONDS)
   const step = 1 / SAMPLE_FPS
