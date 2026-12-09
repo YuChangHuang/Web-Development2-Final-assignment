@@ -6,7 +6,7 @@
         <ul class="tray__items">
           <li v-for="(it, i) in slots" :key="i" class="tray__item" :class="{ 'tray__item--empty': !it }">
             <template v-if="it">
-              <img v-if="it.image_url" :src="it.image_url" alt="" class="tray__img" />
+              <img v-if="it.image_url" :src="it.image_url" :alt="`${it.brand} ${it.model} ${it.frame_size || ''}`" class="tray__img" />
               <span class="tray__name"><b>{{ it.brand }}</b> {{ it.model }}<small v-if="it.frame_size"> · {{ it.frame_size }}</small></span>
               <button type="button" class="tray__x" :aria-label="t('cmp.remove', { name: `${it.brand} ${it.model}` })" @click="compare.removeAt(i)">×</button>
             </template>

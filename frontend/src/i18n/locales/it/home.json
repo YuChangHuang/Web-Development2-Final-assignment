@@ -3,7 +3,7 @@
     "eyebrow": "Taglie bici dalla geometria reale",
     "title": "Trova la taglia{br}che {fits}",
     "fits": "ti calza.",
-    "lead": "Inserisci altezza e cavallo. Ottieni la taglia giusta di 20 bici da strada, gravel e mountain bike, dalla geometria dei marchi. Gratis, senza account.",
+    "lead": "Altezza e cavallo. La taglia giusta di ogni bici da strada, gravel e mtb del catalogo, dalla geometria che pubblica il marchio. Gratis, senza account.",
     "bikeAlt": "Illustrazione di una moderna bici da strada aero, con stack e reach indicati",
     "geo": {
       "reach": "REACH",
@@ -16,7 +16,7 @@
     }
   },
   "ticker": [
-    "20 bici",
+    "Tutto il catalogo",
     "Geometria dei marchi",
     "Stack e reach",
     "Gratis, senza account"

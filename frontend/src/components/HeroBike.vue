@@ -208,8 +208,8 @@ onMounted(() => {
 .hb-geo-dim { fill: none; stroke: var(--rl-accent); stroke-width: 3; }
 .hb-geo-ext { fill: none; stroke: var(--rl-accent); stroke-width: 1.5; stroke-dasharray: 3 9; opacity: 0.45; }
 .hb-geo-dot { fill: var(--rl-accent); }
-.hb-geo-label { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-size: 24px; letter-spacing: 0.18em; }
-.hb-geo-label--sm { font-size: 19px; }
+.hb-geo-label { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-size: 22px; letter-spacing: 0.06em; }
+.hb-geo-label--sm { font-size: 16px; letter-spacing: 0.02em; }
 
 /* Draw-in on first load: wheels draw, then the bike fades up, then the measurements */
 .hero-bike--animate .draw {

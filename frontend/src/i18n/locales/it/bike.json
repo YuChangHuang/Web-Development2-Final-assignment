@@ -41,5 +41,10 @@
   "guideLink": "guida taglie {name} per altezza",
   "findLink": "trova la mia taglia",
   "metaDesc": "Geometria {name}: stack, reach e angoli. Scopri quale taglia fa per te.",
-  "metaDescSizes": "Geometria {name}: stack, reach e angoli per le taglie {sizes}. Scopri quale taglia fa per te."
+  "metaDescSizes": "Geometria {name}: stack, reach e angoli per le taglie {sizes}. Scopri quale taglia fa per te.",
+  "version": "Versione",
+  "versionHint": "Alcune versioni di questo modello hanno una foto propria. La geometria resta sulla taglia del telaio.",
+  "photoOf": "{name}, vista laterale",
+  "modelPhoto": "Foto del modello. Questa versione non ha ancora un'immagine sua.",
+  "photoSource": "Fonte della foto"
 }

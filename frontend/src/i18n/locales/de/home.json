@@ -3,7 +3,7 @@
     "eyebrow": "Radgrößen aus echter Geometrie",
     "title": "Finde die Größe,{br}die {fits}",
     "fits": "passt.",
-    "lead": "Körpergröße und Schrittlänge rein. Die richtige Größe von 20 Rennrädern, Gravelbikes und Mountainbikes raus – aus der Geometrie der Hersteller. Kostenlos, ohne Konto.",
+    "lead": "Körpergröße und Schrittlänge rein. Für jedes Rennrad, Gravelbike und Mountainbike im Katalog kommt die passende Rahmengröße raus, aus der Geometrie der Hersteller. Kostenlos, ohne Konto.",
     "bikeAlt": "Illustration eines modernen Aero-Rennrads mit markiertem Stack und Reach",
     "geo": {
       "reach": "REACH",
@@ -11,12 +11,12 @@
       "saddle": "SATTELHÖHE",
       "head": "LENKWINKEL",
       "chainstay": "KETTENSTREBE",
-      "front": "FRONT CENTER",
+      "front": "VORDERBAU",
       "wheelbase": "RADSTAND"
     }
   },
   "ticker": [
-    "20 Räder",
+    "Der ganze Katalog",
     "Herstellergeometrie",
     "Stack und Reach",
     "Kostenlos, ohne Konto"

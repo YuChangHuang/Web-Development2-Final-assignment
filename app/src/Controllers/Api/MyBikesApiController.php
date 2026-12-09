@@ -9,6 +9,7 @@ use App\Services\BikeBuildService;
 use App\Services\BikeParts;
 use App\Services\BikeService;
 use App\Services\MyBikeService;
+use App\Services\VersionPhotoCatalog;
 use App\Services\PremiumHelper;
 
 class MyBikesApiController extends ApiController
@@ -361,7 +362,8 @@ class MyBikesApiController extends ApiController
             $bike = $this->bikes->findById((int) $m->bike_id);
         }
         $catalogImg = $bike?->image_url;
-        $display = $m->image_url ?: ($catalogImg ?: null);
+        $versionImg = $m->build_key ? (VersionPhotoCatalog::displayFor((string) $m->build_key)['file'] ?? null) : null;
+        $display = $m->image_url ?: ($versionImg ?: ($catalogImg ?: null));
 
         $effStack = $m->stack_mm ?? $bike?->stack_mm;
         $effReach = $m->reach_mm ?? $bike?->reach_mm;

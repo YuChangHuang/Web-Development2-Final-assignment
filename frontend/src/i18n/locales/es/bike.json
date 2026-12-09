@@ -41,5 +41,10 @@
   "guideLink": "guía de tallas de la {name} por altura",
   "findLink": "busca mi talla",
   "metaDesc": "Geometría de la {name}: stack, reach y ángulos. Comprueba qué talla te queda.",
-  "metaDescSizes": "Geometría de la {name}: stack, reach y ángulos para las tallas {sizes}. Comprueba qué talla te queda."
+  "metaDescSizes": "Geometría de la {name}: stack, reach y ángulos para las tallas {sizes}. Comprueba qué talla te queda.",
+  "version": "Versión",
+  "versionHint": "Algunas versiones de este modelo tienen su propia foto. La geometría va con la talla del cuadro.",
+  "photoOf": "{name}, vista lateral",
+  "modelPhoto": "Foto del modelo. Esta versión aún no tiene imagen propia.",
+  "photoSource": "Fuente de la foto"
 }

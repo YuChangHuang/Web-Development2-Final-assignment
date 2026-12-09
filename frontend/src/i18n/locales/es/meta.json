@@ -51,14 +51,14 @@
   },
   "ranking": {
     "title": "Encontrar mi talla de bici",
-    "description": "¿Qué talla de cada bici te queda? Introduce tu altura y tu entrepierna y obtén la mejor talla de 20 bicis de carretera, gravel y montaña, con los motivos."
+    "description": "¿Qué talla te queda de cada bici? Mete tu altura y tu entrepierna y obtén la mejor talla de cada bici de carretera, gravel y montaña del catálogo, con los motivos."
   },
   "not-found": {
     "title": "Página no encontrada"
   },
   "bikes": {
     "title": "Catálogo de geometrías de bici",
-    "description": "Stack, reach y ángulos de cada talla de 20 bicis populares de carretera, gravel y montaña, copiados de los fabricantes."
+    "description": "Stack, reach y ángulos de cada talla del catálogo, copiados de los fabricantes."
   },
   "size-guides": {
     "title": "Guías de tallas de bici por altura",

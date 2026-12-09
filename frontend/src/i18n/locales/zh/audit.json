@@ -2,7 +2,7 @@
   "eyebrow": "你的单车，逐个零件检查",
   "told": "你告诉我们的：",
   "estimated": "估算值：",
-  "estimatedText": "品牌没有公布这个尺码的{what}，所以报告使用了该尺码的典型值。在你的车上量一下并填到“我的单车”里，这项检查就会更准确。",
+  "estimatedText": "品牌没有公布这个尺寸的{what}，所以报告使用了该尺寸的典型值。在你的车上量一下并填到“我的单车”里，这项检查就会更准确。",
   "checkFrame": "我们如何检查车架",
   "seeSize": "查看这个型号的 {size} 码",
   "now": "现在",
@@ -23,7 +23,7 @@
   },
   "frameStatus": {
     "keep": "保留车架",
-    "replace": "尺码不对"
+    "replace": "尺寸不对"
   },
   "why": {
     "good": "为什么它没问题",
@@ -52,8 +52,8 @@
     "bar": "{cm} cm 车把",
     "reach": "车把 Reach {mm} mm",
     "cranks": "{mm} mm 曲柄",
-    "saddle": "座高 {mm} mm",
-    "setback": "座垫后移 {mm} mm",
+    "saddle": "坐垫高度 {mm} mm",
+    "setback": "坐垫后移 {mm} mm",
     "onePiece": "一体式把组"
   }
 }

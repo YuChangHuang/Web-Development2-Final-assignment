@@ -17,6 +17,16 @@ class BikeBuildRepository extends Repository
         return array_map([self::class, 'decode'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
     }
 
+    /** @return list<array<string, mixed>> */
+    public function forModel(string $brand, string $model): array
+    {
+        $stmt = $this->getConnection()->prepare(
+            'SELECT ' . self::SELECT . ' FROM bike_builds WHERE brand = :b AND model = :m ORDER BY year, sort_order'
+        );
+        $stmt->execute([':b' => $brand, ':m' => $model]);
+        return array_map([self::class, 'decode'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
+    }
+
     /** @return array<string, mixed>|null */
     public function find(string $buildKey, string $frameSize): ?array
     {

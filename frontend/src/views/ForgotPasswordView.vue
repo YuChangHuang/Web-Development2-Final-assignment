@@ -20,7 +20,7 @@ import { ref } from 'vue'
 import AuthLayout from '@/components/AuthLayout.vue'
 import api from '@/api/client'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const email = ref('')
 const sending = ref(false)
@@ -31,7 +31,7 @@ async function submit() {
   sending.value = true
   error.value = ''
   try {
-    done.value = (await api.post('/api/auth/forgot', { email: email.value })).data.message
+    done.value = (await api.post('/api/auth/forgot', { email: email.value, lang: locale.value })).data.message
   } catch (e) {
     error.value = e.response?.data?.error || t('auth.sendFailed')
   } finally {

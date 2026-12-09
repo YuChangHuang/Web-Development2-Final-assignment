@@ -3,7 +3,7 @@
     "eyebrow": "Tallas de bici con geometría real",
     "title": "Encuentra la talla{br}que {fits}",
     "fits": "te queda.",
-    "lead": "Metes altura y entrepierna. Sale la talla correcta de 20 bicis de carretera, gravel y montaña, según la geometría de las marcas. Gratis, sin cuenta.",
+    "lead": "Mete tu altura y tu entrepierna. Te damos la talla de cada bici de carretera, gravel y montaña del catálogo, con la geometría que publica la marca. Gratis y sin cuenta.",
     "bikeAlt": "Ilustración de una bici de carretera aero moderna, con su stack y reach marcados",
     "geo": {
       "reach": "REACH",
@@ -16,7 +16,7 @@
     }
   },
   "ticker": [
-    "20 bicis",
+    "Todo el catálogo",
     "Geometría de las marcas",
     "Stack y reach",
     "Gratis, sin cuenta"

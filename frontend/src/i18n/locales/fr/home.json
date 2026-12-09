@@ -3,7 +3,7 @@
     "eyebrow": "La taille de vélo d'après la vraie géométrie",
     "title": "Trouve la taille{br}qui {fits}",
     "fits": "te va.",
-    "lead": "Ta taille et ton entrejambe en entrée. La bonne taille de 20 vélos de route, gravel et VTT en sortie, d'après la géométrie des marques. Gratuit, sans compte.",
+    "lead": "Ta taille et ton entrejambe. La bonne taille de chaque vélo de route, gravel et VTT du catalogue, d'après la géométrie publiée par la marque. Gratuit, sans compte.",
     "bikeAlt": "Illustration d'un vélo de route aéro moderne, avec stack et reach indiqués",
     "geo": {
       "reach": "REACH",
@@ -16,7 +16,7 @@
     }
   },
   "ticker": [
-    "20 vélos",
+    "Tout le catalogue",
     "Géométrie des marques",
     "Stack et reach",
     "Gratuit, sans compte"

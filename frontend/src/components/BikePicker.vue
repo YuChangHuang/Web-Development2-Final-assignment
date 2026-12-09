@@ -56,7 +56,16 @@
           :disabled="disabled"
           @click="buildKey = b.build_key"
         >
-          {{ b.build_name }}
+          <img
+            v-if="b.image_url || modelImage"
+            :src="b.image_url || modelImage"
+            :alt="t('bike.photoOf', { name: b.build_name })"
+            width="96"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{{ b.build_name }}</span>
         </button>
         <button
           type="button"
@@ -114,6 +123,7 @@ const buildKey = ref('')
 const brands = computed(() => [...new Set(all.value.map((m) => m.brand))].sort())
 const models = computed(() => all.value.filter((m) => m.brand === brand.value))
 const modelRow = computed(() => models.value.find((m) => m.model === model.value) || null)
+const modelImage = computed(() => modelRow.value?.image_url || '')
 const years = computed(() => modelRow.value?.years || [])
 const yearRow = computed(() => years.value.find((y) => String(y.year) === year.value) || null)
 const sizes = computed(() => yearRow.value?.sizes || [])
@@ -204,12 +214,24 @@ watch([sizeRow, buildKey, brand], () => {
   gap: 0.4rem;
 }
 .bp-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 180px;
   border: 1px solid #111;
   background: #fff;
   color: #111;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.6rem;
   font-size: 0.85rem;
-  border-radius: 999px;
+  border-radius: 12px;
+  text-align: left;
+}
+.bp-chip img {
+  width: 100%;
+  height: 56px;
+  object-fit: contain;
+  background: #fff;
 }
 .bp-chip--plain {
   border-style: dashed;
@@ -219,6 +241,9 @@ watch([sizeRow, buildKey, brand], () => {
   background: #111;
   color: #fff;
   border-style: solid;
+}
+.bp-chip--on img {
+  background: #fff;
 }
 .bp-chip:focus-visible {
   outline: 2px solid #d9480f;

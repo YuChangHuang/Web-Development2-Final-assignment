@@ -67,14 +67,35 @@ class SeoController
         header('Content-Type: application/xml; charset=utf-8');
         header('Cache-Control: public, max-age=3600');
         $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
-            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
         foreach ($urls as $u) {
             $out .= '  <url><loc>' . htmlspecialchars($u['loc'], ENT_XML1) . '</loc>'
                 . ($u['lastmod'] ? '<lastmod>' . htmlspecialchars($u['lastmod'], ENT_XML1) . '</lastmod>' : '')
+                . self::hreflangLinks($u['loc'])
                 . "</url>\n";
         }
         echo $out . "</urlset>\n";
         exit;
+    }
+
+    /** Alternate language URLs for one canonical page. HTML <link> tags, or sitemap xhtml:link. */
+    private static function hreflangLinks(string $loc, bool $html = false): string
+    {
+        $locales = [
+            'en' => 'en', 'zh' => 'zh-Hans', 'es' => 'es', 'de' => 'de',
+            'fr' => 'fr', 'nl' => 'nl', 'it' => 'it', 'ja' => 'ja',
+        ];
+        $tag = $html ? 'link' : 'xhtml:link';
+        $flags = $html ? ENT_QUOTES | ENT_HTML5 : ENT_XML1;
+        $out = '';
+        foreach ($locales as $code => $lang) {
+            $href = $code === 'en' ? $loc : $loc . (str_contains($loc, '?') ? '&' : '?') . 'lang=' . $code;
+            $out .= '<' . $tag . ' rel="alternate" hreflang="' . $lang . '" href="'
+                . htmlspecialchars($href, $flags, 'UTF-8') . '"' . ($html ? ' />' : '/>');
+        }
+        $out .= '<' . $tag . ' rel="alternate" hreflang="x-default" href="'
+            . htmlspecialchars($loc, $flags, 'UTF-8') . '"' . ($html ? ' />' : '/>');
+        return $out;
     }
 
     private static function host(?string $url): ?string
@@ -335,8 +356,8 @@ class SeoController
 
     /** Head tags for the app's own pages, so link previews and crawlers see them without JavaScript. Same text as router/index.js. */
     private const STATIC_META = [
-        '/' => ['Ride Lab: find the bike size that fits you', 'Find the bike size that fits you. Enter your height and inseam and see the best size of popular road, gravel and mountain bikes, using real manufacturer geometry. Free.'],
-        '/ranking' => ['Find my bike size', 'Which size of each bike fits you? Enter your height and inseam and get the best size of 20 road, gravel and mountain bikes, with reasons.'],
+        '/' => ['Ride Lab: find the bike size that fits you', 'Find the bike size that fits you. Enter your height and inseam and see the best size of every road, gravel and mountain bike in the catalogue, from the brand\'s own geometry. Free.'],
+        '/ranking' => ['Find my bike size', 'Which size of each bike fits you? Enter your height and inseam and get the best size of every road, gravel and mountain bike in the catalogue, with the reasons.'],
         '/compare' => ['Compare bike geometry', 'Put two or three bikes side by side: stack, reach, angles, a frame overlay, and how each one fits you.'],
         '/tyre-pressure' => ['Tyre pressure calculator', 'Front and rear tyre pressure for road, gravel and mountain bikes, from your weight, tyre and rim width, and the surface. Free.'],
         '/premium' => ['Personal sizing report', 'A part-by-part check of the bike you ride: what to keep, adjust or replace, from saddle height to stem, bar width and cranks. One report or a 6-month pass.'],
@@ -415,7 +436,7 @@ class SeoController
             $items .= '<li><a href="/bikes/' . (int) $b->id . '-' . $e(self::slug($b->brand . ' ' . $b->model . ' ' . $b->frame_size)) . '">'
                 . $e($b->brand . ' ' . $b->model) . '</a> (' . $e($b->category) . ')</li>';
         }
-        $description = 'Stack, reach and angles for every size of 20 popular road, gravel and mountain bikes, copied from the manufacturers.';
+        $description = 'Stack, reach and angles for every size in the catalogue, copied from the manufacturers.';
         $this->sendIndex([
             'title' => 'Bike geometry catalogue | Ride Lab',
             'description' => $description,
@@ -451,7 +472,12 @@ class SeoController
         $head .= '<meta property="og:title" content="' . $e($page['title']) . '" /><meta property="og:type" content="website" />';
         if ($page['canonical']) {
             $head .= '<link rel="canonical" href="' . $e($page['canonical']) . '" />'
-                . '<meta property="og:url" content="' . $e($page['canonical']) . '" />';
+                . '<meta property="og:url" content="' . $e($page['canonical']) . '" />'
+                . self::hreflangLinks($page['canonical'], true);
+        }
+        $head .= '<meta property="og:locale" content="en_US" />';
+        foreach (['zh_CN', 'es_ES', 'de_DE', 'fr_FR', 'nl_NL', 'it_IT', 'ja_JP'] as $ogLocale) {
+            $head .= '<meta property="og:locale:alternate" content="' . $ogLocale . '" />';
         }
         $image = $page['image'] ?? null;
         $image = $image ? (str_starts_with($image, 'http') ? $image : Config::appPublicUrl() . $image) : Config::appPublicUrl() . '/og-image.jpg';

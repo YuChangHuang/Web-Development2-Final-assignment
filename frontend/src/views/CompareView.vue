@@ -12,7 +12,7 @@
         <template v-if="it">
           <button type="button" class="cmp-slot__x" :aria-label="t('cmp.remove', { name: `${it.brand} ${it.model}` })" @click="compare.removeAt(i)">×</button>
           <div class="cmp-slot__media">
-            <img v-if="it.image_url" :src="it.image_url" :alt="`${it.brand} ${it.model}`" loading="lazy" />
+            <img v-if="it.image_url" :src="it.image_url" :alt="`${it.brand} ${it.model} ${it.frame_size || ''}`" loading="lazy" decoding="async" />
           </div>
           <p class="cmp-slot__brand">{{ it.brand }}</p>
           <h2 class="cmp-slot__model">{{ it.model }}</h2>
@@ -47,7 +47,7 @@
       <div class="cmp-cols" :style="stickyBox">
         <div v-for="(it, i) in slots" :key="i" class="cmp-sticky__cell">
           <template v-if="it">
-            <img v-if="it.image_url" :src="it.image_url" alt="" />
+            <img v-if="it.image_url" :src="it.image_url" :alt="`${it.brand} ${it.model}`" />
             <span><b>{{ it.brand }}</b> {{ it.model }} · {{ it.frame_size }}</span>
           </template>
         </div>

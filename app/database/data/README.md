@@ -111,6 +111,13 @@ names that page.
 To add one: put a white-background side photo in `app/public/images/bikes/`, add a row to
 `bike_photos.csv`, and run `python3 app/database/tools/build_bikes_sql.py`.
 
+Some stock versions have their own side photo. Those live in `app/public/images/versions/<ID>.webp`.
+`approved_side_images.csv` is the owner-approved list (source page, direct image URL, and
+`also_versions` for other versions that share the shot). `version_photos.csv` maps each photo onto a
+`build_key` from `builds.csv`. `is_display` 1 is the photo the site shows; a version with no row
+keeps the model photo. The app reads the CSV. `update_version_photos.sql` loads the same rows into
+`version_photos` for the database.
+
 Before launch, make sure you are allowed to use each photo commercially. Brand press kits, or asking the
 brand or shop (affiliate programs often provide images), are the safe options. `bike_photos.csv` keeps
 the source of each photo so this can be checked.

@@ -51,14 +51,14 @@
   },
   "ranking": {
     "title": "Trova la mia taglia",
-    "description": "Quale taglia di ogni bici ti sta bene? Inserisci altezza e cavallo e ottieni la taglia migliore di 20 bici da strada, gravel e mountain bike, con le motivazioni."
+    "description": "Quale taglia di ogni bici ti sta? Inserisci altezza e cavallo e ottieni la taglia migliore di ogni bici da strada, gravel e mtb del catalogo, con i motivi."
   },
   "not-found": {
     "title": "Pagina non trovata"
   },
   "bikes": {
     "title": "Catalogo geometrie bici",
-    "description": "Stack, reach e angoli per ogni taglia di 20 bici da strada, gravel e mountain bike popolari, ripresi dai produttori."
+    "description": "Stack, reach e angoli per ogni taglia del catalogo, ripresi dai produttori."
   },
   "size-guides": {
     "title": "Guide alle taglie per altezza",

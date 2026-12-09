@@ -41,5 +41,10 @@
   "guideLink": "guide des tailles {name} selon ta taille",
   "findLink": "trouve ma taille",
   "metaDesc": "Géométrie {name} : stack, reach et angles. Vérifie quelle taille te convient.",
-  "metaDescSizes": "Géométrie {name} : stack, reach et angles pour les tailles {sizes}. Vérifie quelle taille te convient."
+  "metaDescSizes": "Géométrie {name} : stack, reach et angles pour les tailles {sizes}. Vérifie quelle taille te convient.",
+  "version": "Version",
+  "versionHint": "Certaines versions de ce modèle ont leur propre photo. La géométrie suit la taille du cadre.",
+  "photoOf": "{name}, vue de profil",
+  "modelPhoto": "Photo du modèle. Cette version n'a pas encore sa propre image.",
+  "photoSource": "Source de la photo"
 }

@@ -8,7 +8,7 @@
   "bikeType": "车型",
   "discipline": {
     "road": "公路",
-    "gravel": "砾石",
+    "gravel": "Gravel",
     "mtb": "山地"
   },
   "storageBlocked": "此浏览器阻止了保存你的身体尺寸。请允许网站存储，或注册账户来保存。",
@@ -21,7 +21,7 @@
     "race": "竞赛",
     "aero": "气动",
     "endurance": "耐力",
-    "gravel": "砾石",
+    "gravel": "Gravel",
     "mtb": "山地",
     "road": "公路"
   },

@@ -51,14 +51,14 @@
   },
   "ranking": {
     "title": "Trouver ma taille de vélo",
-    "description": "Quelle taille de chaque vélo te va ? Saisis ta taille et ton entrejambe et obtiens la meilleure taille de 20 vélos de route, gravel et VTT, avec les raisons."
+    "description": "Quelle taille de chaque vélo te va ? Saisis ta taille et ton entrejambe et obtiens la meilleure taille de chaque vélo de route, gravel et VTT du catalogue, avec les raisons."
   },
   "not-found": {
     "title": "Page introuvable"
   },
   "bikes": {
     "title": "Catalogue de géométries de vélo",
-    "description": "Stack, reach et angles pour chaque taille de 20 vélos de route, gravel et VTT populaires, repris des fabricants."
+    "description": "Stack, reach et angles pour chaque taille du catalogue, repris des fabricants."
   },
   "size-guides": {
     "title": "Guides des tailles de vélo selon ta taille",
