@@ -4,7 +4,16 @@
     "title": "Vind de maat{br}die {fits}",
     "fits": "past.",
     "lead": "Lengte en binnenbeenlengte erin. De juiste maat van 20 racefietsen, gravelbikes en mountainbikes eruit, op basis van de geometrie van de merken. Gratis, geen account nodig.",
-    "bikeAlt": "Illustratie van een moderne aero-racefiets met stack en reach aangegeven"
+    "bikeAlt": "Illustratie van een moderne aero-racefiets met stack en reach aangegeven",
+    "geo": {
+      "reach": "REACH",
+      "stack": "STACK",
+      "saddle": "ZADELHOOGTE",
+      "head": "BALHOOFDHOEK",
+      "chainstay": "ACHTERVORK",
+      "front": "FRONT CENTER",
+      "wheelbase": "WIELBASIS"
+    }
   },
   "ticker": [
     "20 fietsen",

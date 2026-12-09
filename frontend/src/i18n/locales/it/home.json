@@ -4,7 +4,16 @@
     "title": "Trova la taglia{br}che {fits}",
     "fits": "ti calza.",
     "lead": "Inserisci altezza e cavallo. Ottieni la taglia giusta di 20 bici da strada, gravel e mountain bike, dalla geometria dei marchi. Gratis, senza account.",
-    "bikeAlt": "Illustrazione di una moderna bici da strada aero, con stack e reach indicati"
+    "bikeAlt": "Illustrazione di una moderna bici da strada aero, con stack e reach indicati",
+    "geo": {
+      "reach": "REACH",
+      "stack": "STACK",
+      "saddle": "ALTEZZA SELLA",
+      "head": "ANGOLO STERZO",
+      "chainstay": "FODERI",
+      "front": "FRONT CENTER",
+      "wheelbase": "PASSO"
+    }
   },
   "ticker": [
     "20 bici",

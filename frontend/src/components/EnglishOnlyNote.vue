@@ -1,14 +1,11 @@
 <template>
-  <p v-if="locale !== 'en'" class="rl-en-only small" lang="en">
-    <span :lang="locale">{{ $t('common.englishOnly') }}</span>
+  <p class="rl-en-only small">
+    {{ $t('common.englishPrevails') }}
   </p>
 </template>
 
 <script setup>
-// Shown on long pages that are not translated yet (method, privacy, terms), in the visitor's language.
-import { useI18n } from 'vue-i18n'
-
-const { locale } = useI18n()
+// Legal pages: the English text is the one that prevails. Shown in every language, including English.
 </script>
 
 <style scoped>

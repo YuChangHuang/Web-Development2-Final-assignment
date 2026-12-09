@@ -4,7 +4,16 @@
     "title": "Trouve la taille{br}qui {fits}",
     "fits": "te va.",
     "lead": "Ta taille et ton entrejambe en entrée. La bonne taille de 20 vélos de route, gravel et VTT en sortie, d'après la géométrie des marques. Gratuit, sans compte.",
-    "bikeAlt": "Illustration d'un vélo de route aéro moderne, avec stack et reach indiqués"
+    "bikeAlt": "Illustration d'un vélo de route aéro moderne, avec stack et reach indiqués",
+    "geo": {
+      "reach": "REACH",
+      "stack": "STACK",
+      "saddle": "HAUTEUR SELLE",
+      "head": "ANGLE DIRECTION",
+      "chainstay": "BASES",
+      "front": "FRONT CENTER",
+      "wheelbase": "EMPATTEMENT"
+    }
   },
   "ticker": [
     "20 vélos",

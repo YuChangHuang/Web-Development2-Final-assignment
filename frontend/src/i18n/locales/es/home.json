@@ -4,7 +4,16 @@
     "title": "Encuentra la talla{br}que {fits}",
     "fits": "te queda.",
     "lead": "Metes altura y entrepierna. Sale la talla correcta de 20 bicis de carretera, gravel y montaña, según la geometría de las marcas. Gratis, sin cuenta.",
-    "bikeAlt": "Ilustración de una bici de carretera aero moderna, con su stack y reach marcados"
+    "bikeAlt": "Ilustración de una bici de carretera aero moderna, con su stack y reach marcados",
+    "geo": {
+      "reach": "REACH",
+      "stack": "STACK",
+      "saddle": "ALTURA SILLÍN",
+      "head": "ÁNGULO DIRECCIÓN",
+      "chainstay": "VAINAS",
+      "front": "FRONT CENTER",
+      "wheelbase": "ENTRE EJES"
+    }
   },
   "ticker": [
     "20 bicis",
