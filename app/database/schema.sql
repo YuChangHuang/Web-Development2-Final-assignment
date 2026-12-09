@@ -19,6 +19,11 @@ CREATE TABLE IF NOT EXISTS body_measurements (
     arm_span_cm DECIMAL(5,2) NULL,
     shoulder_width_cm DECIMAL(5,2) NULL,
     weight_kg DECIMAL(5,2),
+    sternum_height_cm DECIMAL(5,2) NULL,  -- floor to the sternal notch
+    arm_length_cm DECIMAL(5,2) NULL,      -- shoulder (acromion) to the centre of the fist
+    thigh_length_cm DECIMAL(5,2) NULL,    -- seated buttock-knee length
+    toe_touch VARCHAR(10) NULL,           -- gt20 / 10_20 / lt10 / floor (fingertips above the floor, cm)
+    plank VARCHAR(10) NULL,               -- lt30 / 30_60 / 60_90 / gt90 (seconds)
     riding_style ENUM('race','sport','comfort') NOT NULL DEFAULT 'sport',
     flexibility ENUM('low','medium','high') NOT NULL DEFAULT 'medium',
     experience ENUM('new','some','experienced') NOT NULL DEFAULT 'some',

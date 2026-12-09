@@ -49,6 +49,15 @@ final class RiderModel
     /** Pedal axle to the sole of the foot: pedal body, cleat and shoe sole (mm). Assumption. */
     private const PEDAL_STACK_MM = 20.0;
 
+    /**
+     * Seated buttock–knee length over the thigh segment (hip joint to knee joint): Winter's thigh
+     * (0.245 of stature) over the ANSUR II mean buttock–knee length (0.35 of stature).
+     */
+    private const THIGH_OVER_BUTTOCK_KNEE = 0.245 / 0.35;
+
+    /** A measured thigh may move the split between thigh and shank by this share at most. */
+    private const THIGH_LIMIT = 0.12;
+
     /** Hip joint centre above the saddle top while seated (mm). Calibrated, see class comment. */
     public const HIP_ABOVE_SADDLE_MM = 17.0;
 
@@ -128,6 +137,13 @@ final class RiderModel
         $thigh = $leg * (self::W_HIP - self::W_KNEE) / self::W_HIP;
         $shank = $leg * (self::W_KNEE - self::W_ANKLE) / self::W_HIP;
         $ankleH = $leg * self::W_ANKLE / self::W_HIP;
+        // A measured thigh changes how the same leg length splits between thigh and shank.
+        if (!empty($rider['thigh_length_cm'])) {
+            $measured = $rider['thigh_length_cm'] * 10 * self::THIGH_OVER_BUTTOCK_KNEE;
+            $own = max($thigh * (1 - self::THIGH_LIMIT), min($thigh * (1 + self::THIGH_LIMIT), $measured));
+            $shank += $thigh - $own;
+            $thigh = $own;
+        }
         $ball = $stature * self::W_FOOT * self::BALL_FROM_ANKLE;
 
         $sta = deg2rad($seatAngleDeg);

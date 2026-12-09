@@ -134,6 +134,15 @@ class BodyMeasurementsApiController extends ApiController
         if (in_array($body['experience'] ?? null, FitAnalysisService::EXPERIENCE, true)) {
             $m->experience = $body['experience'];
         }
+        foreach (['toe_touch' => FitAnalysisService::TOE_TOUCH, 'plank' => FitAnalysisService::PLANK] as $k => $allowed) {
+            if (array_key_exists($k, $body)) {
+                $m->$k = in_array($body[$k], array_keys($allowed), true) ? $body[$k] : null;
+            }
+        }
+        // The toe-touch test replaces the old self-rating, so the stored flexibility follows it.
+        if ($m->toe_touch !== null) {
+            $m->flexibility = FitAnalysisService::TOE_TOUCH[$m->toe_touch];
+        }
         if (array_key_exists('pain', $body)) {
             $pain = FitAnalysisService::painList($body['pain'] ?? '');
             $m->pain = $pain === [] ? null : implode(',', $pain);
@@ -176,6 +185,11 @@ class BodyMeasurementsApiController extends ApiController
             'arm_span_cm' => $m->arm_span_cm !== null ? (float) $m->arm_span_cm : null,
             'shoulder_width_cm' => $m->shoulder_width_cm !== null ? (float) $m->shoulder_width_cm : null,
             'weight_kg' => $m->weight_kg !== null ? (float) $m->weight_kg : null,
+            'sternum_height_cm' => $m->sternum_height_cm !== null ? (float) $m->sternum_height_cm : null,
+            'arm_length_cm' => $m->arm_length_cm !== null ? (float) $m->arm_length_cm : null,
+            'thigh_length_cm' => $m->thigh_length_cm !== null ? (float) $m->thigh_length_cm : null,
+            'toe_touch' => $m->toe_touch,
+            'plank' => $m->plank,
             'riding_style' => $m->riding_style,
             'flexibility' => $m->flexibility,
             'experience' => $m->experience,

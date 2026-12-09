@@ -148,6 +148,23 @@ foreach ([160, 175, 190] as $h) {
     $check($ratio > 0.86 && $ratio < 0.94, "saddle height for {$h} cm is far from the inseam methods ({$ratio})");
 }
 
+// Body measurements v3. Average torso and arms change nothing; long ones lengthen the reach, capped at 6%.
+$base = rider_for_height(180);
+$avg = FitAnalysisService::rider(array_merge($base, ['sternum_height_cm' => 180 * 0.815, 'arm_length_cm' => 180 * 0.385]));
+$check(abs(FitAnalysisService::proportionFactor($avg) - 1.0) < 0.01, 'average torso and arms move the reach');
+$long = FitAnalysisService::rider(array_merge($base, ['sternum_height_cm' => 155, 'arm_length_cm' => 78]));
+$check(abs(FitAnalysisService::proportionFactor($long) - 1.06) < 0.001, 'long torso and arms are not capped at +6%');
+$check($svc->target($long, 'road')['bar_x_mm'] > $svc->target(FitAnalysisService::rider($base), 'road')['bar_x_mm'] + 20, 'long torso and arms do not move the bar forward');
+// The toe-touch test replaces the self-rated flexibility; a weak plank eases the drop.
+$check(FitAnalysisService::rider(array_merge($base, ['flexibility' => 'high', 'toe_touch' => 'gt20']))['flexibility'] === 'low', 'toe touch does not set flexibility');
+$weak = FitAnalysisService::rider(array_merge($base, ['plank' => 'lt30']));
+$check($svc->target($weak, 'road')['drop_mm'] < $svc->target(FitAnalysisService::rider($base), 'road')['drop_mm'], 'weak plank does not ease the drop');
+// A longer measured thigh (same inseam) moves the knee angle, so the saddle height changes a little, within limits.
+$avgThigh = RiderModel::saddleHeight($hs + ['thigh_length_cm' => $hs['height_cm'] * 0.35], 172.5, 74.0)['saddle_height_mm'];
+$check(abs($avgThigh - $leg['saddle_height_mm']) < 3, 'average thigh changes the saddle height');
+$longThigh = RiderModel::saddleHeight($hs + ['thigh_length_cm' => 70], 172.5, 74.0)['saddle_height_mm'];
+$check(abs($longThigh - $leg['saddle_height_mm']) < 25, 'measured thigh moves the saddle too far');
+
 if ($failures) {
     echo "FAILED:\n - " . implode("\n - ", $failures) . "\n";
     exit(1);

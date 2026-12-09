@@ -7,7 +7,20 @@ export const RANGES = {
   arm_span_cm: [110, 230],
   shoulder_width_cm: [25, 60],
   weight_kg: [30, 200],
+  sternum_height_cm: [90, 190],
+  arm_length_cm: [40, 100],
+  thigh_length_cm: [35, 80],
 }
+
+// Typical share of height (ANSUR II means, about ±3 SD). Same as MeasurementValidator::SHARE_TYPICAL.
+const SHARE_TYPICAL = {
+  sternum_height_cm: [0.78, 0.85],
+  arm_length_cm: [0.34, 0.43],
+  thigh_length_cm: [0.31, 0.39],
+}
+
+export const TOE_TOUCH = ['gt20', '10_20', 'lt10', 'floor']
+export const PLANK = ['lt30', '30_60', '60_90', 'gt90']
 
 const REQUIRED = ['height_cm', 'inseam_cm']
 const INSEAM_TYPICAL = [0.43, 0.49]
@@ -46,12 +59,20 @@ export function checkMeasurements(m) {
       warnings.arm_span_cm = t('meas.armOdd')
     }
   }
+  if (h !== null && !errors.height_cm) {
+    for (const [k, [lo, hi]] of Object.entries(SHARE_TYPICAL)) {
+      const v = num(m[k])
+      if (v !== null && !errors[k] && (v / h < lo || v / h > hi)) warnings[k] = t(`meas.odd.${k}`)
+    }
+    const st = num(m.sternum_height_cm)
+    if (st !== null && inseam !== null && !errors.sternum_height_cm && st <= inseam + 20) errors.sternum_height_cm = t('meas.sternumBelow')
+  }
   return { errors, warnings }
 }
 
 // Guests keep their measurements in this browser only; nothing is sent until they ask for a result.
 const GUEST_KEY = 'ride_lab_guest_measurements'
-const FIELDS = [...Object.keys(RANGES), 'riding_style', 'flexibility', 'experience', 'pain']
+const FIELDS = [...Object.keys(RANGES), 'riding_style', 'flexibility', 'experience', 'pain', 'toe_touch', 'plank']
 
 export function loadGuestMeasurements() {
   try {

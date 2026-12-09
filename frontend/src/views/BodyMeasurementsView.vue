@@ -71,7 +71,7 @@
           <fieldset v-for="c in choices" :key="c.key" class="bm-choice" @focusin="active = c.key">
             <legend class="bm-field__label"><span>{{ c.label }}</span></legend>
             <p class="bm-help mt-0 mb-2">{{ c.help }}</p>
-            <div class="bm-seg">
+            <div class="bm-seg" :class="{ 'bm-seg--4': c.options.length === 4 }">
               <label v-for="o in c.options" :key="o.value" class="bm-seg__opt" :class="{ 'is-on': form[c.key] === o.value }">
                 <input v-model="form[c.key]" type="radio" :name="'m-' + c.key" :value="o.value" class="bm-seg__radio" />
                 <span class="bm-seg__title">{{ o.title }}</span>
@@ -154,7 +154,9 @@ import FitDisclaimer from '@/components/FitDisclaimer.vue'
 import MeasureGuide from '@/components/MeasureGuide.vue'
 import { useAuthStore } from '@/stores/auth'
 import {
+  PLANK,
   RANGES,
+  TOE_TOUCH,
   checkMeasurements,
   clearGuestMeasurements,
   loadGuestMeasurements,
@@ -168,7 +170,10 @@ const auth = useAuthStore()
 const FIELD_DEFS = [
   { key: 'height_cm', unit: 'cm' },
   { key: 'inseam_cm', unit: 'cm' },
+  { key: 'sternum_height_cm', unit: 'cm', optional: true },
+  { key: 'arm_length_cm', unit: 'cm', optional: true },
   { key: 'shoulder_width_cm', unit: 'cm', optional: true },
+  { key: 'thigh_length_cm', unit: 'cm', optional: true },
   { key: 'weight_kg', unit: 'kg', optional: true },
 ]
 const fields = computed(() =>
@@ -178,7 +183,9 @@ const fields = computed(() =>
 const CHOICE_DEFS = [
   { key: 'riding_style', values: ['race', 'sport', 'comfort'] },
   { key: 'experience', values: ['new', 'some', 'experienced'] },
-  { key: 'flexibility', values: ['low', 'medium', 'high'] },
+  // Two home tests (as in professional fits) instead of asking riders to rate their own flexibility.
+  { key: 'toe_touch', values: TOE_TOUCH },
+  { key: 'plank', values: PLANK },
 ]
 const choices = computed(() =>
   CHOICE_DEFS.map((c) => ({
@@ -200,6 +207,11 @@ function emptyMeasurementsForm() {
     arm_span_cm: null,
     shoulder_width_cm: null,
     weight_kg: null,
+    sternum_height_cm: null,
+    arm_length_cm: null,
+    thigh_length_cm: null,
+    toe_touch: null,
+    plank: null,
     riding_style: 'sport',
     flexibility: 'medium',
     experience: 'some',
@@ -226,7 +238,10 @@ const active = ref(null)
 const isFilled = (key) => typeof form[key] === 'number' && Number.isFinite(form[key])
 const requiredDone = computed(() => ['height_cm', 'inseam_cm'].filter((k) => isFilled(k) && !check.value.errors[k]).length)
 
-const TIP_KEYS = ['default', 'height_cm', 'inseam_cm', 'shoulder_width_cm', 'weight_kg', 'riding_style', 'experience', 'flexibility', 'pain']
+const TIP_KEYS = [
+  'default', 'height_cm', 'inseam_cm', 'sternum_height_cm', 'arm_length_cm', 'shoulder_width_cm', 'thigh_length_cm', 'weight_kg',
+  'riding_style', 'experience', 'toe_touch', 'plank', 'pain',
+]
 const tip = computed(() => {
   const k = TIP_KEYS.includes(active.value) ? active.value : 'default'
   const steps = tl(`meas.tips.${k}.steps`)
@@ -497,6 +512,10 @@ onMounted(load)
 .bm-seg {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+}
+.bm-seg--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 575.98px) {
+  .bm-seg--4 { grid-template-columns: repeat(2, 1fr); }
 }
 .bm-seg__opt {
   position: relative;

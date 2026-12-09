@@ -84,6 +84,8 @@ class ApiController extends BaseController
                 'flexibility' => $src['flexibility'] ?? null,
                 'experience' => $src['experience'] ?? null,
                 'pain' => $src['pain'] ?? null,
+                'toe_touch' => $src['toe_touch'] ?? null,
+                'plank' => $src['plank'] ?? null,
             ]);
         }
         if ($user === null) {

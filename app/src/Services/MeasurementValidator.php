@@ -18,6 +18,19 @@ class MeasurementValidator
         'arm_span_cm' => [110, 230],
         'shoulder_width_cm' => [25, 60],
         'weight_kg' => [30, 200],
+        'sternum_height_cm' => [90, 190],
+        'arm_length_cm' => [40, 100],
+        'thigh_length_cm' => [35, 80],
+    ];
+
+    /**
+     * Typical share of height for the optional body lengths, from ANSUR II (2012) means with about
+     * three standard deviations either side. Outside it, the rider is asked to measure again.
+     */
+    private const SHARE_TYPICAL = [
+        'sternum_height_cm' => [0.78, 0.85, 'Sternum height is usually 78–85% of your height. Please check you measured to the notch between your collarbones.'],
+        'arm_length_cm' => [0.34, 0.43, 'Arm length is usually 34–43% of your height. Please measure from the bony point of the shoulder to the middle of your fist.'],
+        'thigh_length_cm' => [0.31, 0.39, 'Thigh length is usually 31–39% of your height. Please measure from the wall behind you to the front of your knee.'],
     ];
 
     /** Inseam as a share of height: typical range, and the range that is almost certainly a mistake. */
@@ -73,6 +86,19 @@ class MeasurementValidator
             $r = $arm / $h;
             if ($r < self::ARM_TYPICAL[0] || $r > self::ARM_TYPICAL[1]) {
                 $warnings['arm_span_cm'] = 'Arm span is usually within a few cm of your height. Please measure again to be sure.';
+            }
+        }
+
+        if ($h !== null && !isset($errors['height_cm'])) {
+            foreach (self::SHARE_TYPICAL as $k => [$lo, $hi, $msg]) {
+                $v = $val($k);
+                if ($v !== null && !isset($errors[$k]) && ($v / $h < $lo || $v / $h > $hi)) {
+                    $warnings[$k] = $msg;
+                }
+            }
+            $sternum = $val('sternum_height_cm');
+            if ($sternum !== null && $inseam !== null && !isset($errors['sternum_height_cm']) && $sternum <= $inseam + 20) {
+                $errors['sternum_height_cm'] = 'Sternum height must be well above your inseam. Please measure from the floor to the notch between your collarbones.';
             }
         }
 

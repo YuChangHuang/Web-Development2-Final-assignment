@@ -6,7 +6,7 @@
     },
     "inseam_cm": {
       "label": "Inseam",
-      "help": "Floor to the top of a book pulled up between your legs."
+      "help": "Back to a wall, a book upright between your legs, spine up. Floor to the top of the spine."
     },
     "shoulder_width_cm": {
       "label": "Shoulder width",
@@ -15,6 +15,18 @@
     "weight_kg": {
       "label": "Weight",
       "help": "Only used for tyre pressure."
+    },
+    "sternum_height_cm": {
+      "label": "Sternum height",
+      "help": "Floor to the notch between your collarbones. Sets the bar reach with your arm length."
+    },
+    "arm_length_cm": {
+      "label": "Arm length",
+      "help": "Arm straight forward: bony point of the shoulder to the middle of your fist."
+    },
+    "thigh_length_cm": {
+      "label": "Thigh length",
+      "help": "Seated, buttocks against a wall: wall to the front of your knee."
     }
   },
   "choices": {
@@ -71,6 +83,50 @@
           "sub": "Flexible"
         }
       }
+    },
+    "toe_touch": {
+      "label": "Flexibility: toe touch",
+      "help": "Stand with straight legs and reach down slowly. Where do your fingertips stop?",
+      "options": {
+        "gt20": {
+          "title": "More than 20 cm",
+          "sub": "above the floor"
+        },
+        "10_20": {
+          "title": "10–20 cm",
+          "sub": "above the floor"
+        },
+        "lt10": {
+          "title": "Less than 10 cm",
+          "sub": "above the floor"
+        },
+        "floor": {
+          "title": "Floor",
+          "sub": "fingertips or palms touch"
+        }
+      }
+    },
+    "plank": {
+      "label": "Core strength: plank",
+      "help": "Forearm plank, body in one straight line. How long can you hold it steadily?",
+      "options": {
+        "lt30": {
+          "title": "Under 30 s",
+          "sub": ""
+        },
+        "30_60": {
+          "title": "30–60 s",
+          "sub": ""
+        },
+        "60_90": {
+          "title": "60–90 s",
+          "sub": ""
+        },
+        "gt90": {
+          "title": "Over 90 s",
+          "sub": ""
+        }
+      }
     }
   },
   "pain": {
@@ -88,8 +144,8 @@
     "height_cm": {
       "title": "Height",
       "steps": [
-        "Take off your shoes. Stand with heels, back and head against a wall.",
-        "Lay a book flat on top of your head, touching the wall, and mark its underside.",
+        "Take off your shoes. Stand with heels, buttocks, shoulder blades and the back of your head against a wall.",
+        "Lay a book flat on top of your head, pressed against the wall, and mark its underside on the wall.",
         "Measure from the floor to the mark."
       ]
     },
@@ -97,7 +153,7 @@
       "title": "Inseam: the one that matters most",
       "steps": [
         "Barefoot, back against the wall, feet about 15 cm apart.",
-        "Put a hardback book between your legs, spine up, and pull it up firmly as a saddle would.",
+        "Hold a hardback book upright between your legs, spine up and its back edge on the wall. Pull it up firmly, as a saddle would press.",
         "Mark the top of the spine on the wall and measure from the floor to the mark."
       ]
     },
@@ -127,6 +183,38 @@
     "pain": {
       "title": "Pain or old injuries",
       "text": "Back, neck and hand pain move you to a more upright position. Each one also adds advice to your result."
+    },
+    "sternum_height_cm": {
+      "title": "Sternum height",
+      "steps": [
+        "Barefoot, standing straight.",
+        "Find the notch at the top of your breastbone, between the inner ends of your collarbones.",
+        "Measure from the floor to the notch. A second person or a mirror helps."
+      ]
+    },
+    "arm_length_cm": {
+      "title": "Arm length",
+      "steps": [
+        "Stand and hold one arm straight forward, level with your shoulder, hand in a loose fist.",
+        "Find the bony point on top of that shoulder (the acromion).",
+        "Measure from that point to the middle of your fist, along the arm."
+      ]
+    },
+    "thigh_length_cm": {
+      "title": "Thigh length",
+      "steps": [
+        "Sit on a firm chair pushed against a wall, buttocks touching the wall.",
+        "Thighs level, knees bent at about 90°, feet flat on the floor.",
+        "Measure straight from the wall to the front of your knee."
+      ]
+    },
+    "toe_touch": {
+      "title": "Flexibility: toe touch",
+      "text": "Warm up first. Stand with straight legs, feet together, and reach down slowly without bouncing. Hamstring and lower-back flexibility decide how low you can hold the bars comfortably."
+    },
+    "plank": {
+      "title": "Core strength: plank",
+      "text": "Forearms on the floor, elbows under the shoulders, body in one straight line from head to heels. Stop when your hips sag. A weaker trunk tires sooner in a long, low position, so we ease the drop."
     }
   },
   "eyebrow": "Step 01 · Your body",
@@ -136,7 +224,7 @@
   "otherDevices": "to keep them on other devices.",
   "filled": "We filled in the measurements saved in this browser. Press Save to keep them in your account.",
   "s1": "Your body",
-  "s1sub": "Barefoot, in centimetres. Only height and inseam are required.",
+  "s1sub": "Barefoot, in centimetres. Only height and inseam are required; the others make your result more personal.",
   "optional": "Optional",
   "requiredTag": "Required",
   "s2": "How you ride",
@@ -164,5 +252,11 @@
   "between": "Must be between {lo} and {hi}.",
   "inseamMistake": "An inseam of {pct}% of your height is almost certainly a measuring mistake. Most people are between 43% and 49%.",
   "inseamOdd": "Your inseam is {pct}% of your height; most people are between 43% and 49%. Please measure again to be sure.",
-  "armOdd": "Arm span is usually within a few cm of your height. Please measure again to be sure."
+  "armOdd": "Arm span is usually within a few cm of your height. Please measure again to be sure.",
+  "odd": {
+    "sternum_height_cm": "Sternum height is usually 78–85% of your height. Please check you measured to the notch between your collarbones.",
+    "arm_length_cm": "Arm length is usually 34–43% of your height. Please measure from the bony point of the shoulder to the middle of your fist.",
+    "thigh_length_cm": "Thigh length is usually 31–39% of your height. Please measure from the wall behind you to the front of your knee."
+  },
+  "sternumBelow": "Sternum height must be well above your inseam. Please measure from the floor to the notch between your collarbones."
 }
