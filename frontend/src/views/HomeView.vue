@@ -4,9 +4,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__grid" aria-hidden="true" />
       <div class="hero__inner">
-        <div class="hero__bike">
-          <HeroBike />
-        </div>
         <div class="hero__copy">
           <p class="rl-eyebrow hero__eyebrow">{{ t('home.hero.eyebrow') }}</p>
           <i18n-t id="hero-title" keypath="home.hero.title" tag="h1" class="rl-display hero__title" scope="global">
@@ -24,6 +21,9 @@
               </svg>
             </router-link>
           </div>
+        </div>
+        <div class="hero__bike">
+          <HeroBike />
         </div>
       </div>
     </section>
@@ -374,10 +374,14 @@ const figures = computed(() => [
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  box-sizing: border-box;
   background: var(--rl-night);
   color: var(--rl-on-dark);
   overflow: hidden;
+  min-height: 100svh;
   padding-top: 84px; /* room for the overlay header */
+  display: flex;
+  flex-direction: column;
 }
 .hero__grid {
   position: absolute;
@@ -390,72 +394,126 @@ const figures = computed(() => [
 }
 .hero__inner {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   max-width: var(--rl-max);
+  width: 100%;
   margin: 0 auto;
-  padding: 0 var(--rl-gutter) 56px;
-  min-height: 970px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  padding: 8px var(--rl-gutter) 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 12px 28px;
 }
 .hero__bike {
-  position: absolute;
-  top: 0;
-  right: var(--rl-gutter);
-  width: min(940px, 64%);
-  pointer-events: none;
+  min-width: 0;
+  min-height: 0;
+  height: calc(100svh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__bike :deep(.hero-bike) {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
 }
 .hero__copy {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
 }
 .hero__eyebrow {
-  flex-basis: 100%;
   color: var(--rl-accent);
-  margin: 0 0 -12px;
+  margin: 0;
 }
 .hero__title {
   margin: 0;
-  font-size: clamp(60px, 10.6vw, 172px);
+  max-width: 11em;
+  font-size: clamp(40px, 4.6vw, 92px);
+  line-height: 0.92;
   text-shadow: 0 2px 40px rgba(16, 17, 16, 0.6);
+  word-break: keep-all;
+  line-break: strict;
+  text-wrap: balance;
+}
+.hero__title:lang(zh-Hans),
+.hero__title:lang(ja) {
+  line-height: 1.08;
+  letter-spacing: 0;
+  max-width: none;
 }
 .hero__side {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  max-width: 360px;
+  gap: 16px;
+  max-width: 38em;
 }
 .hero__lead {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.45;
   color: #d6d8d4;
+  line-break: strict;
+}
+.hero__lead:lang(zh-Hans),
+.hero__lead:lang(ja) {
+  line-break: strict;
 }
 .hero__cta {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 26px;
-  font-size: 20px;
+  padding: 14px 22px;
+  font-size: 18px;
   font-weight: 700;
 }
 
+@media (max-height: 800px) and (min-width: 901px) {
+  .hero__title {
+    font-size: clamp(36px, 4vw, 64px);
+  }
+  .hero__lead {
+    font-size: 15px;
+  }
+  .hero__cta {
+    padding: 12px 18px;
+    font-size: 16px;
+  }
+  .hero__copy {
+    gap: 12px;
+  }
+}
+
 @media (max-width: 900px) {
-  .hero__inner {
+  .hero {
     min-height: 0;
-    padding-top: 8px;
+    padding-top: 72px;
+  }
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
+  .hero__copy {
+    order: 1;
+  }
+  .hero__title {
+    font-size: clamp(36px, 11vw, 56px);
+    max-width: none;
   }
   .hero__bike {
-    position: relative;
-    top: auto;
-    right: auto;
+    order: 2;
+    height: min(42vh, 340px);
     width: 100%;
-    margin: 0 0 8px;
   }
 }
 
