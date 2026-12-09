@@ -1,348 +1,878 @@
 <template>
   <PageHeader eyebrow="Tool · Side by side" title="Compare bikes">
-    <template #lead>Pick 2–3 bikes from the catalogue. Add your <router-link to="/body-measurements">body measurements</router-link>
-      (no account needed) to see how each one fits you.</template>
+    <template #lead>
+      Search any bike, pick its size and put up to three side by side. You can also tap
+      <strong>+ Compare</strong> on any bike in the <router-link to="/bikes">catalogue</router-link>.
+    </template>
   </PageHeader>
-  <div>
 
-    <div class="d-flex flex-wrap gap-2 mb-3">
-      <span v-for="b in selected" :key="b.key" class="badge bg-dark text-white p-2 fw-normal d-inline-flex align-items-center gap-2">
-        {{ b.brand }} {{ b.model }}
-        <select
-          v-if="b.sizes.length > 1"
-          v-model.number="b.id"
-          class="form-select form-select-sm compare-size-select"
-          :aria-label="'Frame size for ' + b.brand + ' ' + b.model"
-        >
-          <option v-for="s in b.sizes" :key="s.id" :value="s.id">Size {{ s.frame_size ?? 'N/A' }}</option>
-        </select>
-        <button type="button" class="btn btn-sm btn-link text-white p-0 text-decoration-none" @click="remove(b.key)">
-          ×
+  <div class="cmp" :style="{ '--cols': cols }">
+    <!-- Column heads: one slot per bike, like a product comparison page -->
+    <div ref="slotsEl" class="cmp-cols cmp-slots">
+      <div v-for="(it, i) in slots" :key="it ? it.brand + it.model : 'empty' + i" class="cmp-slot" :class="{ 'cmp-slot--empty': !it }">
+        <template v-if="it">
+          <button type="button" class="cmp-slot__x" :aria-label="`Remove ${it.brand} ${it.model}`" @click="compare.removeAt(i)">×</button>
+          <div class="cmp-slot__media">
+            <img v-if="it.image_url" :src="it.image_url" :alt="`${it.brand} ${it.model}`" loading="lazy" />
+          </div>
+          <p class="cmp-slot__brand">{{ it.brand }}</p>
+          <h2 class="cmp-slot__model">{{ it.model }}</h2>
+          <p class="cmp-slot__year">{{ yearsLabel(it) || 'Year n/a' }}</p>
+          <div class="cmp-slot__sizes" role="group" :aria-label="`Frame size of ${it.brand} ${it.model}`">
+            <button
+              v-for="s in sizesFor(it)"
+              :key="s.id"
+              type="button"
+              class="cmp-size"
+              :class="{ 'is-on': s.id === it.id, 'is-you': yourSize[keyOf(it)]?.best_id === s.id }"
+              :aria-pressed="s.id === it.id"
+              :title="yourSize[keyOf(it)]?.best_id === s.id ? 'Your size' : null"
+              @click="compare.setSize(i, s)"
+            >{{ s.frame_size ?? '—' }}</button>
+          </div>
+          <p v-if="yourSize[keyOf(it)]?.best_id" class="cmp-slot__you">
+            <span class="cmp-dot" aria-hidden="true" /> Your size: {{ yourSize[keyOf(it)].best_size }}
+          </p>
+          <button type="button" class="cmp-slot__change" @click="openSearch(i)">Change bike</button>
+        </template>
+        <button v-else type="button" class="cmp-add" @click="openSearch(i)">
+          <span class="cmp-add__plus" aria-hidden="true">+</span>
+          <span class="cmp-add__text">{{ compare.count === 0 && i === 0 ? 'Choose a bike' : 'Add a bike' }}</span>
+          <span class="cmp-add__hint">Search by brand, model or year</span>
         </button>
-      </span>
+      </div>
     </div>
 
-    <div class="card mb-3">
-      <div class="card-body">
-        <p class="small text-secondary mb-2">Add from catalogue (tap up to 3)</p>
-        <div class="list-group list-group-flush overflow-auto compare-catalog-list">
-          <button
-            v-for="b in catalogue"
-            :key="b.id"
-            type="button"
-            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-2 text-start"
-            :class="{ 'compare-catalog-picked': isPicked(b) }"
-            :aria-pressed="isPicked(b)"
-            @click="togglePick(b)"
-          >
-            <span>{{ b.brand }} {{ b.model }}</span>
-            <span v-if="isPicked(b)" class="flex-shrink-0 small fw-semibold" aria-hidden="true">✓</span>
-          </button>
+    <!-- Names stay on screen while you scroll the numbers -->
+    <div v-if="showSticky && compare.count" class="cmp-sticky" aria-hidden="true">
+      <div class="cmp-cols" :style="stickyBox">
+        <div v-for="(it, i) in slots" :key="i" class="cmp-sticky__cell">
+          <template v-if="it">
+            <img v-if="it.image_url" :src="it.image_url" alt="" />
+            <span><b>{{ it.brand }}</b> {{ it.model }} · {{ it.frame_size }}</span>
+          </template>
         </div>
       </div>
     </div>
 
-    <button type="button" class="btn btn-primary btn-sm" :disabled="selected.length < 2" @click="runCompare">Compare</button>
+    <div v-if="compare.count === 0" class="cmp-empty">
+      <p class="cmp-empty__title">Start with any bike</p>
+      <p class="mb-3">Type a name like “Tarmac SL8”, “Canyon 2024” or “gravel”, then tap a frame size.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <button v-for="q in starters" :key="q.label" type="button" class="cmp-starter" @click="startWith(q)">{{ q.label }}</button>
+      </div>
+    </div>
+
+    <p v-else-if="compare.count === 1" class="cmp-hint">Add one or two more bikes to see the differences.</p>
 
     <div v-if="err" class="alert alert-danger mt-3">{{ err }}</div>
 
-    <div v-if="result" class="mt-4">
-      <div class="row g-3 mb-4">
-        <div v-for="bike in result.bikes" :key="bike.id" class="col-md-4 min-w-0">
-          <div class="card comparison-card h-100 overflow-hidden">
-            <div class="ratio ratio-4x3 bg-white border-bottom overflow-hidden">
-              <div v-if="bike.image_url" class="compare-thumb-frame">
-                <img :src="bike.image_url" :alt="bike.brand + ' ' + bike.model" class="compare-thumb" loading="lazy" decoding="async" />
-              </div>
-            </div>
-            <div class="card-body">
-              <p class="small text-secondary text-uppercase mb-1">{{ bike.category }}</p>
-              <h2 class="h5 card-title">{{ bike.brand }} {{ bike.model }}</h2>
-              <p class="small text-secondary mb-1">Size {{ bike.frame_size ?? 'N/A' }}</p>
-              <ShopLinks v-if="bike.offers?.length" :offers="bike.offers" source="compare" class="mb-2" />
-              <router-link :to="bikePath(bike)" class="small">View details →</router-link>
-            </div>
+    <template v-if="bikes.length">
+      <!-- Plain-language summary of what changes against the first bike -->
+      <section v-if="summaries.length" class="cmp-section">
+        <h3 class="cmp-h">What changes</h3>
+        <div class="cmp-cols">
+          <div v-for="(s, i) in summaryCols" :key="i" class="cmp-cell cmp-cell--text">
+            <template v-if="i === 0 && bikes[0]">
+              <p class="cmp-muted mb-0">The reference. Every difference is measured from this bike.</p>
+            </template>
+            <ul v-else-if="s && s.length" class="cmp-summary">
+              <li v-for="line in s" :key="line">{{ line }}</li>
+            </ul>
+            <p v-else-if="s" class="cmp-muted mb-0">Almost the same fit and handling as the first bike.</p>
           </div>
         </div>
-      </div>
-
-      <section class="mb-4">
-        <h2 class="h6 text-uppercase text-secondary mb-2">Overlay</h2>
-        <GeometryOverlay
-          :bikes="result.bikes.map((b) => ({ ...b, label: `${b.brand} ${b.model} ${b.frame_size ?? ''}`.trim() }))"
-        />
       </section>
 
-      <div class="table-responsive border mb-4">
-        <table class="table table-bordered mb-0">
-          <thead>
-            <tr>
-              <th scope="col">Specification</th>
-              <th v-for="bike in result.bikes" :key="bike.id" scope="col" class="text-nowrap">
-                {{ bike.brand }} {{ bike.model }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in specRows" :key="row.key">
-              <th scope="row">{{ row.label }}</th>
-              <td v-for="bike in result.bikes" :key="bike.id + row.key">{{ formatSpec(bike[row.key], row.key) }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <section v-if="bikes.length >= 1" class="cmp-section">
+        <h3 class="cmp-h">Frames on top of each other</h3>
+        <GeometryOverlay :bikes="bikes.map((b) => ({ ...b, label: `${b.brand} ${b.model} ${b.frame_size ?? ''}`.trim() }))" />
+      </section>
 
-      <div
-        v-if="result.differences && Object.keys(result.differences).length > 0"
-        class="alert alert-secondary small mb-4"
-      >
-        <strong class="d-block mb-1">Difference (first bike − second)</strong>
-        <span class="me-3">Δ Stack: {{ formatDiff(result.differences.stack_mm, 'mm') }}</span>
-        <span class="me-3">Δ Reach: {{ formatDiff(result.differences.reach_mm, 'mm') }}</span>
-        <span class="me-3">Δ Head: {{ formatDiff(result.differences.head_tube_angle, 'deg') }}</span>
-        <span>Δ Seat: {{ formatDiff(result.differences.seat_tube_angle, 'deg') }}</span>
-      </div>
-
-      <div v-if="result.fit_hint && !result.fit_analysis" class="alert alert-info small mb-0">{{ result.fit_hint }}</div>
-
-      <div v-if="result.fit_analysis" class="card mt-3">
-        <div class="card-body">
-          <h3 class="h6">How each bike fits you</h3>
-          <div class="row small g-3">
-            <div v-for="f in result.fit_analysis.bikes" :key="f.bike_id" class="col-md-4">
-              <div class="border p-3 h-100" :class="{ 'compare-best-fit': f.bike_id === result.fit_analysis.best_fit_bike_id }">
-                <p class="fw-medium mb-2">{{ bikeLabel(f.bike_id) }}</p>
-                <p class="mb-2 d-flex align-items-center gap-2 flex-wrap">
-                  <FitVerdict :verdict="f.verdict" />
-                  <span v-if="f.fit_score !== null" class="ranking-badge">{{ formatScore(f.fit_score) }}</span>
-                  <span v-if="f.bike_id === result.fit_analysis.best_fit_bike_id" class="small fw-semibold">Best fit</span>
-                </p>
-                <ul v-if="f.reasons?.length" class="mb-0 ps-3 text-secondary">
-                  <li v-for="(reason, i) in f.reasons" :key="i">{{ reason }}</li>
-                </ul>
-                <dl v-if="f.setup" class="row mb-0 mt-2 pt-2 border-top">
-                  <dt class="col-7">Stem</dt>
-                  <dd class="col-5 mb-1">{{ f.setup.stem_mm }} mm</dd>
-                  <dt class="col-7">Spacers</dt>
-                  <dd class="col-5 mb-1">{{ f.setup.spacers_mm }} mm</dd>
-                  <dt class="col-7">Saddle height</dt>
-                  <dd class="col-5 mb-1">{{ f.setup.saddle_height_mm }} mm</dd>
-                  <dt class="col-7">Bar width</dt>
-                  <dd class="col-5 mb-1">{{ f.setup.bar_width_mm }} mm</dd>
-                  <template v-if="f.setup.saddle_setback_mm != null">
-                    <dt class="col-7">Saddle setback</dt>
-                    <dd class="col-5 mb-1">{{ f.setup.saddle_setback_mm }} mm</dd>
-                  </template>
-                  <dt class="col-7">Crank length</dt>
-                  <dd class="col-5 mb-0">{{ f.setup.crank_length_mm }} mm</dd>
-                </dl>
+      <section class="cmp-section">
+        <div class="cmp-tablehead">
+          <h3 class="cmp-h mb-0">Geometry</h3>
+          <label v-if="bikes.length > 1" class="cmp-toggle">
+            <input v-model="onlyDiff" type="checkbox" /> Only show differences
+          </label>
+        </div>
+        <div v-for="grp in groups" :key="grp.id" class="cmp-group">
+          <p class="cmp-group__title">{{ grp.title }} <span>{{ grp.blurb }}</span></p>
+          <div v-for="row in grp.rows" :key="row.key" class="cmp-row">
+            <p class="cmp-row__label" :title="row.help">
+              {{ row.label }}<template v-if="row.unit"> <span>{{ row.unit }}</span></template>
+            </p>
+            <div class="cmp-cols">
+              <div v-for="(c, i) in row.cells" :key="i" class="cmp-cell">
+                <template v-if="c">
+                  <span class="cmp-num" :class="{ 'is-calc': c.calc, 'is-empty': c.v === null }">{{ formatValue(c.v, row) }}</span>
+                  <span v-if="c.delta" class="cmp-delta" :class="c.deltaClass">{{ c.delta }}</span>
+                </template>
               </div>
             </div>
           </div>
-          <FitDisclaimer class="mt-3" />
-          <p v-if="result.fit_analysis.upgrade_hint" class="small text-secondary mb-0 mt-3">
-            {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">See the report</router-link>
-          </p>
         </div>
-      </div>
-    </div>
+        <p v-if="!groups.length" class="cmp-muted">These bikes have the same numbers in every published row.</p>
+        <p class="cmp-legend">
+          <span class="cmp-num is-calc">58.2</span> calculated by Ride Lab from the brand's numbers ·
+          <span class="cmp-delta">+12</span> difference from the first bike · — not published
+        </p>
+      </section>
+
+      <section class="cmp-section">
+        <h3 class="cmp-h">How it fits you</h3>
+        <div v-if="fitById" class="cmp-cols">
+          <div v-for="(b, i) in bikeCols" :key="i" class="cmp-cell cmp-cell--text">
+            <template v-if="b && fitById[b.id]">
+              <p class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                <FitVerdict :verdict="fitById[b.id].verdict" />
+                <span v-if="b.id === result.fit_analysis.best_fit_bike_id && bikes.length > 1" class="cmp-best">Best fit</span>
+              </p>
+              <ul v-if="fitById[b.id].reasons?.length" class="cmp-reasons">
+                <li v-for="(r, k) in fitById[b.id].reasons" :key="k">{{ r }}</li>
+              </ul>
+              <dl v-if="fitById[b.id].setup" class="cmp-setup">
+                <div><dt>Stem</dt><dd>{{ fitById[b.id].setup.stem_mm }} mm</dd></div>
+                <div><dt>Spacers</dt><dd>{{ fitById[b.id].setup.spacers_mm }} mm</dd></div>
+                <div><dt>Saddle height</dt><dd>{{ fitById[b.id].setup.saddle_height_mm }} mm</dd></div>
+                <div><dt>Bar width</dt><dd>{{ fitById[b.id].setup.bar_width_mm }} mm</dd></div>
+                <div v-if="fitById[b.id].setup.saddle_setback_mm != null"><dt>Setback</dt><dd>{{ fitById[b.id].setup.saddle_setback_mm }} mm</dd></div>
+                <div><dt>Crank</dt><dd>{{ fitById[b.id].setup.crank_length_mm }} mm</dd></div>
+              </dl>
+            </template>
+          </div>
+        </div>
+        <div v-else class="cmp-fitcta">
+          <p class="mb-2">Add your height and inseam to see which bike and size fits you best, and to mark your size on each bike.</p>
+          <router-link to="/body-measurements" class="btn btn-accent btn-sm">Add my measurements</router-link>
+          <span class="small text-secondary ms-2">No account needed.</span>
+        </div>
+        <FitDisclaimer v-if="fitById" class="mt-3" />
+        <p v-if="result?.fit_analysis?.upgrade_hint" class="small text-secondary mb-0 mt-2">
+          {{ result.fit_analysis.upgrade_hint }} <router-link to="/premium">See the report</router-link>
+        </p>
+      </section>
+
+      <section class="cmp-section">
+        <h3 class="cmp-h">Where to buy</h3>
+        <div class="cmp-cols">
+          <div v-for="(b, i) in bikeCols" :key="i" class="cmp-cell cmp-cell--text">
+            <template v-if="b">
+              <ShopLinks v-if="b.offers?.length" :offers="b.offers" source="compare" class="mb-2" />
+              <p v-else class="cmp-muted small">No shop link yet.</p>
+              <router-link :to="bikePath(b)" class="cmp-link">Full geometry and sizes →</router-link>
+            </template>
+          </div>
+        </div>
+      </section>
+    </template>
   </div>
+
+  <BikeSearchPanel
+    :open="searchOpen"
+    :title="targetSlot < compare.count ? 'Change bike ' + (targetSlot + 1) : 'Choose bike ' + (targetSlot + 1)"
+    :initial="searchSeed"
+    @close="searchOpen = false"
+    @pick="onPick"
+  />
 </template>
 
 <script setup>
 import { bikePath } from '@/utils/seo'
-import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import api from '@/api/client'
+import PageHeader from '@/components/PageHeader.vue'
 import ShopLinks from '@/components/ShopLinks.vue'
 import FitVerdict from '@/components/FitVerdict.vue'
 import GeometryOverlay from '@/components/GeometryOverlay.vue'
 import FitDisclaimer from '@/components/FitDisclaimer.vue'
+import BikeSearchPanel from '@/components/BikeSearchPanel.vue'
 import { useAuthStore } from '@/stores/auth'
+import { COMPARE_MAX, useCompareStore } from '@/stores/compare'
 import { loadGuestMeasurements, measurementParams } from '@/utils/measurements'
+import { cellValue, derived, formatValue, GEOMETRY_GROUPS, num } from '@/utils/geometry'
+import { loadLookup, yearsLabel } from '@/utils/bikeSearch'
+import { track } from '@/utils/track'
 
 const auth = useAuthStore()
+const compare = useCompareStore()
 const route = useRoute()
+const router = useRouter()
 
-const SPEC_KEYS = [
-  { key: 'stack_mm', label: 'Stack (mm)' },
-  { key: 'reach_mm', label: 'Reach (mm)' },
-  { key: 'head_tube_angle', label: 'Head angle (°)' },
-  { key: 'seat_tube_angle', label: 'Seat angle (°)' },
-  { key: 'chainstay_length_mm', label: 'Chainstay (mm)' },
-  { key: 'wheelbase_mm', label: 'Wheelbase (mm)' },
-]
-
-const catalogue = ref([])
-const selected = ref([])
 const result = ref(null)
 const err = ref('')
-
-const specRows = computed(() => SPEC_KEYS)
-
-function bikeLabel(id) {
-  const b = result.value?.bikes?.find((x) => x.id === id)
-  return b ? `${b.brand} ${b.model} (size ${b.frame_size ?? 'N/A'})` : ''
+const lookup = ref([])
+const yourSize = ref({})
+const onlyDiff = ref(false)
+const searchOpen = ref(false)
+const searchSeed = ref('')
+const targetSlot = ref(0)
+const slotsEl = ref(null)
+const showSticky = ref(false)
+/** Lines the sticky names up with the columns below. */
+const stickyBox = ref({})
+function measureSticky() {
+  const r = slotsEl.value?.getBoundingClientRect()
+  if (r) stickyBox.value = { marginLeft: `${r.left}px`, width: `${r.width}px` }
 }
 
+const starters = [
+  { label: 'Specialized Tarmac', q: 'tarmac' },
+  { label: 'Canyon Aeroad', q: 'aeroad' },
+  { label: 'Trek Madone', q: 'madone' },
+  { label: 'Endurance bikes', q: 'endurance' },
+  { label: 'Gravel bikes', q: 'gravel' },
+]
+
+const keyOf = (b) => `${b.brand}|${b.model}`
+
+/** Filled columns plus one empty "Add a bike" column while there is room. */
+const cols = computed(() => Math.min(COMPARE_MAX, Math.max(2, compare.count + (compare.count < COMPARE_MAX ? 1 : 0))))
+const slots = computed(() => Array.from({ length: cols.value }, (_, i) => compare.items[i] ?? null))
+
+/** Result bikes in tray order (the API answer can lag one change behind). */
+const bikes = computed(() => {
+  const byId = new Map((result.value?.bikes ?? []).map((b) => [Number(b.id), b]))
+  return compare.items.map((it) => byId.get(it.id)).filter(Boolean)
+})
+const bikeCols = computed(() => slots.value.map((it) => (it ? (result.value?.bikes ?? []).find((b) => Number(b.id) === it.id) ?? null : null)))
+
+function sizesFor(it) {
+  const m = lookup.value.find((x) => x.brand === it.brand && x.model === it.model)
+  return m?.sizes ?? [{ id: it.id, frame_size: it.frame_size }]
+}
+
+const fitById = computed(() => {
+  const list = result.value?.fit_analysis?.bikes
+  if (!list) return null
+  return Object.fromEntries(list.map((f) => [Number(f.bike_id), f]))
+})
+
+/* ---------- geometry rows ---------- */
+const EPS = { '°': 0.05, mm: 0.5, '': 0.005 }
+const groups = computed(() => {
+  const cells = bikeCols.value.map((b) => (b ? { b, d: derived(b) } : null))
+  const first = cells[0]
+  return GEOMETRY_GROUPS.map((grp) => ({
+    ...grp,
+    rows: grp.rows
+      .map((row) => {
+        const vals = cells.map((c) => (c ? cellValue(c.b, row, c.d) : null))
+        const base = vals[0]?.v ?? null
+        const rowCells = vals.map((c, i) => {
+          if (!c) return null
+          let delta = ''
+          let deltaClass = ''
+          if (i > 0 && base !== null && c.v !== null) {
+            const dv = c.v - base
+            const shown = row.digits ? Number(dv.toFixed(Math.min(row.digits, 1))) : Math.round(dv)
+            if (Math.abs(dv) > (EPS[row.unit] ?? 0.5) && shown !== 0) {
+              delta = (shown > 0 ? '+' : '−') + Math.abs(shown)
+              deltaClass = 'is-diff'
+            } else {
+              delta = '='
+              deltaClass = 'is-same'
+            }
+          }
+          return { ...c, delta, deltaClass }
+        })
+        const present = vals.filter((c) => c && c.v !== null)
+        const differs = present.length > 1 && present.some((c) => Math.abs(c.v - present[0].v) > (EPS[row.unit] ?? 0.5))
+        return { ...row, cells: rowCells, hasData: present.length > 0, differs }
+      })
+      .filter((r) => r.hasData && (!onlyDiff.value || r.differs)),
+  })).filter((g) => g.rows.length)
+})
+
+/* ---------- plain-language differences against bike 1 ---------- */
+function mm(v) {
+  return `${Math.abs(Math.round(v))} mm`
+}
+function summarise(a, b) {
+  const out = []
+  const da = derived(a)
+  const db = derived(b)
+  const val = (bike, d, k) => num(bike[k]) ?? d[k] ?? null
+  const dStack = val(b, db, 'stack_mm') !== null && val(a, da, 'stack_mm') !== null ? val(b, db, 'stack_mm') - val(a, da, 'stack_mm') : null
+  const dReach = val(b, db, 'reach_mm') !== null && val(a, da, 'reach_mm') !== null ? val(b, db, 'reach_mm') - val(a, da, 'reach_mm') : null
+  const front = []
+  if (dStack !== null && Math.abs(dStack) >= 5) front.push(`${mm(dStack)} ${dStack > 0 ? 'higher' : 'lower'}`)
+  if (dReach !== null && Math.abs(dReach) >= 4) front.push(`${mm(dReach)} ${dReach > 0 ? 'further away' : 'closer'}`)
+  if (front.length) out.push(`Bars sit ${front.join(' and ')}${dStack !== null && dStack < -4 && (dReach ?? 0) > 3 ? ', a lower, more stretched position' : dStack !== null && dStack > 4 && (dReach ?? 0) < -3 ? ', a more upright position' : ''}.`)
+  else if (dStack !== null && dReach !== null) out.push('Bars end up in almost the same place.')
+  const tA = val(a, da, 'trail_mm')
+  const tB = val(b, db, 'trail_mm')
+  if (tA !== null && tB !== null && Math.abs(tB - tA) >= 3) out.push(`Steering is ${tB > tA ? 'calmer' : 'quicker'} (trail ${Math.round(tB)} vs ${Math.round(tA)} mm).`)
+  const wA = val(a, da, 'wheelbase_mm')
+  const wB = val(b, db, 'wheelbase_mm')
+  if (wA !== null && wB !== null && Math.abs(wB - wA) >= 10) out.push(`Wheelbase ${mm(wB - wA)} ${wB > wA ? 'longer, more stable' : 'shorter, more agile'}.`)
+  const cA = num(a.tyre_max_mm)
+  const cB = num(b.tyre_max_mm)
+  if (cA !== null && cB !== null && Math.abs(cB - cA) >= 2) out.push(`Fits tyres ${mm(cB - cA)} ${cB > cA ? 'wider' : 'narrower'} (${cB} vs ${cA} mm).`)
+  return out
+}
+const summaryCols = computed(() => {
+  const bc = bikeCols.value
+  if (!bc[0]) return []
+  return bc.map((b, i) => (i === 0 ? [] : b ? summarise(bc[0], b) : null))
+})
+const summaries = computed(() => (bikes.value.length > 1 ? summaryCols.value : []))
+
+/* ---------- data loading ---------- */
+let reqSeq = 0
+async function fetchData() {
+  const ids = compare.ids
+  err.value = ''
+  if (!ids.length) {
+    result.value = null
+    return
+  }
+  const seq = ++reqSeq
+  try {
+    let data
+    if (ids.length === 1) {
+      ;({ data } = await api.get(`/api/bikes/${ids[0]}`))
+      data = { bikes: [data] }
+    } else {
+      // Guests send the measurements kept in this browser so they also see how each bike fits.
+      const local = auth.user ? null : loadGuestMeasurements()
+      ;({ data } = await api.get('/api/compare', { params: { ids: ids.join(','), ...measurementParams(local) } }))
+    }
+    if (seq === reqSeq) result.value = data
+  } catch (e) {
+    if (seq === reqSeq) err.value = e.response?.data?.error || 'Could not load these bikes. Try again.'
+  }
+}
+
+/** The size that fits the rider, per model; switches bikes added without a size choice to it. */
+async function loadYourSizes() {
+  const local = loadGuestMeasurements()
+  if (!auth.user && !local) return
+  for (const [i, it] of compare.items.entries()) {
+    const key = keyOf(it)
+    if (!(key in yourSize.value)) {
+      yourSize.value[key] = null
+      try {
+        let data
+        try {
+          if (!auth.user) throw Object.assign(new Error('guest'), { response: { status: 404 } })
+          ;({ data } = await api.get(`/api/fit/bike/${it.id}`))
+        } catch (e) {
+          if (e.response?.status !== 404 || !local) throw e
+          ;({ data } = await api.post(`/api/fit/bike/${it.id}`, measurementParams(local)))
+        }
+        yourSize.value[key] = data.data?.best_id ? { best_id: Number(data.data.best_id), best_size: data.data.best_size } : null
+      } catch {
+        yourSize.value[key] = null
+      }
+    }
+    const ys = yourSize.value[key]
+    const live = compare.items[i]
+    if (ys && live && live.auto && keyOf(live) === key && live.id !== ys.best_id) {
+      compare.setSize(i, { id: ys.best_id, frame_size: ys.best_size })
+    }
+  }
+}
+
+watch(
+  () => compare.ids.join(','),
+  (ids) => {
+    const q = ids ? { ids } : {}
+    if ((route.query.ids ?? '') !== (ids || '')) router.replace({ query: q })
+    fetchData()
+    loadYourSizes()
+  },
+)
+
+function openSearch(i) {
+  targetSlot.value = Math.min(i, compare.count)
+  searchSeed.value = ''
+  searchOpen.value = true
+}
+function startWith(q) {
+  targetSlot.value = 0
+  searchSeed.value = q.q
+  searchOpen.value = true
+}
+function onPick({ model, size }) {
+  compare.add({ ...model, id: size.id, frame_size: size.frame_size }, targetSlot.value)
+  track('compare_add', { from: 'search' })
+  searchOpen.value = false
+}
+
+let observer = null
 onMounted(async () => {
-  const { data } = await api.get('/api/bikes', { params: { per_page: 24, unique_model: 1 } })
-  catalogue.value = data.data
-  // /compare?ids=12,34 (links from the size guides): pick those sizes and compare straight away.
+  // /compare?ids=12,34 (shared links, size guides): those bikes replace the tray.
   const ids = String(route.query.ids ?? '')
     .split(',')
     .map((x) => parseInt(x, 10))
     .filter((x) => Number.isFinite(x) && x > 0)
-    .slice(0, 3)
-  if (ids.length < 2) return
-  for (const id of ids) {
-    try {
-      const { data: b } = await api.get(`/api/bikes/${id}`)
-      const key = modelKey(b)
-      if (selected.value.some((x) => x.key === key)) continue
-      selected.value.push({ key, brand: b.brand, model: b.model, id: b.id, sizes: [] })
-      loadSizes(key)
-    } catch {
-      /* skip unknown ids */
+    .slice(0, COMPARE_MAX)
+  if (ids.length && ids.join(',') !== compare.ids.join(',')) {
+    const items = []
+    for (const id of ids) {
+      try {
+        const { data: b } = await api.get(`/api/bikes/${id}`)
+        if (!items.some((x) => keyOf(x) === keyOf(b))) {
+          items.push({ id: Number(b.id), brand: b.brand, model: b.model, year: b.year, year_to: b.year_to, frame_size: b.frame_size, image_url: b.image_url, auto: false })
+        }
+      } catch {
+        /* skip unknown ids */
+      }
     }
+    if (items.length) compare.replace(items)
+  } else if (!ids.length && compare.count) {
+    router.replace({ query: { ids: compare.ids.join(',') } })
   }
-  if (selected.value.length >= 2) runCompare()
-})
-
-const modelKey = (b) => `${b.brand}|${b.model}`
-
-function isPicked(b) {
-  return selected.value.some((x) => x.key === modelKey(b))
-}
-
-/** Picking a model starts with its first size; the frame size can then be changed in the chip. */
-function togglePick(b) {
-  const key = modelKey(b)
-  const i = selected.value.findIndex((x) => x.key === key)
-  if (i >= 0) {
-    selected.value.splice(i, 1)
-    return
-  }
-  if (selected.value.length >= 3) return
-  selected.value.push({ key, brand: b.brand, model: b.model, id: b.id, sizes: [] })
-  loadSizes(key)
-}
-
-async function loadSizes(key) {
-  const item = selected.value.find((x) => x.key === key)
-  if (!item) return
-  try {
-    const { data } = await api.get('/api/bikes', {
-      params: { brand: item.brand, model: item.model, per_page: 50, sort: 'id', order: 'ASC' },
+  fetchData()
+  loadYourSizes()
+  loadLookup()
+    .then((m) => (lookup.value = m))
+    .catch(() => {})
+  if ('IntersectionObserver' in window && slotsEl.value) {
+    observer = new IntersectionObserver(([e]) => {
+      showSticky.value = !e.isIntersecting && e.boundingClientRect.top < 0
+      if (showSticky.value) measureSticky()
     })
-    const rows = Array.isArray(data.data) ? data.data : []
-    const live = selected.value.find((x) => x.key === key)
-    if (live) live.sizes = rows.map((r) => ({ id: r.id, frame_size: r.frame_size }))
-  } catch {
-    /* size picker is optional; compare still works with the first size */
+    observer.observe(slotsEl.value)
   }
-}
-
-function remove(key) {
-  selected.value = selected.value.filter((x) => x.key !== key)
-}
-
-function formatSpec(v, key) {
-  if (v === null || v === undefined) return 'N/A'
-  const n = Number(v)
-  if (!Number.isFinite(n)) return String(v)
-  if (key === 'head_tube_angle' || key === 'seat_tube_angle') return n.toFixed(1)
-  if (key === 'stack_mm' || key === 'reach_mm' || key === 'chainstay_length_mm' || key === 'wheelbase_mm') {
-    return String(Math.round(n))
-  }
-  return String(v)
-}
-
-/** kind: mm = integer mm; deg = one decimal for angle deltas */
-function formatDiff(v, kind) {
-  if (v === null || v === undefined) return 'N/A'
-  let n = Number(v)
-  if (!Number.isFinite(n)) return 'N/A'
-  if (kind === 'mm') {
-    n = Math.round(n)
-    if (n === 0) return '0 mm'
-    return (n > 0 ? `+${n}` : String(n)) + ' mm'
-  }
-  n = Math.round(n * 10) / 10
-  if (n === 0 || Object.is(n, -0)) return '0°'
-  const s = n.toFixed(1)
-  return (n > 0 ? `+${s}` : s) + '°'
-}
-
-function formatScore(v) {
-  if (v === null || v === undefined) return '—'
-  const n = Number(v)
-  if (!Number.isFinite(n)) return '—'
-  return String(Math.round(n))
-}
-
-async function runCompare() {
-  err.value = ''
-  result.value = null
-  const ids = selected.value.map((x) => x.id).join(',')
-  try {
-    // Guests send the measurements kept in this browser so they also see how each bike fits.
-    const local = auth.user ? null : loadGuestMeasurements()
-    const { data } = await api.get('/api/compare', { params: { ids, ...measurementParams(local) } })
-    result.value = data
-  } catch (e) {
-    err.value = e.response?.data?.error || 'Compare failed'
-  }
-}
+})
+window.addEventListener('resize', measureSticky)
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  window.removeEventListener('resize', measureSticky)
+})
 </script>
 
 <style scoped>
-.compare-best-fit {
-  border-color: var(--text-dark) !important;
-  border-width: 2px !important;
+.cmp {
+  --cols: 3;
+  --gap: clamp(8px, 2vw, 24px);
 }
-.compare-size-select {
-  width: auto;
-  min-width: 6.5rem;
-  padding-top: 0.1rem;
-  padding-bottom: 0.1rem;
+.cmp-cols {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gap);
 }
-.compare-catalog-list {
-  max-height: min(50vh, 22rem);
+
+/* ----- slots ----- */
+.cmp-slots {
+  margin-bottom: 8px;
 }
-/* Picked rows: match dark badges / Compare button (no Bootstrap primary blue) */
-.list-group-item.compare-catalog-picked {
-  background-color: #212529;
-  color: #fff;
-  border-color: rgba(0, 0, 0, 0.08);
+.cmp-slot {
+  position: relative;
+  text-align: center;
+  min-width: 0;
+  padding-bottom: 8px;
 }
-.list-group-item.compare-catalog-picked:hover,
-.list-group-item.compare-catalog-picked:focus {
-  background-color: #343a40;
-  color: #fff;
-}
-.list-group-item.compare-catalog-picked:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
-  z-index: 1;
-}
-.compare-thumb-frame {
+.cmp-slot__x {
   position: absolute;
-  inset: 0;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rl-line);
+  background: var(--rl-paper);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.cmp-slot__x:hover {
+  border-color: var(--rl-ink);
+}
+.cmp-slot__media {
+  aspect-ratio: 16 / 10;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  box-sizing: border-box;
-  overflow: hidden;
-  background: #fff;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rl-line);
 }
-.compare-thumb {
+.cmp-slot__media img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
   object-fit: contain;
-  object-position: center;
-  display: block;
+}
+.cmp-slot__brand {
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rl-muted-2);
+  margin: 0;
+}
+.cmp-slot__model {
+  font-family: var(--rl-font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2.6vw, 1.9rem);
+  line-height: 1;
+  margin: 2px 0 4px;
+  overflow-wrap: anywhere;
+}
+.cmp-slot__year {
+  font-size: 0.85rem;
+  color: var(--rl-muted-2);
+  margin-bottom: 10px;
+}
+.cmp-slot__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.cmp-size {
+  position: relative;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--rl-line);
+  background: var(--rl-paper);
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+}
+.cmp-size:hover {
+  border-color: var(--rl-ink);
+}
+.cmp-size.is-on {
+  background: var(--rl-ink);
+  border-color: var(--rl-ink);
+  color: var(--rl-accent);
+}
+.cmp-size.is-you::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rl-accent);
+  border: 1px solid var(--rl-ink);
+}
+.cmp-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rl-accent);
+  border: 1px solid var(--rl-ink);
+  vertical-align: 1px;
+}
+.cmp-slot__you {
+  font-size: 0.8rem;
+  margin: 8px 0 0;
+}
+.cmp-slot__change {
+  margin-top: 8px;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cmp-add {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border: 2px dashed var(--rl-line);
+  background: var(--rl-mist);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 8px;
+  transition: border-color 0.15s;
+}
+.cmp-add:hover,
+.cmp-add:focus-visible {
+  border-color: var(--rl-ink);
+}
+.cmp-add__plus {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--rl-ink);
+  color: var(--rl-accent);
+  font-size: 2rem;
+  line-height: 1;
+}
+.cmp-add__text {
+  font-family: var(--rl-font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.3rem;
+}
+.cmp-add__hint {
+  font-size: 0.8rem;
+  color: var(--rl-muted-2);
+}
+
+/* ----- sticky names ----- */
+.cmp-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--rl-night);
+  color: var(--rl-on-dark);
+  border-bottom: 2px solid var(--rl-accent);
+  padding: 8px 0;
+}
+.cmp-sticky > .cmp-cols {
+  position: relative;
+}
+.cmp-cell--text :deep(.fit-verdict) {
+  white-space: normal;
+  max-width: 100%;
+}
+.cmp-sticky__cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+.cmp-sticky__cell img {
+  width: 48px;
+  height: 30px;
+  object-fit: contain;
+  background: #fff;
+  flex-shrink: 0;
+}
+.cmp-sticky__cell span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----- sections ----- */
+.cmp-empty {
+  border: 1px solid var(--rl-line);
+  padding: 20px;
+  margin-top: 16px;
+}
+.cmp-empty__title {
+  font-family: var(--rl-font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+.cmp-starter {
+  border: 1px solid var(--rl-ink);
+  background: var(--rl-paper);
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+.cmp-starter:hover {
+  background: var(--rl-accent);
+}
+.cmp-hint {
+  text-align: center;
+  color: var(--rl-muted-2);
+  margin: 16px 0 0;
+}
+.cmp-section {
+  margin-top: 40px;
+}
+.cmp-h {
+  font-family: var(--rl-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-bottom: 2px solid var(--rl-ink);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.cmp-tablehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 2px solid var(--rl-ink);
+  padding-bottom: 8px;
+}
+.cmp-tablehead .cmp-h {
+  border: 0;
+  padding: 0;
+}
+.cmp-toggle {
+  font-size: 0.85rem;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+.cmp-toggle input {
+  accent-color: var(--rl-ink);
+  width: 16px;
+  height: 16px;
+}
+.cmp-group {
+  margin-top: 20px;
+}
+.cmp-group__title {
+  font-family: var(--rl-font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  margin-bottom: 0;
+}
+.cmp-group__title span {
+  font-family: var(--rl-font-body);
+  font-style: normal;
+  font-weight: 400;
+  text-transform: none;
+  font-size: 0.85rem;
+  color: var(--rl-muted-2);
+  margin-left: 6px;
+}
+/* Apple-style rows: label across the top, one value per bike below it */
+.cmp-row {
+  border-bottom: 1px solid var(--rl-line);
+  padding: 10px 0 12px;
+}
+.cmp-row__label {
+  font-size: 0.8rem;
+  color: var(--rl-muted-2);
+  margin-bottom: 4px;
+  text-align: center;
+}
+.cmp-row__label span {
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+}
+.cmp-cell {
+  text-align: center;
+  min-width: 0;
+}
+.cmp-cell--text {
+  text-align: left;
+  font-size: 0.9rem;
+}
+.cmp-num {
+  font-family: var(--rl-font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.1;
+}
+.cmp-num.is-calc {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.cmp-num.is-empty {
+  color: var(--rl-line);
+}
+.cmp-delta {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  vertical-align: 4px;
+  background: var(--rl-mist);
+}
+.cmp-delta.is-diff {
+  background: var(--rl-accent);
+  color: var(--rl-ink);
+}
+.cmp-delta.is-same {
+  color: var(--rl-muted-2);
+  background: transparent;
+}
+.cmp-legend {
+  font-size: 0.8rem;
+  color: var(--rl-muted-2);
+  margin-top: 12px;
+}
+.cmp-legend .cmp-num {
+  font-size: 0.95rem;
+}
+.cmp-muted {
+  color: var(--rl-muted-2);
+}
+.cmp-summary {
+  padding-left: 1.1em;
+  margin: 0;
+}
+.cmp-summary li + li {
+  margin-top: 4px;
+}
+.cmp-best {
+  font-family: var(--rl-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  background: var(--rl-ink);
+  color: var(--rl-accent);
+  padding: 2px 6px;
+}
+.cmp-reasons {
+  padding-left: 1.1em;
+  color: var(--rl-muted);
+  font-size: 0.85rem;
+}
+.cmp-setup {
+  margin: 8px 0 0;
+  border-top: 1px solid var(--rl-line);
+  padding-top: 8px;
+  font-size: 0.85rem;
+}
+.cmp-setup div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cmp-setup dt {
+  font-weight: 400;
+  color: var(--rl-muted-2);
+}
+.cmp-setup dd {
+  margin: 0;
+  font-family: var(--rl-font-mono);
+}
+.cmp-fitcta {
+  background: var(--rl-mist);
+  padding: 16px 20px;
+}
+.cmp-link {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  .cmp-add {
+    min-height: 180px;
+  }
+  .cmp-add__hint {
+    display: none;
+  }
+  .cmp-size {
+    min-width: 34px;
+    height: 30px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  .cmp-delta {
+    display: block;
+    width: fit-content;
+    margin: 2px auto 0;
+  }
+  .cmp-cell--text {
+    font-size: 0.8rem;
+  }
+  .cmp-sticky__cell img {
+    display: none;
+  }
 }
 </style>

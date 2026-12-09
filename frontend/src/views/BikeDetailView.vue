@@ -60,6 +60,12 @@
             <p v-if="hasMultipleSizes" class="small text-secondary mt-2 mb-0">
               Tap a size to update the geometry below.
             </p>
+            <div class="bd-compare">
+              <CompareButton :bike="bike" exact variant="detail" />
+              <router-link v-if="compare.count" :to="{ path: '/compare', query: { ids: compare.ids.join(',') } }" class="bd-compare__open">
+                Open compare ({{ compare.count }}) →
+              </router-link>
+            </div>
           </div>
           <section class="bd-fit" aria-live="polite">
             <span class="bd-label">Your size</span>
@@ -191,6 +197,8 @@ import { cellValue, derived, formatValue, GEOMETRY_GROUPS } from '@/utils/geomet
 import { useAuthStore } from '@/stores/auth'
 import { checkMeasurements, loadGuestMeasurements, measurementParams, saveGuestMeasurements } from '@/utils/measurements'
 import { track } from '@/utils/track'
+import CompareButton from '@/components/CompareButton.vue'
+import { useCompareStore } from '@/stores/compare'
 
 const route = useRoute()
 const router = useRouter()
@@ -219,6 +227,7 @@ const error = ref('')
 const skipLoadingOnce = ref(false)
 
 const auth = useAuthStore()
+const compare = useCompareStore()
 /** Which size of this model fits the visitor: {best_id, best_size, best_verdict, sizes}. */
 const fit = ref(null)
 const fitLoading = ref(false)
@@ -465,6 +474,16 @@ watch([bike, sizeOptions], ([b]) => {
 </script>
 
 <style scoped>
+.bd-compare {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bd-compare__open {
+  font-size: 0.85rem;
+  align-self: flex-end;
+}
 .bd-brand {
   display: block;
   font-size: 0.36em;

@@ -52,25 +52,10 @@ class CompareApiController extends ApiController
         $affiliate = new AffiliateService();
         $bikePayload = [];
         foreach ($bikes as $b) {
-            $bikePayload[] = [
-                'id' => $b->id,
-                'brand' => $b->brand,
-                'model' => $b->model,
-                'category' => $b->category ?? 'road',
-                'year' => $b->year,
-                'frame_size' => $b->frame_size,
-                'stack_mm' => $b->stack_mm,
-                'reach_mm' => $b->reach_mm,
-                'head_tube_angle' => $b->head_tube_angle,
-                'seat_tube_angle' => $b->seat_tube_angle,
-                'chainstay_length_mm' => $b->chainstay_length_mm,
-                'wheelbase_mm' => $b->wheelbase_mm,
-                'image_url' => $b->image_url,
-                'source_url' => $b->source_url,
-                'data_note' => $b->data_note,
-                'checked_on' => $b->checked_on,
+            // Full geometry (same fields as the bike page) so the compare table can show every row.
+            $bikePayload[] = array_merge(BikeResource::toArray($b), [
                 'offers' => $affiliate->offersForModel($b->brand, $b->model, (int) $b->id, 'compare'),
-            ];
+            ]);
         }
 
         $diff = [];

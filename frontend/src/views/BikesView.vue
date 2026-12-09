@@ -105,7 +105,8 @@
         <button v-if="catalog.activeCount" type="button" class="btn btn-outline-dark btn-sm" @click="clearAll">Clear filters</button>
       </div>
       <div v-else class="cat-grid">
-        <router-link v-for="(b, i) in items" :key="b.id" :to="bikePath(b)" class="cat-card">
+        <div v-for="(b, i) in items" :key="b.id" class="cat-cell">
+        <router-link :to="bikePath(b)" class="cat-card">
           <div class="cat-card__media" :class="{ 'cat-card__media--xray': isIllustration(b.image_url) }">
             <span class="cat-card__index">{{ String((meta?.page - 1 || 0) * 24 + i + 1).padStart(3, '0') }}</span>
             <img v-if="cardPhoto(b)" :src="cardPhoto(b)" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" />
@@ -136,6 +137,8 @@
             <span class="cat-card__more">View geometry <span aria-hidden="true">→</span></span>
           </div>
         </router-link>
+        <CompareButton :bike="b" class="cat-cell__cmp" />
+        </div>
       </div>
     </template>
 
@@ -164,6 +167,7 @@
 
 <script setup>
 import BikeRequestForm from '@/components/BikeRequestForm.vue'
+import CompareButton from '@/components/CompareButton.vue'
 import { bikePath } from '@/utils/seo'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -664,6 +668,20 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
   gap: 1px;
   background: var(--rl-line);
   border: 1px solid var(--rl-line);
+}
+.cat-cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.cat-cell > .cat-card {
+  flex: 1;
+}
+.cat-cell__cmp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
 }
 .cat-card {
   display: flex;
