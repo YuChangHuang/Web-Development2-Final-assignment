@@ -54,7 +54,7 @@
             <img
               v-if="item.display_image_url"
               :src="item.display_image_url"
-              :alt="item.nickname || t('rep.bike')"
+              :alt="item.nickname || [item.bike?.brand, item.bike?.model, item.build?.build_name].filter(Boolean).join(' ') || t('rep.bike')"
               class="detail-photo-img"
             />
             <span v-else class="text-secondary">{{ t('mb.noImage') }}</span>

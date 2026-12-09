@@ -3,7 +3,7 @@
     "eyebrow": "Bike sizing from real geometry",
     "title": "Find the size{br}that {fits}",
     "fits": "fits.",
-    "lead": "Height and inseam in. The right size of 20 road, gravel and mountain bikes out, from the brands' own geometry. Free, no account needed.",
+    "lead": "Height and inseam in. A size for every road, gravel and mountain bike in the catalogue, from the brand's own geometry chart. Free, no account.",
     "bikeAlt": "Illustration of a modern aero road bike, with its stack and reach marked",
     "geo": {
       "reach": "REACH",
@@ -16,7 +16,7 @@
     }
   },
   "ticker": [
-    "20 bikes",
+    "Full catalogue",
     "Brands' own geometry",
     "Stack and reach",
     "Free, no account"
@@ -66,7 +66,7 @@
   },
   "why": {
     "title": "Why Ride Lab",
-    "lede": "Every size we recommend is calculated, not guessed: published frame geometry, your measurements and joint angles measured in recent bike-fit research. Here is the method in short; the full version, with every formula and a live model, is on its own page.",
+    "lede": "Every size is calculated, not guessed: the brand's geometry chart, your measurements, and joint angles from recent bike-fit research. The short version is below. The formulas and a live model have their own page.",
     "numbers": {
       "title": "Brands' own numbers",
       "text": "Every size uses the geometry chart the manufacturer publishes, with the source and the date we checked it."

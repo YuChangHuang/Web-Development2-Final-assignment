@@ -18,14 +18,14 @@
     "top_tube_eff_mm": {
       "label": "上管",
       "sub": "等效",
-      "help": "座管中心线到头管顶部的水平距离。"
+      "help": "立管中心线到头管顶部的水平距离。"
     },
     "seat_tube_mm": {
-      "label": "座管",
-      "help": "从五通沿座管量的长度。"
+      "label": "立管",
+      "help": "从五通沿立管量到上管交接处的长度。"
     },
     "seat_tube_angle": {
-      "label": "座管角",
+      "label": "立管角",
       "help": "越陡，臀部越靠前、越接近踏板正上方。"
     },
     "head_tube_mm": {
@@ -106,20 +106,20 @@
     "ctt": "到上管中心"
   },
   "showDim": "在图上显示某项尺寸",
-  "caption": "所有尺码的几何数据。普通字体为品牌公布的数值，虚线下划线为 Ride Lab 计算的数值。",
-  "size": "尺码",
+  "caption": "所有尺寸的几何数据。普通字体为品牌公布的数值，虚线下划线为 Ride Lab 计算的数值。",
+  "size": "尺寸",
   "calcTitle": "由 Ride Lab 根据公布的数据计算",
   "notPublished": "未公布",
-  "swipe": "滑动查看更多尺码 →",
+  "swipe": "滑动查看更多尺寸 →",
   "keyPub": "品牌公布",
   "keyCalc": "由 Ride Lab 根据这些数据计算",
   "keyNone": "未公布",
-  "keyBar": "随车架尺码增大",
+  "keyBar": "随车架尺寸增大",
   "overlayNote": "根据 Stack、Reach 和角度绘制的示意图；圆点是头管顶部。",
   "overlayAria": "车架几何叠加图：",
   "overlayItem": "{name}：Stack {stack} mm，Reach {reach} mm",
   "calculated": "计算值",
-  "toScale": "按此尺码的几何表等比例绘制",
+  "toScale": "按此尺寸的几何表等比例绘制",
   "dashed": "虚线管：长度未公布，按典型值绘制。",
   "allPublished": "所有管件均按公布的数据绘制。",
   "drawingAria": "{size} 码几何图：Stack {stack} mm，Reach {reach} mm",

@@ -57,7 +57,10 @@ class BikeBuildService
         $geometry = [];
         foreach ($this->bikes->getAll() as $b) {
             $k = $key($b->brand, $b->model);
-            $models[$k] ??= ['brand' => $b->brand, 'model' => $b->model, 'category' => $b->category, 'years' => []];
+            $models[$k] ??= ['brand' => $b->brand, 'model' => $b->model, 'category' => $b->category, 'image_url' => null, 'years' => []];
+            if ($models[$k]['image_url'] === null && $b->image_url) {
+                $models[$k]['image_url'] = $b->image_url;
+            }
             // One frame generation is sold over several model years: offer each of them.
             for ($y = (int) $b->year; $y <= (int) ($b->year_to ?: $b->year); $y++) {
                 $models[$k]['years'][$y] ??= ['year' => $y, 'sizes' => [], 'builds' => []];
@@ -70,7 +73,7 @@ class BikeBuildService
         $rows = $this->builds->all();
         foreach ($rows as $r) {
             $k = $key($r['brand'], $r['model']);
-            $models[$k] ??= ['brand' => $r['brand'], 'model' => $r['model'], 'category' => $r['category'], 'years' => []];
+            $models[$k] ??= ['brand' => $r['brand'], 'model' => $r['model'], 'category' => $r['category'], 'image_url' => null, 'years' => []];
             for ($y = (int) $r['year']; $y <= (int) ($r['year_to'] ?: $r['year']); $y++) {
                 $models[$k]['years'][$y] ??= ['year' => $y, 'sizes' => [], 'builds' => []];
                 $yr = &$models[$k]['years'][$y];
@@ -78,11 +81,14 @@ class BikeBuildService
                 if (!in_array($r['frame_size'], array_column($yr['sizes'], 'frame_size'), true)) {
                     $yr['sizes'][] = ['frame_size' => $r['frame_size'], 'bike_id' => $bikeId];
                 }
+                $photo = VersionPhotoCatalog::displayFor($r['build_key']);
                 $b = &$yr['builds'][$r['build_key']];
                 $b ??= [
                     'build_key' => $r['build_key'], 'build_name' => $r['build_name'], 'year' => $r['year'], 'year_to' => $r['year_to'],
                     'geometry_year' => $r['geometry_year'], 'source_url' => $r['source_url'], 'data_note' => $r['data_note'],
                     'unverified' => $r['unverified'], 'checked_on' => $r['checked_on'], 'sizes' => [],
+                    'image_url' => $photo['file'] ?? null,
+                    'image_source' => $photo['source_page'] ?? null,
                 ];
                 $b['sizes'][$r['frame_size']] = ['parts' => $r['parts'], 'bike_id' => $bikeId, 'estimated' => $r['estimated'] ?? []];
                 unset($b, $yr);
@@ -101,6 +107,34 @@ class BikeBuildService
         usort($out, static fn ($a, $b) => [$a['brand'], $a['model']] <=> [$b['brand'], $b['model']]);
 
         return ['parts_schema' => BikeParts::schema(), 'models' => $out, 'library' => self::library($rows)];
+    }
+
+    /**
+     * Stock versions of one model, each with its own photo when we have one.
+     * image_url is null when the version should fall back to the model photo.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function versionsForModel(string $brand, string $model): array
+    {
+        $out = [];
+        foreach ($this->builds->forModel($brand, $model) as $r) {
+            $key = $r['build_key'];
+            if (isset($out[$key])) {
+                continue;
+            }
+            $photo = VersionPhotoCatalog::displayFor($key);
+            $out[$key] = [
+                'build_key' => $key,
+                'build_name' => $r['build_name'],
+                'year' => $r['year'],
+                'year_to' => $r['year_to'],
+                'geometry_year' => $r['geometry_year'],
+                'image_url' => $photo['file'] ?? null,
+                'image_source' => $photo['source_page'] ?? null,
+            ];
+        }
+        return array_values($out);
     }
 
     /**

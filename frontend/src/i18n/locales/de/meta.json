@@ -51,14 +51,14 @@
   },
   "ranking": {
     "title": "Meine Radgröße finden",
-    "description": "Welche Größe jedes Rads passt dir? Gib Körpergröße und Schrittlänge ein und erhalte die beste Größe von 20 Rennrädern, Gravelbikes und Mountainbikes, mit Begründung."
+    "description": "Welche Rahmengröße passt dir? Gib Körpergröße und Schrittlänge ein und hol dir für jedes Rennrad, Gravelbike und Mountainbike im Katalog die beste Größe, mit Begründung."
   },
   "not-found": {
     "title": "Seite nicht gefunden"
   },
   "bikes": {
     "title": "Katalog für Radgeometrie",
-    "description": "Stack, Reach und Winkel für jede Größe von 20 beliebten Rennrädern, Gravelbikes und Mountainbikes, übernommen von den Herstellern."
+    "description": "Stack, Reach und Winkel für jede Rahmengröße im Katalog, übernommen von den Herstellern."
   },
   "size-guides": {
     "title": "Radgrößen-Ratgeber nach Körpergröße",

@@ -41,5 +41,10 @@
   "guideLink": "{name} size guide by height",
   "findLink": "find my size",
   "metaDesc": "{name} geometry: stack, reach and angles. Check which size fits you.",
-  "metaDescSizes": "{name} geometry: stack, reach and angles for sizes {sizes}. Check which size fits you."
+  "metaDescSizes": "{name} geometry: stack, reach and angles for sizes {sizes}. Check which size fits you.",
+  "version": "Version",
+  "versionHint": "Some builds of this model have their own photo. The geometry stays with the frame size.",
+  "photoOf": "{name}, side view",
+  "modelPhoto": "Model photo. This version does not have its own picture yet.",
+  "photoSource": "Photo source"
 }

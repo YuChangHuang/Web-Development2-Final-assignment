@@ -41,5 +41,10 @@
   "guideLink": "{name} Größenratgeber nach Körpergröße",
   "findLink": "Meine Größe finden",
   "metaDesc": "{name} Geometrie: Stack, Reach und Winkel. Prüfe, welche Größe dir passt.",
-  "metaDescSizes": "{name} Geometrie: Stack, Reach und Winkel für die Größen {sizes}. Prüfe, welche Größe dir passt."
+  "metaDescSizes": "{name} Geometrie: Stack, Reach und Winkel für die Größen {sizes}. Prüfe, welche Größe dir passt.",
+  "version": "Version",
+  "versionHint": "Manche Versionen dieses Modells haben ein eigenes Foto. Die Geometrie hängt an der Rahmengröße.",
+  "photoOf": "{name}, Seitenansicht",
+  "modelPhoto": "Modellfoto. Für diese Version gibt es noch kein eigenes Bild.",
+  "photoSource": "Fotoquelle"
 }

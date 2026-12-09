@@ -53,7 +53,7 @@
                 <img
                   v-if="m.display_image_url"
                   :src="m.display_image_url"
-                  alt=""
+                  :alt="bikeAlt(m)"
                   class="my-bike-thumb-img"
                   loading="lazy"
                   decoding="async"
@@ -112,6 +112,10 @@ import { useAuthStore } from '@/stores/auth'
 import { emptyMyBikeForm, myBikeFormToPayload } from '@/utils/myBikeForm'
 
 const { t, te } = useI18n()
+
+function bikeAlt(m) {
+  return m.nickname || [m.bike?.brand, m.bike?.model, m.build?.build_name].filter(Boolean).join(' ')
+}
 
 const auth = useAuthStore()
 const items = ref([])

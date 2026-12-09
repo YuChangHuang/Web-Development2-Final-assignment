@@ -21,8 +21,8 @@
       "help": "Horizontaler Abstand von der Sitzrohrlinie zur Steuerrohr-Oberkante."
     },
     "seat_tube_mm": {
-      "label": "Sitzrohr",
-      "help": "Länge entlang des Sitzrohrs ab dem Tretlager."
+      "label": "Rahmenhöhe",
+      "help": "Länge des Sitzrohrs ab dem Tretlager. Im Laden heißt das Rahmenhöhe."
     },
     "seat_tube_angle": {
       "label": "Sitzwinkel",

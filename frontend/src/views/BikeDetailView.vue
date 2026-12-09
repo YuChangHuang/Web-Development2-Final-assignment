@@ -17,10 +17,20 @@
     <article v-else-if="bike">
       <div class="row g-4 g-lg-5">
         <div class="col-lg-7 min-w-0">
-          <div class="bd-media" :class="{ 'bd-media--xray': bike.image_url?.includes('/illustrations/') }">
+          <div class="bd-media" :class="{ 'bd-media--xray': heroSrc?.includes('/illustrations/') }">
             <span class="bd-media__tag">{{ t('bike.size', { size: bike.frame_size ?? '—' }) }}</span>
-            <img v-if="bike.image_url" :src="bike.image_url" :alt="title" class="bd-media__img" fetchpriority="high" decoding="async" />
+            <img
+              v-if="heroSrc"
+              :src="heroSrc"
+              :alt="heroAlt"
+              class="bd-media__img"
+              fetchpriority="high"
+              decoding="async"
+            />
           </div>
+          <p v-if="heroSource" class="bd-photo-credit">
+            <a :href="heroSource" target="_blank" rel="noopener nofollow">{{ t('bike.photoSource') }}</a>
+          </p>
         </div>
         <div class="col-lg-5">
           <div class="bike-size-row">
@@ -47,6 +57,36 @@
             <p v-if="hasMultipleSizes" class="small text-secondary mt-2 mb-0">
               {{ t('bike.tapSize') }}
             </p>
+            <div v-if="versions.length" class="bd-versions">
+              <span class="bd-label" id="bd-version-label">{{ t('bike.version') }}</span>
+              <p class="small text-secondary mt-1 mb-2">{{ t('bike.versionHint') }}</p>
+              <div class="bd-versions__row" role="radiogroup" aria-labelledby="bd-version-label">
+                <button
+                  v-for="v in versions"
+                  :key="v.build_key"
+                  type="button"
+                  role="radio"
+                  class="bd-version"
+                  :class="{ 'bd-version--on': selectedVersionKey === v.build_key }"
+                  :aria-checked="selectedVersionKey === v.build_key"
+                  @click="selectedVersionKey = v.build_key"
+                >
+                  <img
+                    v-if="versionThumb(v)"
+                    :src="versionThumb(v)"
+                    :alt="t('bike.photoOf', { name: `${bike.brand} ${v.build_name}` })"
+                    width="120"
+                    height="80"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{{ v.build_name }}</span>
+                </button>
+              </div>
+              <p v-if="selectedVersion && !selectedVersion.image_url" class="small text-secondary mt-2 mb-0">
+                {{ t('bike.modelPhoto') }}
+              </p>
+            </div>
             <div class="bd-compare">
               <CompareButton :bike="bike" exact variant="detail" />
               <router-link v-if="compare.count" :to="{ path: '/compare', query: { ids: compare.ids.join(',') } }" class="bd-compare__open">
@@ -355,12 +395,34 @@ async function fetchVariantsFromCatalog(brand, model) {
   }
 }
 
+const versions = ref([])
+const selectedVersionKey = ref('')
+
 function applyBikePayload(data) {
-  const { variants: vApi, size_options: _so, offers: offersApi, ...rest } = data
+  const { variants: vApi, size_options: _so, offers: offersApi, versions: vers, ...rest } = data
   bike.value = rest
   offers.value = Array.isArray(offersApi) ? offersApi : []
+  if (Array.isArray(vers)) {
+    versions.value = vers
+    if (!vers.some((v) => v.build_key === selectedVersionKey.value)) {
+      selectedVersionKey.value = vers.find((v) => v.image_url)?.build_key || ''
+    }
+  }
   let list = Array.isArray(vApi) && vApi.length ? [...vApi] : []
   return list
+}
+
+const selectedVersion = computed(() => versions.value.find((v) => v.build_key === selectedVersionKey.value) || null)
+const heroSrc = computed(() => selectedVersion.value?.image_url || bike.value?.image_url || '')
+const heroSource = computed(() => (selectedVersion.value?.image_url ? selectedVersion.value.image_source : '') || '')
+const heroAlt = computed(() => {
+  const b = bike.value
+  if (!b) return ''
+  if (selectedVersion.value?.image_url) return t('bike.photoOf', { name: `${b.brand} ${selectedVersion.value.build_name}` })
+  return `${b.brand} ${b.model}`
+})
+function versionThumb(v) {
+  return v.image_url || bike.value?.image_url || ''
 }
 
 async function loadBike() {
@@ -384,6 +446,8 @@ async function loadBike() {
   } catch (e) {
     bike.value = null
     variants.value = []
+    versions.value = []
+    selectedVersionKey.value = ''
     sizeOptions.value = []
     error.value = e.response?.data?.error || t('common.notFound')
   } finally {
@@ -549,6 +613,54 @@ watch([bike, sizeOptions, locale], ([b]) => {
 }
 .bike-size-btn:hover {
   border-color: var(--rl-ink);
+}
+.bike-size-btn:focus-visible {
+  outline: 2px solid var(--rl-accent, #d6ff3f);
+  outline-offset: 2px;
+}
+.bd-versions {
+  margin-top: 18px;
+}
+.bd-versions__row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+}
+.bd-version {
+  flex: 0 0 132px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  text-align: left;
+  padding: 6px;
+  border: 1px solid var(--rl-line);
+  background: #fff;
+  color: var(--rl-ink);
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.bd-version img {
+  width: 100%;
+  height: 72px;
+  object-fit: contain;
+  background: #fff;
+}
+.bd-version--on {
+  border-color: var(--rl-ink);
+  box-shadow: inset 0 0 0 1px var(--rl-ink);
+}
+.bd-version:focus-visible {
+  outline: 2px solid var(--rl-accent, #d6ff3f);
+  outline-offset: 2px;
+}
+.bd-photo-credit {
+  margin: 8px 0 0;
+  font-size: 12px;
 }
 .bike-size-btn--selected,
 .bike-size-btn--selected:hover {

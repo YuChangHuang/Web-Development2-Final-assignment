@@ -2,7 +2,21 @@
 // The server already puts them in the HTML (app/src/Controllers/SeoController.php); this keeps them right while
 // people move around the app.
 
-import { t } from '@/i18n'
+import { currentLocale, localeTag, t } from '@/i18n'
+
+const HREFLANG = [
+  ['en', 'en'],
+  ['zh', 'zh-Hans'],
+  ['es', 'es'],
+  ['de', 'de'],
+  ['fr', 'fr'],
+  ['nl', 'nl'],
+  ['it', 'it'],
+  ['ja', 'ja'],
+]
+const OG_LOCALE = {
+  en: 'en_US', zh: 'zh_CN', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', nl: 'nl_NL', it: 'it_IT', ja: 'ja_JP',
+}
 
 const SITE_NAME = 'Ride Lab'
 export const DEFAULT_DESCRIPTION =
@@ -46,6 +60,34 @@ export function setPageMeta({ title, description, path, noindex } = {}) {
   const url = window.location.origin + (path ?? window.location.pathname)
   linkTag('canonical').setAttribute('href', url)
   metaTag('property', 'og:url').setAttribute('content', url)
+  const code = currentLocale()
+  metaTag('property', 'og:locale').setAttribute('content', OG_LOCALE[code] || 'en_US')
+  document.querySelectorAll('meta[data-rl-ogloc]').forEach((el) => el.remove())
+  for (const [locCode, og] of Object.entries(OG_LOCALE)) {
+    if (locCode === code) continue
+    const el = document.createElement('meta')
+    el.setAttribute('property', 'og:locale:alternate')
+    el.setAttribute('content', og)
+    el.dataset.rlOgloc = '1'
+    document.head.appendChild(el)
+  }
+  document.querySelectorAll('link[data-rl-alt]').forEach((el) => el.remove())
+  for (const [locCode, lang] of HREFLANG) {
+    const href = locCode === 'en' ? url : url + (url.includes('?') ? '&' : '?') + 'lang=' + locCode
+    const el = document.createElement('link')
+    el.rel = 'alternate'
+    el.hreflang = lang
+    el.href = href
+    el.dataset.rlAlt = '1'
+    document.head.appendChild(el)
+  }
+  const xdefault = document.createElement('link')
+  xdefault.rel = 'alternate'
+  xdefault.hreflang = 'x-default'
+  xdefault.href = url
+  xdefault.dataset.rlAlt = '1'
+  document.head.appendChild(xdefault)
+  document.documentElement.lang = localeTag()
 }
 
 /** Lower-case words joined by dashes, for readable URLs. */

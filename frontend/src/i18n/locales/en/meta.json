@@ -51,14 +51,14 @@
   },
   "ranking": {
     "title": "Find my bike size",
-    "description": "Which size of each bike fits you? Enter your height and inseam and get the best size of 20 road, gravel and mountain bikes, with reasons."
+    "description": "Which size of each bike fits you? Enter your height and inseam and get the best size of every road, gravel and mountain bike in the catalogue, with the reasons."
   },
   "not-found": {
     "title": "Page not found"
   },
   "bikes": {
     "title": "Bike geometry catalogue",
-    "description": "Stack, reach and angles for every size of 20 popular road, gravel and mountain bikes, copied from the manufacturers."
+    "description": "Stack, reach and angles for every size in the catalogue, copied from the manufacturers."
   },
   "size-guides": {
     "title": "Bike size guides by height",
@@ -69,5 +69,5 @@
     "description": "Put two or three bikes side by side: stack, reach, angles, and how each one fits you."
   },
   "defaultTitle": "find the bike size that fits you",
-  "defaultDescription": "Find the bike size that fits you. Enter your height and inseam and see the best size of popular road, gravel and mountain bikes, using real manufacturer geometry. Free."
+  "defaultDescription": "Find the bike size that fits you. Enter your height and inseam and see the best size of every road, gravel and mountain bike in the catalogue, from the brand's own geometry. Free."
 }

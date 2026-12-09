@@ -51,14 +51,14 @@
   },
   "ranking": {
     "title": "Vind mijn fietsmaat",
-    "description": "Welke maat van elke fiets past je? Vul je lengte en binnenbeenlengte in en krijg de beste maat van 20 racefietsen, gravelbikes en mountainbikes, met redenen."
+    "description": "Welke maat past je van elke fiets? Vul je lengte en binnenbeenlengte in en krijg de beste maat van elke racefiets, gravelbike en mountainbike in de catalogus, met de redenen."
   },
   "not-found": {
     "title": "Pagina niet gevonden"
   },
   "bikes": {
     "title": "Catalogus met fietsgeometrie",
-    "description": "Stack, reach en hoeken voor elke maat van 20 populaire racefietsen, gravelbikes en mountainbikes, overgenomen van de fabrikanten."
+    "description": "Stack, reach en hoeken voor elke maat in de catalogus, overgenomen van de fabrikanten."
   },
   "size-guides": {
     "title": "Fietsmaatgidsen op lengte",

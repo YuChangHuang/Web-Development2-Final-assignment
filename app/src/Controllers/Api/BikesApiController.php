@@ -5,6 +5,7 @@ namespace App\Controllers\Api;
 use App\Framework\JsonInput;
 use App\Models\BikeModel;
 use App\Services\AffiliateService;
+use App\Services\BikeBuildService;
 use App\Services\BikeService;
 
 class BikesApiController extends ApiController
@@ -100,6 +101,20 @@ class BikesApiController extends ApiController
         }, $siblings);
         $payload['variants'] = array_map(static fn ($b) => BikeResource::toArray($b), $siblings);
         $payload['offers'] = (new AffiliateService())->offersForModel($bike->brand, $bike->model, (int) $bike->id, 'detail');
+        $from = (int) $bike->year;
+        $to = (int) ($bike->year_to ?: $bike->year);
+        $payload['versions'] = array_values(array_filter(
+            (new BikeBuildService())->versionsForModel($bike->brand, $bike->model),
+            static function (array $v) use ($from, $to): bool {
+                $gy = $v['geometry_year'] !== null ? (int) $v['geometry_year'] : null;
+                if ($gy !== null && $gy >= $from && $gy <= $to) {
+                    return true;
+                }
+                $y = (int) $v['year'];
+                $yt = $v['year_to'] !== null ? (int) $v['year_to'] : $y;
+                return $y <= $to && $yt >= $from;
+            }
+        ));
         $this->jsonResponse($payload);
     }
 

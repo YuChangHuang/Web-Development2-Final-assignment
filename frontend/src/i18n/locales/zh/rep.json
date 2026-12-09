@@ -1,5 +1,5 @@
 {
-  "yours": "你的尺码报告",
+  "yours": "你的尺寸报告",
   "madeOn": "生成于 {date}",
   "print": "打印或保存为 PDF",
   "sampleStrong": "这是一份示例骑手的真实报告",
@@ -9,7 +9,7 @@
   "advice": "根据你的回答给出的建议",
   "appendix": "附录",
   "replaceFrame": "如果你将来要换车架",
-  "notReason": "这不是让你买新车的理由。在我们有几何数据的单车中，这三款最适合你的身体，每款都按其最佳尺码列出。",
+  "notReason": "这不是让你买新车的理由。在我们有几何数据的单车中，这三款最适合你的身体，每款都按其最佳尺寸列出。",
   "sizeLower": "{size} 码",
   "stemSpacers": "{stem} mm 把立，{sp} mm 垫圈",
   "ownBikes": "你自己的单车",
@@ -17,21 +17,21 @@
   "setItUp": "建议使用 {stem} mm 把立和 {sp} mm 垫圈。",
   "blockTitle": {
     "road": "公路车",
-    "gravel": "砾石车",
+    "gravel": "Gravel 车",
     "mtb": "山地车"
   },
-  "saddleHeightText": "，从五通中心沿座管量到座垫顶部。",
-  "setbackText": "：座垫鼻端在五通后方的水平距离（从鼻端挂一根铅垂线来量）。这是起点：请小幅逐步调整。",
+  "saddleHeightText": "，从五通中心沿立管量到坐垫顶部。",
+  "setbackText": "：坐垫鼻端在五通后方的水平距离（从鼻端挂一根铅垂线来量）。这是起点：请小幅逐步调整。",
   "crankText": "适合你的腿长。买车时值得要求这个长度；单独为此更换曲柄不划算。",
   "bike": "单车",
   "fit": "合身度",
   "howUse": "如何使用。",
-  "howUseText": "按顺序逐项调整：先座垫，再把立，最后是接触点零件。每次只改一项，骑几次再改下一项。垫圈指把立下方的高度。弯把的宽度按中心到中心计算，平把按两端计算。每个目标值的计算方法见：",
+  "howUseText": "按顺序逐项调整：先坐垫，再把立，最后是接触点零件。每次只改一项，骑几次再改下一项。垫圈指把立下方的高度。弯把的宽度按中心到中心计算，平把按两端计算。每个目标值的计算方法见：",
   "ourMethod": "我们的方法",
   "notGiven": "未填写",
   "none": "无",
   "notFound": "未找到报告。",
   "loadFailed": "无法加载报告。",
   "eyebrowSample": "Premium · 报告示例",
-  "eyebrowReport": "Premium · 尺码报告"
+  "eyebrowReport": "Premium · 尺寸报告"
 }

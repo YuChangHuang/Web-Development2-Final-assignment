@@ -109,7 +109,7 @@
         <router-link :to="bikePath(b)" class="cat-card">
           <div class="cat-card__media" :class="{ 'cat-card__media--xray': isIllustration(b.image_url) }">
             <span class="cat-card__index">{{ String((meta?.page - 1 || 0) * 24 + i + 1).padStart(3, '0') }}</span>
-            <img v-if="b.image_url" :src="b.image_url" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" />
+            <img v-if="b.image_url" :src="b.image_url" :alt="b.brand + ' ' + b.model" class="cat-card__img" loading="lazy" decoding="async" />
           </div>
           <div class="cat-card__body">
             <span class="cat-card__tag">{{ catLabel(b.category) }}</span>

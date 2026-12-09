@@ -47,7 +47,7 @@
               <h3 class="bsp__brandhead">{{ g.brand }}</h3>
               <div v-for="m in g.models" :key="m.model" class="bsp__model" :class="{ 'is-in': inTray(m) }">
                 <div class="bsp__mhead">
-                  <img v-if="m.image_url" :src="m.image_url" alt="" class="bsp__thumb" loading="lazy" />
+                  <img v-if="m.image_url" :src="m.image_url" :alt="`${m.brand} ${m.model}`" class="bsp__thumb" loading="lazy" decoding="async" />
                   <span v-else class="bsp__thumb bsp__thumb--none" />
                   <div class="min-w-0">
                     <p class="bsp__mname">{{ m.model }}</p>

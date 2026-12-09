@@ -41,5 +41,10 @@
   "guideLink": "{name} maatgids op lengte",
   "findLink": "vind mijn maat",
   "metaDesc": "{name} geometrie: stack, reach en hoeken. Bekijk welke maat je past.",
-  "metaDescSizes": "{name} geometrie: stack, reach en hoeken voor de maten {sizes}. Bekijk welke maat je past."
+  "metaDescSizes": "{name} geometrie: stack, reach en hoeken voor de maten {sizes}. Bekijk welke maat je past.",
+  "version": "Versie",
+  "versionHint": "Sommige versies van dit model hebben een eigen foto. De geometrie hoort bij de framemaat.",
+  "photoOf": "{name}, zijaanzicht",
+  "modelPhoto": "Modelfoto. Deze versie heeft nog geen eigen foto.",
+  "photoSource": "Bron van de foto"
 }

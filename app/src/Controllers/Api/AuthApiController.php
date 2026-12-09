@@ -89,7 +89,9 @@ class AuthApiController extends ApiController
     public function forgot($vars = []): void
     {
         RateLimiter::hit('forgot', 5, 3600) || $this->jsonError('Too many requests from here. Please try again in an hour.', 429);
-        $email = trim((string) (JsonInput::parseBody()['email'] ?? ''));
+        $body = JsonInput::parseBody();
+        $email = trim((string) ($body['email'] ?? ''));
+        $lang = strtolower(substr((string) ($body['lang'] ?? 'en'), 0, 2));
         $answer = ['message' => 'If an account uses that email, we have sent it a link to choose a new password. The link works for one hour.'];
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->jsonResponse($answer);
@@ -99,15 +101,29 @@ class AuthApiController extends ApiController
             $token = bin2hex(random_bytes(32));
             (new PasswordResetRepository())->create((int) $user->id, hash('sha256', $token), self::RESET_TTL);
             $link = Config::appPublicUrl() . '/reset-password?token=' . $token;
-            Mailer::send(
-                $user->email,
-                'Choose a new Ride Lab password',
-                "Hello {$user->username},\n\nSomeone (hopefully you) asked to reset the password of your Ride Lab account.\n"
-                . "Choose a new password here, within one hour:\n\n$link\n\n"
-                . "If you did not ask for this, ignore this email: your password stays the same.\n\nRide Lab"
-            );
+            [$subject, $text] = self::resetMail($lang, $user->username, $link);
+            Mailer::send($user->email, $subject, $text);
         }
         $this->jsonResponse($answer);
+    }
+
+    /** Password-reset email in the language the person was using. Meaning stays the same in every language. */
+    private static function resetMail(string $lang, string $name, string $link): array
+    {
+        $mails = [
+            'zh' => ['重设 Ride Lab 密码', "{name}，你好：\n\n有人（希望是你）要重设 Ride Lab 账户的密码。\n一小时内打开这个链接，设一个新密码：\n\n{link}\n\n如果不是你本人操作，忽略这封邮件即可，密码不会变。\n\nRide Lab"],
+            'es' => ['Elige una contraseña nueva de Ride Lab', "Hola {name}:\n\nAlguien (esperamos que tú) ha pedido cambiar la contraseña de tu cuenta de Ride Lab.\nElige una nueva aquí. El enlace vale una hora:\n\n{link}\n\nSi no has sido tú, ignora este correo. La contraseña no cambia.\n\nRide Lab"],
+            'de' => ['Neues Ride-Lab-Passwort wählen', "Hallo {name},\n\njemand (hoffentlich du) möchte das Passwort deines Ride-Lab-Kontos zurücksetzen.\nHier kannst du innerhalb einer Stunde ein neues wählen:\n\n{link}\n\nWenn du das nicht warst, ignoriere diese Mail. Dein Passwort bleibt dann gleich.\n\nRide Lab"],
+            'fr' => ['Choisis un nouveau mot de passe Ride Lab', "Bonjour {name},\n\nquelqu'un (toi, normalement) a demandé à changer le mot de passe de ton compte Ride Lab.\nChoisis-en un nouveau ici. Le lien marche pendant une heure :\n\n{link}\n\nSi ce n'est pas toi, ignore ce message. Ton mot de passe ne change pas.\n\nRide Lab"],
+            'nl' => ['Kies een nieuw Ride Lab-wachtwoord', "Hallo {name},\n\niemand (hopelijk jij) wil het wachtwoord van je Ride Lab-account opnieuw instellen.\nKies hier een nieuw wachtwoord. De link werkt een uur:\n\n{link}\n\nHeb je hier niet om gevraagd? Negeer deze mail. Je wachtwoord blijft hetzelfde.\n\nRide Lab"],
+            'it' => ['Scegli una nuova password Ride Lab', "Ciao {name},\n\nqualcuno (speriamo tu) ha chiesto di reimpostare la password del tuo account Ride Lab.\nScegline una nuova qui. Il link vale un'ora:\n\n{link}\n\nSe non sei stato tu, ignora questa mail. La password resta quella di prima.\n\nRide Lab"],
+            'ja' => ['Ride Labのパスワードを再設定', "{name} さん\n\nRide Labアカウントのパスワード再設定がリクエストされました。\n1時間以内にこのリンクから新しいパスワードを設定してください。\n\n{link}\n\n身に覚えがない場合は、このメールを無視してください。パスワードは変わりません。\n\nRide Lab"],
+        ];
+        [$subject, $text] = $mails[$lang] ?? [
+            'Choose a new Ride Lab password',
+            "Hello {name},\n\nSomeone (hopefully you) asked to reset the password on your Ride Lab account.\nChoose a new one here. The link works for one hour:\n\n{link}\n\nIf you didn't ask for this, ignore this email. Your password stays the same.\n\nRide Lab",
+        ];
+        return [$subject, str_replace(['{name}', '{link}'], [$name, $link], $text)];
     }
 
     /** POST /api/auth/reset {token, password} → logs the user in with the new password. */
