@@ -32,7 +32,7 @@ export function riderAt(theta, s) {
   const footDeg = 12 + 10 * Math.sin(rad(theta - 30))
   const f = rad(footDeg)
   const ankle = [ball[0] - footBallFromAnkle * Math.cos(f) + ankleH * Math.sin(f), ball[1] + footBallFromAnkle * Math.sin(f) + ankleH * Math.cos(f)]
-  const knee = ik(hip, ankle, thigh, shank, -1)
+  const knee = ik(hip, ankle, thigh, shank, 1)
   // along the sole (forward = (cos f, -sin f)) and down from the ankle (normal = (sin f, cos f))
   const heel = [ankle[0] - 0.036 * H * Math.cos(f) - ankleH * Math.sin(f), ankle[1] + 0.036 * H * Math.sin(f) - ankleH * Math.cos(f)]
   const toe = [ball[0] + footBallFromAnkle * 0.62 * Math.cos(f), ball[1] - footBallFromAnkle * 0.62 * Math.sin(f)]

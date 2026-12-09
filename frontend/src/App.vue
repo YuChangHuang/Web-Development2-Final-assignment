@@ -36,6 +36,9 @@
                 <router-link class="nav-link" to="/tyre-pressure">{{ $t('nav.tyre') }}</router-link>
               </li>
               <li class="nav-item">
+                <router-link class="nav-link" to="/video-check">{{ $t('nav.videoCheck') }}</router-link>
+              </li>
+              <li class="nav-item">
                 <router-link class="nav-link" to="/premium">{{ $t('nav.report') }}</router-link>
               </li>
               <li class="nav-item">

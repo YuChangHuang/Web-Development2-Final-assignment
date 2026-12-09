@@ -33,6 +33,11 @@ const MARKER_JOINTS = ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle', 'ba
 
 let landmarkerPromise = null
 
+// The model keeps state between frames and needs timestamps that only go up, across every video
+// analysed on this page, so they come from one clock.
+let clock = 0
+const nextTs = () => (clock += 1000 / SAMPLE_FPS)
+
 /** Loads the pose model once, from this site (scripts/fetch-pose-model.mjs puts it there). */
 export function loadPoseModel() {
   landmarkerPromise ??= (async () => {
@@ -57,7 +62,10 @@ export function loadPoseModel() {
 
 function seek(video, t) {
   return new Promise((resolve) => {
-    const done = () => {
+    // some browsers skip 'seeked' for a frame they already show; never wait more than 2 s
+    const timer = setTimeout(() => done(), 2000)
+    function done() {
+      clearTimeout(timer)
       video.removeEventListener('seeked', done)
       resolve()
     }
@@ -87,13 +95,11 @@ export async function analyseVideo(video, { crankMm = 172.5, markers = false, he
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
 
   const frames = []
-  let ts = 0
   for (let t = 0; t < duration; t += step) {
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
     await seek(video, t)
     ctx.drawImage(video, 0, 0, W, H)
-    ts += 1000 / SAMPLE_FPS
-    const res = landmarker.detectForVideo(canvas, ts)
+    const res = landmarker.detectForVideo(canvas, nextTs())
     const lm = res.landmarks?.[0] ?? null
     let pixels = null
     if (markers && lm) pixels = ctx.getImageData(0, 0, W, H)
@@ -105,7 +111,8 @@ export async function analyseVideo(video, { crankMm = 172.5, markers = false, he
       frames[frames.length - 1].pixels = null
     }
   }
-  const result = summarise(frames, { W, H, crankMm, markers })
+  if (globalThis.__videoFitDebug) globalThis.__videoFitFrames = frames.map((f) => ({ t: f.t, lm: f.lm, marks: f.marks }))
+  const result = summarise(frames, { W, H, crankMm, markers, heightCm })
   result.keyframes = await keyframes(video, ctx, canvas, result)
   return result
 }
@@ -145,8 +152,10 @@ function jointsOf(frame, side) {
 function searchMarkers(frame, heightCm) {
   const side = frame.lm[LM.hip[0]].v >= frame.lm[LM.hip[1]].v ? 0 : 1
   const p = jointsOf(frame, side)
-  // body height in pixels from shoulder to ankle (about 78% of stature)
-  const bodyPx = Math.hypot(p.shoulder[0] - p.ankle[0], p.shoulder[1] - p.ankle[1]) / 0.78
+  // stature in pixels from the leg, which keeps its length however the rider sits:
+  // thigh + shank are about 49% of stature (Winter 2009)
+  const legPx = Math.hypot(p.hip[0] - p.knee[0], p.hip[1] - p.knee[1]) + Math.hypot(p.knee[0] - p.ankle[0], p.knee[1] - p.ankle[1])
+  const bodyPx = legPx / 0.491
   const dotPx = (MARKER_DOT_MM / (heightCm * 10)) * bodyPx
   const out = { side }
   for (const j of MARKER_JOINTS) {
@@ -156,7 +165,7 @@ function searchMarkers(frame, heightCm) {
   return out
 }
 
-export function summarise(frames, { W, H, crankMm, markers }) {
+export function summarise(frames, { W, H, crankMm, markers, heightCm = 178 }) {
   const side = nearSide(frames)
   const detected = frames.filter((f) => f.lm).length
   const markerHits = Object.fromEntries(MARKER_JOINTS.map((j) => [j, 0]))
@@ -197,16 +206,27 @@ export function summarise(frames, { W, H, crankMm, markers }) {
     ankle: { bottom: stats(at('ankle', minima)), all: stats(angleSeries.ankle) },
   }
 
-  // Bottom bracket and scale from the path of the ball of the foot.
-  const circle = fitCircle(series.map((p) => p?.ball ?? null))
+  // Bottom bracket and scale from a path that turns round it with the crank.
+  // With a foot marker, the ball of the foot (the marker sits on it). Without markers the pose model
+  // places the toe and heel poorly, so the ankle is used: its path is a circle about one crank
+  // length across, centred behind and above the bottom bracket by the foot's own size.
+  const dir = Math.sign(median(series.map((p) => (p ? p.shoulder[0] - p.hip[0] : NaN)))) || 1
+  const useBall = markerJoints.includes('ball')
+  const circle = fitCircle(series.map((p) => (p ? (useBall ? p.ball : p.ankle) : null)))
   let positions = null
   let poses = null
   if (circle && circle.r > 10) {
     const mmPerPx = crankMm / circle.r
-    // which way the rider faces: shoulders are ahead of the hips
-    const dir = Math.sign(median(series.map((p) => (p ? p.shoulder[0] - p.hip[0] : NaN)))) || 1
-    // The ball of the foot sits about 20 mm (pedal, cleat, sole) above the axle it turns round.
-    const bb = [circle.cx, circle.cy + 20 / mmPerPx]
+    let bb
+    if (useBall) {
+      // The ball of the foot sits about 20 mm (pedal, cleat, sole) above the axle it turns round.
+      bb = [circle.cx, circle.cy + 20 / mmPerPx]
+    } else {
+      // Ankle relative to the pedal axle, foot about 12° toe-down (Winter 2009 foot proportions):
+      // behind by 0.066 × stature, above by 0.054 × stature + 20 mm of pedal and sole.
+      const S = (heightCm || 178) * 10
+      bb = [circle.cx + (dir * 0.066 * S) / mmPerPx, circle.cy + (0.054 * S + 20) / mmPerPx]
+    }
     const rel = (pt) => [dir * (pt[0] - bb[0]) * mmPerPx, (bb[1] - pt[1]) * mmPerPx]
     const hip = median(series.map((p) => (p ? rel(p.hip)[0] : NaN)))
     const hipY = median(series.map((p) => (p ? rel(p.hip)[1] : NaN)))
@@ -248,6 +268,7 @@ export function summarise(frames, { W, H, crankMm, markers }) {
     strokes: minima.length,
     cadence_rpm: cadence ? Math.round(cadence) : null,
     crank_mm: crankMm,
+    path: useBall ? 'ball' : 'ankle',
     angles,
     positions,
     poses,
@@ -269,7 +290,8 @@ function quality({ frames, detected, strokes: n, circle, series }) {
   if (!circle) issues.push('no_crank_circle')
   else {
     if (circle.roundness < 0.85 || circle.roundness > 1.18) issues.push('camera_angle')
-    if (circle.resid / circle.r > 0.12) issues.push('crank_circle_noisy')
+    // spread of the path around the fitted circle, as a share of its radius (ankling adds a little)
+    if (circle.resid / circle.r > 0.15) issues.push('crank_circle_noisy')
   }
   return { ok: issues.length === 0, issues, visibility: vis, roundness: circle?.roundness ?? null }
 }
@@ -291,7 +313,7 @@ async function keyframes(video, ctx, canvas, r) {
     if (i === undefined) continue
     await seek(video, i / SAMPLE_FPS)
     ctx.drawImage(video, 0, 0, W, H)
-    const res = landmarker.detectForVideo(canvas, 1e7 + i * 40)
+    const res = landmarker.detectForVideo(canvas, (clock += 1000))
     sctx.drawImage(canvas, 0, 0, small.width, small.height)
     const lm = res.landmarks?.[0]
     if (lm) {

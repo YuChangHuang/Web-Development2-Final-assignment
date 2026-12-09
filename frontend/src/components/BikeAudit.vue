@@ -16,6 +16,10 @@
       <strong>{{ t('audit.estimated') }}</strong> {{ t('audit.estimatedText', { what: estimatedText }) }}
     </p>
 
+    <p v-if="bike.setup_from_video?.length" class="audit__given small">
+      <strong>{{ t('audit.fromVideo') }}</strong> {{ bike.setup_from_video.map((k) => t('vc.measured.' + k)).join(', ') }}.
+    </p>
+
     <article class="part part--frame" :class="'part--' + bike.frame.status">
       <div class="part__num">00</div>
       <div class="part__main">
@@ -89,6 +93,15 @@
       </p>
     </section>
 
+    <section v-if="bike.video" class="audit__video">
+      <h3 class="audit__video-title">{{ t('audit.videoTitle') }}</h3>
+      <p class="small text-secondary">{{ t('audit.videoWhen', { date: new Date(String(bike.video.created_at).replace(' ', 'T')).toLocaleDateString(locale) }) }}</p>
+      <VideoFitResult :result="bike.video" :advice="bike.video.advice" />
+    </section>
+    <p v-else class="small audit__given">
+      {{ t('audit.noVideo') }} <router-link to="/video-check">{{ t('audit.noVideoLink') }} →</router-link>
+    </p>
+
     <p v-if="bike.assumptions?.length" class="small text-secondary mt-3 mb-0">
       <strong class="text-body">{{ t('audit.assumed') }}</strong> {{ bike.assumptions.map(srv).join(' ') }}
       <i18n-t keypath="audit.addReal" scope="global"><template #link><router-link to="/my-bikes">{{ t('nav.myBikes') }}</router-link></template></i18n-t>
@@ -102,8 +115,9 @@ import { serverText } from '@/i18n/serverText'
 import { computed, defineComponent, h } from 'vue'
 import { RouterLink } from 'vue-router'
 import { FIT_REFERENCES, REPORT_EVIDENCE } from '@/utils/fitResearch'
+import VideoFitResult from '@/components/videoFit/VideoFitResult.vue'
 
-const { t, te } = useI18n()
+const { t, te, locale } = useI18n()
 const srv = serverText
 
 const props = defineProps({
@@ -200,6 +214,8 @@ const givenText = computed(() => {
 </script>
 
 <style scoped>
+.audit__video { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--rl-ink); }
+.audit__video-title { font-family: var(--rl-font-display); text-transform: uppercase; font-size: 1.5rem; }
 .audit__head {
   border-top: 3px solid var(--rl-ink);
   padding-top: 14px;

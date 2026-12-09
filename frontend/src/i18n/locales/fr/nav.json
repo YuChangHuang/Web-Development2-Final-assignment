@@ -14,5 +14,6 @@
   "login": "Connexion",
   "register": "S'inscrire",
   "account": "Ton compte",
-  "logout": "Déconnexion"
+  "logout": "Déconnexion",
+  "videoCheck": "Vidéo"
 }

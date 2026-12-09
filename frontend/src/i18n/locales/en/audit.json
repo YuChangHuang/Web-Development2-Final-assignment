@@ -55,5 +55,10 @@
     "saddle": "saddle {mm} mm high",
     "setback": "{mm} mm setback",
     "onePiece": "one-piece cockpit"
-  }
+  },
+  "fromVideo": "From your video check:",
+  "videoTitle": "Video fit check",
+  "videoWhen": "Your latest video of this bike, {date}.",
+  "noVideo": "Film yourself on this bike to measure your saddle height and see your knee, hip and back angles while pedalling.",
+  "noVideoLink": "Video fit check"
 }

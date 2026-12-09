@@ -51,6 +51,7 @@ class VideoChecksApiController extends ApiController
             }
             $own = OwnBike::load($mine, (int) $user->id);
             [$crank, $sta] = OwnBike::crankAndSeatAngle($own, $rider);
+            $result = self::rescale($result, $crank);
         }
 
         $full = $user !== null && self::hasFullAccess((int) $user->id, $user);
@@ -64,6 +65,29 @@ class VideoChecksApiController extends ApiController
             'advice' => VideoFitAdvice::advise($result, $rider, $crank, $sta, $full),
             'bike' => $own ? ['name' => $own['name'], 'crank_mm' => $crank, 'seat_angle_deg' => $sta, 'setup' => $own['setup']] : null,
         ], $id !== null ? 201 : 200);
+    }
+
+    /**
+     * GET /api/video-checks/setup?my_bike_id=  the crank and seat angle the check will use for this
+     * bike, and where they come from, so nothing has to be measured on the bike.
+     */
+    public function setup($vars = []): void
+    {
+        $user = $this->requireAuthUser();
+        $id = (int) ($_GET['my_bike_id'] ?? 0);
+        $mine = (new MyBikeService())->findById($id);
+        if ($mine === null || (int) $mine->user_id !== (int) $user->id) {
+            $this->jsonError('Bike not found', 404);
+        }
+        $own = OwnBike::load($mine, (int) $user->id);
+        [$crank, $sta] = OwnBike::crankAndSeatAngle($own, $this->riderFor([], $user));
+        $this->jsonResponse([
+            'name' => $own['name'],
+            'crank_mm' => $crank,
+            'crank_source' => isset($own['setup']['crank_mm']) && is_numeric($own['setup']['crank_mm']) ? 'parts' : 'typical',
+            'seat_angle_deg' => $sta,
+            'full' => self::hasFullAccess((int) $user->id, $user),
+        ]);
     }
 
     /** GET /api/video-checks?my_bike_id=  the rider's saved checks, newest first, with advice */
@@ -130,6 +154,33 @@ class VideoChecksApiController extends ApiController
             return FitAnalysisService::rider($saved);
         }
         return FitAnalysisService::rider(['height_cm' => 178, 'inseam_cm' => 83.5]);
+    }
+
+    /**
+     * The crank length sets the video's mm scale. When the bike's crank (from the catalogue build or
+     * My bikes) differs from the one the browser used, every distance scales with it; angles don't.
+     */
+    public static function rescale(array $result, float $crank): array
+    {
+        $used = (float) ($result['crank_mm'] ?? 0);
+        if ($used <= 0 || abs($used - $crank) < 0.25) {
+            return $result;
+        }
+        $k = $crank / $used;
+        foreach (($result['positions'] ?? []) as $key => $v) {
+            if (is_numeric($v) && (str_ends_with($key, '_mm') || $key === 'mm_per_px')) {
+                $result['positions'][$key] = $v * $k;
+            }
+        }
+        foreach (($result['poses'] ?? []) as $phase => $pts) {
+            foreach ((array) $pts as $j => $pt) {
+                if (is_array($pt) && count($pt) === 2) {
+                    $result['poses'][$phase][$j] = [round($pt[0] * $k), round($pt[1] * $k)];
+                }
+            }
+        }
+        $result['crank_mm'] = $crank;
+        return $result;
     }
 
     /** Keeps only the known fields, with numbers as numbers, so nothing else is stored. */

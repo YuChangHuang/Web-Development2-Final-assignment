@@ -82,6 +82,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/api/stripe/webhook', ['App\Controllers\Api\PremiumApiController', 'webhook']);
     $r->addRoute('POST', '/api/video-checks', ['App\Controllers\Api\VideoChecksApiController', 'store']);
     $r->addRoute('GET', '/api/video-checks', ['App\Controllers\Api\VideoChecksApiController', 'index']);
+    $r->addRoute('GET', '/api/video-checks/setup', ['App\Controllers\Api\VideoChecksApiController', 'setup']);
     $r->addRoute('GET', '/api/video-checks/{id:\d+}', ['App\Controllers\Api\VideoChecksApiController', 'show']);
     $r->addRoute('DELETE', '/api/video-checks/{id:\d+}', ['App\Controllers\Api\VideoChecksApiController', 'destroy']);
     $r->addRoute('GET', '/api/reports', ['App\Controllers\Api\ReportApiController', 'index']);

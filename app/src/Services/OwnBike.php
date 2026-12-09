@@ -77,9 +77,9 @@ final class OwnBike
     /** Crank and effective seat angle used to turn knee angles into saddle millimetres. */
     public static function crankAndSeatAngle(array $own, array $rider): array
     {
-        $discipline = FitAnalysisService::discipline($own['bike']->category ?? 'road');
+        // Unknown crank: the most common length, as the bike audit assumes (BikeSetupAudit).
         $crank = isset($own['setup']['crank_mm']) && is_numeric($own['setup']['crank_mm'])
-            ? (float) $own['setup']['crank_mm'] : FitAnalysisService::crankLength($rider, $discipline);
+            ? (float) $own['setup']['crank_mm'] : 172.5;
         $sta = $own['bike']->seat_tube_angle !== null && $own['bike']->seat_tube_angle >= 70 && $own['bike']->seat_tube_angle <= 77
             ? (float) $own['bike']->seat_tube_angle : 73.5;
         return [$crank, $sta];

@@ -14,5 +14,6 @@
   "login": "ログイン",
   "register": "登録",
   "account": "アカウント",
-  "logout": "ログアウト"
+  "logout": "ログアウト",
+  "videoCheck": "動画チェック"
 }

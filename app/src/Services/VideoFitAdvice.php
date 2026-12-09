@@ -57,7 +57,7 @@ final class VideoFitAdvice
             if ($hip !== null) {
                 $items[] = $hip < self::HIP_CLOSED_MIN
                     ? self::item('hip', $hip, [self::HIP_CLOSED_MIN, null], 'adjust',
-                        'Your hip closes a lot at the top of the stroke. Raise the bar a little or use a shorter stem; a shorter crank also opens the hip.', null, 'rule')
+                        'Your hip closes a lot at the top of the stroke. Raise the bar a little or use a shorter stem; a shorter crank also opens the hip.', null, 'rule', 'hip_closed')
                     : self::item('hip', $hip, [self::HIP_CLOSED_MIN, null], 'ok', 'Enough room at the top of the stroke.', null, 'rule');
             }
             $elbow = $get('elbow', 'all');
@@ -112,7 +112,8 @@ final class VideoFitAdvice
         $text = $change > 0
             ? sprintf('Knee bent too much at the bottom: raise the saddle by %d mm%s.', $step, $change > $step ? ', film again, then raise it more if needed' : '')
             : sprintf('Leg too straight at the bottom: lower the saddle by %d mm%s.', -$step, $change < $step ? ', film again, then lower it more if needed' : '');
-        return self::item('knee', $knee, self::KNEE_BOTTOM, 'adjust', $text, $step, 'study');
+        return self::item('knee', $knee, self::KNEE_BOTTOM, 'adjust', $text, $step, 'study',
+            $change > 0 ? 'knee_raise' : 'knee_lower', abs($change) > abs($step));
     }
 
     /** Saddle movement for one degree of knee angle near this rider's saddle height (mm/deg). */
@@ -137,17 +138,17 @@ final class VideoFitAdvice
         $text = $dy > 0
             ? sprintf('Lower and longer than your riding style: raise the bar by about %d mm (spacers, a flipped stem or a stem with more rise).', $dy)
             : sprintf('More upright than your riding style: you can lower the bar by about %d mm, a little at a time.', -$dy);
-        return self::item('trunk', $trunk, $range, 'adjust', $text, $dy, 'rule');
+        return self::item('trunk', $trunk, $range, 'adjust', $text, $dy, 'rule', $dy > 0 ? 'trunk_raise' : 'trunk_lower');
     }
 
     private static function rangeItem(string $key, float $v, array $range, string $low, string $high, string $basis): array
     {
         [$lo, $hi] = $range;
         if ($v < $lo) {
-            return self::item($key, $v, $range, 'adjust', $low, null, $basis);
+            return self::item($key, $v, $range, 'adjust', $low, null, $basis, $key . '_low');
         }
         if ($v > $hi) {
-            return self::item($key, $v, $range, 'adjust', $high, null, $basis);
+            return self::item($key, $v, $range, 'adjust', $high, null, $basis, $key . '_high');
         }
         return self::item($key, $v, $range, 'ok', 'In the usual range.', null, $basis);
     }
@@ -156,10 +157,13 @@ final class VideoFitAdvice
      * @param array{0: ?float, 1: ?float} $range
      * @param string $basis study = from a published study, rule = fitters' rule of thumb, none = no advice
      */
-    private static function item(string $key, float $value, array $range, string $status, string $text, ?int $changeMm, string $basis): array
+    private static function item(string $key, float $value, array $range, string $status, string $text, ?int $changeMm, string $basis, string $code = '', bool $more = false): array
     {
         return [
             'key' => $key,
+            // code: which sentence, so the page can show it in the visitor's language; text is the English
+            'code' => $code !== '' ? $code : $key . '_' . $status,
+            'more' => $more,
             'value' => round($value, 1),
             'range' => $range,
             'status' => $status,

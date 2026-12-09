@@ -7,7 +7,7 @@ import { kneeFlexion, riderAt } from '../src/utils/videoFit/synthetic.js'
 const fails = []
 const check = (ok, msg) => ok || fails.push(msg)
 
-const setup = { heightMm: 1780, saddleHeight: 740, seatAngle: 73.5, crank: 172.5, trunkDeg: 42, handX: 560, handY: 560 }
+const setup = { heightMm: 1780, saddleHeight: 740, seatAngle: 73.5, crank: 172.5, trunkDeg: 42, handX: 540, handY: 620 }
 // camera: 1.6 px per mm... BB at pixel (700, 800), y down, rider facing right
 const PX = 0.9
 const toPx = ([x, y]) => [700 + x * PX, 800 - y * PX]
@@ -26,20 +26,40 @@ for (let i = 0; i < 30 * 12; i++) {
     lm[idx] = { x: x + (Math.random() - 0.5) * 2, y: y + (Math.random() - 0.5) * 2, v: 0.95 }
     lm[idx - 1] = { x, y, v: 0.3 } // far side, less sure
   }
+  const [hx, hy] = toPx([p.shoulder[0] + 120, p.shoulder[1] + 200])
+  lm[0] = { x: hx, y: hy, v: 0.9 }
   frames.push({ t, lm })
   trueBottom.push(kneeFlexion(p))
 }
 const r = summarise(frames, { W: 1400, H: 1000, crankMm: setup.crank, markers: false })
 const minTrue = Math.min(...trueBottom)
+if (process.env.DUMP) (await import('node:fs')).writeFileSync(process.env.DUMP, JSON.stringify(r))
 check(r.side === 'right', 'near side should be right, got ' + r.side)
 check(r.strokes >= 14, 'expected about 16 strokes, got ' + r.strokes)
 check(Math.abs(r.cadence_rpm - rpm) <= 3, `cadence ${r.cadence_rpm} vs ${rpm}`)
 check(Math.abs(r.angles.knee.bottom.median - minTrue) < 1.5, `knee at bottom ${r.angles.knee.bottom.median.toFixed(1)} vs ${minTrue.toFixed(1)}`)
 check(Math.abs(r.angles.trunk.all.median - setup.trunkDeg) < 1.5, `trunk ${r.angles.trunk.all.median.toFixed(1)} vs ${setup.trunkDeg}`)
-check(r.positions && Math.abs(r.positions.saddle_height_mm - setup.saddleHeight) < 12, `saddle height ${r.positions?.saddle_height_mm?.toFixed(0)} vs ${setup.saddleHeight}`)
+// without markers the ankle path sets the scale; ankling moves it, so allow 2.5 cm
+check(r.positions && Math.abs(r.positions.saddle_height_mm - setup.saddleHeight) < 25, `saddle height ${r.positions?.saddle_height_mm?.toFixed(0)} vs ${setup.saddleHeight}`)
 check(r.positions && Math.abs(r.positions.seat_angle_deg - setup.seatAngle) < 1.5, `seat angle ${r.positions?.seat_angle_deg?.toFixed(1)} vs ${setup.seatAngle}`)
+check(r.angles.hip.closed.median > 35 && r.angles.hip.closed.median < 75, `hip closed ${r.angles.hip.closed.median.toFixed(1)}`)
+check(r.poses.bottom.knee[0] > r.poses.bottom.hip[0], 'knee should be ahead of the hip')
 check(r.quality.ok, 'quality issues: ' + r.quality.issues.join(','))
 console.log(`synthetic: knee bottom ${r.angles.knee.bottom.median.toFixed(1)}° (true ${minTrue.toFixed(1)}), saddle ${r.positions?.saddle_height_mm.toFixed(0)} mm, seat ${r.positions?.seat_angle_deg.toFixed(1)}°, cadence ${r.cadence_rpm}`)
+
+// Marker mode: the markers give exact joint centres, so saddle height should be within 1 cm.
+const marked = frames.map((f, i) => {
+  const theta = -(i / 30) * rpm * 6
+  const p = riderAt(theta, setup)
+  const marks = { side: 1 }
+  for (const k of ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle', 'ball']) marks[k] = toPx(p[k])
+  return { ...f, marks }
+})
+const rm = summarise(marked, { W: 1400, H: 1000, crankMm: setup.crank, markers: true })
+check(rm.mode === 'markers' && rm.path === 'ball', 'marker mode not used: ' + rm.mode + ' ' + rm.path)
+check(Math.abs(rm.positions.saddle_height_mm - setup.saddleHeight) < 10, `marker saddle height ${rm.positions.saddle_height_mm.toFixed(0)} vs ${setup.saddleHeight}`)
+check(Math.abs(rm.positions.seat_angle_deg - setup.seatAngle) < 1, `marker seat angle ${rm.positions.seat_angle_deg.toFixed(1)}`)
+console.log(`markers: saddle ${rm.positions.saddle_height_mm.toFixed(0)} mm, seat ${rm.positions.seat_angle_deg.toFixed(1)}°, reach ${rm.positions.hand_reach_mm.toFixed(0)} (true ${setup.handX})`)
 
 // Marker finder: a black 24 px dot in a white ring on mid-grey cloth, centre off the guess.
 function image(w, h, cx, cy, polarity = 'dark') {

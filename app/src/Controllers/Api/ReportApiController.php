@@ -228,6 +228,7 @@ class ReportApiController extends ApiController
                     'id' => $own['video']['id'],
                     'created_at' => $own['video']['created_at'],
                     'mode' => $own['video']['mode'],
+                    'crank_mm' => $crank,
                     'angles' => $own['video']['result']['angles'] ?? null,
                     'series' => $own['video']['result']['series'] ?? null,
                     'cadence_rpm' => $own['video']['result']['cadence_rpm'] ?? null,

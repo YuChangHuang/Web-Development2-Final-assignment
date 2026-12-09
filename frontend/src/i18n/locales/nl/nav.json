@@ -14,5 +14,6 @@
   "login": "Inloggen",
   "register": "Registreren",
   "account": "Je account",
-  "logout": "Uitloggen"
+  "logout": "Uitloggen",
+  "videoCheck": "Videocheck"
 }
