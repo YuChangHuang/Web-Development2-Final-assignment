@@ -97,4 +97,14 @@ foreach (array_keys($keysInRows) as $key) {
     }
 }
 
+// BMC-18's file is the Teammachine SLR 01 FOUR (same URL as BMC-11). The Roadmachine
+// page it was filed under does not get that photo; the version keeps the model photo.
+if (VersionPhotoCatalog::displayFor('bmc-roadmachine-01-one-2027') !== null) {
+    vp_fail('Roadmachine 01 ONE must fall back to the model photo');
+}
+$team = VersionPhotoCatalog::displayFor('bmc-teammachine-slr-01-four-2027');
+if ($team === null || $team['photo_id'] !== 'BMC-11') {
+    vp_fail('Teammachine SLR 01 FOUR should show BMC-11');
+}
+
 echo 'OK ' . count($approved) . ' photos, ' . count($displayCount) . " versions with their own image, 0 unmatched\n";
