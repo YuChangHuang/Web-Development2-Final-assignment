@@ -1,0 +1,150 @@
+{
+  "eyebrow": "Premium · analyse vidéo",
+  "title": "Analyse de position en vidéo",
+  "lead": "Filmez-vous de profil en pédalant sur home-trainer. Votre navigateur mesure les angles du genou, de la hanche, du dos et des bras à chaque tour de pédale et les convertit en millimètres pour la selle et le cintre.",
+  "privacy": "Votre vidéo ne quitte jamais votre appareil : l'analyse se fait dans ce navigateur. Nous ne gardons que les angles et les positions, et seulement si vous êtes connecté.",
+  "steps": {
+    "bike": "Votre vélo",
+    "film": "Filmer",
+    "analyse": "Analyser",
+    "results": "Résultats"
+  },
+  "bike": {
+    "title": "Quel vélo utilisez-vous ?",
+    "mine": "Depuis Mes vélos",
+    "none": "Vous n'avez encore aucun vélo dans Mes vélos.",
+    "add": "Ajouter votre vélo",
+    "guest": "Connectez-vous pour utiliser un vélo de Mes vélos : nous connaissons alors son cadre et ses pièces, et l'analyse est enregistrée avec lui.",
+    "crank": "Longueur de manivelle",
+    "crankUnsure": "Je ne sais pas",
+    "crankHelp": "La longueur est gravée sur la face intérieure de la manivelle. La manivelle convertit la vidéo en millimètres : la bonne longueur rend exacts la hauteur et le recul de selle.",
+    "fromParts": "D'après les pièces de votre vélo : {mm} mm",
+    "fromTypical": "La longueur de manivelle ne figure pas encore dans les pièces de ce vélo, nous prenons donc la plus courante, {mm} mm. Ajoutez la vraie dans Mes vélos pour des millimètres exacts.",
+    "seat": "Angle de selle {deg}° d'après la géométrie du cadre",
+    "noMeasure": "Rien à mesurer sur le vélo : cadre et pièces viennent de notre catalogue."
+  },
+  "film": {
+    "title": "Comment filmer",
+    "items": [
+      "Vélo sur home-trainer, de niveau. Tenue habituelle, cuissard ou pantalon près du corps.",
+      "Téléphone sur trépied ou étagère à hauteur de hanche, à environ 2,5–3 m, perpendiculaire au vélo : l'objectif vise directement le boîtier de pédalier.",
+      "En paysage, tout le vélo et le cycliste dans le cadre, rien devant. Bonne lumière côté caméra, pas de fenêtre derrière vous.",
+      "Échauffez-vous, puis pédalez à votre cadence habituelle, mains sur les cocottes. Filmez 15–20 secondes."
+    ],
+    "square": "Perpendiculaire au vélo : une caméra de biais fausse les angles de 15° ou plus.",
+    "markers": "Je porte les repères Ride Lab",
+    "markersHelp": "Des repères en papier sur 7 points osseux rendent l'analyse plus précise. Imprimez-les, collez-les et filmez le côté tourné vers la caméra.",
+    "print": "Imprimer la feuille de repères"
+  },
+  "upload": {
+    "choose": "Choisir une vidéo",
+    "drop": "ou déposez-la ici. MP4 ou MOV, jusqu'à 20 secondes analysées.",
+    "loadingModel": "Chargement du modèle de pose…",
+    "analysing": "Analyse de vos tours de pédale… {pct} %",
+    "cancel": "Annuler",
+    "failed": "Cette vidéo n'a pas pu être analysée. Essayez en MP4 (H.264) ou filmez à nouveau en suivant les étapes.",
+    "unsupported": "Ce navigateur ne peut pas faire l'analyse. Utilisez un Chrome, Edge, Safari ou Firefox récent sur ordinateur ou téléphone."
+  },
+  "result": {
+    "title": "Vos résultats",
+    "summary": "{strokes} tours de pédale à {rpm} tr/min",
+    "mode": {
+      "markers": "Avec repères",
+      "markerless": "Sans repères"
+    },
+    "trust": {
+      "high": "Bonne vidéo avec repères : c'est la meilleure précision de cette analyse.",
+      "normal": "Bonne vidéo. Sans repères, les angles sont à environ 3–6° d'un système de laboratoire ; les repères les resserrent.",
+      "low": "Cette vidéo pose problème : prenez les chiffres ci-dessous avec prudence et filmez à nouveau :"
+    },
+    "issues": {
+      "not_detected": "Le cycliste n'a pas été trouvé sur assez d'images.",
+      "low_visibility": "Le côté tourné vers la caméra était peu visible (lumière, vêtements amples ou obstacle).",
+      "few_strokes": "Moins de 6 tours de pédale complets : filmez au moins 15 secondes.",
+      "no_crank_circle": "Le cercle du pied n'a pas été trouvé, les millimètres manquent donc.",
+      "camera_angle": "La trajectoire de la pédale ressemble à un ovale : la caméra n'est pas perpendiculaire au vélo.",
+      "crank_circle_noisy": "La trajectoire de la pédale est irrégulière : utilisez un trépied et plus de lumière."
+    },
+    "again": "Filmer à nouveau",
+    "saved": "Enregistré avec {bike}. Votre rapport de taille utilise désormais la hauteur et le recul de selle de cette vidéo là où vous les aviez laissés vides.",
+    "notSaved": "Connectez-vous pour enregistrer cette analyse avec votre vélo.",
+    "history": "Analyses précédentes",
+    "delete": "Supprimer"
+  },
+  "joint": {
+    "knee": "Genou en bas",
+    "hip": "Hanche en haut",
+    "trunk": "Angle du dos",
+    "elbow": "Flexion du coude",
+    "shoulder": "Angle de l'épaule",
+    "ankle": "Cheville en bas"
+  },
+  "range": "Cible : {range}",
+  "status": {
+    "ok": "Dans la plage",
+    "adjust": "À changer",
+    "info": "Pour info"
+  },
+  "basis": {
+    "study": "Plage tirée d'une étude publiée",
+    "rule": "Règle empirique des fitters",
+    "none": "Non utilisé pour les conseils"
+  },
+  "code": {
+    "knee_ok": "La hauteur de selle est dans la plage : gardez-la.",
+    "knee_raise": "Genou trop fléchi en bas : montez la selle de {mm} mm.",
+    "knee_lower": "Jambe trop tendue en bas : baissez la selle de {mm} mm.",
+    "knee_more": "Puis filmez à nouveau : il faudra peut-être un peu plus.",
+    "trunk_ok": "L'angle de votre dos correspond à votre style.",
+    "trunk_raise": "Plus bas et allongé que votre style : montez le cintre d'environ {mm} mm (entretoises, potence retournée ou plus relevée).",
+    "trunk_lower": "Plus droit que votre style : vous pouvez baisser le cintre d'environ {mm} mm, petit à petit.",
+    "hip_ok": "Assez de place en haut du coup de pédale.",
+    "hip_closed": "Votre hanche se ferme beaucoup en haut du coup de pédale. Montez un peu le cintre ou prenez une potence plus courte ; une manivelle plus courte ouvre aussi la hanche.",
+    "elbow_ok": "Dans la plage habituelle.",
+    "elbow_low": "Bras presque tendus : le cintre est un peu loin, ou vous bloquez les coudes. Essayez une potence 10 mm plus courte et gardez les coudes souples.",
+    "elbow_high": "Coudes très fléchis : le cintre est peut-être proche. Une potence 10 mm plus longue donne plus de place.",
+    "shoulder_ok": "Dans la plage habituelle.",
+    "shoulder_low": "Les bras ne vont que peu vers l'avant : le cintre est proche. Une potence plus longue vous allonge.",
+    "shoulder_high": "Les bras vont loin vers l'avant : le cintre est loin. Une potence plus courte ou un cintre avec moins de reach le rapproche.",
+    "ankle_info": "Pour info seulement : une vidéo de profil mesure mal la cheville, nous n'en tirons donc aucun conseil."
+  },
+  "measured": {
+    "title": "Mesuré sur votre vélo",
+    "lead": "Calculé à partir de la vidéo, la manivelle servant de règle : à environ 1 cm près avec repères et 2–3 cm sans, caméra perpendiculaire au vélo.",
+    "saddle_height_mm": "Hauteur de selle (boîtier au dessus de la selle)",
+    "saddle_setback_mm": "Recul de selle (bec derrière le boîtier)",
+    "hand_reach_mm": "Mains : distance horizontale au boîtier",
+    "hand_stack_mm": "Mains : hauteur au-dessus du boîtier",
+    "saddle_to_hand_drop_mm": "Drop selle–mains",
+    "seat_angle_deg": "Angle de selle effectif"
+  },
+  "curves": {
+    "title": "Angles au fil du coup de pédale",
+    "lead": "Chaque image de votre vidéo. La bande ombrée est la plage visée."
+  },
+  "figure": {
+    "title": "Votre position",
+    "bottom": "Pédale en bas",
+    "top": "Pédale en haut"
+  },
+  "frames": {
+    "title": "Images clés",
+    "lead": "Restent sur cet appareil uniquement. Les visages sont floutés.",
+    "bottom": "Pédale en bas",
+    "top": "Pédale en haut"
+  },
+  "locked": {
+    "title": "Analyse complète avec Premium",
+    "text": "Conseils pour le dos, la hanche, le coude et l'épaule, les courbes, votre hauteur et recul de selle et la position des mains mesurés, enregistrés avec votre vélo et utilisés dans votre rapport de taille.",
+    "cta": "Voir Premium"
+  },
+  "method": "Comment fonctionne cette analyse",
+  "notPro": "C'est un auto-contrôle, pas un remplacement d'une étude posturale. En cas de douleur, d'engourdissement ou de blessure, consultez un fitter professionnel ou un kinésithérapeute.",
+  "plate": {
+    "top": "Vu de dessus",
+    "camera": "Ce que voit la caméra",
+    "square": "Objectif perpendiculaire au boîtier",
+    "lens": "objectif à hauteur de hanche",
+    "whole": "Vélo et cycliste entiers, rien devant"
+  }
+}

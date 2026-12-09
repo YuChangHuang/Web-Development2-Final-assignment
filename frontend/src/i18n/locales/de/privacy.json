@@ -26,5 +26,7 @@
   "rightsH": "Deine Rechte",
   "rights": "Du kannst deine Daten ansehen, berichtigen, exportieren oder löschen oder der Nutzung widersprechen. Auf deiner [[to:/account¦Kontoseite]] kannst du alle Daten als Datei laden und dein Konto in einem Schritt löschen; Maße und Räder kannst du auch auf ihren eigenen Seiten löschen oder uns schreiben. Bist du unzufrieden damit, wie wir mit deinen Daten umgehen, kannst du dich bei deiner Datenschutzbehörde beschweren (in den Niederlanden die {authority}).",
   "changesH": "Änderungen",
-  "changes": "Ändern wir diese Erklärung, aktualisieren wir das Datum oben auf dieser Seite."
+  "changes": "Ändern wir diese Erklärung, aktualisieren wir das Datum oben auf dieser Seite.",
+  "video": "[[b¦Video-Check:]] Dein Video wird in deinem eigenen Browser analysiert und nie zu uns hochgeladen. Wir speichern nur die Zahlen daraus (Gelenkwinkel, ihre Kurven, Positionen in Millimetern und die Videoqualität), und nur wenn du angemeldet bist, verknüpft mit dem gewählten Rad. Standbilder bleiben in deinem Browser. Du kannst einen Check jederzeit löschen.",
+  "bodyMore": "Wenn du sie einträgst, auch Brustbeinhöhe, Armlänge, Oberschenkellänge sowie die Ergebnisse von Beweglichkeits- und Unterarmstütz-Test. Sie werden wie deine anderen Maße gespeichert und genutzt."
 }

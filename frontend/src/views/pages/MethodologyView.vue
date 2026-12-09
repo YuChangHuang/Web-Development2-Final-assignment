@@ -206,6 +206,29 @@
       </ol>
     </section>
 
+    <section id="video" class="m-section">
+      <span class="m-eyebrow">{{ t('method.vidEyebrow') }}</span>
+      <h2 class="m-h2">{{ t('method.vidTitle') }}</h2>
+      <p>{{ t('method.vidP1') }}</p>
+      <p>{{ t('method.vidP2') }}</p>
+      <table class="m-table">
+        <caption>{{ t('method.vidCap') }}</caption>
+        <tbody>
+          <tr v-for="r in VIDEO_ROWS" :key="r"><th>{{ t('vc.joint.' + r) }}</th><td>{{ t('method.vidRow.' + r) }}</td></tr>
+        </tbody>
+      </table>
+      <p>{{ t('method.vidP3') }}</p>
+      <p class="m-small">{{ t('method.vidSmall') }}</p>
+      <ol class="m-refs">
+        <li v-for="r in videoEvidence" :id="'ref-' + r.id" :key="r.id" class="m-ref">
+          <p class="m-ref__cite">{{ r.cite }}</p>
+          <p class="m-ref__use">{{ t('method.vidEv.' + r.id) }}</p>
+          <a v-if="r.url" :href="r.url" class="m-ref__link" target="_blank" rel="noopener">{{ r.linkText }}</a>
+        </li>
+      </ol>
+      <router-link to="/video-check" class="btn btn-outline-dark mt-2">{{ t('nav.videoCheck') }} →</router-link>
+    </section>
+
     <section id="data" class="m-section">
       <span class="m-eyebrow">{{ t('method.dataEyebrow') }}</span>
       <h2 class="m-h2">{{ t('method.dataTitle') }}</h2>
@@ -248,7 +271,8 @@
 import Rich from '@/components/RichText.vue'
 import { computed, reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { FIT_REFERENCES as references, REPORT_EVIDENCE as reportEvidence } from '@/utils/fitResearch'
+import { FIT_REFERENCES as references, REPORT_EVIDENCE as reportEvidence, VIDEO_EVIDENCE as videoEvidence } from '@/utils/fitResearch'
+const VIDEO_ROWS = ['knee', 'trunk', 'hip', 'elbow', 'shoulder', 'ankle']
 import { HIP_ABOVE_SADDLE_MM, PEDAL_STACK_MM, saddleHeight } from '@/utils/riderModel'
 
 const { t } = useI18n()

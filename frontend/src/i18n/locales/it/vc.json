@@ -1,0 +1,150 @@
+{
+  "eyebrow": "Premium · analisi video",
+  "title": "Analisi video della posizione",
+  "lead": "Riprenditi di lato mentre pedali sui rulli. Il browser misura gli angoli di ginocchio, anca, schiena e braccia in ogni pedalata e li converte in millimetri per sella e manubrio.",
+  "privacy": "Il tuo video non lascia mai il dispositivo: l'analisi avviene in questo browser. Salviamo solo angoli e posizioni, e solo se hai effettuato l'accesso.",
+  "steps": {
+    "bike": "La tua bici",
+    "film": "Riprendi",
+    "analyse": "Analizza",
+    "results": "Risultati"
+  },
+  "bike": {
+    "title": "Quale bici usi?",
+    "mine": "Da Le mie bici",
+    "none": "Non hai ancora bici in Le mie bici.",
+    "add": "Aggiungi la tua bici",
+    "guest": "Accedi per usare una bici da Le mie bici: così conosciamo telaio e componenti, e l'analisi viene salvata con la bici.",
+    "crank": "Lunghezza pedivella",
+    "crankUnsure": "Non so",
+    "crankHelp": "La lunghezza è stampata sul lato interno della pedivella. La pedivella trasforma il video in millimetri: con la lunghezza giusta altezza e arretramento della sella sono esatti.",
+    "fromParts": "Dai componenti della tua bici: {mm} mm",
+    "fromTypical": "La lunghezza della pedivella non è ancora tra i componenti di questa bici, quindi usiamo la più comune, {mm} mm. Inserisci quella vera in Le mie bici per millimetri esatti.",
+    "seat": "Angolo sella {deg}° dalla geometria del telaio",
+    "noMeasure": "Niente da misurare sulla bici: telaio e componenti vengono dal nostro catalogo."
+  },
+  "film": {
+    "title": "Come riprendere",
+    "items": [
+      "Bici sui rulli, in piano. Abbigliamento solito, pantaloncini o pantaloni aderenti.",
+      "Telefono su treppiede o mensola all'altezza dell'anca, a circa 2,5–3 m, perpendicolare alla bici: l'obiettivo punta dritto al movimento centrale.",
+      "In orizzontale, bici e ciclista interi nell'inquadratura, niente davanti. Buona luce dal lato della fotocamera, nessuna finestra alle spalle.",
+      "Scaldati, poi pedala alla tua cadenza normale con le mani sulle leve. Riprendi 15–20 secondi."
+    ],
+    "square": "Perpendicolare alla bici: una fotocamera di sbieco falsa gli angoli di 15° o più.",
+    "markers": "Indosso i marker Ride Lab",
+    "markersHelp": "I marker di carta su 7 punti ossei rendono l'analisi più precisa. Stampali, attaccali e riprendi il lato rivolto alla fotocamera.",
+    "print": "Stampa il foglio dei marker"
+  },
+  "upload": {
+    "choose": "Scegli un video",
+    "drop": "o trascinalo qui. MP4 o MOV, vengono analizzati fino a 20 secondi.",
+    "loadingModel": "Caricamento del modello di posa…",
+    "analysing": "Analisi delle tue pedalate… {pct}%",
+    "cancel": "Annulla",
+    "failed": "Non è stato possibile analizzare questo video. Prova un MP4 (H.264) o riprendi seguendo i passi sopra.",
+    "unsupported": "Questo browser non può eseguire l'analisi. Usa un Chrome, Edge, Safari o Firefox recente su portatile o telefono."
+  },
+  "result": {
+    "title": "I tuoi risultati",
+    "summary": "{strokes} pedalate a {rpm} rpm",
+    "mode": {
+      "markers": "Con marker",
+      "markerless": "Senza marker"
+    },
+    "trust": {
+      "high": "Buon video con marker: è la massima precisione di questa analisi.",
+      "normal": "Buon video. Senza marker gli angoli sono entro circa 3–6° da un sistema di laboratorio; con i marker sono più precisi.",
+      "low": "Questo video ha dei problemi: prendi i numeri qui sotto con cautela e riprendi:"
+    },
+    "issues": {
+      "not_detected": "Il ciclista non è stato trovato in abbastanza fotogrammi.",
+      "low_visibility": "Il lato rivolto alla fotocamera si vedeva male (luce, abiti larghi o qualcosa davanti).",
+      "few_strokes": "Meno di 6 pedalate complete: riprendi almeno 15 secondi.",
+      "no_crank_circle": "Il cerchio del piede non è stato trovato, quindi mancano i millimetri.",
+      "camera_angle": "Il percorso del pedale sembra un ovale: la fotocamera non è perpendicolare alla bici.",
+      "crank_circle_noisy": "Il percorso del pedale è irregolare: usa un treppiede e più luce."
+    },
+    "again": "Riprendi di nuovo",
+    "saved": "Salvato con {bike}. Il tuo report di taglia ora usa altezza e arretramento della sella di questo video dove li avevi lasciati vuoti.",
+    "notSaved": "Accedi per salvare questa analisi con la tua bici.",
+    "history": "Analisi precedenti",
+    "delete": "Elimina"
+  },
+  "joint": {
+    "knee": "Ginocchio in basso",
+    "hip": "Anca in alto",
+    "trunk": "Angolo della schiena",
+    "elbow": "Flessione del gomito",
+    "shoulder": "Angolo della spalla",
+    "ankle": "Caviglia in basso"
+  },
+  "range": "Obiettivo: {range}",
+  "status": {
+    "ok": "Nel range",
+    "adjust": "Da cambiare",
+    "info": "Riferimento"
+  },
+  "basis": {
+    "study": "Range da uno studio pubblicato",
+    "rule": "Regola pratica dei biomeccanici",
+    "none": "Non usato per i consigli"
+  },
+  "code": {
+    "knee_ok": "L'altezza della sella è nel range: lasciala così.",
+    "knee_raise": "Ginocchio troppo piegato in basso: alza la sella di {mm} mm.",
+    "knee_lower": "Gamba troppo tesa in basso: abbassa la sella di {mm} mm.",
+    "knee_more": "Poi riprendi di nuovo: potrebbe servire un po' di più.",
+    "trunk_ok": "L'angolo della schiena è adatto al tuo stile.",
+    "trunk_raise": "Più bassa e allungata del tuo stile: alza il manubrio di circa {mm} mm (spessori, attacco capovolto o più inclinato).",
+    "trunk_lower": "Più eretta del tuo stile: puoi abbassare il manubrio di circa {mm} mm, poco alla volta.",
+    "hip_ok": "Spazio sufficiente in cima alla pedalata.",
+    "hip_closed": "L'anca si chiude molto in cima alla pedalata. Alza un po' il manubrio o usa un attacco più corto; anche una pedivella più corta apre l'anca.",
+    "elbow_ok": "Nel range abituale.",
+    "elbow_low": "Braccia quasi tese: il manubrio è un po' lontano, o blocchi i gomiti. Prova un attacco 10 mm più corto e tieni i gomiti morbidi.",
+    "elbow_high": "Gomiti molto piegati: il manubrio potrebbe essere vicino. Un attacco 10 mm più lungo dà più spazio.",
+    "shoulder_ok": "Nel range abituale.",
+    "shoulder_low": "Le braccia vanno poco in avanti: il manubrio è vicino. Un attacco più lungo ti allunga.",
+    "shoulder_high": "Le braccia vanno molto in avanti: il manubrio è lontano. Un attacco più corto o una piega con meno reach lo avvicinano.",
+    "ankle_info": "Solo come riferimento: un video laterale non misura bene la caviglia, quindi non basiamo consigli su di essa."
+  },
+  "measured": {
+    "title": "Misurato sulla tua bici",
+    "lead": "Calcolato dal video, con la pedivella come righello: con la fotocamera perpendicolare, circa 1 cm di precisione con i marker e 2–3 cm senza.",
+    "saddle_height_mm": "Altezza sella (movimento centrale al piano sella)",
+    "saddle_setback_mm": "Arretramento sella (punta dietro il movimento centrale)",
+    "hand_reach_mm": "Mani: distanza orizzontale dal movimento centrale",
+    "hand_stack_mm": "Mani: altezza sopra il movimento centrale",
+    "saddle_to_hand_drop_mm": "Dislivello sella–mani",
+    "seat_angle_deg": "Angolo sella effettivo"
+  },
+  "curves": {
+    "title": "Angoli lungo la pedalata",
+    "lead": "Ogni fotogramma del tuo video. La fascia colorata è il range obiettivo."
+  },
+  "figure": {
+    "title": "La tua posizione",
+    "bottom": "Pedale in basso",
+    "top": "Pedale in alto"
+  },
+  "frames": {
+    "title": "Fotogrammi chiave",
+    "lead": "Restano solo su questo dispositivo. I volti sono sfocati.",
+    "bottom": "Pedale in basso",
+    "top": "Pedale in alto"
+  },
+  "locked": {
+    "title": "Analisi completa con Premium",
+    "text": "Consigli per schiena, anca, gomito e spalla, le curve, altezza e arretramento della sella e posizione delle mani misurati, salvati con la tua bici e usati nel report di taglia.",
+    "cta": "Scopri Premium"
+  },
+  "method": "Come funziona questa analisi",
+  "notPro": "È un'autoverifica, non sostituisce un biomeccanico. In caso di dolore, intorpidimento o infortunio, rivolgiti a un bike fitter professionista o a un fisioterapista.",
+  "plate": {
+    "top": "Visto dall'alto",
+    "camera": "Cosa vede la fotocamera",
+    "square": "Obiettivo perpendicolare al movimento centrale",
+    "lens": "obiettivo all'altezza dell'anca",
+    "whole": "Bici e ciclista interi, niente davanti"
+  }
+}

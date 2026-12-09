@@ -7,5 +7,5 @@ export const SITE = {
   contactEmail: 'hello@example.com',
   country: 'the Netherlands',
   dataProtectionAuthority: 'Autoriteit Persoonsgegevens',
-  legalLastUpdated: '29 November 2026',
+  legalLastUpdated: '9 December 2026',
 }

@@ -1,0 +1,30 @@
+{
+  "title": "Ride Lab-markervel",
+  "lead": "Print op 100% (werkelijke grootte), knip de markers uit en plak ze op de kant van je lichaam die naar de camera kijkt. Op strakke kleding of huid; dubbelzijdig tape werkt goed.",
+  "print": "Printen",
+  "check": "Controleer de print: deze balk moet precies 100 mm zijn. Zo niet, print opnieuw op 'werkelijke grootte'.",
+  "where": "Waar elke marker komt",
+  "points": {
+    "shoulder": "Schouder: de botpunt boven op de schouder (acromion).",
+    "elbow": "Elleboog: het botpunt aan de buitenkant van de elleboog.",
+    "wrist": "Pols: het botbultje aan de kant van de pink.",
+    "hip": "Heup: de botknobbel aan de buitenkant van de heup (trochanter major). Je voelt hem door je been in en uit te draaien.",
+    "knee": "Knie: buitenkant van de knie, op de gewrichtslijn, in het midden van voor naar achter.",
+    "ankle": "Enkel: de buitenste enkelknobbel.",
+    "foot": "Voet: op de schoen, boven het gewricht van de kleine teen (kop van het 5e middenvoetsbeen)."
+  },
+  "spare": "Reserve",
+  "tip": "Plak elke marker plat, naar de camera gericht. Zwart op wit werkt het best op donkere kleding, wit op zwart op lichte kleding.",
+  "short": {
+    "shoulder": "Schouder",
+    "elbow": "Elleboog",
+    "wrist": "Pols",
+    "hip": "Heup",
+    "knee": "Knie",
+    "ankle": "Enkel",
+    "foot": "Voet"
+  },
+  "dark": "Zwart op wit · voor donkere kleding",
+  "light": "Wit op zwart · voor lichte kleding",
+  "back": "Terug naar de videocheck"
+}

@@ -1,0 +1,150 @@
+{
+  "eyebrow": "Premium · Video-Check",
+  "title": "Video-Sitzpositions-Check",
+  "lead": "Filme dich von der Seite beim Pedalieren auf der Rolle. Dein Browser misst Knie-, Hüft-, Rücken- und Armwinkel über jede Kurbelumdrehung und rechnet sie in Millimeter für Sattel und Lenker um.",
+  "privacy": "Dein Video verlässt nie dein Gerät: Die Analyse läuft in diesem Browser. Wir speichern nur Winkel und Positionen, und nur wenn du angemeldet bist.",
+  "steps": {
+    "bike": "Dein Rad",
+    "film": "Filmen",
+    "analyse": "Analysieren",
+    "results": "Ergebnis"
+  },
+  "bike": {
+    "title": "Welches Rad fährst du?",
+    "mine": "Aus Meine Räder",
+    "none": "Du hast noch keine Räder unter Meine Räder.",
+    "add": "Rad hinzufügen",
+    "guest": "Melde dich an, um ein Rad aus Meine Räder zu nutzen: Dann kennen wir Rahmen und Teile, und der Check wird mit dem Rad gespeichert.",
+    "crank": "Kurbellänge",
+    "crankUnsure": "Weiß nicht",
+    "crankHelp": "Die Länge steht auf der Innenseite der Kurbel. Die Kurbel macht aus dem Video Millimeter, die richtige Länge macht Sattelhöhe und Sattelversatz genau.",
+    "fromParts": "Aus den Teilen deines Rads: {mm} mm",
+    "fromTypical": "Die Kurbellänge fehlt noch bei den Teilen dieses Rads, daher nehmen wir die häufigste: {mm} mm. Trage die echte Länge unter Meine Räder ein, dann stimmen die Millimeter genau.",
+    "seat": "Sitzwinkel {deg}° aus der Rahmengeometrie",
+    "noMeasure": "Am Rad musst du nichts messen: Rahmen und Teile kommen aus unserem Katalog."
+  },
+  "film": {
+    "title": "So filmst du",
+    "items": [
+      "Rad auf einer Rolle, waagerecht. Normale Radkleidung, Radhose oder enge Hose.",
+      "Handy auf Stativ oder Regal auf Hüfthöhe, etwa 2,5–3 m entfernt, rechtwinklig zum Rad: Die Linse zeigt direkt aufs Tretlager.",
+      "Querformat, ganzes Rad und Fahrer im Bild, nichts davor. Gutes Licht von der Kameraseite, kein Fenster hinter dir.",
+      "Aufwärmen, dann mit normaler Trittfrequenz treten, Hände an den Griffen. 15–20 Sekunden filmen."
+    ],
+    "square": "Rechtwinklig zum Rad: Eine schräge Kamera verfälscht Winkel um 15° oder mehr.",
+    "markers": "Ich trage Ride-Lab-Marker",
+    "markersHelp": "Papiermarker an 7 Knochenpunkten machen den Check genauer. Ausdrucken, aufkleben und die Seite zur Kamera filmen.",
+    "print": "Markerbogen drucken"
+  },
+  "upload": {
+    "choose": "Video wählen",
+    "drop": "oder hier ablegen. MP4 oder MOV, bis zu 20 Sekunden werden analysiert.",
+    "loadingModel": "Posenmodell wird geladen…",
+    "analysing": "Deine Kurbelumdrehungen werden analysiert… {pct} %",
+    "cancel": "Abbrechen",
+    "failed": "Dieses Video ließ sich nicht analysieren. Versuche MP4 (H.264) oder filme nach den Schritten oben neu.",
+    "unsupported": "Dieser Browser kann die Analyse nicht ausführen. Nutze ein aktuelles Chrome, Edge, Safari oder Firefox auf Laptop oder Handy."
+  },
+  "result": {
+    "title": "Dein Ergebnis",
+    "summary": "{strokes} Kurbelumdrehungen bei {rpm} U/min",
+    "mode": {
+      "markers": "Mit Markern",
+      "markerless": "Ohne Marker"
+    },
+    "trust": {
+      "high": "Gutes Video mit Markern: Genauer wird dieser Check nicht.",
+      "normal": "Gutes Video. Ohne Marker liegen die Winkel etwa 3–6° von einem Laborsystem entfernt; mit Markern genauer.",
+      "low": "Dieses Video hat Probleme, nimm die Zahlen unten mit Vorsicht und filme neu:"
+    },
+    "issues": {
+      "not_detected": "Der Fahrer wurde in zu wenigen Bildern erkannt.",
+      "low_visibility": "Die Seite zur Kamera war schlecht zu sehen (Licht, weite Kleidung oder etwas davor).",
+      "few_strokes": "Weniger als 6 volle Kurbelumdrehungen: mindestens 15 Sekunden filmen.",
+      "no_crank_circle": "Der Kreis des Fußes wurde nicht gefunden, daher fehlen die Millimeter.",
+      "camera_angle": "Die Pedalbahn sieht oval aus: Die Kamera steht nicht rechtwinklig zum Rad.",
+      "crank_circle_noisy": "Die Pedalbahn ist unruhig: Stativ und mehr Licht verwenden."
+    },
+    "again": "Neu filmen",
+    "saved": "Mit {bike} gespeichert. Dein Größenbericht nutzt jetzt Sattelhöhe und Sattelversatz aus diesem Video, wo du sie leer gelassen hast.",
+    "notSaved": "Melde dich an, um diesen Check mit deinem Rad zu speichern.",
+    "history": "Frühere Checks",
+    "delete": "Löschen"
+  },
+  "joint": {
+    "knee": "Knie unten",
+    "hip": "Hüfte oben",
+    "trunk": "Rückenwinkel",
+    "elbow": "Ellbogenbeugung",
+    "shoulder": "Schulterwinkel",
+    "ankle": "Sprunggelenk unten"
+  },
+  "range": "Ziel: {range}",
+  "status": {
+    "ok": "Im Bereich",
+    "adjust": "Ändern",
+    "info": "Zur Info"
+  },
+  "basis": {
+    "study": "Bereich aus einer veröffentlichten Studie",
+    "rule": "Faustregel von Bikefittern",
+    "none": "Nicht für Empfehlungen genutzt"
+  },
+  "code": {
+    "knee_ok": "Die Sattelhöhe liegt im Bereich: so lassen.",
+    "knee_raise": "Knie unten zu stark gebeugt: Sattel um {mm} mm höher.",
+    "knee_lower": "Bein unten zu gestreckt: Sattel um {mm} mm tiefer.",
+    "knee_more": "Dann neu filmen: Eventuell braucht es noch etwas mehr.",
+    "trunk_ok": "Dein Rückenwinkel passt zu deinem Fahrstil.",
+    "trunk_raise": "Tiefer und gestreckter als dein Fahrstil: Lenker um etwa {mm} mm höher (Spacer, Vorbau umdrehen oder Vorbau mit mehr Steigung).",
+    "trunk_lower": "Aufrechter als dein Fahrstil: Du kannst den Lenker um etwa {mm} mm senken, schrittweise.",
+    "hip_ok": "Genug Platz oben in der Kurbelumdrehung.",
+    "hip_closed": "Deine Hüfte schließt oben in der Kurbelumdrehung stark. Lenker etwas höher oder kürzeren Vorbau; auch eine kürzere Kurbel öffnet die Hüfte.",
+    "elbow_ok": "Im üblichen Bereich.",
+    "elbow_low": "Arme fast gestreckt: Der Lenker ist etwas weit weg, oder du sperrst die Ellbogen. Versuche einen 10 mm kürzeren Vorbau und halte die Ellbogen locker.",
+    "elbow_high": "Ellbogen stark gebeugt: Der Lenker ist vielleicht zu nah. Ein 10 mm längerer Vorbau gibt mehr Platz.",
+    "shoulder_ok": "Im üblichen Bereich.",
+    "shoulder_low": "Die Arme gehen nur wenig nach vorn: Der Lenker ist nah. Ein längerer Vorbau streckt dich.",
+    "shoulder_high": "Die Arme gehen weit nach vorn: Der Lenker ist weit weg. Ein kürzerer Vorbau oder ein Lenker mit weniger Reach holt ihn näher.",
+    "ankle_info": "Nur zur Info: Ein Seitenvideo misst das Sprunggelenk nicht zuverlässig, daher stützen wir keine Empfehlung darauf."
+  },
+  "measured": {
+    "title": "An deinem Rad gemessen",
+    "lead": "Aus dem Video berechnet, mit der Kurbellänge als Maßstab: bei rechtwinkliger Kamera etwa 1 cm genau mit Markern, 2–3 cm ohne.",
+    "saddle_height_mm": "Sattelhöhe (Tretlager bis Satteloberkante)",
+    "saddle_setback_mm": "Sattelversatz (Spitze hinter dem Tretlager)",
+    "hand_reach_mm": "Hände: Reach ab Tretlager",
+    "hand_stack_mm": "Hände: Höhe über dem Tretlager",
+    "saddle_to_hand_drop_mm": "Überhöhung Sattel zu Händen",
+    "seat_angle_deg": "Effektiver Sitzwinkel"
+  },
+  "curves": {
+    "title": "Winkel über die Kurbelumdrehung",
+    "lead": "Jedes Bild deines Videos. Das schattierte Band ist der Zielbereich."
+  },
+  "figure": {
+    "title": "Deine Position",
+    "bottom": "Pedal unten",
+    "top": "Pedal oben"
+  },
+  "frames": {
+    "title": "Schlüsselbilder",
+    "lead": "Bleiben nur auf diesem Gerät. Gesichter werden unscharf gemacht.",
+    "bottom": "Pedal unten",
+    "top": "Pedal oben"
+  },
+  "locked": {
+    "title": "Vollständige Analyse mit Premium",
+    "text": "Empfehlungen zu Rücken, Hüfte, Ellbogen und Schulter, die Kurven, gemessene Sattelhöhe, Sattelversatz und Handposition, mit deinem Rad gespeichert und im Größenbericht genutzt.",
+    "cta": "Premium ansehen"
+  },
+  "method": "So funktioniert dieser Check",
+  "notPro": "Das ist ein Selbstcheck und ersetzt kein Bikefitting. Bei Schmerzen, Taubheit oder Verletzungen geh zu einem professionellen Bikefitter oder Physiotherapeuten.",
+  "plate": {
+    "top": "Von oben gesehen",
+    "camera": "Was die Kamera sieht",
+    "square": "Linse rechtwinklig zum Tretlager",
+    "lens": "Linse auf Hüfthöhe",
+    "whole": "Ganzes Rad und Fahrer im Bild, nichts davor"
+  }
+}

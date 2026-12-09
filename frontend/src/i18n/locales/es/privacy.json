@@ -26,5 +26,7 @@
   "rightsH": "Tus derechos",
   "rights": "Puedes ver, corregir, exportar o borrar tus datos, u oponerte a cómo los usamos. En tu [[to:/account¦página de cuenta]] puedes descargar todos tus datos en un archivo y borrar la cuenta de una vez; también puedes borrar medidas y bicis en sus propias páginas, o escribirnos. Si no estás conforme con cómo tratamos tus datos, puedes reclamar ante la autoridad de protección de datos de tu país (en los Países Bajos, la {authority}).",
   "changesH": "Cambios",
-  "changes": "Si cambiamos esta política, actualizaremos la fecha de arriba de esta página."
+  "changes": "Si cambiamos esta política, actualizaremos la fecha de arriba de esta página.",
+  "video": "[[b¦Análisis en vídeo:]] tu vídeo se analiza en tu propio navegador y nunca se nos sube. Solo guardamos los números que da (ángulos articulares, sus curvas, posiciones en milímetros y la calidad del vídeo), y solo si has iniciado sesión, vinculados a la bici que elegiste. Los fotogramas se quedan en tu navegador. Puedes borrar un análisis cuando quieras.",
+  "bodyMore": "Si los introduces, también la altura del esternón, la longitud del brazo, la del muslo y los resultados de flexibilidad y plancha. Se guardan y usan igual que tus demás medidas."
 }

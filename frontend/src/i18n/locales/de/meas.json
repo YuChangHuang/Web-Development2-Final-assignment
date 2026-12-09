@@ -15,6 +15,18 @@
     "weight_kg": {
       "label": "Gewicht",
       "help": "Nur für den Reifendruck."
+    },
+    "sternum_height_cm": {
+      "label": "Brustbeinhöhe",
+      "help": "Boden bis zur Grube zwischen den Schlüsselbeinen. Bestimmt mit der Armlänge die Reichweite zum Lenker."
+    },
+    "arm_length_cm": {
+      "label": "Armlänge",
+      "help": "Arm gerade nach vorn: Knochenpunkt der Schulter bis Mitte der Faust."
+    },
+    "thigh_length_cm": {
+      "label": "Oberschenkellänge",
+      "help": "Sitzend, Gesäß an der Wand: Wand bis Vorderseite des Knies."
     }
   },
   "choices": {
@@ -69,6 +81,50 @@
         "high": {
           "title": "Handflächen am Boden",
           "sub": "Beweglich"
+        }
+      }
+    },
+    "toe_touch": {
+      "label": "Beweglichkeit: Zehen berühren",
+      "help": "Mit gestreckten Beinen stehen und langsam nach unten greifen. Wo bleiben die Fingerspitzen?",
+      "options": {
+        "gt20": {
+          "title": "Mehr als 20 cm",
+          "sub": "über dem Boden"
+        },
+        "10_20": {
+          "title": "10–20 cm",
+          "sub": "über dem Boden"
+        },
+        "lt10": {
+          "title": "Weniger als 10 cm",
+          "sub": "über dem Boden"
+        },
+        "floor": {
+          "title": "Boden",
+          "sub": "Fingerspitzen oder Handflächen berühren"
+        }
+      }
+    },
+    "plank": {
+      "label": "Rumpfkraft: Unterarmstütz",
+      "help": "Unterarmstütz, Körper in einer Linie. Wie lange hältst du ihn ruhig?",
+      "options": {
+        "lt30": {
+          "title": "Unter 30 s",
+          "sub": ""
+        },
+        "30_60": {
+          "title": "30–60 s",
+          "sub": ""
+        },
+        "60_90": {
+          "title": "60–90 s",
+          "sub": ""
+        },
+        "gt90": {
+          "title": "Über 90 s",
+          "sub": ""
         }
       }
     }
@@ -127,6 +183,38 @@
     "pain": {
       "title": "Schmerzen oder alte Verletzungen",
       "text": "Rücken-, Nacken- und Handschmerzen bringen dich in eine aufrechtere Position. Jeder Punkt fügt deinem Ergebnis außerdem Hinweise hinzu."
+    },
+    "sternum_height_cm": {
+      "title": "Brustbeinhöhe",
+      "steps": [
+        "Barfuß, gerade stehen.",
+        "Die Grube oben am Brustbein finden, zwischen den inneren Enden der Schlüsselbeine.",
+        "Vom Boden bis zur Grube messen. Eine zweite Person oder ein Spiegel hilft."
+      ]
+    },
+    "arm_length_cm": {
+      "title": "Armlänge",
+      "steps": [
+        "Stehen und einen Arm gerade nach vorn auf Schulterhöhe halten, Hand zur lockeren Faust.",
+        "Den Knochenpunkt oben auf dieser Schulter finden (Akromion).",
+        "Von diesem Punkt entlang des Arms bis zur Mitte der Faust messen."
+      ]
+    },
+    "thigh_length_cm": {
+      "title": "Oberschenkellänge",
+      "steps": [
+        "Auf einen festen Stuhl an der Wand setzen, Gesäß berührt die Wand.",
+        "Oberschenkel waagerecht, Knie etwa 90° gebeugt, Füße flach am Boden.",
+        "Gerade von der Wand bis zur Vorderseite des Knies messen."
+      ]
+    },
+    "toe_touch": {
+      "title": "Beweglichkeit: Zehen berühren",
+      "text": "Erst aufwärmen. Mit gestreckten Beinen und geschlossenen Füßen langsam nach unten greifen, ohne zu wippen. Die Beweglichkeit von hinterem Oberschenkel und unterem Rücken entscheidet, wie tief du den Lenker bequem halten kannst."
+    },
+    "plank": {
+      "title": "Rumpfkraft: Unterarmstütz",
+      "text": "Unterarme am Boden, Ellbogen unter den Schultern, Körper vom Kopf bis zu den Fersen in einer Linie. Aufhören, wenn die Hüfte absackt. Ein schwächerer Rumpf ermüdet in einer langen, tiefen Haltung früher, daher verringern wir die Überhöhung."
     }
   },
   "eyebrow": "Schritt 01 · Dein Körper",
@@ -164,5 +252,11 @@
   "between": "Muss zwischen {lo} und {hi} liegen.",
   "inseamMistake": "Eine Schrittlänge von {pct} % deiner Körpergröße ist fast sicher ein Messfehler. Die meisten Menschen liegen zwischen 43 % und 49 %.",
   "inseamOdd": "Deine Schrittlänge beträgt {pct} % deiner Körpergröße; die meisten Menschen liegen zwischen 43 % und 49 %. Bitte miss zur Sicherheit noch einmal.",
-  "armOdd": "Die Armspanne liegt meist wenige cm von der Körpergröße entfernt. Bitte miss zur Sicherheit noch einmal."
+  "armOdd": "Die Armspanne liegt meist wenige cm von der Körpergröße entfernt. Bitte miss zur Sicherheit noch einmal.",
+  "odd": {
+    "sternum_height_cm": "Die Brustbeinhöhe liegt meist bei 78–85 % der Körpergröße. Bitte prüfen, ob du bis zur Grube zwischen den Schlüsselbeinen gemessen hast.",
+    "arm_length_cm": "Die Armlänge liegt meist bei 34–43 % der Körpergröße. Bitte vom Knochenpunkt der Schulter bis zur Mitte der Faust messen.",
+    "thigh_length_cm": "Die Oberschenkellänge liegt meist bei 31–39 % der Körpergröße. Bitte von der Wand hinter dir bis zur Vorderseite des Knies messen."
+  },
+  "sternumBelow": "Die Brustbeinhöhe muss deutlich über der Schrittlänge liegen. Bitte vom Boden bis zur Grube zwischen den Schlüsselbeinen messen."
 }

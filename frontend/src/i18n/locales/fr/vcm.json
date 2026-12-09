@@ -1,0 +1,30 @@
+{
+  "title": "Feuille de repères Ride Lab",
+  "lead": "Imprimez à 100 % (taille réelle), découpez les repères et collez-les sur le côté du corps tourné vers la caméra. Sur des vêtements près du corps ou la peau ; l'adhésif double face fonctionne bien.",
+  "print": "Imprimer",
+  "check": "Vérifiez l'impression : cette barre doit mesurer exactement 100 mm. Sinon, imprimez à nouveau en « taille réelle ».",
+  "where": "Où placer chaque repère",
+  "points": {
+    "shoulder": "Épaule : la pointe osseuse au sommet de l'épaule (acromion).",
+    "elbow": "Coude : le point osseux sur la face externe du coude.",
+    "wrist": "Poignet : la bosse osseuse côté petit doigt.",
+    "hip": "Hanche : la bosse osseuse sur la face externe de la hanche (grand trochanter). On la sent en tournant la jambe vers l'intérieur et l'extérieur.",
+    "knee": "Genou : face externe du genou, sur l'interligne articulaire, au milieu d'avant en arrière.",
+    "ankle": "Cheville : l'os externe de la cheville (malléole).",
+    "foot": "Pied : sur la chaussure, au-dessus de l'articulation du petit orteil (tête du 5e métatarsien)."
+  },
+  "spare": "Réserve",
+  "tip": "Collez chaque repère à plat, face à la caméra. Point noir sur blanc pour les vêtements sombres ; blanc sur noir pour les vêtements clairs.",
+  "short": {
+    "shoulder": "Épaule",
+    "elbow": "Coude",
+    "wrist": "Poignet",
+    "hip": "Hanche",
+    "knee": "Genou",
+    "ankle": "Cheville",
+    "foot": "Pied"
+  },
+  "dark": "Noir sur blanc · vêtements sombres",
+  "light": "Blanc sur noir · vêtements clairs",
+  "back": "Retour à l'analyse vidéo"
+}

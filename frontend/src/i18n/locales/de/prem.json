@@ -8,6 +8,7 @@
         "Ein Teil-für-Teil-Check des Rads, das du heute fährst",
         "Behalten, einstellen oder ersetzen für Rahmengröße, Sattel, Vorbau, Lenker und Kurbeln",
         "Genaue Zielwerte, z. B. Vorbau 110 → 90 mm, Lenker 42 → 40 cm, und warum",
+        "Video-Check deines Tretens: Knie-, Hüft-, Rücken- und Armwinkel und die im Video gemessene Sattelhöhe",
         "Eine Teileliste in der Reihenfolge der Änderungen; druckfertig"
       ]
     },
@@ -17,6 +18,7 @@
       "sub": "Einmalzahlung für 6 Monate. Verlängert sich nicht.",
       "features": [
         "So viele Berichte, wie du willst, z. B. für jedes deiner Räder oder nach einem Teiletausch",
+        "Video-Checks so oft du willst, mit jedem Rad gespeichert",
         "Setup-Werte bei jedem Ergebnis von „Größe finden“ und „Vergleich“",
         "Bis zu 10 Räder unter „Meine Räder“ (statt 3)",
         "Neue Räder im Katalog inklusive"
@@ -31,6 +33,10 @@
     {
       "q": "Wie genau ist er?",
       "a": "Er nutzt die veröffentlichte Geometrie der Marken und eine Kontaktpunkt-Methode (Sattelhöhe aus der Schrittlänge, Handposition aus Körpergröße, Beweglichkeit und Fahrstil). Er ist ein starker Ausgangspunkt, kein Ersatz für ein professionelles Bikefitting."
+    },
+    {
+      "q": "Muss ich mich filmen?",
+      "a": "Nein, der Bericht beruht auf deinen Maßen. Ein Video auf der Rolle prüft zusätzlich deine Position beim Treten und misst Sattelhöhe und Sattelversatz, damit du es nicht selbst tun musst. Das Video bleibt auf deinem Gerät."
     },
     {
       "q": "Was, wenn mein Rad nicht im Katalog ist?",

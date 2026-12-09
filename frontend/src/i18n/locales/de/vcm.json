@@ -1,0 +1,30 @@
+{
+  "title": "Ride-Lab-Markerbogen",
+  "lead": "In 100 % (Originalgröße) drucken, Marker ausschneiden und auf die Körperseite kleben, die zur Kamera zeigt. Auf enge Kleidung oder Haut; doppelseitiges Klebeband funktioniert gut.",
+  "print": "Drucken",
+  "check": "Druck prüfen: Dieser Balken muss genau 100 mm lang sein. Wenn nicht, in „Originalgröße“ neu drucken.",
+  "where": "Wohin jeder Marker kommt",
+  "points": {
+    "shoulder": "Schulter: die Knochenspitze oben auf der Schulter (Akromion).",
+    "elbow": "Ellbogen: der Knochenpunkt außen am Ellbogen.",
+    "wrist": "Handgelenk: der Knochenhöcker auf der Kleinfingerseite.",
+    "hip": "Hüfte: der Knochenvorsprung außen an der Hüfte (großer Rollhügel). Du findest ihn, wenn du das Bein ein- und ausdrehst.",
+    "knee": "Knie: außen am Knie, auf dem Gelenkspalt, in der Mitte von vorn nach hinten.",
+    "ankle": "Sprunggelenk: der äußere Knöchel.",
+    "foot": "Fuß: auf dem Schuh, über dem Grundgelenk des kleinen Zehs (Kopf des 5. Mittelfußknochens)."
+  },
+  "spare": "Ersatz",
+  "tip": "Jeden Marker flach und zur Kamera gerichtet aufkleben. Schwarz auf Weiß wirkt am besten auf dunkler Kleidung, Weiß auf Schwarz auf heller.",
+  "short": {
+    "shoulder": "Schulter",
+    "elbow": "Ellbogen",
+    "wrist": "Handgelenk",
+    "hip": "Hüfte",
+    "knee": "Knie",
+    "ankle": "Knöchel",
+    "foot": "Fuß"
+  },
+  "dark": "Schwarz auf Weiß · für dunkle Kleidung",
+  "light": "Weiß auf Schwarz · für helle Kleidung",
+  "back": "Zurück zum Video-Check"
+}

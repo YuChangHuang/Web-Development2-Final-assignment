@@ -170,5 +170,25 @@
     "van-hoof-2012": "Los ciclistas con dolor lumbar rodaron con más flexión lumbar baja que los ciclistas sin dolor.",
     "slane-2011": "36 ciclistas: la presión sobre el nervio cubital llegó a 134–165 kPa sin guantes, máxima en las bajadas del manillar; los guantes acolchados la redujeron un 10–28 %. Los autores advierten de que esta carga puede dañar el nervio si se mantiene.",
     "martin-2007": "Revisión: en las bielas comerciales (165–180 mm) la longitud de biela no fue un factor significativo de la potencia máxima; solo diferencias de 50 mm dieron cambios pequeños."
+  },
+  "vidEyebrow": "Análisis en vídeo",
+  "vidTitle": "Comprobar el ajuste mientras pedaleas",
+  "vidP1": "El informe de talla parte de tus medidas. El análisis en vídeo te mira sobre la bici: te grabas de lado pedaleando en un rodillo y un modelo de pose (Google MediaPipe Pose Landmarker) localiza hombro, codo, muñeca, cadera, rodilla y tobillo en cada fotograma, en tu propio navegador. El vídeo nunca se sube.",
+  "vidP2": "Con esos puntos calculamos cada ángulo en todas las pedaladas y usamos la mediana, así un fotograma malo no mueve el resultado. La biela da una vuelta por pedalada, de modo que el tobillo (o el marcador del pie) dibuja un círculo de radio igual a la biela: da la posición del pedalier y la escala en milímetros. Con ello medimos la altura y el retroceso del sillín y la posición de las manos sin que midas la bici.",
+  "vidCap": "Con qué comparamos cada ángulo",
+  "vidRow": {
+    "knee": "30–40° abajo de la pedalada, pedaleando (Ferrer-Roca et al. 2012). No es el 36° estático del modelo de talla: pedaleando se mide unos 8° menos de flexión que en estático (Bini & Hume 2016). Fuera del rango calculamos el cambio de sillín en mm con nuestro modelo de pierna, como mucho 10 mm cada vez.",
+    "trunk": "Según el estilo: competición 32–42°, deportivo 38–50°, confort 48–62° sobre la horizontal. Regla práctica nuestra, no de un estudio.",
+    "hip": "Al menos 45° arriba de la pedalada. Regla práctica de fitters.",
+    "elbow": "Flexión de 12–35°. Regla práctica de fitters.",
+    "shoulder": "75–100° entre tronco y brazo. Regla práctica de fitters.",
+    "ankle": "Solo se muestra. Un vídeo lateral lo mide mal, así que nunca cambia el consejo."
+  },
+  "vidP3": "¿Qué precisión tiene? En un estudio frente a un sistema de marcadores de laboratorio, MediaPipe midió cadera y rodilla en ciclismo estático con unos 3–6° de error, pero el tobillo mal (Bini, Nascimento & Nibali 2024). Unos 6° de rodilla son 1 cm de sillín, así que sin marcadores toma el consejo de rodilla como ±1 cm. Los marcadores de papel en los puntos óseos facilitan encontrar los centros articulares y el del pie da un círculo más limpio para la escala. Una cámara en ángulo distorsiona todos los ángulos, por eso el análisis avisa si la trayectoria del pedal parece un óvalo.",
+  "vidSmall": "Probamos el código de medida con un ciclista renderizado de ángulos y posiciones conocidos; aún no hemos hecho nuestro propio estudio frente a un sistema de laboratorio con ciclistas reales, y lo diremos hasta que lo hagamos.",
+  "vidEv": {
+    "ferrer-roca-2012": "Ciclistas bien entrenados, estático frente a pedaleando: recomienda 30–40° de flexión de rodilla medida al pedalear. Nuestro rango de rodilla.",
+    "bini-2024": "MediaPipe y TransPose frente a seguimiento con marcadores, vista lateral, ciclismo estático: errores de cadera y rodilla de unos 3–6°, tobillo 5–9° con baja correlación. Por eso mostramos el tobillo sin aconsejar sobre él.",
+    "bini-hume-2016-video": "Los ángulos de rodilla estático y pedaleando a las 6 en punto difieren unos 8°. Por eso el rango del vídeo difiere del objetivo estático."
   }
 }

@@ -11,12 +11,10 @@ namespace App\Services;
  * - Knee flexion at the bottom of the stroke, measured while pedalling: 30–40° (Ferrer-Roca et al.
  *   2012, J Strength Cond Res 26(11):3025-3029). Static measures read about 8° more (Holliday & Swart
  *   2021), so this range is not the static 36° ± 7° the sizing model uses.
- * - Trunk angle above horizontal, by riding style; a 2017 study (J Sports Sci 35(14):1459-1465) tested
- *   35°, 45° and 55°, and recreational riders found the more upright one most comfortable. The ranges
- *   per style are our own rule of thumb around those values.
+ * - Trunk angle above horizontal, by riding style: our own rule of thumb (no study sets these ranges).
  * - Elbow, shoulder and closed hip angles: rules of thumb bike fitters use, marked as such.
- * The ankle angle is shown but never used for advice: 2D video measures it poorly
- * (Sport Sciences for Health, 2023).
+ * The ankle angle is shown but never used for advice: 2D video measures it poorly (Bini, Nascimento &
+ * Nibali 2024, Sport Sci Health 20:127-136: MediaPipe hip and knee within 3-6°, ankle 5-9° and r = 0.25).
  */
 final class VideoFitAdvice
 {

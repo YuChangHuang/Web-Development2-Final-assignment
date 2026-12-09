@@ -26,5 +26,7 @@
   "rightsH": "Tes droits",
   "rights": "Tu peux voir, corriger, exporter ou supprimer tes données, ou t'opposer à la façon dont nous les utilisons. Sur ta [[to:/account¦page de compte]] tu peux télécharger toutes tes données dans un fichier et supprimer ton compte en une étape ; tu peux aussi supprimer tes mesures et tes vélos sur leurs propres pages, ou nous écrire. Si tu n'es pas satisfait de la façon dont nous traitons tes données, tu peux te plaindre auprès de l'autorité de protection des données de ton pays (aux Pays-Bas, l'{authority}).",
   "changesH": "Modifications",
-  "changes": "Si nous modifions cette politique, nous mettrons à jour la date en haut de cette page."
+  "changes": "Si nous modifions cette politique, nous mettrons à jour la date en haut de cette page.",
+  "video": "[[b¦Analyse vidéo :]] votre vidéo est analysée dans votre propre navigateur et ne nous est jamais envoyée. Nous ne gardons que les chiffres obtenus (angles articulaires, leurs courbes, positions en millimètres et qualité de la vidéo), et seulement si vous êtes connecté, liés au vélo choisi. Les images restent dans votre navigateur. Vous pouvez supprimer une analyse à tout moment.",
+  "bodyMore": "Si vous les saisissez, également la hauteur du sternum, la longueur du bras, celle de la cuisse et les résultats de souplesse et de gainage. Ils sont conservés et utilisés comme vos autres mensurations."
 }

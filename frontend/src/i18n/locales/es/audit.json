@@ -55,5 +55,10 @@
     "saddle": "sillín a {mm} mm",
     "setback": "retroceso de {mm} mm",
     "onePiece": "cockpit integrado"
-  }
+  },
+  "fromVideo": "De tu análisis en vídeo:",
+  "videoTitle": "Análisis en vídeo",
+  "videoWhen": "Tu último vídeo con esta bici, {date}.",
+  "noVideo": "Grábate en esta bici para medir la altura del sillín y ver tus ángulos de rodilla, cadera y espalda al pedalear.",
+  "noVideoLink": "Análisis en vídeo"
 }

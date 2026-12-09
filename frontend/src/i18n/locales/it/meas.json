@@ -15,6 +15,18 @@
     "weight_kg": {
       "label": "Peso",
       "help": "Usato solo per la pressione delle gomme."
+    },
+    "sternum_height_cm": {
+      "label": "Altezza dello sterno",
+      "help": "Dal pavimento all'incavo tra le clavicole. Con la lunghezza del braccio fissa la distanza dal manubrio."
+    },
+    "arm_length_cm": {
+      "label": "Lunghezza del braccio",
+      "help": "Braccio teso in avanti: dal punto osseo della spalla al centro del pugno."
+    },
+    "thigh_length_cm": {
+      "label": "Lunghezza della coscia",
+      "help": "Seduto, glutei contro un muro: dal muro alla parte anteriore del ginocchio."
     }
   },
   "choices": {
@@ -69,6 +81,50 @@
         "high": {
           "title": "Palmi a terra",
           "sub": "Flessibile"
+        }
+      }
+    },
+    "toe_touch": {
+      "label": "Flessibilità: toccare le punte",
+      "help": "In piedi a gambe tese, scendi piano. Dove si fermano le punte delle dita?",
+      "options": {
+        "gt20": {
+          "title": "Più di 20 cm",
+          "sub": "dal pavimento"
+        },
+        "10_20": {
+          "title": "10–20 cm",
+          "sub": "dal pavimento"
+        },
+        "lt10": {
+          "title": "Meno di 10 cm",
+          "sub": "dal pavimento"
+        },
+        "floor": {
+          "title": "Pavimento",
+          "sub": "toccano le dita o i palmi"
+        }
+      }
+    },
+    "plank": {
+      "label": "Forza del core: plank",
+      "help": "Plank sugli avambracci, corpo in linea retta. Quanto la tieni ferma?",
+      "options": {
+        "lt30": {
+          "title": "Meno di 30 s",
+          "sub": ""
+        },
+        "30_60": {
+          "title": "30–60 s",
+          "sub": ""
+        },
+        "60_90": {
+          "title": "60–90 s",
+          "sub": ""
+        },
+        "gt90": {
+          "title": "Oltre 90 s",
+          "sub": ""
         }
       }
     }
@@ -127,6 +183,38 @@
     "pain": {
       "title": "Dolori o vecchi infortuni",
       "text": "Dolori a schiena, collo e mani ti portano a una posizione più eretta. Ognuno aggiunge anche un consiglio al tuo risultato."
+    },
+    "sternum_height_cm": {
+      "title": "Altezza dello sterno",
+      "steps": [
+        "Scalzi, in piedi ben dritti.",
+        "Trova l'incavo in cima allo sterno, tra le estremità interne delle clavicole.",
+        "Misura dal pavimento all'incavo. Aiuta una seconda persona o uno specchio."
+      ]
+    },
+    "arm_length_cm": {
+      "title": "Lunghezza del braccio",
+      "steps": [
+        "In piedi, tieni un braccio teso in avanti all'altezza della spalla, mano a pugno morbido.",
+        "Trova il punto osseo in cima a quella spalla (l'acromion).",
+        "Misura da quel punto al centro del pugno, lungo il braccio."
+      ]
+    },
+    "thigh_length_cm": {
+      "title": "Lunghezza della coscia",
+      "steps": [
+        "Siediti su una sedia rigida contro un muro, con i glutei che toccano il muro.",
+        "Cosce orizzontali, ginocchia piegate a circa 90°, piedi piatti a terra.",
+        "Misura in linea retta dal muro alla parte anteriore del ginocchio."
+      ]
+    },
+    "toe_touch": {
+      "title": "Flessibilità: toccare le punte",
+      "text": "Scaldati prima. In piedi a gambe tese e piedi uniti, scendi piano senza molleggiare. La flessibilità di femorali e zona lombare decide quanto in basso puoi tenere il manubrio con comodità."
+    },
+    "plank": {
+      "title": "Forza del core: plank",
+      "text": "Avambracci a terra, gomiti sotto le spalle, corpo dritto dalla testa ai talloni. Fermati quando i fianchi cedono. Un tronco più debole si stanca prima in una posizione lunga e bassa, quindi riduciamo il dislivello."
     }
   },
   "eyebrow": "Passo 01 · Il tuo corpo",
@@ -164,5 +252,11 @@
   "between": "Deve essere tra {lo} e {hi}.",
   "inseamMistake": "Un cavallo pari al {pct}% della tua altezza è quasi certamente un errore di misura. La maggior parte delle persone è tra il 43% e il 49%.",
   "inseamOdd": "Il tuo cavallo è il {pct}% della tua altezza; la maggior parte delle persone è tra il 43% e il 49%. Misura di nuovo per sicurezza.",
-  "armOdd": "L'apertura delle braccia di solito è entro pochi cm dalla tua altezza. Misura di nuovo per sicurezza."
+  "armOdd": "L'apertura delle braccia di solito è entro pochi cm dalla tua altezza. Misura di nuovo per sicurezza.",
+  "odd": {
+    "sternum_height_cm": "L'altezza dello sterno è di solito il 78–85% della statura. Controlla di aver misurato fino all'incavo tra le clavicole.",
+    "arm_length_cm": "La lunghezza del braccio è di solito il 34–43% della statura. Misura dal punto osseo della spalla al centro del pugno.",
+    "thigh_length_cm": "La lunghezza della coscia è di solito il 31–39% della statura. Misura dal muro dietro di te alla parte anteriore del ginocchio."
+  },
+  "sternumBelow": "L'altezza dello sterno deve essere ben superiore al cavallo. Misura dal pavimento all'incavo tra le clavicole."
 }

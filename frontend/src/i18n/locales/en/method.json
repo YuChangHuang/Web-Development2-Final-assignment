@@ -170,5 +170,25 @@
     "van-hoof-2012": "Cyclists with low back pain rode with more lower-back flexion than pain-free cyclists.",
     "slane-2011": "36 cyclists: pressure over the ulnar nerve reached 134–165 kPa without gloves, highest in the drops; padded gloves cut it by 10–28%. The authors warn this load can damage the nerve if held.",
     "martin-2007": "Review: over commercially available cranks (165–180 mm) crank length was not a significant factor in maximal power; only 50 mm differences gave small changes."
+  },
+  "vidEyebrow": "Video fit check",
+  "vidTitle": "Checking the fit while you pedal",
+  "vidP1": "The sizing report works from your measurements. The video check looks at you on the bike: you film yourself side on, pedalling on a trainer, and a pose model (Google MediaPipe Pose Landmarker) finds your shoulder, elbow, wrist, hip, knee and ankle in every frame, in your own browser. The video is never uploaded.",
+  "vidP2": "From those points we take each joint angle over every pedal stroke and use the median, so one bad frame does not move the result. The crank turns once per stroke, so the path the ankle (or the foot marker) draws is a circle one crank length across: it gives the bottom bracket's position and the scale in millimetres. With that we measure your saddle height, setback and hand position without you measuring the bike.",
+  "vidCap": "What we compare each angle with",
+  "vidRow": {
+    "knee": "30–40° at the bottom of the stroke while pedalling (Ferrer-Roca et al. 2012). This is not the static 36° the sizing model uses: pedalling reads about 8° less bent than a static measure (Bini & Hume 2016). Outside the range we work out the saddle change in mm from our leg model, at most 10 mm at a time.",
+    "trunk": "By riding style: race 32–42°, sport 38–50°, comfort 48–62° above horizontal. Our rule of thumb, not from a study.",
+    "hip": "At least 45° at the top of the stroke. A fitters' rule of thumb.",
+    "elbow": "Bent 12–35°. A fitters' rule of thumb.",
+    "shoulder": "75–100° between trunk and upper arm. A fitters' rule of thumb.",
+    "ankle": "Shown only. A side video measures it poorly, so it never changes the advice."
+  },
+  "vidP3": "How precise is it? In a study against a lab marker system, MediaPipe measured hip and knee angles in stationary cycling to within about 3–6°, but the ankle poorly (Bini, Nascimento & Nibali 2024). About 6° of knee angle is 1 cm of saddle height, so without markers treat the knee advice as ±1 cm. Paper markers on the bony points make the joint centres easier to find, and the foot marker gives a cleaner circle for the scale. A camera at an angle to the bike distorts every angle, so the check flags a pedal path that looks oval.",
+  "vidSmall": "We tested the measuring code on a rendered rider whose angles and positions are known; we have not yet run our own study against a lab system with real riders, and say so until we have.",
+  "vidEv": {
+    "ferrer-roca-2012": "Well-trained cyclists, static vs pedalling: recommends 30–40° knee flexion measured while pedalling. Our knee range.",
+    "bini-2024": "MediaPipe and TransPose against marker tracking, side view, stationary cycling: hip and knee errors about 3–6°, ankle 5–9° with poor correlation. Why we show the ankle but do not advise on it.",
+    "bini-hume-2016-video": "Static and pedalling knee angles at 6 o'clock differ by about 8°. Why the video range differs from the static target."
   }
 }

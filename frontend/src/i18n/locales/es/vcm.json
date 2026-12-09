@@ -1,0 +1,30 @@
+{
+  "title": "Hoja de marcadores Ride Lab",
+  "lead": "Imprime al 100 % (tamaño real), recorta los marcadores y pégalos en el lado del cuerpo que mira a la cámara. Sobre ropa ajustada o piel; la cinta de doble cara funciona bien.",
+  "print": "Imprimir",
+  "check": "Comprueba la impresión: esta barra debe medir exactamente 100 mm. Si no, vuelve a imprimir a «tamaño real».",
+  "where": "Dónde va cada marcador",
+  "points": {
+    "shoulder": "Hombro: la punta ósea en lo alto del hombro (acromion).",
+    "elbow": "Codo: el punto óseo en la cara externa del codo.",
+    "wrist": "Muñeca: el bulto óseo del lado del meñique.",
+    "hip": "Cadera: el saliente óseo en la cara externa de la cadera (trocánter mayor). Lo notas girando la pierna hacia dentro y hacia fuera.",
+    "knee": "Rodilla: la cara externa de la rodilla, en la línea articular, en el centro de delante a atrás.",
+    "ankle": "Tobillo: el hueso externo del tobillo.",
+    "foot": "Pie: sobre la zapatilla, encima de la articulación del dedo pequeño (cabeza del 5.º metatarsiano)."
+  },
+  "spare": "Repuesto",
+  "tip": "Pega cada marcador plano, mirando a la cámara. Punto negro sobre blanco funciona mejor con ropa oscura; blanco sobre negro con ropa clara.",
+  "short": {
+    "shoulder": "Hombro",
+    "elbow": "Codo",
+    "wrist": "Muñeca",
+    "hip": "Cadera",
+    "knee": "Rodilla",
+    "ankle": "Tobillo",
+    "foot": "Pie"
+  },
+  "dark": "Negro sobre blanco · para ropa oscura",
+  "light": "Blanco sobre negro · para ropa clara",
+  "back": "Volver al análisis en vídeo"
+}

@@ -14,9 +14,14 @@
       <div class="col-md-6">
         <svg viewBox="0 0 300 260" class="ms-plate" role="img" :aria-label="t('vcm.where')">
           <rect width="300" height="260" class="ms-bg" />
+          <line x1="0" :y1="T.y(0)" x2="300" :y2="T.y(0)" class="ms-ground" />
           <g :transform="T.transform">
             <path v-for="(d, i) in fig.far" :key="'fe' + i" :d="d" class="ms-far-edge" />
             <path v-for="(d, i) in fig.far" :key="'ff' + i" :d="d" class="ms-far" />
+          </g>
+          <circle v-for="(w, i) in bike.wheels" :key="'w' + i" :cx="T.x(w[0])" :cy="T.y(w[1])" :r="T.len(BIKE.wheelR)" class="ms-wheel" />
+          <line v-for="(l, i) in bike.tubes" :key="'t' + i" :x1="T.x(l[0])" :y1="T.y(l[1])" :x2="T.x(l[2])" :y2="T.y(l[3])" class="ms-tube" />
+          <g :transform="T.transform">
             <path v-for="(d, i) in fig.body" :key="'be' + i" :d="d" class="ms-body-edge" />
             <path v-for="(d, i) in fig.body" :key="'bf' + i" :d="d" class="ms-body" />
             <path v-for="(d, i) in fig.arm" :key="'ae' + i" :d="d" class="ms-body-edge" />
@@ -65,17 +70,18 @@
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/PageHeader.vue'
 import { sideFigure, toSvg } from '@/utils/mannequin'
-import { cyclist } from '@/utils/videoFit/cyclist'
+import { BIKE, bikeLines, cyclist } from '@/utils/videoFit/cyclist'
 
 const { t } = useI18n()
 const POINTS = ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle', 'foot']
 const LABELS = [...POINTS, null]
 // where each number sits next to its marker (px)
-const LABEL = { shoulder: [-4, -11], elbow: [-14, 12], wrist: [8, 12], hip: [-16, 4], knee: [9, -5], ankle: [-16, 4], foot: [8, 12] }
+const LABEL = { shoulder: [-4, -11], elbow: [-14, 12], wrist: [7, -8], hip: [-16, 4], knee: [9, -5], ankle: [-16, 4], foot: [8, 12] }
 const c = cyclist(-90)
 const fig = sideFigure(c.pose, c.far)
+const bike = bikeLines(c)
 const at = { ...c.joints, foot: [c.joints.ball[0] - 0.012, c.joints.ball[1] + 0.012] }
-const T = toSvg(300, 150, 250)
+const T = toSvg(250, 138, 250)
 
 function print() {
   window.print()
@@ -91,6 +97,10 @@ function print() {
 .ms-body { fill: #262926; }
 .ms-far-edge { fill: #8d918a; stroke: #8d918a; stroke-width: 0.0095; stroke-linejoin: round; }
 .ms-far { fill: #1a1c1a; }
+/* bike drawn faint so the markers stand out */
+.ms-ground { stroke: #4a4e48; }
+.ms-wheel { fill: none; stroke: #3a3e39; stroke-width: 2; }
+.ms-tube { stroke: #3a3e39; stroke-width: 2.6; stroke-linecap: round; }
 .ms-mark { fill: #fff; stroke: #0b0b0b; stroke-width: 1; }
 .ms-mark-dot { fill: #0b0b0b; }
 .ms-num { fill: var(--rl-accent); font-family: var(--rl-font-mono); font-size: 11px; font-weight: 700; }

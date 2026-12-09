@@ -8,6 +8,7 @@
         "Un contrôle pièce par pièce du vélo que tu utilises aujourd'hui",
         "Garder, régler ou remplacer pour la taille du cadre, la selle, la potence, le cintre et les manivelles",
         "Des cibles exactes, p. ex. potence 110 → 90 mm, cintre 42 → 40 cm, et pourquoi",
+        "Analyse vidéo de votre pédalage : angles du genou, de la hanche, du dos et des bras, et hauteur de selle mesurée sur la vidéo",
         "Une liste de pièces dans l'ordre des changements ; prête à imprimer"
       ]
     },
@@ -17,6 +18,7 @@
       "sub": "Paiement unique pour 6 mois. Sans renouvellement.",
       "features": [
         "Autant de rapports que tu veux, p. ex. pour chacun de tes vélos ou après un changement de pièces",
+        "Analyses vidéo aussi souvent que vous voulez, enregistrées avec chaque vélo",
         "Les valeurs de réglage dans chaque résultat de Ma taille et Comparer",
         "Jusqu'à 10 vélos dans Mes vélos (au lieu de 3)",
         "Les nouveaux vélos du catalogue inclus"
@@ -31,6 +33,10 @@
     {
       "q": "Quelle est sa précision ?",
       "a": "Il utilise la géométrie publiée par les marques et une méthode par points de contact (hauteur de selle d'après l'entrejambe, position des mains d'après ta taille, ta souplesse et ton style). C'est un point de départ solide, pas un substitut à une étude posturale professionnelle."
+    },
+    {
+      "q": "Dois-je me filmer ?",
+      "a": "Non, le rapport se base sur vos mensurations. Vous filmer sur home-trainer ajoute un contrôle de votre position en pédalant et mesure la hauteur et le recul de selle à votre place. La vidéo reste sur votre appareil."
     },
     {
       "q": "Et si mon vélo n'est pas dans le catalogue ?",

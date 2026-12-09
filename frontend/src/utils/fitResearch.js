@@ -111,3 +111,28 @@ export const REPORT_EVIDENCE = [
     linkText: 'doi:10.1123/ijspp.2.1.5',
   },
 ]
+
+// Studies behind the video fit check (frontend/src/utils/videoFit, app/src/Services/VideoFitAdvice.php).
+export const VIDEO_EVIDENCE = [
+  {
+    id: 'ferrer-roca-2012',
+    short: 'Ferrer-Roca et al. 2012',
+    cite: 'Ferrer-Roca, V., Roig, A., Galilea, P. & García-López, J. (2012). Influence of saddle height on lower limb kinematics in well-trained cyclists: static vs. dynamic evaluation in bike fitting. Journal of Strength and Conditioning Research, 26(11), 3025–3029.',
+    url: 'https://www.bisp-surf.de/Record/PU201302001220',
+    linkText: 'BISp SURF record',
+  },
+  {
+    id: 'bini-2024',
+    short: 'Bini, Nascimento & Nibali 2024',
+    cite: 'Bini, R. R., Nascimento, V. B. & Nibali, A. (2024). Validity of neural networks in determining lower limb kinematics in stationary cycling. Sport Sciences for Health, 20, 127–136.',
+    url: 'https://doi.org/10.1007/s11332-023-01075-7',
+    linkText: 'doi:10.1007/s11332-023-01075-7',
+  },
+  {
+    id: 'bini-hume-2016-video',
+    short: 'Bini & Hume 2016',
+    cite: 'Bini, R. R. & Hume, P. (2016). A comparison of static and dynamic measures of lower limb joint angles in cycling: application to bicycle fitting. Human Movement, 17(1), 36–42.',
+    url: 'https://doi.org/10.1515/humo-2016-0005',
+    linkText: 'doi:10.1515/humo-2016-0005',
+  },
+]
