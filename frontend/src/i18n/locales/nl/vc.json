@@ -21,7 +21,16 @@
     "fromParts": "Uit de onderdelen van je fiets: {mm} mm",
     "fromTypical": "De cranklengte staat nog niet bij de onderdelen van deze fiets, dus gebruiken we de meest voorkomende: {mm} mm. Vul de echte lengte in bij Mijn fietsen voor exacte millimeters.",
     "seat": "Zadelbuishoek {deg}° uit de framegeometrie",
-    "noMeasure": "Niets aan de fiets te meten: frame en onderdelen komen uit onze catalogus."
+    "noMeasure": "Niets aan de fiets te meten: frame en onderdelen komen uit onze catalogus.",
+    "manual": "Zelf invullen",
+    "orManual": "of vul je fiets zelf in",
+    "manualLead": "Je hoeft de fiets niet aan Mijn fietsen toe te voegen: vul in wat je weet. Lege velden gebruiken de meest gangbare waarde.",
+    "name": "Naam van de fiets (optioneel)",
+    "namePh": "bijv. Mijn racefiets",
+    "crankOther": "Andere lengte…",
+    "seatManual": "Zitbuishoek (°, optioneel)",
+    "seatHelp": "De zitbuishoek staat in de geometrietabel op de site van het merk; laat leeg als je hem niet weet, dan rekenen we met 73,5°.",
+    "crankRange": "Cranks zijn 145 tot 185 mm lang. Tot dit is verbeterd rekenen we met 172,5 mm."
   },
   "film": {
     "title": "Zo film je",
@@ -69,7 +78,8 @@
     "saved": "Bewaard bij {bike}. Je maatrapport gebruikt nu de zadelhoogte en setback uit deze video waar je ze leeg had gelaten.",
     "notSaved": "Log in om deze check bij je fiets te bewaren.",
     "history": "Eerdere checks",
-    "delete": "Verwijderen"
+    "delete": "Verwijderen",
+    "savedManual": "Opgeslagen in je account. Voeg deze fiets toe aan Mijn fietsen als je wilt dat je maatrapport de zadelhoogte en setback uit deze video gebruikt."
   },
   "joint": {
     "knee": "Knie onderaan",

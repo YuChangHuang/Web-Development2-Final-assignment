@@ -21,7 +21,16 @@
     "fromParts": "Dai componenti della tua bici: {mm} mm",
     "fromTypical": "La lunghezza della pedivella non è ancora tra i componenti di questa bici, quindi usiamo la più comune, {mm} mm. Inserisci quella vera in Le mie bici per millimetri esatti.",
     "seat": "Angolo sella {deg}° dalla geometria del telaio",
-    "noMeasure": "Niente da misurare sulla bici: telaio e componenti vengono dal nostro catalogo."
+    "noMeasure": "Niente da misurare sulla bici: telaio e componenti vengono dal nostro catalogo.",
+    "manual": "Inserisci a mano",
+    "orManual": "oppure inserisci la bici a mano",
+    "manualLead": "Non serve aggiungere la bici a Le mie bici: scrivi quello che sai. I campi vuoti usano il valore più comune.",
+    "name": "Nome della bici (facoltativo)",
+    "namePh": "es. La mia bici da strada",
+    "crankOther": "Altra lunghezza…",
+    "seatManual": "Angolo del tubo sella (°, facoltativo)",
+    "seatHelp": "L'angolo del tubo sella è nella tabella geometrie sul sito del produttore; lascia vuoto se non lo sai e usiamo 73,5°.",
+    "crankRange": "Le pedivelle vanno da 145 a 185 mm. Finché non lo correggi usiamo 172,5 mm."
   },
   "film": {
     "title": "Come riprendere",
@@ -69,7 +78,8 @@
     "saved": "Salvato con {bike}. Il tuo report di taglia ora usa altezza e arretramento della sella di questo video dove li avevi lasciati vuoti.",
     "notSaved": "Accedi per salvare questa analisi con la tua bici.",
     "history": "Analisi precedenti",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "savedManual": "Salvato nel tuo account. Aggiungi questa bici a Le mie bici se vuoi che il report taglia usi altezza e arretramento sella di questo video."
   },
   "joint": {
     "knee": "Ginocchio in basso",

@@ -21,7 +21,16 @@
     "fromParts": "D'après les pièces de votre vélo : {mm} mm",
     "fromTypical": "La longueur de manivelle ne figure pas encore dans les pièces de ce vélo, nous prenons donc la plus courante, {mm} mm. Ajoutez la vraie dans Mes vélos pour des millimètres exacts.",
     "seat": "Angle de selle {deg}° d'après la géométrie du cadre",
-    "noMeasure": "Rien à mesurer sur le vélo : cadre et pièces viennent de notre catalogue."
+    "noMeasure": "Rien à mesurer sur le vélo : cadre et pièces viennent de notre catalogue.",
+    "manual": "Saisir à la main",
+    "orManual": "ou saisis ton vélo à la main",
+    "manualLead": "Pas besoin d'ajouter le vélo à Mes vélos : indique ce que tu sais. Ce qui reste vide prend la valeur la plus courante.",
+    "name": "Nom du vélo (facultatif)",
+    "namePh": "ex. Mon vélo de route",
+    "crankOther": "Autre longueur…",
+    "seatManual": "Angle du tube de selle (°, facultatif)",
+    "seatHelp": "L'angle du tube de selle figure dans le tableau de géométrie sur le site du fabricant ; laisse vide si tu ne le connais pas, nous utilisons 73,5°.",
+    "crankRange": "Les manivelles mesurent de 145 à 185 mm. Tant que ce n'est pas corrigé, nous utilisons 172,5 mm."
   },
   "film": {
     "title": "Comment filmer",
@@ -69,7 +78,8 @@
     "saved": "Enregistré avec {bike}. Votre rapport de taille utilise désormais la hauteur et le recul de selle de cette vidéo là où vous les aviez laissés vides.",
     "notSaved": "Connectez-vous pour enregistrer cette analyse avec votre vélo.",
     "history": "Analyses précédentes",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "savedManual": "Enregistré dans ton compte. Ajoute ce vélo à Mes vélos si tu veux que ton rapport de taille utilise la hauteur et le recul de selle de cette vidéo."
   },
   "joint": {
     "knee": "Genou en bas",

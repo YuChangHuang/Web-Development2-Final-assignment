@@ -21,7 +21,16 @@
     "fromParts": "Aus den Teilen deines Rads: {mm} mm",
     "fromTypical": "Die Kurbellänge fehlt noch bei den Teilen dieses Rads, daher nehmen wir die häufigste: {mm} mm. Trage die echte Länge unter Meine Räder ein, dann stimmen die Millimeter genau.",
     "seat": "Sitzwinkel {deg}° aus der Rahmengeometrie",
-    "noMeasure": "Am Rad musst du nichts messen: Rahmen und Teile kommen aus unserem Katalog."
+    "noMeasure": "Am Rad musst du nichts messen: Rahmen und Teile kommen aus unserem Katalog.",
+    "manual": "Von Hand eingeben",
+    "orManual": "oder dein Rad von Hand eingeben",
+    "manualLead": "Du musst das Rad nicht unter Meine Räder anlegen: Trag ein, was du weißt. Leere Felder nutzen den häufigsten Wert.",
+    "name": "Name des Rads (optional)",
+    "namePh": "z. B. Mein Rennrad",
+    "crankOther": "Andere Länge…",
+    "seatManual": "Sitzrohrwinkel (°, optional)",
+    "seatHelp": "Den Sitzrohrwinkel findest du in der Geometrietabelle auf der Website des Herstellers; lass das Feld leer, wenn du ihn nicht kennst, dann rechnen wir mit 73,5°.",
+    "crankRange": "Kurbeln sind 145 bis 185 mm lang. Bis das korrigiert ist, rechnen wir mit 172,5 mm."
   },
   "film": {
     "title": "So filmst du",
@@ -69,7 +78,8 @@
     "saved": "Mit {bike} gespeichert. Dein Größenbericht nutzt jetzt Sattelhöhe und Sattelversatz aus diesem Video, wo du sie leer gelassen hast.",
     "notSaved": "Melde dich an, um diesen Check mit deinem Rad zu speichern.",
     "history": "Frühere Checks",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "savedManual": "In deinem Konto gespeichert. Leg dieses Rad unter Meine Räder an, wenn dein Größenbericht Sattelhöhe und Setback aus diesem Video nutzen soll."
   },
   "joint": {
     "knee": "Knie unten",

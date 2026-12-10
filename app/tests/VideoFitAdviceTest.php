@@ -44,6 +44,13 @@ $check(count($free['items']) === 1 && $free['locked'] && $free['measured'] === [
 $trunk = A::advise($result(35, 28), $rider, 172.5, 73.5, true)['items'][1];
 $check($trunk['key'] === 'trunk' && $trunk['change_mm'] > 0, 'a flat back for a sport rider should raise the bar');
 
+// a bike typed in by hand: plausible values kept, the rest dropped so the defaults apply
+$m = \App\Controllers\Api\VideoChecksApiController::manualBike(['crank_mm' => '170', 'seat_angle_deg' => 74.25, 'name' => ' <b>Road</b> ']);
+$check($m === ['crank_mm' => 170.0, 'seat_angle_deg' => 74.3, 'name' => 'Road'], 'manual bike kept ' . json_encode($m));
+$m = \App\Controllers\Api\VideoChecksApiController::manualBike(['crank_mm' => 300, 'seat_angle_deg' => 50]);
+$check($m === [], 'implausible manual values should be dropped, got ' . json_encode($m));
+$check(\App\Controllers\Api\VideoChecksApiController::manualBike('x') === null, 'no manual bike when none is sent');
+
 if ($failures) {
     echo "FAILED:\n - " . implode("\n - ", $failures) . "\n";
     exit(1);

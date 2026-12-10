@@ -21,7 +21,16 @@
     "fromParts": "De los componentes de tu bici: {mm} mm",
     "fromTypical": "La longitud de biela aún no está en los componentes de esta bici, así que usamos la más común, {mm} mm. Añade la real en Mis bicis para tener milímetros exactos.",
     "seat": "Ángulo de sillín {deg}° según la geometría del cuadro",
-    "noMeasure": "No hay que medir nada de la bici: cuadro y componentes salen de nuestro catálogo."
+    "noMeasure": "No hay que medir nada de la bici: cuadro y componentes salen de nuestro catálogo.",
+    "manual": "Introducir a mano",
+    "orManual": "o introduce tu bici a mano",
+    "manualLead": "No hace falta añadir la bici a Mis bicis: escribe lo que sepas. Lo que dejes vacío usa el valor más habitual.",
+    "name": "Nombre de la bici (opcional)",
+    "namePh": "p. ej. Mi bici de carretera",
+    "crankOther": "Otra longitud…",
+    "seatManual": "Ángulo del tubo del sillín (°, opcional)",
+    "seatHelp": "El ángulo del tubo del sillín aparece en la tabla de geometría de la web del fabricante; si no lo sabes, déjalo vacío y usamos 73,5°.",
+    "crankRange": "Las bielas miden entre 145 y 185 mm. Hasta que lo corrijas usamos 172,5 mm."
   },
   "film": {
     "title": "Cómo grabar",
@@ -69,7 +78,8 @@
     "saved": "Guardado con {bike}. Tu informe de talla usa ahora la altura y el retroceso del sillín de este vídeo donde los dejaste vacíos.",
     "notSaved": "Inicia sesión para guardar este análisis con tu bici.",
     "history": "Análisis anteriores",
-    "delete": "Borrar"
+    "delete": "Borrar",
+    "savedManual": "Guardado en tu cuenta. Añade esta bici a Mis bicis si quieres que tu informe de talla use la altura y el retroceso del sillín de este vídeo."
   },
   "joint": {
     "knee": "Rodilla abajo",

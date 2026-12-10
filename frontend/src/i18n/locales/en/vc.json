@@ -21,7 +21,16 @@
     "fromParts": "From your bike's parts: {mm} mm",
     "fromTypical": "Crank length not in this bike's parts yet, so we use the most common {mm} mm. Add the real length in My bikes for exact millimetres.",
     "seat": "Seat angle {deg}° from the frame geometry",
-    "noMeasure": "Nothing to measure on the bike: frame and parts come from our catalogue."
+    "noMeasure": "Nothing to measure on the bike: frame and parts come from our catalogue.",
+    "manual": "Enter by hand",
+    "orManual": "or enter your bike by hand",
+    "manualLead": "No need to add the bike to My bikes: type in what you know. Anything left empty uses the most common value.",
+    "name": "Bike name (optional)",
+    "namePh": "e.g. My road bike",
+    "crankOther": "Other length…",
+    "seatManual": "Seat tube angle (°, optional)",
+    "seatHelp": "The seat tube angle is in the geometry chart on the maker's website; leave it empty if you don't know it and we use 73.5°.",
+    "crankRange": "Crank lengths run from 145 to 185 mm. Until this is fixed we use 172.5 mm."
   },
   "film": {
     "title": "How to film",
@@ -69,7 +78,8 @@
     "saved": "Saved with {bike}. Your sizing report now uses the saddle height and setback from this video where you left them empty.",
     "notSaved": "Log in to save this check with your bike.",
     "history": "Earlier checks",
-    "delete": "Delete"
+    "delete": "Delete",
+    "savedManual": "Saved to your account. Add this bike to My bikes if you want your sizing report to use the saddle height and setback from this video."
   },
   "joint": {
     "knee": "Knee at the bottom",

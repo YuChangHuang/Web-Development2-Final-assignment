@@ -23,7 +23,8 @@ class VideoChecksApiController extends ApiController
     private const MAX_BYTES = 200000;
 
     /**
-     * POST /api/video-checks  { result, my_bike_id?, measurements? (guests), save? }
+     * POST /api/video-checks  { result, my_bike_id?, bike? (typed in: crank_mm, seat_angle_deg, name),
+     *                          measurements? (guests), save? }
      * Logged-in riders' checks are saved; guests get advice back without anything being stored.
      */
     public function store($vars = []): void
@@ -44,6 +45,14 @@ class VideoChecksApiController extends ApiController
         $crank = isset($result['crank_mm']) && is_numeric($result['crank_mm']) ? (float) $result['crank_mm'] : 172.5;
         $sta = 73.5;
         $own = null;
+        $manual = self::manualBike($body['bike'] ?? null);
+        if ($manual !== null && $myBikeId === null) {
+            // a bike typed in by hand: the crank was already used as the video's scale in the browser
+            $crank = $manual['crank_mm'] ?? $crank;
+            $sta = $manual['seat_angle_deg'] ?? $sta;
+            $result = self::rescale($result, $crank);
+            $result['bike_manual'] = $manual;
+        }
         if ($user !== null && $myBikeId !== null) {
             $mine = (new MyBikeService())->findById($myBikeId);
             if ($mine === null || (int) $mine->user_id !== (int) $user->id) {
@@ -63,7 +72,9 @@ class VideoChecksApiController extends ApiController
             'id' => $id,
             'full' => $full,
             'advice' => VideoFitAdvice::advise($result, $rider, $crank, $sta, $full),
-            'bike' => $own ? ['name' => $own['name'], 'crank_mm' => $crank, 'seat_angle_deg' => $sta, 'setup' => $own['setup']] : null,
+            'bike' => $own
+                ? ['name' => $own['name'], 'crank_mm' => $crank, 'seat_angle_deg' => $sta, 'setup' => $own['setup']]
+                : ($manual !== null ? ['name' => $manual['name'] ?? '', 'crank_mm' => $crank, 'seat_angle_deg' => $sta, 'manual' => true] : null),
         ], $id !== null ? 201 : 200);
     }
 
@@ -116,7 +127,7 @@ class VideoChecksApiController extends ApiController
         }
         $rider = $this->riderFor([], $user);
         $crank = (float) ($c['result']['crank_mm'] ?? 172.5);
-        $sta = 73.5;
+        $sta = (float) ($c['result']['bike_manual']['seat_angle_deg'] ?? 73.5);
         if ($c['my_bike_id'] !== null && ($mine = (new MyBikeService())->findById($c['my_bike_id'])) !== null) {
             [$crank, $sta] = OwnBike::crankAndSeatAngle(OwnBike::load($mine, (int) $user->id), $rider);
         }
@@ -181,6 +192,33 @@ class VideoChecksApiController extends ApiController
         }
         $result['crank_mm'] = $crank;
         return $result;
+    }
+
+    /**
+     * A bike typed in by hand instead of picked from My bikes. Values outside what real road and
+     * gravel bikes use are dropped, so the defaults (172.5 mm, 73.5°) apply instead.
+     *
+     * @return array{crank_mm?: float, seat_angle_deg?: float, name?: string}|null
+     */
+    public static function manualBike($b): ?array
+    {
+        if (!is_array($b)) {
+            return null;
+        }
+        $out = [];
+        $crank = $b['crank_mm'] ?? null;
+        if (is_numeric($crank) && $crank >= 145 && $crank <= 185) {
+            $out['crank_mm'] = round((float) $crank, 1);
+        }
+        $sta = $b['seat_angle_deg'] ?? null;
+        if (is_numeric($sta) && $sta >= 68 && $sta <= 80) {
+            $out['seat_angle_deg'] = round((float) $sta, 1);
+        }
+        $name = trim((string) ($b['name'] ?? ''));
+        if ($name !== '') {
+            $out['name'] = mb_substr(strip_tags($name), 0, 80);
+        }
+        return $out;
     }
 
     /** Keeps only the known fields, with numbers as numbers, so nothing else is stored. */

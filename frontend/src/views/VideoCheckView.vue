@@ -7,10 +7,14 @@
       <!-- 1 · bike -->
       <section class="vc-step">
         <h2 class="vc-h"><span class="vc-n">01</span> {{ t('vc.bike.title') }}</h2>
-        <template v-if="auth.isLoggedIn">
+        <div v-if="auth.isLoggedIn" class="vc-mode mb-3" role="radiogroup" :aria-label="t('vc.bike.title')">
+          <button type="button" role="radio" :aria-checked="mode === 'garage'" :class="{ on: mode === 'garage' }" @click="mode = 'garage'">{{ t('vc.bike.mine') }}</button>
+          <button type="button" role="radio" :aria-checked="mode === 'manual'" :class="{ on: mode === 'manual' }" @click="mode = 'manual'">{{ t('vc.bike.manual') }}</button>
+        </div>
+        <template v-if="auth.isLoggedIn && mode === 'garage'">
           <div v-if="bikes.length" class="row g-3 align-items-end">
             <div class="col-md-6">
-              <label for="vc-bike" class="form-label">{{ t('vc.bike.mine') }}</label>
+              <label for="vc-bike" class="form-label visually-hidden">{{ t('vc.bike.mine') }}</label>
               <select id="vc-bike" v-model.number="bikeId" class="form-select">
                 <option v-for="b in bikes" :key="b.id" :value="b.id">{{ bikeLabel(b) }}</option>
               </select>
@@ -21,32 +25,52 @@
             </div>
           </div>
           <p v-else-if="bikesLoaded">
-            {{ t('vc.bike.none') }} <router-link to="/my-bikes">{{ t('vc.bike.add') }}</router-link>
+            {{ t('vc.bike.none') }} <router-link to="/my-bikes">{{ t('vc.bike.add') }}</router-link> ·
+            <a href="#" @click.prevent="mode = 'manual'">{{ t('vc.bike.orManual') }}</a>
           </p>
           <p class="form-text mb-0 mt-2">{{ t('vc.bike.noMeasure') }}</p>
         </template>
         <template v-else>
-          <p>
+          <p v-if="!auth.isLoggedIn">
             <router-link :to="{ path: '/login', query: { redirect: '/video-check' } }">{{ t('nav.login') }}</router-link> · {{ t('vc.bike.guest') }}
           </p>
+          <p v-else class="form-text mt-0">{{ t('vc.bike.manualLead') }}</p>
           <div class="row g-3">
-            <div class="col-sm-4">
+            <div v-if="auth.isLoggedIn" class="col-sm-6 col-lg-4">
+              <label for="vc-bname" class="form-label">{{ t('vc.bike.name') }}</label>
+              <input id="vc-bname" v-model.trim="manual.name" type="text" maxlength="80" class="form-control" :placeholder="t('vc.bike.namePh')" />
+            </div>
+            <div class="col-sm-6 col-lg-4">
               <label for="vc-crank" class="form-label">{{ t('vc.bike.crank') }}</label>
-              <select id="vc-crank" v-model.number="guestCrank" class="form-select">
+              <select id="vc-crank" v-model.number="manual.crankPick" class="form-select">
                 <option :value="0">{{ t('vc.bike.crankUnsure') }} (172.5 mm)</option>
                 <option v-for="c in CRANKS" :key="c" :value="c">{{ c }} mm</option>
+                <option :value="-1">{{ t('vc.bike.crankOther') }}</option>
               </select>
+              <input
+                v-if="manual.crankPick === -1"
+                v-model.number="manual.crankOther"
+                type="number" min="145" max="185" step="0.5" class="form-control mt-2"
+                :aria-label="t('vc.bike.crank') + ' (mm)'" placeholder="mm"
+              />
             </div>
-            <div class="col-sm-4">
-              <label for="vc-height" class="form-label">{{ t('meas.fields.height_cm.label') + ' (cm)' }}</label>
-              <input id="vc-height" v-model.number="guest.height_cm" type="number" min="140" max="210" class="form-control" placeholder="178" />
+            <div class="col-sm-6 col-lg-4">
+              <label for="vc-sta" class="form-label">{{ t('vc.bike.seatManual') }}</label>
+              <input id="vc-sta" v-model.number="manual.seat_angle_deg" type="number" min="68" max="80" step="0.1" class="form-control" placeholder="73.5" />
             </div>
-            <div class="col-sm-4">
-              <label for="vc-inseam" class="form-label">{{ t('meas.fields.inseam_cm.label') + ' (cm)' }}</label>
-              <input id="vc-inseam" v-model.number="guest.inseam_cm" type="number" min="60" max="105" step="0.5" class="form-control" placeholder="83.5" />
-            </div>
+            <template v-if="!auth.isLoggedIn">
+              <div class="col-sm-6 col-lg-4">
+                <label for="vc-height" class="form-label">{{ t('meas.fields.height_cm.label') + ' (cm)' }}</label>
+                <input id="vc-height" v-model.number="guest.height_cm" type="number" min="140" max="210" class="form-control" placeholder="178" />
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <label for="vc-inseam" class="form-label">{{ t('meas.fields.inseam_cm.label') + ' (cm)' }}</label>
+                <input id="vc-inseam" v-model.number="guest.inseam_cm" type="number" min="60" max="105" step="0.5" class="form-control" placeholder="83.5" />
+              </div>
+            </template>
           </div>
-          <p class="form-text">{{ t('vc.bike.crankHelp') }}</p>
+          <p v-if="crankInvalid" class="form-text text-danger">{{ t('vc.bike.crankRange') }}</p>
+          <p class="form-text">{{ t('vc.bike.crankHelp') }} {{ t('vc.bike.seatHelp') }}</p>
         </template>
       </section>
 
@@ -106,13 +130,13 @@
       <section v-if="advice && result" ref="resultsEl" class="vc-step" data-test="vc-results">
         <h2 class="vc-h"><span class="vc-n">04</span> {{ t('vc.result.title') }}</h2>
         <VideoFitResult :result="result" :advice="advice" :keyframes="keyframes" />
-        <p v-if="savedId" class="vc-saved">{{ t('vc.result.saved', { bike: savedBike }) }}</p>
+        <p v-if="savedId" class="vc-saved">{{ savedBike ? t('vc.result.saved', { bike: savedBike }) : t('vc.result.savedManual') }}</p>
         <p v-else-if="!auth.isLoggedIn" class="vc-saved">{{ t('vc.result.notSaved') }}</p>
         <button type="button" class="btn btn-outline-dark mt-2" @click="reset">{{ t('vc.result.again') }}</button>
       </section>
 
       <!-- earlier checks of this bike -->
-      <section v-if="history.length" class="vc-step">
+      <section v-if="history.length && !useManual" class="vc-step">
         <h2 class="vc-h">{{ t('vc.result.history') }}</h2>
         <ul class="list-unstyled vc-history">
           <li v-for="h in history" :key="h.id" class="d-flex justify-content-between align-items-center gap-2">
@@ -147,7 +171,8 @@ const bikes = ref([])
 const bikesLoaded = ref(false)
 const bikeId = ref(null)
 const setup = ref(null)
-const guestCrank = ref(0)
+const mode = ref('garage')
+const manual = reactive({ name: '', crankPick: 0, crankOther: null, seat_angle_deg: null })
 const guest = reactive({ height_cm: null, inseam_cm: null })
 const markers = ref(false)
 const busy = ref(false)
@@ -164,7 +189,14 @@ const resultsEl = ref(null)
 let controller = null
 
 const filmSteps = computed(() => (tm('vc.film.items') || []).map((s) => rt(s)))
-const crankMm = computed(() => (auth.isLoggedIn ? setup.value?.crank_mm : guestCrank.value) || 172.5)
+const useManual = computed(() => !auth.isLoggedIn || mode.value === 'manual')
+const crankInvalid = computed(() => manual.crankPick === -1 && manual.crankOther != null && manual.crankOther !== '' && !(manual.crankOther >= 145 && manual.crankOther <= 185))
+const manualCrank = computed(() => {
+  if (manual.crankPick > 0) return manual.crankPick
+  if (manual.crankPick === -1 && manual.crankOther >= 145 && manual.crankOther <= 185) return manual.crankOther
+  return 172.5
+})
+const crankMm = computed(() => (useManual.value ? manualCrank.value : setup.value?.crank_mm) || 172.5)
 const savedHeight = ref(null)
 // stature sets the expected marker size in pixels, so it must never be empty
 const heightCm = computed(() => (auth.isLoggedIn ? savedHeight.value : guest.height_cm) || 178)
@@ -181,6 +213,7 @@ onMounted(async () => {
     const { data } = await api.get('/api/my-bikes')
     bikes.value = data.data || data
     if (bikes.value.length) bikeId.value = bikes.value[0].id
+    else mode.value = 'manual'
   } finally {
     bikesLoaded.value = true
   }
@@ -247,15 +280,18 @@ async function run(file) {
     if (new URLSearchParams(location.search).has('debug')) window.__videoFit = stored
     keyframes.value = kf
     const body = { result: stored }
-    if (auth.isLoggedIn && bikeId.value) body.my_bike_id = bikeId.value
+    if (!useManual.value && bikeId.value) body.my_bike_id = bikeId.value
+    if (useManual.value) {
+      body.bike = { crank_mm: manualCrank.value, seat_angle_deg: manual.seat_angle_deg || null, name: manual.name || null }
+    }
     if (!auth.isLoggedIn && guest.height_cm && guest.inseam_cm) body.measurements = { height_cm: guest.height_cm, inseam_cm: guest.inseam_cm }
     const { data } = await api.post('/api/video-checks', body)
     advice.value = data.advice
     // the server may rescale distances to the bike's own crank; show what it stored
     result.value = data.bike ? { ...stored, crank_mm: data.bike.crank_mm } : stored
     savedId.value = data.id
-    savedBike.value = data.bike?.name || ''
-    if (data.id) history.value = (await api.get('/api/video-checks', { params: { my_bike_id: bikeId.value } })).data.data
+    savedBike.value = data.bike?.manual ? '' : data.bike?.name || ''
+    if (data.id && body.my_bike_id) history.value = (await api.get('/api/video-checks', { params: { my_bike_id: bikeId.value } })).data.data
     if (data.id) result.value = (await api.get('/api/video-checks/' + data.id)).data.result
     track('video_check_done', { quality: stored.quality?.ok ? 'ok' : 'low' })
     await nextTick()
@@ -321,6 +357,10 @@ async function remove(id) {
   vertical-align: middle;
   margin-right: 0.4rem;
 }
+.vc-mode { display: inline-flex; border: 1px solid var(--rl-ink); }
+.vc-mode button { background: transparent; border: 0; padding: 0.45rem 1rem; font-size: 0.9rem; color: var(--rl-ink); }
+.vc-mode button + button { border-left: 1px solid var(--rl-ink); }
+.vc-mode button.on { background: var(--rl-ink); color: #fff; }
 .vc-facts { font-family: var(--rl-font-mono); font-size: 0.8rem; color: var(--rl-muted); }
 .vc-list { padding-left: 1.2rem; }
 .vc-list li { margin-bottom: 0.5rem; }
