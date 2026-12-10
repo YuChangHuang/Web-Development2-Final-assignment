@@ -14,5 +14,6 @@
   "login": "Accedi",
   "register": "Registrati",
   "account": "Il tuo account",
-  "logout": "Esci"
+  "logout": "Esci",
+  "videoCheck": "Video"
 }

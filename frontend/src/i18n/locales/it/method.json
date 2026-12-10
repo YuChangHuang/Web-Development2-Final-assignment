@@ -170,5 +170,25 @@
     "van-hoof-2012": "I ciclisti con dolore lombare pedalavano con più flessione del basso schiena rispetto ai ciclisti senza dolore.",
     "slane-2011": "36 ciclisti: la pressione sul nervo ulnare ha raggiunto 134–165 kPa senza guanti, massima nella curva bassa del manubrio; i guanti imbottiti l'hanno ridotta del 10–28%. Gli autori avvertono che questo carico può danneggiare il nervo se viene mantenuto.",
     "martin-2007": "Rassegna: sulle pedivelle in commercio (165–180 mm) la lunghezza della pedivella non era un fattore significativo della potenza massima; solo differenze di 50 mm davano piccoli cambiamenti."
+  },
+  "vidEyebrow": "Analisi video",
+  "vidTitle": "Verificare la posizione mentre pedali",
+  "vidP1": "Il report di taglia parte dalle tue misure. L'analisi video ti osserva in bici: ti riprendi di lato mentre pedali sui rulli e un modello di posa (Google MediaPipe Pose Landmarker) trova spalla, gomito, polso, anca, ginocchio e caviglia in ogni fotogramma, nel tuo browser. Il video non viene mai caricato.",
+  "vidP2": "Da quei punti ricaviamo ogni angolo in tutte le pedalate e usiamo la mediana, così un fotogramma sbagliato non sposta il risultato. La pedivella compie un giro per pedalata, quindi la caviglia (o il marker del piede) disegna un cerchio con raggio pari alla pedivella: dà la posizione del movimento centrale e la scala in millimetri. Così misuriamo altezza e arretramento della sella e posizione delle mani senza che tu misuri la bici.",
+  "vidCap": "Con cosa confrontiamo ogni angolo",
+  "vidRow": {
+    "knee": "30–40° in fondo alla pedalata, misurati pedalando (Ferrer-Roca et al. 2012). Non è il 36° statico del modello di taglia: pedalando si misura circa 8° di flessione in meno rispetto allo statico (Bini & Hume 2016). Fuori range calcoliamo la modifica della sella in mm con il nostro modello della gamba, al massimo 10 mm per volta.",
+    "trunk": "Per stile: corsa 32–42°, sport 38–50°, comfort 48–62° sopra l'orizzontale. Nostra regola pratica, non da uno studio.",
+    "hip": "Almeno 45° in cima alla pedalata. Regola pratica dei biomeccanici.",
+    "elbow": "Flessione 12–35°. Regola pratica dei biomeccanici.",
+    "shoulder": "75–100° tra tronco e braccio. Regola pratica dei biomeccanici.",
+    "ankle": "Solo mostrata. Un video laterale la misura male, quindi non cambia mai il consiglio."
+  },
+  "vidP3": "Quanto è preciso? In uno studio contro un sistema a marker di laboratorio, MediaPipe ha misurato anca e ginocchio nel ciclismo stazionario con circa 3–6° di errore, ma la caviglia male (Bini, Nascimento & Nibali 2024). Circa 6° di ginocchio valgono 1 cm di sella, quindi senza marker considera il consiglio sul ginocchio ±1 cm. I marker di carta sui punti ossei aiutano a trovare i centri articolari e quello del piede dà un cerchio più pulito per la scala. Una fotocamera di sbieco distorce tutti gli angoli, per questo l'analisi segnala un percorso del pedale ovale.",
+  "vidSmall": "Abbiamo testato il codice di misura su un ciclista renderizzato con angoli e posizioni noti; non abbiamo ancora condotto un nostro studio contro un sistema di laboratorio con ciclisti reali, e lo diremo finché non lo avremo fatto.",
+  "vidEv": {
+    "ferrer-roca-2012": "Ciclisti ben allenati, statico contro pedalata: raccomanda 30–40° di flessione del ginocchio misurata pedalando. Il nostro range per il ginocchio.",
+    "bini-2024": "MediaPipe e TransPose contro tracciamento a marker, vista laterale, ciclismo stazionario: errori di anca e ginocchio di circa 3–6°, caviglia 5–9° con correlazione scarsa. Per questo mostriamo la caviglia senza consigli.",
+    "bini-hume-2016-video": "Gli angoli del ginocchio a ore 6 differiscono di circa 8° tra statico e pedalata. Per questo il range video è diverso dall'obiettivo statico."
   }
 }

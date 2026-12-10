@@ -15,6 +15,18 @@
     "weight_kg": {
       "label": "Peso",
       "help": "Solo se usa para la presión de los neumáticos."
+    },
+    "sternum_height_cm": {
+      "label": "Altura del esternón",
+      "help": "Del suelo a la escotadura entre las clavículas. Junto con la longitud del brazo define el alcance al manillar."
+    },
+    "arm_length_cm": {
+      "label": "Longitud del brazo",
+      "help": "Brazo recto hacia delante: del punto óseo del hombro al centro del puño."
+    },
+    "thigh_length_cm": {
+      "label": "Longitud del muslo",
+      "help": "Sentado, glúteos contra una pared: de la pared a la parte delantera de la rodilla."
     }
   },
   "choices": {
@@ -69,6 +81,50 @@
         "high": {
           "title": "Palmas en el suelo",
           "sub": "Flexible"
+        }
+      }
+    },
+    "toe_touch": {
+      "label": "Flexibilidad: tocar los pies",
+      "help": "De pie con las piernas rectas, baja despacio. ¿Dónde se quedan las yemas de los dedos?",
+      "options": {
+        "gt20": {
+          "title": "Más de 20 cm",
+          "sub": "sobre el suelo"
+        },
+        "10_20": {
+          "title": "10–20 cm",
+          "sub": "sobre el suelo"
+        },
+        "lt10": {
+          "title": "Menos de 10 cm",
+          "sub": "sobre el suelo"
+        },
+        "floor": {
+          "title": "Suelo",
+          "sub": "tocan las yemas o las palmas"
+        }
+      }
+    },
+    "plank": {
+      "label": "Fuerza del core: plancha",
+      "help": "Plancha sobre antebrazos, cuerpo en línea recta. ¿Cuánto tiempo la mantienes estable?",
+      "options": {
+        "lt30": {
+          "title": "Menos de 30 s",
+          "sub": ""
+        },
+        "30_60": {
+          "title": "30–60 s",
+          "sub": ""
+        },
+        "60_90": {
+          "title": "60–90 s",
+          "sub": ""
+        },
+        "gt90": {
+          "title": "Más de 90 s",
+          "sub": ""
         }
       }
     }
@@ -127,6 +183,38 @@
     "pain": {
       "title": "Dolor o lesiones antiguas",
       "text": "El dolor de espalda, cuello y manos te lleva a una posición más erguida. Cada uno añade también consejos a tu resultado."
+    },
+    "sternum_height_cm": {
+      "title": "Altura del esternón",
+      "steps": [
+        "Descalzo, de pie y recto.",
+        "Busca la escotadura en lo alto del esternón, entre los extremos internos de las clavículas.",
+        "Mide del suelo a la escotadura. Ayuda otra persona o un espejo."
+      ]
+    },
+    "arm_length_cm": {
+      "title": "Longitud del brazo",
+      "steps": [
+        "De pie, estira un brazo hacia delante a la altura del hombro, con la mano en un puño suelto.",
+        "Busca el punto óseo en lo alto de ese hombro (el acromion).",
+        "Mide desde ese punto hasta el centro del puño, a lo largo del brazo."
+      ]
+    },
+    "thigh_length_cm": {
+      "title": "Longitud del muslo",
+      "steps": [
+        "Siéntate en una silla firme pegada a una pared, con los glúteos tocando la pared.",
+        "Muslos horizontales, rodillas a unos 90°, pies planos en el suelo.",
+        "Mide en línea recta de la pared a la parte delantera de la rodilla."
+      ]
+    },
+    "toe_touch": {
+      "title": "Flexibilidad: tocar los pies",
+      "text": "Calienta primero. De pie con las piernas rectas y los pies juntos, baja despacio sin rebotar. La flexibilidad de isquiotibiales y zona lumbar decide lo bajo que puedes llevar el manillar con comodidad."
+    },
+    "plank": {
+      "title": "Fuerza del core: plancha",
+      "text": "Antebrazos en el suelo, codos bajo los hombros, cuerpo recto de la cabeza a los talones. Para cuando se te hunda la cadera. Un tronco más débil se cansa antes en una posición larga y baja, así que suavizamos la caída."
     }
   },
   "eyebrow": "Paso 01 · Tu cuerpo",
@@ -164,5 +252,11 @@
   "between": "Debe estar entre {lo} y {hi}.",
   "inseamMistake": "Una entrepierna del {pct} % de tu altura es casi seguro un error de medida. La mayoría de la gente está entre el 43 % y el 49 %.",
   "inseamOdd": "Tu entrepierna es el {pct} % de tu altura; la mayoría está entre el 43 % y el 49 %. Vuelve a medir para asegurarte.",
-  "armOdd": "La envergadura suele estar a pocos cm de tu altura. Vuelve a medir para asegurarte."
+  "armOdd": "La envergadura suele estar a pocos cm de tu altura. Vuelve a medir para asegurarte.",
+  "odd": {
+    "sternum_height_cm": "La altura del esternón suele ser el 78–85 % de tu altura. Comprueba que mediste hasta la escotadura entre las clavículas.",
+    "arm_length_cm": "La longitud del brazo suele ser el 34–43 % de tu altura. Mide desde el punto óseo del hombro hasta el centro del puño.",
+    "thigh_length_cm": "La longitud del muslo suele ser el 31–39 % de tu altura. Mide desde la pared detrás de ti hasta la parte delantera de la rodilla."
+  },
+  "sternumBelow": "La altura del esternón debe ser bastante mayor que tu entrepierna. Mide del suelo a la escotadura entre las clavículas."
 }

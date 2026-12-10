@@ -17,7 +17,7 @@ use App\Services\SizeGuideService;
 class SeoController
 {
     private const PAGES = ['/', '/ranking', '/bikes', '/compare', '/tyre-pressure', '/premium', '/body-measurements',
-        '/sample-report', '/size-guide', '/about', '/methodology', '/affiliate-disclosure', '/privacy', '/terms'];
+        '/sample-report', '/size-guide', '/video-check', '/about', '/methodology', '/affiliate-disclosure', '/privacy', '/terms'];
 
     public function robots($vars = []): void
     {
@@ -363,7 +363,9 @@ class SeoController
         '/premium' => ['Personal sizing report', 'A part-by-part check of the bike you ride: what to keep, adjust or replace, from saddle height to stem, bar width and cranks. One report or a 6-month pass.'],
         '/sample-report' => ['Sample sizing report', 'A full Ride Lab sizing report for an example rider on their own bike: frame size, saddle height and setback, stem, bar width and crank length, each with keep, adjust or replace and why.'],
         '/methodology' => ['The Ride Lab method: how we work out your bike size', 'Knee-angle saddle height, reach and drop from a 2021 study of 50 cyclists, and the frame check behind every Ride Lab size, with formulas, a live model and the research.'],
-        '/body-measurements' => ['My measurements', 'How to measure your height and inseam for bike sizing, and save them.'],
+        '/body-measurements' => ['My measurements', 'How to measure your height, inseam, sternum height, arm and thigh length for bike sizing, with drawings for each, and save them.'],
+        '/video-check' => ['Video bike fit check', 'Film yourself pedalling from the side: your browser measures knee, hip, back and arm angles and your saddle height, and we tell you what to change. The video never leaves your device.'],
+        '/video-check/markers' => ['Printable markers for the video fit check', 'Print, cut out and stick these markers on your joints for a more precise video bike fit check.'],
         '/about' => ['About', 'Who makes Ride Lab, where the geometry comes from, and how the site earns money.'],
         '/affiliate-disclosure' => ['Affiliate disclosure', 'How Ride Lab earns money from shop links, and why that never changes which size we recommend.'],
         '/privacy' => ['Privacy policy', 'What Ride Lab stores about you, why, and how to export or delete it.'],

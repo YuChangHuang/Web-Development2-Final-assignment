@@ -1,0 +1,160 @@
+{
+  "eyebrow": "Premium · videocheck",
+  "title": "Videocheck van je zithouding",
+  "lead": "Film jezelf van opzij terwijl je trapt op een fietstrainer. Je browser meet knie-, heup-, rug- en armhoeken over elke pedaalomwenteling en zet ze om in millimeters voor zadel en stuur.",
+  "privacy": "Je video verlaat je apparaat nooit: de analyse draait in deze browser. We bewaren alleen de hoeken en posities, en alleen als je bent ingelogd.",
+  "steps": {
+    "bike": "Je fiets",
+    "film": "Filmen",
+    "analyse": "Analyseren",
+    "results": "Resultaat"
+  },
+  "bike": {
+    "title": "Op welke fiets rijd je?",
+    "mine": "Uit Mijn fietsen",
+    "none": "Je hebt nog geen fietsen onder Mijn fietsen.",
+    "add": "Voeg je fiets toe",
+    "guest": "Log in om een fiets uit Mijn fietsen te gebruiken: dan kennen we frame en onderdelen, en wordt de check met de fiets bewaard.",
+    "crank": "Cranklengte",
+    "crankUnsure": "Weet ik niet",
+    "crankHelp": "De lengte staat aan de binnenkant van de crankarm. De crank zet de video om in millimeters, dus met de juiste lengte kloppen zadelhoogte en setback precies.",
+    "fromParts": "Uit de onderdelen van je fiets: {mm} mm",
+    "fromTypical": "De cranklengte staat nog niet bij de onderdelen van deze fiets, dus gebruiken we de meest voorkomende: {mm} mm. Vul de echte lengte in bij Mijn fietsen voor exacte millimeters.",
+    "seat": "Zadelbuishoek {deg}° uit de framegeometrie",
+    "noMeasure": "Niets aan de fiets te meten: frame en onderdelen komen uit onze catalogus.",
+    "manual": "Zelf invullen",
+    "orManual": "of vul je fiets zelf in",
+    "manualLead": "Je hoeft de fiets niet aan Mijn fietsen toe te voegen: vul in wat je weet. Lege velden gebruiken de meest gangbare waarde.",
+    "name": "Naam van de fiets (optioneel)",
+    "namePh": "bijv. Mijn racefiets",
+    "crankOther": "Andere lengte…",
+    "seatManual": "Zitbuishoek (°, optioneel)",
+    "seatHelp": "De zitbuishoek staat in de geometrietabel op de site van het merk; laat leeg als je hem niet weet, dan rekenen we met 73,5°.",
+    "crankRange": "Cranks zijn 145 tot 185 mm lang. Tot dit is verbeterd rekenen we met 172,5 mm."
+  },
+  "film": {
+    "title": "Zo film je",
+    "items": [
+      "Fiets op een fietstrainer, waterpas. In je gewone fietskleding, fietsbroek of strakke broek.",
+      "Telefoon op een statief of plank op heuphoogte, op ongeveer 2,5–3 m, haaks op de fiets: de lens wijst recht naar de trapas.",
+      "Liggend, de hele fiets en renner in beeld, niets ervoor. Goed licht van de kant van de camera, geen raam achter je.",
+      "Warm op en trap dan op je normale cadans met de handen op de remgrepen. Film 15–20 seconden."
+    ],
+    "square": "Haaks op de fiets: een schuine camera maakt hoeken 15° of meer fout.",
+    "markers": "Ik draag Ride Lab-markers",
+    "markersHelp": "Papieren markers op 7 botpunten maken de check nauwkeuriger. Print ze, plak ze op en film de kant die naar de camera kijkt.",
+    "print": "Markervel printen"
+  },
+  "upload": {
+    "choose": "Kies een video",
+    "drop": "of sleep hem hierheen. MP4 of MOV, tot 20 seconden worden geanalyseerd.",
+    "loadingModel": "Posemodel laden…",
+    "analysing": "Je pedaalomwentelingen worden geanalyseerd… {pct}%",
+    "cancel": "Annuleren",
+    "failed": "Deze video kon niet worden geanalyseerd. Probeer MP4 (H.264), of film opnieuw volgens de stappen hierboven.",
+    "unsupported": "Deze browser kan de analyse niet uitvoeren. Gebruik een recente Chrome, Edge, Safari of Firefox op laptop of telefoon."
+  },
+  "result": {
+    "title": "Je resultaat",
+    "summary": "{strokes} pedaalomwentelingen op {rpm} rpm",
+    "mode": {
+      "markers": "Met markers",
+      "markerless": "Zonder markers"
+    },
+    "trust": {
+      "high": "Goede video met markers: nauwkeuriger wordt deze check niet.",
+      "normal": "Goede video. Zonder markers liggen de hoeken binnen ongeveer 3–6° van een labsysteem; met markers nauwkeuriger.",
+      "low": "Deze video heeft problemen, neem de cijfers hieronder met een korrel zout en film opnieuw:"
+    },
+    "issues": {
+      "not_detected": "De renner werd in te weinig beelden gevonden.",
+      "low_visibility": "De kant naar de camera was slecht te zien (licht, losse kleding of iets ervoor).",
+      "few_strokes": "Minder dan 6 volle pedaalomwentelingen: film minstens 15 seconden.",
+      "no_crank_circle": "De cirkel van de voet werd niet gevonden, dus de millimeters ontbreken.",
+      "camera_angle": "De pedaalbaan lijkt een ovaal: de camera staat niet haaks op de fiets.",
+      "crank_circle_noisy": "De pedaalbaan is onrustig: gebruik een statief en meer licht."
+    },
+    "again": "Opnieuw filmen",
+    "saved": "Bewaard bij {bike}. Je maatrapport gebruikt nu de zadelhoogte en setback uit deze video waar je ze leeg had gelaten.",
+    "notSaved": "Log in om deze check bij je fiets te bewaren.",
+    "history": "Eerdere checks",
+    "delete": "Verwijderen",
+    "savedManual": "Opgeslagen in je account. Voeg deze fiets toe aan Mijn fietsen als je wilt dat je maatrapport de zadelhoogte en setback uit deze video gebruikt."
+  },
+  "joint": {
+    "knee": "Knie onderaan",
+    "hip": "Heup bovenaan",
+    "trunk": "Rughoek",
+    "elbow": "Elleboogbuiging",
+    "shoulder": "Schouderhoek",
+    "ankle": "Enkel onderaan"
+  },
+  "range": "Doel: {range}",
+  "status": {
+    "ok": "Binnen bereik",
+    "adjust": "Aanpassen",
+    "info": "Ter info"
+  },
+  "basis": {
+    "study": "Bereik uit een gepubliceerde studie",
+    "rule": "Vuistregel van bikefitters",
+    "none": "Niet gebruikt voor advies"
+  },
+  "code": {
+    "knee_ok": "De zadelhoogte valt binnen het bereik: zo laten.",
+    "knee_raise": "Knie onderaan te veel gebogen: zet het zadel {mm} mm hoger.",
+    "knee_lower": "Been onderaan te gestrekt: zet het zadel {mm} mm lager.",
+    "knee_more": "Film daarna opnieuw: misschien moet het nog wat meer.",
+    "trunk_ok": "Je rughoek past bij hoe je wilt rijden.",
+    "trunk_raise": "Lager en langer dan je rijstijl: zet het stuur ongeveer {mm} mm hoger (spacers, stuurpen omdraaien of een stuurpen met meer hoek).",
+    "trunk_lower": "Rechtopper dan je rijstijl: je kunt het stuur ongeveer {mm} mm lager zetten, beetje bij beetje.",
+    "hip_ok": "Genoeg ruimte bovenaan de omwenteling.",
+    "hip_closed": "Je heup sluit sterk bovenaan de omwenteling. Zet het stuur iets hoger of gebruik een kortere stuurpen; een kortere crank opent de heup ook.",
+    "elbow_ok": "Binnen het gebruikelijke bereik.",
+    "elbow_low": "Armen bijna gestrekt: het stuur is wat ver, of je zet je ellebogen vast. Probeer een stuurpen van 10 mm korter en houd je ellebogen soepel.",
+    "elbow_high": "Ellebogen sterk gebogen: het stuur is misschien dichtbij. Een stuurpen van 10 mm langer geeft meer ruimte.",
+    "shoulder_ok": "Binnen het gebruikelijke bereik.",
+    "shoulder_low": "Je armen reiken maar weinig naar voren: het stuur is dichtbij. Een langere stuurpen strekt je uit.",
+    "shoulder_high": "Je armen reiken ver naar voren: het stuur is ver. Een kortere stuurpen of een stuur met minder reach brengt het dichterbij.",
+    "ankle_info": "Alleen ter info: een video van opzij meet de enkel niet betrouwbaar, dus we baseren geen advies op de enkel."
+  },
+  "measured": {
+    "title": "Gemeten op je fiets",
+    "lead": "Berekend uit de video, met de crank als liniaal: met de camera haaks op de fiets ongeveer 1 cm nauwkeurig met markers en 2–3 cm zonder.",
+    "saddle_height_mm": "Zadelhoogte (trapas tot bovenkant zadel)",
+    "saddle_setback_mm": "Setback van het zadel (neus achter de trapas)",
+    "hand_reach_mm": "Handen: reach vanaf de trapas",
+    "hand_stack_mm": "Handen: hoogte boven de trapas",
+    "saddle_to_hand_drop_mm": "Hoogteverschil zadel–handen",
+    "seat_angle_deg": "Effectieve zadelbuishoek"
+  },
+  "curves": {
+    "title": "Hoeken over de pedaalomwenteling",
+    "lead": "Elk beeld van je video. De gekleurde band is het doelbereik."
+  },
+  "figure": {
+    "title": "Je houding",
+    "bottom": "Pedaal onderaan",
+    "top": "Pedaal bovenaan"
+  },
+  "frames": {
+    "title": "Sleutelbeelden",
+    "lead": "Blijven alleen op dit apparaat. Gezichten worden vervaagd.",
+    "bottom": "Pedaal onderaan",
+    "top": "Pedaal bovenaan"
+  },
+  "locked": {
+    "title": "Volledige analyse met Premium",
+    "text": "Advies voor rug, heup, elleboog en schouder, de curves, je gemeten zadelhoogte, setback en handpositie, bewaard bij je fiets en gebruikt in je maatrapport.",
+    "cta": "Bekijk Premium"
+  },
+  "method": "Hoe deze check werkt",
+  "notPro": "Dit is een zelfcheck, geen vervanging voor een bikefitter. Bij pijn, gevoelloosheid of een blessure: ga naar een professionele bikefitter of fysiotherapeut.",
+  "plate": {
+    "top": "Van bovenaf",
+    "camera": "Wat de camera ziet",
+    "square": "Lens haaks op de trapas",
+    "lens": "lens op heuphoogte",
+    "whole": "Hele fiets en renner in beeld, niets ervoor"
+  }
+}

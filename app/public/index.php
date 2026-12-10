@@ -18,7 +18,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/api/admin/stats', ['App\Controllers\Api\EventsApiController', 'stats']);
     $r->addRoute('GET', '/api/health', ['App\Controllers\HealthController', 'check']);
     foreach (['/', '/ranking', '/compare', '/tyre-pressure', '/premium', '/sample-report', '/methodology',
-        '/body-measurements', '/about', '/affiliate-disclosure', '/privacy', '/terms'] as $page) {
+        '/body-measurements', '/video-check', '/video-check/markers', '/about', '/affiliate-disclosure', '/privacy', '/terms'] as $page) {
         $r->addRoute('GET', $page, ['App\Controllers\SeoController', 'staticPage']);
     }
     foreach (['/login', '/register', '/forgot-password', '/reset-password', '/account', '/my-bikes', '/my-bikes/{id:\d+}', '/reports/{id:\d+}', '/admin/bikes', '/admin/stats'] as $page) {
@@ -80,6 +80,11 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/api/premium/status', ['App\Controllers\Api\PremiumApiController', 'status']);
     $r->addRoute('POST', '/api/premium/verify-session', ['App\Controllers\Api\PremiumApiController', 'verifySession']);
     $r->addRoute('POST', '/api/stripe/webhook', ['App\Controllers\Api\PremiumApiController', 'webhook']);
+    $r->addRoute('POST', '/api/video-checks', ['App\Controllers\Api\VideoChecksApiController', 'store']);
+    $r->addRoute('GET', '/api/video-checks', ['App\Controllers\Api\VideoChecksApiController', 'index']);
+    $r->addRoute('GET', '/api/video-checks/setup', ['App\Controllers\Api\VideoChecksApiController', 'setup']);
+    $r->addRoute('GET', '/api/video-checks/{id:\d+}', ['App\Controllers\Api\VideoChecksApiController', 'show']);
+    $r->addRoute('DELETE', '/api/video-checks/{id:\d+}', ['App\Controllers\Api\VideoChecksApiController', 'destroy']);
     $r->addRoute('GET', '/api/reports', ['App\Controllers\Api\ReportApiController', 'index']);
     $r->addRoute('POST', '/api/reports', ['App\Controllers\Api\ReportApiController', 'create']);
     $r->addRoute('GET', '/api/reports/sample', ['App\Controllers\Api\ReportApiController', 'sample']);

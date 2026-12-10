@@ -135,7 +135,8 @@ mounts over it. The production PHP image builds the frontend itself to get that 
 New installs get everything from `schema.sql`. A database created before these changes needs these scripts, once
 each, in this order: `update_bike_catalogue.sql`, `update_add_affiliate_links.sql`, `update_body_measurements.sql`,
 `update_privacy.sql`, `update_sizing_report.sql`, `update_rider_profile.sql`, `update_next_level.sql`,
-`update_bike_setup.sql`, `update_bike_builds.sql`. Run `update_bike_catalogue.sql` again too: it adds the BMC Gen 5 sizes and the checked Giant and Specialized numbers.
+`update_bike_setup.sql`, `update_bike_builds.sql`, `update_version_photos.sql`, `update_body_v3.sql` (sternum, arm and
+thigh length, toe-touch and plank), `update_video_checks.sql` (saved video fit checks). Run `update_bike_catalogue.sql` again too: it adds the BMC Gen 5 sizes and the checked Giant and Specialized numbers.
 
 ## Privacy
 

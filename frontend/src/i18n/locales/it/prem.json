@@ -8,6 +8,7 @@
         "Un controllo componente per componente della bici che usi oggi",
         "Tenere, regolare o sostituire per taglia telaio, sella, attacco, manubrio e pedivelle",
         "Obiettivi precisi, es. attacco 110 → 90 mm, manubrio 42 → 40 cm, e il perché",
+        "Analisi video della pedalata: angoli di ginocchio, anca, schiena e braccia, e altezza della sella misurata dal video",
         "Un elenco dei componenti nell'ordine in cui fare le modifiche; pronto da stampare"
       ]
     },
@@ -17,6 +18,7 @@
       "sub": "Pagamento unico per 6 mesi. Non si rinnova.",
       "features": [
         "Tutti i report che vuoi, es. per ognuna delle tue bici o dopo aver cambiato componenti",
+        "Analisi video quante volte vuoi, salvate con ogni bici",
         "Valori di assetto in ogni risultato di Trova la taglia e Confronta",
         "Fino a 10 bici in Le mie bici (invece di 3)",
         "Nuove bici del catalogo incluse"
@@ -31,6 +33,10 @@
     {
       "q": "Quanto è preciso?",
       "a": "Usa le geometrie pubblicate dai marchi e un metodo basato sui punti di contatto (altezza sella dal cavallo, posizione delle mani da altezza, flessibilità e stile di guida). È un ottimo punto di partenza, non sostituisce un bike fitting professionale."
+    },
+    {
+      "q": "Devo riprendermi?",
+      "a": "No, il report si basa sulle tue misure. Riprenderti sui rulli aggiunge un controllo della posizione mentre pedali e misura altezza e arretramento della sella al posto tuo. Il video resta sul tuo dispositivo."
     },
     {
       "q": "E se la mia bici non è nel catalogo?",

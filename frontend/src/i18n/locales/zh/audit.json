@@ -55,5 +55,10 @@
     "saddle": "坐垫高度 {mm} mm",
     "setback": "坐垫后移 {mm} mm",
     "onePiece": "一体式把组"
-  }
+  },
+  "fromVideo": "来自你的视频检查：",
+  "videoTitle": "视频姿态检查",
+  "videoWhen": "这辆车最近一次视频检查，{date}。",
+  "noVideo": "拍一段你骑这辆车的视频，就能测出座高，并看到踩踏时的膝、髋和背部角度。",
+  "noVideoLink": "视频姿态检查"
 }

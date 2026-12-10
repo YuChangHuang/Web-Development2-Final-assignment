@@ -48,3 +48,7 @@ docker-compose.override.yml
 # Photos uploaded through My bikes (user content, not code)
 app/public/uploads/
 __pycache__/
+
+# MediaPipe pose model and runtime, fetched by frontend/scripts/fetch-pose-model.mjs
+/frontend/public/mediapipe/
+/app/public/mediapipe/

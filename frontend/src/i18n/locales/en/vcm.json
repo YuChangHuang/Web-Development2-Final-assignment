@@ -1,0 +1,30 @@
+{
+  "title": "Ride Lab marker sheet",
+  "lead": "Print at 100% (actual size), cut out the markers and stick them on the side of your body that faces the camera. Tight clothes or skin; double-sided tape works well.",
+  "print": "Print",
+  "check": "Check the print: this bar must measure exactly 100 mm. If it doesn't, print again at \"actual size\".",
+  "where": "Where each marker goes",
+  "points": {
+    "shoulder": "Shoulder: the bony tip on top of the shoulder (acromion).",
+    "elbow": "Elbow: the bony point on the outside of the elbow.",
+    "wrist": "Wrist: the bony bump on the little-finger side.",
+    "hip": "Hip: the bony knob on the outside of the hip (greater trochanter). Find it by turning your leg in and out.",
+    "knee": "Knee: the outside of the knee, at the joint line, in the middle front to back.",
+    "ankle": "Ankle: the outer ankle bone.",
+    "foot": "Foot: on the shoe, over the joint of the little toe (5th metatarsal head)."
+  },
+  "spare": "Spare",
+  "tip": "Stick each marker flat, facing the camera. Black dot on white works best on dark clothes; white on black on light clothes.",
+  "short": {
+    "shoulder": "Shoulder",
+    "elbow": "Elbow",
+    "wrist": "Wrist",
+    "hip": "Hip",
+    "knee": "Knee",
+    "ankle": "Ankle",
+    "foot": "Foot"
+  },
+  "dark": "Black on white · for dark clothes",
+  "light": "White on black · for light clothes",
+  "back": "Back to the video check"
+}

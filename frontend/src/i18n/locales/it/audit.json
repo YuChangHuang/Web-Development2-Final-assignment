@@ -55,5 +55,10 @@
     "saddle": "sella a {mm} mm",
     "setback": "arretramento {mm} mm",
     "onePiece": "cockpit integrato"
-  }
+  },
+  "fromVideo": "Dalla tua analisi video:",
+  "videoTitle": "Analisi video",
+  "videoWhen": "Il tuo ultimo video con questa bici, {date}.",
+  "noVideo": "Riprenditi su questa bici per misurare l'altezza della sella e vedere gli angoli di ginocchio, anca e schiena mentre pedali.",
+  "noVideoLink": "Analisi video"
 }

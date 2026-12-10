@@ -55,5 +55,10 @@
     "saddle": "Sattel {mm} mm hoch",
     "setback": "{mm} mm Sattelversatz",
     "onePiece": "integriertes Cockpit"
-  }
+  },
+  "fromVideo": "Aus deinem Video-Check:",
+  "videoTitle": "Video-Check",
+  "videoWhen": "Dein neuestes Video mit diesem Rad, {date}.",
+  "noVideo": "Filme dich auf diesem Rad, um deine Sattelhöhe zu messen und Knie-, Hüft- und Rückenwinkel beim Treten zu sehen.",
+  "noVideoLink": "Video-Check"
 }

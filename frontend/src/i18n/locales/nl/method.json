@@ -170,5 +170,25 @@
     "van-hoof-2012": "Fietsers met lage rugpijn reden met meer flexie in de lage rug dan pijnvrije fietsers.",
     "slane-2011": "36 fietsers: de druk op de nervus ulnaris bereikte 134–165 kPa zonder handschoenen, het hoogst in de beugels; gewatteerde handschoenen verlaagden die met 10–28%. De auteurs waarschuwen dat deze belasting de zenuw kan beschadigen als hij wordt volgehouden.",
     "martin-2007": "Overzicht: over in de handel verkrijgbare cranks (165–180 mm) was de cranklengte geen significante factor in het maximale vermogen; alleen verschillen van 50 mm gaven kleine veranderingen."
+  },
+  "vidEyebrow": "Videocheck",
+  "vidTitle": "De fit controleren terwijl je trapt",
+  "vidP1": "Het maatrapport werkt vanuit je lichaamsmaten. De videocheck kijkt naar jou op de fiets: je filmt jezelf van opzij op een fietstrainer, en een posemodel (Google MediaPipe Pose Landmarker) vindt schouder, elleboog, pols, heup, knie en enkel in elk beeld, in je eigen browser. De video wordt nooit geüpload.",
+  "vidP2": "Uit die punten halen we elke gewrichtshoek over alle omwentelingen en gebruiken de mediaan, zodat één slecht beeld het resultaat niet verschuift. De crank draait één keer per omwenteling, dus de enkel (of de voetmarker) tekent een cirkel met de cranklengte als straal: die geeft de plaats van de trapas en de schaal in millimeters. Zo meten we zadelhoogte, setback en handpositie zonder dat jij de fiets opmeet.",
+  "vidCap": "Waarmee we elke hoek vergelijken",
+  "vidRow": {
+    "knee": "30–40° onderaan de omwenteling, gemeten tijdens het trappen (Ferrer-Roca et al. 2012). Dit is niet de statische 36° van het maatmodel: tijdens het trappen meet je ongeveer 8° minder buiging dan statisch (Bini & Hume 2016). Buiten het bereik berekenen we de zadelaanpassing in mm met ons beenmodel, hooguit 10 mm per keer.",
+    "trunk": "Per rijstijl: race 32–42°, sportief 38–50°, comfort 48–62° boven de horizontaal. Onze vuistregel, niet uit een studie.",
+    "hip": "Minstens 45° bovenaan de omwenteling. Vuistregel van bikefitters.",
+    "elbow": "12–35° gebogen. Vuistregel van bikefitters.",
+    "shoulder": "75–100° tussen romp en bovenarm. Vuistregel van bikefitters.",
+    "ankle": "Alleen getoond. Een video van opzij meet hem slecht, dus hij verandert het advies nooit."
+  },
+  "vidP3": "Hoe nauwkeurig is het? In een studie tegen een labsysteem met markers mat MediaPipe heup- en kniehoeken bij stilstaand fietsen tot op ongeveer 3–6°, maar de enkel slecht (Bini, Nascimento & Nibali 2024). Ongeveer 6° kniehoek is 1 cm zadelhoogte, dus zonder markers geldt het knieadvies als ±1 cm. Papieren markers op de botpunten maken de gewrichtscentra makkelijker te vinden, en de voetmarker geeft een schonere cirkel voor de schaal. Een schuine camera vervormt alle hoeken, dus de check waarschuwt als de pedaalbaan ovaal lijkt.",
+  "vidSmall": "We testten de meetcode op een gerenderde renner met bekende hoeken en posities; een eigen studie tegen een labsysteem met echte renners hebben we nog niet gedaan, en dat zeggen we tot het zover is.",
+  "vidEv": {
+    "ferrer-roca-2012": "Goed getrainde renners, statisch tegenover trappend: adviseert 30–40° kniebuiging gemeten tijdens het trappen. Ons kniebereik.",
+    "bini-2024": "MediaPipe en TransPose tegenover markertracking, zijaanzicht, stilstaand fietsen: heup- en kniefouten ongeveer 3–6°, enkel 5–9° met zwakke correlatie. Daarom tonen we de enkel zonder advies.",
+    "bini-hume-2016-video": "Statische en trappende kniehoeken op 6 uur verschillen ongeveer 8°. Daarom wijkt het videobereik af van het statische doel."
   }
 }

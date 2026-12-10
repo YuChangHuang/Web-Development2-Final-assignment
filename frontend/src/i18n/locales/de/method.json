@@ -170,5 +170,25 @@
     "van-hoof-2012": "Radfahrer mit Schmerzen im unteren Rücken fuhren mit mehr Beugung im unteren Rücken als schmerzfreie Fahrer.",
     "slane-2011": "36 Radfahrer: der Druck über dem Ellennerv erreichte ohne Handschuhe 134–165 kPa, am höchsten im Unterlenker; gepolsterte Handschuhe senkten ihn um 10–28 %. Die Autoren warnen, diese Last kann den Nerv schädigen, wenn sie gehalten wird.",
     "martin-2007": "Überblick: über handelsübliche Kurbeln (165–180 mm) war die Kurbellänge kein wesentlicher Faktor der Maximalleistung; nur Unterschiede von 50 mm gaben kleine Änderungen."
+  },
+  "vidEyebrow": "Video-Check",
+  "vidTitle": "Die Sitzposition beim Treten prüfen",
+  "vidP1": "Der Größenbericht arbeitet mit deinen Maßen. Der Video-Check sieht dich auf dem Rad: Du filmst dich von der Seite auf der Rolle, und ein Posenmodell (Google MediaPipe Pose Landmarker) findet in jedem Bild Schulter, Ellbogen, Handgelenk, Hüfte, Knie und Sprunggelenk – in deinem eigenen Browser. Das Video wird nie hochgeladen.",
+  "vidP2": "Aus diesen Punkten nehmen wir jeden Gelenkwinkel über alle Kurbelumdrehungen und verwenden den Median, damit ein schlechtes Bild das Ergebnis nicht verschiebt. Die Kurbel dreht sich einmal pro Umdrehung, also zeichnet das Sprunggelenk (oder der Fußmarker) einen Kreis mit Kurbellänge als Radius: Er liefert die Lage des Tretlagers und den Maßstab in Millimetern. So messen wir Sattelhöhe, Sattelversatz und Handposition, ohne dass du das Rad vermessen musst.",
+  "vidCap": "Womit wir jeden Winkel vergleichen",
+  "vidRow": {
+    "knee": "30–40° unten in der Kurbelumdrehung, beim Treten gemessen (Ferrer-Roca et al. 2012). Das ist nicht der statische 36°-Wert des Größenmodells: Beim Treten misst man etwa 8° weniger Beugung als statisch (Bini & Hume 2016). Außerhalb des Bereichs berechnen wir die Sattelkorrektur in mm mit unserem Beinmodell, höchstens 10 mm auf einmal.",
+    "trunk": "Nach Fahrstil: Rennen 32–42°, Sport 38–50°, Komfort 48–62° über der Waagerechten. Unsere Faustregel, nicht aus einer Studie.",
+    "hip": "Mindestens 45° oben in der Kurbelumdrehung. Faustregel von Bikefittern.",
+    "elbow": "12–35° gebeugt. Faustregel von Bikefittern.",
+    "shoulder": "75–100° zwischen Rumpf und Oberarm. Faustregel von Bikefittern.",
+    "ankle": "Nur angezeigt. Ein Seitenvideo misst es schlecht, daher ändert es nie die Empfehlung."
+  },
+  "vidP3": "Wie genau ist das? In einer Studie gegen ein Labor-Markersystem maß MediaPipe Hüft- und Kniewinkel beim stationären Radfahren auf etwa 3–6° genau, das Sprunggelenk aber schlecht (Bini, Nascimento & Nibali 2024). Etwa 6° Kniewinkel entsprechen 1 cm Sattelhöhe, also gilt die Knieempfehlung ohne Marker als ±1 cm. Papiermarker auf den Knochenpunkten machen die Gelenkzentren leichter auffindbar, und der Fußmarker liefert einen saubereren Kreis für den Maßstab. Eine schräge Kamera verzerrt alle Winkel, deshalb meldet der Check eine oval wirkende Pedalbahn.",
+  "vidSmall": "Wir haben den Messcode an einem gerenderten Fahrer mit bekannten Winkeln und Positionen getestet; eine eigene Studie gegen ein Laborsystem mit echten Fahrern gibt es noch nicht, und das sagen wir, bis es sie gibt.",
+  "vidEv": {
+    "ferrer-roca-2012": "Gut trainierte Radfahrer, statisch gegen beim Treten: empfiehlt 30–40° Kniebeugung, beim Treten gemessen. Unser Kniebereich.",
+    "bini-2024": "MediaPipe und TransPose gegen Marker-Tracking, Seitenansicht, stationäres Radfahren: Hüft- und Kniefehler etwa 3–6°, Sprunggelenk 5–9° bei schwacher Korrelation. Deshalb zeigen wir das Sprunggelenk, ohne darauf Empfehlungen zu stützen.",
+    "bini-hume-2016-video": "Statische und beim Treten gemessene Kniewinkel auf 6 Uhr unterscheiden sich um etwa 8°. Deshalb weicht der Videobereich vom statischen Ziel ab."
   }
 }

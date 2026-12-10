@@ -1,0 +1,160 @@
+{
+  "eyebrow": "Premium · análisis en vídeo",
+  "title": "Análisis de posición en vídeo",
+  "lead": "Grábate de lado pedaleando en un rodillo. Tu navegador mide los ángulos de rodilla, cadera, espalda y brazos en cada pedalada y los convierte en milímetros para el sillín y el manillar.",
+  "privacy": "Tu vídeo nunca sale de tu dispositivo: el análisis se hace en este navegador. Solo guardamos los ángulos y las posiciones, y solo si has iniciado sesión.",
+  "steps": {
+    "bike": "Tu bici",
+    "film": "Grabar",
+    "analyse": "Analizar",
+    "results": "Resultados"
+  },
+  "bike": {
+    "title": "¿Qué bici usas?",
+    "mine": "De Mis bicis",
+    "none": "Aún no tienes bicis en Mis bicis.",
+    "add": "Añade tu bici",
+    "guest": "Inicia sesión para usar una bici de Mis bicis: así conocemos su cuadro y sus componentes, y el análisis se guarda con ella.",
+    "crank": "Longitud de biela",
+    "crankUnsure": "No lo sé",
+    "crankHelp": "La longitud está impresa en la cara interior de la biela. La biela convierte el vídeo en milímetros, así que la longitud correcta hace exactos la altura y el retroceso del sillín.",
+    "fromParts": "De los componentes de tu bici: {mm} mm",
+    "fromTypical": "La longitud de biela aún no está en los componentes de esta bici, así que usamos la más común, {mm} mm. Añade la real en Mis bicis para tener milímetros exactos.",
+    "seat": "Ángulo de sillín {deg}° según la geometría del cuadro",
+    "noMeasure": "No hay que medir nada de la bici: cuadro y componentes salen de nuestro catálogo.",
+    "manual": "Introducir a mano",
+    "orManual": "o introduce tu bici a mano",
+    "manualLead": "No hace falta añadir la bici a Mis bicis: escribe lo que sepas. Lo que dejes vacío usa el valor más habitual.",
+    "name": "Nombre de la bici (opcional)",
+    "namePh": "p. ej. Mi bici de carretera",
+    "crankOther": "Otra longitud…",
+    "seatManual": "Ángulo del tubo del sillín (°, opcional)",
+    "seatHelp": "El ángulo del tubo del sillín aparece en la tabla de geometría de la web del fabricante; si no lo sabes, déjalo vacío y usamos 73,5°.",
+    "crankRange": "Las bielas miden entre 145 y 185 mm. Hasta que lo corrijas usamos 172,5 mm."
+  },
+  "film": {
+    "title": "Cómo grabar",
+    "items": [
+      "Bici en un rodillo, nivelada. Con tu ropa habitual, culotte o mallas ajustadas.",
+      "Móvil en un trípode o estante a la altura de la cadera, a unos 2,5–3 m, perpendicular a la bici: el objetivo apunta directo al eje de pedalier.",
+      "En horizontal, con toda la bici y el ciclista en el encuadre y nada delante. Buena luz desde el lado de la cámara, sin ventana detrás.",
+      "Calienta y pedalea a tu cadencia normal con las manos en las manetas. Graba 15–20 segundos."
+    ],
+    "square": "Perpendicular a la bici: una cámara en ángulo falsea los ángulos 15° o más.",
+    "markers": "Llevo marcadores Ride Lab",
+    "markersHelp": "Los marcadores de papel en 7 puntos óseos hacen el análisis más preciso. Imprímelos, pégatelos y graba el lado que mira a la cámara.",
+    "print": "Imprimir la hoja de marcadores"
+  },
+  "upload": {
+    "choose": "Elegir un vídeo",
+    "drop": "o suéltalo aquí. MP4 o MOV; se analizan hasta 20 segundos.",
+    "loadingModel": "Cargando el modelo de pose…",
+    "analysing": "Analizando tus pedaladas… {pct} %",
+    "cancel": "Cancelar",
+    "failed": "No se ha podido analizar este vídeo. Prueba con MP4 (H.264) o vuelve a grabar siguiendo los pasos.",
+    "unsupported": "Este navegador no puede hacer el análisis. Usa un Chrome, Edge, Safari o Firefox reciente en un portátil o móvil."
+  },
+  "result": {
+    "title": "Tus resultados",
+    "summary": "{strokes} pedaladas a {rpm} rpm",
+    "mode": {
+      "markers": "Con marcadores",
+      "markerless": "Sin marcadores"
+    },
+    "trust": {
+      "high": "Buen vídeo con marcadores: estas cifras son lo más precisas que puede dar este análisis.",
+      "normal": "Buen vídeo. Sin marcadores, los ángulos quedan a unos 3–6° de un sistema de laboratorio; con marcadores, más ajustados.",
+      "low": "Este vídeo tiene problemas: toma estas cifras con cautela y vuelve a grabar:"
+    },
+    "issues": {
+      "not_detected": "No se encontró al ciclista en suficientes fotogramas.",
+      "low_visibility": "El lado que mira a la cámara se veía mal (luz, ropa holgada o algo delante).",
+      "few_strokes": "Menos de 6 pedaladas completas: graba al menos 15 segundos.",
+      "no_crank_circle": "No se encontró el círculo del pie, así que faltan los milímetros.",
+      "camera_angle": "La trayectoria del pedal parece un óvalo: la cámara no está perpendicular a la bici.",
+      "crank_circle_noisy": "La trayectoria del pedal es irregular: usa un trípode y más luz."
+    },
+    "again": "Grabar de nuevo",
+    "saved": "Guardado con {bike}. Tu informe de talla usa ahora la altura y el retroceso del sillín de este vídeo donde los dejaste vacíos.",
+    "notSaved": "Inicia sesión para guardar este análisis con tu bici.",
+    "history": "Análisis anteriores",
+    "delete": "Borrar",
+    "savedManual": "Guardado en tu cuenta. Añade esta bici a Mis bicis si quieres que tu informe de talla use la altura y el retroceso del sillín de este vídeo."
+  },
+  "joint": {
+    "knee": "Rodilla abajo",
+    "hip": "Cadera arriba",
+    "trunk": "Ángulo de espalda",
+    "elbow": "Flexión del codo",
+    "shoulder": "Ángulo del hombro",
+    "ankle": "Tobillo abajo"
+  },
+  "range": "Objetivo: {range}",
+  "status": {
+    "ok": "En rango",
+    "adjust": "Cambiar",
+    "info": "Referencia"
+  },
+  "basis": {
+    "study": "Rango de un estudio publicado",
+    "rule": "Regla práctica de fitters",
+    "none": "No se usa para consejos"
+  },
+  "code": {
+    "knee_ok": "La altura del sillín está en rango: mantenla.",
+    "knee_raise": "Rodilla demasiado flexionada abajo: sube el sillín {mm} mm.",
+    "knee_lower": "Pierna demasiado estirada abajo: baja el sillín {mm} mm.",
+    "knee_more": "Después vuelve a grabar: puede necesitar un poco más.",
+    "trunk_ok": "Tu ángulo de espalda encaja con tu estilo.",
+    "trunk_raise": "Más baja y estirada que tu estilo: sube el manillar unos {mm} mm (espaciadores, potencia invertida o con más ángulo).",
+    "trunk_lower": "Más erguida que tu estilo: puedes bajar el manillar unos {mm} mm, poco a poco.",
+    "hip_ok": "Hay espacio suficiente arriba de la pedalada.",
+    "hip_closed": "La cadera se cierra mucho arriba de la pedalada. Sube un poco el manillar o usa una potencia más corta; una biela más corta también abre la cadera.",
+    "elbow_ok": "Dentro del rango habitual.",
+    "elbow_low": "Brazos casi rectos: el manillar está algo lejos o bloqueas los codos. Prueba una potencia 10 mm más corta y mantén los codos sueltos.",
+    "elbow_high": "Codos muy flexionados: el manillar puede estar cerca. Una potencia 10 mm más larga da más espacio.",
+    "shoulder_ok": "Dentro del rango habitual.",
+    "shoulder_low": "Los brazos apenas van hacia delante: el manillar está cerca. Una potencia más larga te estira.",
+    "shoulder_high": "Los brazos van muy adelante: el manillar está lejos. Una potencia más corta o un manillar con menos reach lo acercan.",
+    "ankle_info": "Solo como referencia: un vídeo lateral no mide bien el tobillo, así que no basamos consejos en él."
+  },
+  "measured": {
+    "title": "Medido en tu bici",
+    "lead": "Calculado a partir del vídeo, con la biela como regla: con la cámara perpendicular, unos 1 cm de margen con marcadores y 2–3 cm sin ellos.",
+    "saddle_height_mm": "Altura del sillín (pedalier a la parte superior)",
+    "saddle_setback_mm": "Retroceso del sillín (punta detrás del pedalier)",
+    "hand_reach_mm": "Manos: alcance desde el pedalier",
+    "hand_stack_mm": "Manos: altura sobre el pedalier",
+    "saddle_to_hand_drop_mm": "Caída del sillín a las manos",
+    "seat_angle_deg": "Ángulo de sillín efectivo"
+  },
+  "curves": {
+    "title": "Ángulos a lo largo de la pedalada",
+    "lead": "Cada fotograma de tu vídeo. La banda sombreada es el rango objetivo."
+  },
+  "figure": {
+    "title": "Tu posición",
+    "bottom": "Pedal abajo",
+    "top": "Pedal arriba"
+  },
+  "frames": {
+    "title": "Fotogramas clave",
+    "lead": "Solo se quedan en este dispositivo. Las caras se difuminan.",
+    "bottom": "Pedal abajo",
+    "top": "Pedal arriba"
+  },
+  "locked": {
+    "title": "Análisis completo con Premium",
+    "text": "Consejos de espalda, cadera, codo y hombro, las curvas, tu altura y retroceso del sillín y la posición de las manos medidos, guardados con tu bici y usados en tu informe de talla.",
+    "cta": "Ver Premium"
+  },
+  "method": "Cómo funciona este análisis",
+  "notPro": "Es un autochequeo, no sustituye a un bike fitter. Si tienes dolor, entumecimiento o una lesión, acude a un fitter profesional o a un fisioterapeuta.",
+  "plate": {
+    "top": "Visto desde arriba",
+    "camera": "Lo que ve la cámara",
+    "square": "Objetivo perpendicular al pedalier",
+    "lens": "objetivo a la altura de la cadera",
+    "whole": "Bici y ciclista enteros, nada delante"
+  }
+}

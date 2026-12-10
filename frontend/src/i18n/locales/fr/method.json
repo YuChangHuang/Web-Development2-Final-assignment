@@ -170,5 +170,25 @@
     "van-hoof-2012": "Les cyclistes avec une douleur lombaire roulaient avec plus de flexion du bas du dos que les cyclistes sans douleur.",
     "slane-2011": "36 cyclistes : la pression sur le nerf ulnaire a atteint 134–165 kPa sans gants, au plus haut dans le bas du cintre ; des gants rembourrés l'ont réduite de 10–28 %. Les auteurs préviennent que cette charge peut abîmer le nerf si elle est maintenue.",
     "martin-2007": "Revue : sur les manivelles du commerce (165–180 mm) la longueur de manivelle n'était pas un facteur significatif de la puissance maximale ; seules des différences de 50 mm donnaient de petits changements."
+  },
+  "vidEyebrow": "Analyse vidéo",
+  "vidTitle": "Vérifier la position en pédalant",
+  "vidP1": "Le rapport de taille part de vos mensurations. L'analyse vidéo vous regarde sur le vélo : vous vous filmez de profil sur home-trainer et un modèle de pose (Google MediaPipe Pose Landmarker) repère épaule, coude, poignet, hanche, genou et cheville sur chaque image, dans votre propre navigateur. La vidéo n'est jamais envoyée.",
+  "vidP2": "À partir de ces points, nous prenons chaque angle sur tous les tours de pédale et retenons la médiane : une mauvaise image ne change pas le résultat. La manivelle fait un tour par coup de pédale, donc la cheville (ou le repère du pied) trace un cercle dont le rayon est la longueur de manivelle : il donne la position du boîtier et l'échelle en millimètres. Nous mesurons ainsi hauteur et recul de selle et position des mains sans que vous mesuriez le vélo.",
+  "vidCap": "À quoi nous comparons chaque angle",
+  "vidRow": {
+    "knee": "30–40° en bas du coup de pédale, mesuré en pédalant (Ferrer-Roca et al. 2012). Ce n'est pas les 36° statiques du modèle de taille : en pédalant on mesure environ 8° de flexion en moins qu'en statique (Bini & Hume 2016). Hors plage, nous calculons le réglage de selle en mm avec notre modèle de jambe, au plus 10 mm à la fois.",
+    "trunk": "Selon le style : course 32–42°, sport 38–50°, confort 48–62° au-dessus de l'horizontale. Notre règle empirique, pas tirée d'une étude.",
+    "hip": "Au moins 45° en haut du coup de pédale. Règle empirique des fitters.",
+    "elbow": "Fléchi de 12–35°. Règle empirique des fitters.",
+    "shoulder": "75–100° entre tronc et bras. Règle empirique des fitters.",
+    "ankle": "Affiché seulement. Une vidéo de profil la mesure mal, elle ne change donc jamais le conseil."
+  },
+  "vidP3": "Quelle précision ? Dans une étude face à un système de marqueurs de laboratoire, MediaPipe a mesuré hanche et genou en pédalage stationnaire à environ 3–6° près, mais la cheville mal (Bini, Nascimento & Nibali 2024). Environ 6° de genou valent 1 cm de selle : sans repères, considérez le conseil pour le genou à ±1 cm. Les repères en papier sur les points osseux aident à trouver les centres articulaires, et celui du pied donne un cercle plus net pour l'échelle. Une caméra de biais déforme tous les angles : l'analyse signale une trajectoire de pédale ovale.",
+  "vidSmall": "Nous avons testé le code de mesure sur un cycliste rendu dont les angles et positions sont connus ; nous n'avons pas encore mené notre propre étude face à un système de laboratoire avec de vrais cyclistes, et le dirons tant que ce n'est pas fait.",
+  "vidEv": {
+    "ferrer-roca-2012": "Cyclistes entraînés, statique contre pédalage : recommande 30–40° de flexion du genou mesurée en pédalant. Notre plage pour le genou.",
+    "bini-2024": "MediaPipe et TransPose face au suivi par marqueurs, vue de profil, pédalage stationnaire : erreurs de hanche et de genou d'environ 3–6°, cheville 5–9° avec faible corrélation. D'où la cheville affichée sans conseil.",
+    "bini-hume-2016-video": "Les angles du genou à 6 heures diffèrent d'environ 8° entre statique et pédalage. D'où une plage vidéo différente de la cible statique."
   }
 }

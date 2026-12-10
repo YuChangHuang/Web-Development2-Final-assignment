@@ -33,6 +33,31 @@ class FitAnalysisService
     /** Pain or old injuries the rider can tell us about. */
     public const PAIN = ['back', 'neck', 'hands', 'knees', 'saddle'];
 
+    /**
+     * Standing toe touch (legs straight): how far the fingertips stay above the floor, and the
+     * flexibility it stands for. Hamstring and lower-back flexibility set how low a rider can go
+     * (Holliday & Swart 2021 used the sit-and-reach test; a toe touch is the version people can do at home).
+     */
+    public const TOE_TOUCH = ['gt20' => 'low', '10_20' => 'low', 'lt10' => 'medium', 'floor' => 'high'];
+
+    /** Forearm plank held steadily: a simple home check of trunk strength. */
+    public const PLANK = ['lt30' => 'weak', '30_60' => 'fair', '60_90' => 'good', 'gt90' => 'strong'];
+
+    /**
+     * A weak trunk tires holding a long, low position: we ease the drop (share of saddle height).
+     * A rule of thumb fitters use, not a measured value.
+     */
+    private const CORE_DROP = ['weak' => -0.02, 'fair' => -0.01, 'good' => 0.0, 'strong' => 0.0];
+
+    /**
+     * Average proportions (share of stature, ANSUR II 2012 means) used to compare a rider's own
+     * torso and arms with a typical body of the same height.
+     */
+    private const AVG_SHARE = ['sternum' => 0.815, 'inseam' => 0.47, 'arm' => 0.385];
+
+    /** How far measured torso and arm length may move the reach target, either way. */
+    private const PROPORTION_LIMIT = 0.06;
+
     public const VERDICT_RECOMMENDED = 'recommended';
     public const VERDICT_ADJUST = 'adjust';
     public const VERDICT_NOT_RECOMMENDED = 'not_recommended';
@@ -140,6 +165,17 @@ class FitAnalysisService
         $exp = (string) ($get('experience') ?? 'some');
         $arm = $get('arm_span_cm');
         $shoulder = $get('shoulder_width_cm');
+        $len = static function ($v): ?float {
+            return $v !== null && $v !== '' && is_numeric($v) && (float) $v > 0 ? (float) $v : null;
+        };
+        $toe = (string) ($get('toe_touch') ?? '');
+        $toe = isset(self::TOE_TOUCH[$toe]) ? $toe : null;
+        $plank = (string) ($get('plank') ?? '');
+        $plank = isset(self::PLANK[$plank]) ? $plank : null;
+        // The toe-touch test, when done, replaces the self-rated flexibility.
+        if ($toe !== null) {
+            $flex = self::TOE_TOUCH[$toe];
+        }
         return [
             'height_cm' => $height,
             'inseam_cm' => (float) $get('inseam_cm'),
@@ -152,6 +188,12 @@ class FitAnalysisService
             'flexibility' => in_array($flex, self::FLEXIBILITY, true) ? $flex : 'medium',
             'experience' => in_array($exp, self::EXPERIENCE, true) ? $exp : 'some',
             'pain' => self::painList($get('pain')),
+            'sternum_height_cm' => $len($get('sternum_height_cm')),
+            'arm_length_cm' => $len($get('arm_length_cm')),
+            'thigh_length_cm' => $len($get('thigh_length_cm')),
+            'toe_touch' => $toe,
+            'plank' => $plank,
+            'core' => $plank !== null ? self::PLANK[$plank] : null,
         ];
     }
 
@@ -217,6 +259,8 @@ class FitAnalysisService
         }
         $dropShift += $painDrop;
         $reachFactor *= $painReach;
+        $dropShift += self::CORE_DROP[$rider['core'] ?? 'good'] ?? 0.0;
+        $reachFactor *= self::proportionFactor($rider);
 
         // The frame's own seat angle puts the saddle further forward or back; use it when it is plausible.
         $staDeg = $discipline !== 'mtb' && $seatAngle !== null && $seatAngle >= 70 && $seatAngle <= 77 ? $seatAngle : $s['sta'];
@@ -435,6 +479,26 @@ class FitAnalysisService
     }
 
     /**
+     * Torso and arms longer or shorter than average for the rider's height move the reach target in
+     * proportion: torso = sternal notch height minus inseam, arm = shoulder to the centre of the fist.
+     * Without both measurements the average body is assumed (factor 1). Limited to ±6%.
+     *
+     * @param array<string, mixed> $rider from rider()
+     */
+    public static function proportionFactor(array $rider): float
+    {
+        $sternum = $rider['sternum_height_cm'] ?? null;
+        $arm = $rider['arm_length_cm'] ?? null;
+        $h = (float) ($rider['height_cm'] ?? 0);
+        if ($sternum === null || $arm === null || $h <= 0) {
+            return 1.0;
+        }
+        $own = ($sternum - $rider['inseam_cm']) + $arm;
+        $avg = $h * (self::AVG_SHARE['sternum'] - self::AVG_SHARE['inseam'] + self::AVG_SHARE['arm']);
+        return max(1 - self::PROPORTION_LIMIT, min(1 + self::PROPORTION_LIMIT, $own / $avg));
+    }
+
+    /**
      * Small frames cannot go as low relative to their rider: wheel size and the shortest head tube set a
      * minimum stack. Below 175 cm the drop target eases by 0.06% of saddle height per cm.
      */
@@ -450,7 +514,7 @@ class FitAnalysisService
     private static function legModel(array $rider, float $crank, float $staDeg): array
     {
         $knee = RiderModel::kneeTarget($rider);
-        $key = implode('|', [$rider['height_cm'], $rider['inseam_cm'], $crank, round($staDeg, 2), $knee]);
+        $key = implode('|', [$rider['height_cm'], $rider['inseam_cm'], $rider['thigh_length_cm'] ?? '', $crank, round($staDeg, 2), $knee]);
         return self::$legCache[$key] ??= RiderModel::saddleHeight($rider, $crank, $staDeg, $knee);
     }
 

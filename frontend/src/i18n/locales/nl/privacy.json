@@ -26,5 +26,7 @@
   "rightsH": "Jouw rechten",
   "rights": "Je kunt je gegevens inzien, verbeteren, exporteren of wissen, of bezwaar maken tegen hoe we ze gebruiken. Op je [[to:/account¦accountpagina]] kun je al je gegevens als bestand downloaden en je account in één stap wissen; je kunt maten en fietsen ook op hun eigen pagina's wissen, of ons mailen. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je klagen bij de gegevensbeschermingsautoriteit van je land (in Nederland de {authority}).",
   "changesH": "Wijzigingen",
-  "changes": "Veranderen we dit beleid, dan werken we de datum bovenaan deze pagina bij."
+  "changes": "Veranderen we dit beleid, dan werken we de datum bovenaan deze pagina bij.",
+  "video": "[[b¦Videocheck:]] je video wordt in je eigen browser geanalyseerd en nooit naar ons geüpload. We bewaren alleen de getallen die eruit komen (gewrichtshoeken, hun curves, posities in millimeters en de kwaliteit van de video), en alleen als je bent ingelogd, gekoppeld aan de fiets die je koos. Stilstaande beelden blijven in je browser. Je kunt een check altijd verwijderen.",
+  "bodyMore": "Als je ze invult, ook je borstbeenhoogte, armlengte, bovenbeenlengte en de uitslag van de lenigheids- en planktest. Die worden net zo bewaard en gebruikt als je andere maten."
 }

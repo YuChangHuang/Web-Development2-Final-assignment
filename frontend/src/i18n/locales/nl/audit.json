@@ -55,5 +55,10 @@
     "saddle": "zadel {mm} mm hoog",
     "setback": "{mm} mm setback",
     "onePiece": "geïntegreerde cockpit"
-  }
+  },
+  "fromVideo": "Uit je videocheck:",
+  "videoTitle": "Videocheck",
+  "videoWhen": "Je laatste video met deze fiets, {date}.",
+  "noVideo": "Film jezelf op deze fiets om je zadelhoogte te meten en je knie-, heup- en rughoek tijdens het trappen te zien.",
+  "noVideoLink": "Videocheck"
 }

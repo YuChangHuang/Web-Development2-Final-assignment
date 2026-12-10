@@ -1,0 +1,30 @@
+{
+  "title": "Foglio dei marker Ride Lab",
+  "lead": "Stampa al 100% (dimensioni reali), ritaglia i marker e attaccali sul lato del corpo rivolto alla fotocamera. Su abiti aderenti o pelle; il biadesivo funziona bene.",
+  "print": "Stampa",
+  "check": "Controlla la stampa: questa barra deve misurare esattamente 100 mm. Altrimenti ristampa a «dimensioni reali».",
+  "where": "Dove va ogni marker",
+  "points": {
+    "shoulder": "Spalla: la punta ossea in cima alla spalla (acromion).",
+    "elbow": "Gomito: il punto osseo sul lato esterno del gomito.",
+    "wrist": "Polso: la sporgenza ossea dal lato del mignolo.",
+    "hip": "Anca: la sporgenza ossea sul lato esterno dell'anca (grande trocantere). La senti ruotando la gamba in dentro e in fuori.",
+    "knee": "Ginocchio: lato esterno del ginocchio, sulla rima articolare, a metà tra davanti e dietro.",
+    "ankle": "Caviglia: l'osso esterno della caviglia (malleolo).",
+    "foot": "Piede: sulla scarpa, sopra l'articolazione del mignolo (testa del 5° metatarso)."
+  },
+  "spare": "Ricambio",
+  "tip": "Attacca ogni marker piatto, rivolto alla fotocamera. Punto nero su bianco per abiti scuri; bianco su nero per abiti chiari.",
+  "short": {
+    "shoulder": "Spalla",
+    "elbow": "Gomito",
+    "wrist": "Polso",
+    "hip": "Anca",
+    "knee": "Ginocchio",
+    "ankle": "Caviglia",
+    "foot": "Piede"
+  },
+  "dark": "Nero su bianco · per abiti scuri",
+  "light": "Bianco su nero · per abiti chiari",
+  "back": "Torna all'analisi video"
+}

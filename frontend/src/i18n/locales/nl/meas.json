@@ -15,6 +15,18 @@
     "weight_kg": {
       "label": "Gewicht",
       "help": "Alleen gebruikt voor bandenspanning."
+    },
+    "sternum_height_cm": {
+      "label": "Borstbeenhoogte",
+      "help": "Vloer tot het kuiltje tussen je sleutelbeenderen. Bepaalt met je armlengte het bereik naar het stuur."
+    },
+    "arm_length_cm": {
+      "label": "Armlengte",
+      "help": "Arm recht naar voren: botpunt van de schouder tot het midden van je vuist."
+    },
+    "thigh_length_cm": {
+      "label": "Bovenbeenlengte",
+      "help": "Zittend, billen tegen een muur: muur tot voorkant van je knie."
     }
   },
   "choices": {
@@ -69,6 +81,50 @@
         "high": {
           "title": "Handpalmen op de vloer",
           "sub": "Lenig"
+        }
+      }
+    },
+    "toe_touch": {
+      "label": "Lenigheid: tenen aantikken",
+      "help": "Sta met gestrekte benen en reik langzaam omlaag. Waar stoppen je vingertoppen?",
+      "options": {
+        "gt20": {
+          "title": "Meer dan 20 cm",
+          "sub": "boven de vloer"
+        },
+        "10_20": {
+          "title": "10–20 cm",
+          "sub": "boven de vloer"
+        },
+        "lt10": {
+          "title": "Minder dan 10 cm",
+          "sub": "boven de vloer"
+        },
+        "floor": {
+          "title": "Vloer",
+          "sub": "vingertoppen of handpalmen raken"
+        }
+      }
+    },
+    "plank": {
+      "label": "Rompkracht: plank",
+      "help": "Onderarmplank, lichaam in één lijn. Hoe lang houd je hem stil?",
+      "options": {
+        "lt30": {
+          "title": "Onder 30 s",
+          "sub": ""
+        },
+        "30_60": {
+          "title": "30–60 s",
+          "sub": ""
+        },
+        "60_90": {
+          "title": "60–90 s",
+          "sub": ""
+        },
+        "gt90": {
+          "title": "Boven 90 s",
+          "sub": ""
         }
       }
     }
@@ -127,6 +183,38 @@
     "pain": {
       "title": "Pijn of oude blessures",
       "text": "Rug-, nek- en handpijn brengen je naar een meer rechtop houding. Elk punt voegt ook advies toe aan je resultaat."
+    },
+    "sternum_height_cm": {
+      "title": "Borstbeenhoogte",
+      "steps": [
+        "Blootsvoets, rechtop staan.",
+        "Zoek het kuiltje bovenaan je borstbeen, tussen de binnenste uiteinden van je sleutelbeenderen.",
+        "Meet van de vloer tot het kuiltje. Een tweede persoon of een spiegel helpt."
+      ]
+    },
+    "arm_length_cm": {
+      "title": "Armlengte",
+      "steps": [
+        "Sta en houd één arm recht naar voren op schouderhoogte, hand in een losse vuist.",
+        "Zoek het botpunt boven op die schouder (het acromion).",
+        "Meet langs de arm van dat punt tot het midden van je vuist."
+      ]
+    },
+    "thigh_length_cm": {
+      "title": "Bovenbeenlengte",
+      "steps": [
+        "Zit op een stevige stoel tegen een muur, billen raken de muur.",
+        "Bovenbenen horizontaal, knieën ongeveer 90° gebogen, voeten plat op de vloer.",
+        "Meet recht van de muur tot de voorkant van je knie."
+      ]
+    },
+    "toe_touch": {
+      "title": "Lenigheid: tenen aantikken",
+      "text": "Eerst opwarmen. Sta met gestrekte benen en voeten tegen elkaar en reik langzaam omlaag zonder te veren. De lenigheid van hamstrings en onderrug bepaalt hoe laag je het stuur comfortabel kunt houden."
+    },
+    "plank": {
+      "title": "Rompkracht: plank",
+      "text": "Onderarmen op de vloer, ellebogen onder de schouders, lichaam in één lijn van hoofd tot hielen. Stop als je heupen zakken. Een zwakkere romp wordt sneller moe in een lange, lage houding, dus maken we het hoogteverschil kleiner."
     }
   },
   "eyebrow": "Stap 01 · Je lichaam",
@@ -164,5 +252,11 @@
   "between": "Moet tussen {lo} en {hi} liggen.",
   "inseamMistake": "Een binnenbeenlengte van {pct}% van je lengte is vrijwel zeker een meetfout. De meeste mensen zitten tussen 43% en 49%.",
   "inseamOdd": "Je binnenbeenlengte is {pct}% van je lengte; de meeste mensen zitten tussen 43% en 49%. Meet voor de zekerheid opnieuw.",
-  "armOdd": "De armspanwijdte ligt meestal binnen een paar cm van je lengte. Meet voor de zekerheid opnieuw."
+  "armOdd": "De armspanwijdte ligt meestal binnen een paar cm van je lengte. Meet voor de zekerheid opnieuw.",
+  "odd": {
+    "sternum_height_cm": "Borstbeenhoogte is meestal 78–85% van je lengte. Controleer of je tot het kuiltje tussen je sleutelbeenderen hebt gemeten.",
+    "arm_length_cm": "Armlengte is meestal 34–43% van je lengte. Meet van het botpunt van de schouder tot het midden van je vuist.",
+    "thigh_length_cm": "Bovenbeenlengte is meestal 31–39% van je lengte. Meet van de muur achter je tot de voorkant van je knie."
+  },
+  "sternumBelow": "Borstbeenhoogte moet ruim boven je binnenbeenlengte liggen. Meet van de vloer tot het kuiltje tussen je sleutelbeenderen."
 }

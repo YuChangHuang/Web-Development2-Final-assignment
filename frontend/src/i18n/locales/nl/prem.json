@@ -8,6 +8,7 @@
         "Een controle onderdeel voor onderdeel van de fiets waar je nu op rijdt",
         "Houden, afstellen of vervangen voor framemaat, zadel, stuurpen, stuur en cranks",
         "Exacte doelen, bv. stuurpen 110 → 90 mm, stuur 42 → 40 cm, en waarom",
+        "Videocheck van je pedaalslag: knie-, heup-, rug- en armhoeken, en je zadelhoogte gemeten uit de video",
         "Een onderdelenlijst in de volgorde van de wijzigingen; klaar om te printen"
       ]
     },
@@ -17,6 +18,7 @@
       "sub": "Eenmalige betaling voor 6 maanden. Wordt niet verlengd.",
       "features": [
         "Zoveel rapporten als je wilt, bv. voor elk van je fietsen of na het wisselen van onderdelen",
+        "Videochecks zo vaak je wilt, bewaard per fiets",
         "Afstelwaarden bij elk resultaat van Vind mijn maat en Vergelijken",
         "Tot 10 fietsen onder Mijn fietsen (in plaats van 3)",
         "Nieuwe fietsen in de catalogus inbegrepen"
@@ -31,6 +33,10 @@
     {
       "q": "Hoe nauwkeurig is het?",
       "a": "Het gebruikt de gepubliceerde geometrie van de merken en een contactpuntmethode (zadelhoogte uit binnenbeenlengte, handpositie uit lengte, lenigheid en rijstijl). Het is een sterk startpunt, geen vervanging voor een professionele bikefit."
+    },
+    {
+      "q": "Moet ik mezelf filmen?",
+      "a": "Nee, het rapport werkt met je lichaamsmaten. Jezelf filmen op een fietstrainer voegt een check van je houding tijdens het trappen toe en meet je zadelhoogte en setback, zodat jij dat niet hoeft te doen. De video blijft op je apparaat."
     },
     {
       "q": "Wat als mijn fiets niet in de catalogus staat?",

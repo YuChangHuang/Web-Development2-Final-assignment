@@ -8,6 +8,7 @@
         "Una revisión pieza a pieza de la bici que usas hoy",
         "Mantener, ajustar o cambiar para talla de cuadro, sillín, potencia, manillar y bielas",
         "Objetivos exactos, p. ej. potencia 110 → 90 mm, manillar 42 → 40 cm, y por qué",
+        "Análisis en vídeo de tu pedalada: ángulos de rodilla, cadera, espalda y brazos, y la altura del sillín medida en el vídeo",
         "Una lista de piezas en el orden de los cambios; lista para imprimir"
       ]
     },
@@ -17,6 +18,7 @@
       "sub": "Pago único por 6 meses. No se renueva.",
       "features": [
         "Todos los informes que quieras, p. ej. para cada una de tus bicis o tras cambiar piezas",
+        "Análisis en vídeo tantas veces como quieras, guardados con cada bici",
         "Valores de configuración en cada resultado de Mi talla y Comparar",
         "Hasta 10 bicis en Mis bicis (en lugar de 3)",
         "Incluye las bicis nuevas del catálogo"
@@ -31,6 +33,10 @@
     {
       "q": "¿Qué precisión tiene?",
       "a": "Usa la geometría publicada por las marcas y un método de puntos de contacto (altura de sillín según la entrepierna, posición de manos según tu altura, flexibilidad y estilo). Es un buen punto de partida, no un sustituto de un estudio biomecánico profesional."
+    },
+    {
+      "q": "¿Tengo que grabarme?",
+      "a": "No, el informe se basa en tus medidas. Grabarte en un rodillo añade un control de tu posición al pedalear y mide la altura y el retroceso del sillín, para que no tengas que hacerlo tú. El vídeo se queda en tu dispositivo."
     },
     {
       "q": "¿Y si mi bici no está en el catálogo?",

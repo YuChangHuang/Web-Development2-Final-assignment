@@ -14,5 +14,6 @@
   "login": "Log in",
   "register": "Register",
   "account": "Your account",
-  "logout": "Log out"
+  "logout": "Log out",
+  "videoCheck": "Video check"
 }

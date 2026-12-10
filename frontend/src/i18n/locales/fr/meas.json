@@ -15,6 +15,18 @@
     "weight_kg": {
       "label": "Poids",
       "help": "Utilisé seulement pour la pression des pneus."
+    },
+    "sternum_height_cm": {
+      "label": "Hauteur du sternum",
+      "help": "Du sol au creux entre les clavicules. Avec la longueur du bras, elle fixe la distance au cintre."
+    },
+    "arm_length_cm": {
+      "label": "Longueur du bras",
+      "help": "Bras tendu devant : du point osseux de l'épaule au milieu du poing."
+    },
+    "thigh_length_cm": {
+      "label": "Longueur de cuisse",
+      "help": "Assis, fesses contre un mur : du mur à l'avant du genou."
     }
   },
   "choices": {
@@ -69,6 +81,50 @@
         "high": {
           "title": "Paumes au sol",
           "sub": "Souple"
+        }
+      }
+    },
+    "toe_touch": {
+      "label": "Souplesse : toucher les pieds",
+      "help": "Debout jambes tendues, descendez lentement. Où s'arrêtent vos doigts ?",
+      "options": {
+        "gt20": {
+          "title": "Plus de 20 cm",
+          "sub": "au-dessus du sol"
+        },
+        "10_20": {
+          "title": "10–20 cm",
+          "sub": "au-dessus du sol"
+        },
+        "lt10": {
+          "title": "Moins de 10 cm",
+          "sub": "au-dessus du sol"
+        },
+        "floor": {
+          "title": "Sol",
+          "sub": "les doigts ou les paumes touchent"
+        }
+      }
+    },
+    "plank": {
+      "label": "Gainage : planche",
+      "help": "Planche sur les avant-bras, corps bien aligné. Combien de temps la tenez-vous sans bouger ?",
+      "options": {
+        "lt30": {
+          "title": "Moins de 30 s",
+          "sub": ""
+        },
+        "30_60": {
+          "title": "30–60 s",
+          "sub": ""
+        },
+        "60_90": {
+          "title": "60–90 s",
+          "sub": ""
+        },
+        "gt90": {
+          "title": "Plus de 90 s",
+          "sub": ""
         }
       }
     }
@@ -127,6 +183,38 @@
     "pain": {
       "title": "Douleurs ou anciennes blessures",
       "text": "Les douleurs au dos, à la nuque et aux mains te placent dans une position plus redressée. Chacune ajoute aussi des conseils à ton résultat."
+    },
+    "sternum_height_cm": {
+      "title": "Hauteur du sternum",
+      "steps": [
+        "Pieds nus, debout bien droit.",
+        "Trouvez le creux en haut du sternum, entre les extrémités internes des clavicules.",
+        "Mesurez du sol au creux. Une deuxième personne ou un miroir aide."
+      ]
+    },
+    "arm_length_cm": {
+      "title": "Longueur du bras",
+      "steps": [
+        "Debout, tendez un bras devant vous à hauteur d'épaule, main en poing souple.",
+        "Trouvez le point osseux au sommet de cette épaule (l'acromion).",
+        "Mesurez de ce point au milieu du poing, le long du bras."
+      ]
+    },
+    "thigh_length_cm": {
+      "title": "Longueur de cuisse",
+      "steps": [
+        "Asseyez-vous sur une chaise rigide collée au mur, fesses contre le mur.",
+        "Cuisses à l'horizontale, genoux pliés à environ 90°, pieds à plat.",
+        "Mesurez en ligne droite du mur à l'avant du genou."
+      ]
+    },
+    "toe_touch": {
+      "title": "Souplesse : toucher les pieds",
+      "text": "Échauffez-vous d'abord. Debout jambes tendues, pieds joints, descendez lentement sans rebond. La souplesse des ischio-jambiers et du bas du dos décide à quelle hauteur basse vous tenez le cintre confortablement."
+    },
+    "plank": {
+      "title": "Gainage : planche",
+      "text": "Avant-bras au sol, coudes sous les épaules, corps aligné de la tête aux talons. Arrêtez quand les hanches s'affaissent. Un tronc moins gainé se fatigue plus vite dans une position longue et basse, donc nous réduisons le drop."
     }
   },
   "eyebrow": "Étape 01 · Ton corps",
@@ -164,5 +252,11 @@
   "between": "Doit être entre {lo} et {hi}.",
   "inseamMistake": "Un entrejambe de {pct} % de ta taille est presque sûrement une erreur de mesure. La plupart des gens sont entre 43 % et 49 %.",
   "inseamOdd": "Ton entrejambe fait {pct} % de ta taille ; la plupart des gens sont entre 43 % et 49 %. Mesure à nouveau pour être sûr.",
-  "armOdd": "L'envergure est généralement à quelques cm de ta taille. Mesure à nouveau pour être sûr."
+  "armOdd": "L'envergure est généralement à quelques cm de ta taille. Mesure à nouveau pour être sûr.",
+  "odd": {
+    "sternum_height_cm": "La hauteur du sternum vaut en général 78–85 % de la taille. Vérifiez que vous avez mesuré jusqu'au creux entre les clavicules.",
+    "arm_length_cm": "La longueur du bras vaut en général 34–43 % de la taille. Mesurez du point osseux de l'épaule au milieu du poing.",
+    "thigh_length_cm": "La longueur de cuisse vaut en général 31–39 % de la taille. Mesurez du mur derrière vous à l'avant du genou."
+  },
+  "sternumBelow": "La hauteur du sternum doit être nettement supérieure à l'entrejambe. Mesurez du sol au creux entre les clavicules."
 }

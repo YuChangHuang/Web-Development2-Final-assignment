@@ -14,5 +14,6 @@
   "login": "登录",
   "register": "注册",
   "account": "你的账户",
-  "logout": "退出登录"
+  "logout": "退出登录",
+  "videoCheck": "视频检查"
 }

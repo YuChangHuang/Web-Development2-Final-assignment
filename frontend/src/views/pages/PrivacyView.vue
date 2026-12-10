@@ -8,8 +8,9 @@
     <h2 class="h5 mt-4">{{ t('privacy.collectH') }}</h2>
     <ul>
       <li><Rich k="privacy.account" /></li>
-      <li><Rich k="privacy.body" /></li>
+      <li><Rich k="privacy.body" /> {{ t('privacy.bodyMore') }}</li>
       <li><Rich k="privacy.bikes" /></li>
+      <li><Rich k="privacy.video" /></li>
       <li><Rich k="privacy.payments" /></li>
       <li><Rich k="privacy.clicks" /></li>
       <li><Rich k="privacy.visits" /></li>

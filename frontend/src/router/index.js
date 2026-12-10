@@ -53,6 +53,18 @@ const routes = [
     component: () => import('@/views/AccountView.vue'),
     meta: { noindex: true, requiresAuth: true },
   },
+  {
+    path: '/video-check',
+    name: 'video-check',
+    component: () => import('@/views/VideoCheckView.vue'),
+    meta: { title: 'Video fit check', description: 'Film yourself pedalling and see your knee, hip, back and arm angles, with saddle and bar changes in millimetres. The video stays on your device.' },
+  },
+  {
+    path: '/video-check/markers',
+    name: 'video-check-markers',
+    component: () => import('@/views/MarkerSheetView.vue'),
+    meta: { title: 'Printable marker sheet', description: 'Print and cut out the Ride Lab markers for a more precise video fit check.' },
+  },
   { path: '/premium', name: 'premium', component: () => import('@/views/PremiumView.vue'), meta: { title: 'Personal sizing report', description: 'Stem length, spacers, saddle height and bar width for every bike that fits you. One report or a 6-month pass.' } },
   {
     path: '/sample-report',

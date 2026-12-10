@@ -8,6 +8,7 @@
         "A part-by-part check of the bike you ride today",
         "Keep, adjust or replace for frame size, saddle, stem, bar and cranks",
         "Exact targets, e.g. stem 110 → 90 mm, bar 42 → 40 cm, and why",
+        "Video fit check of your pedalling: knee, hip, back and arm angles, and your saddle height measured from the video",
         "A parts list in the order to make the changes; ready to print"
       ]
     },
@@ -17,6 +18,7 @@
       "sub": "One-time payment for 6 months. Does not renew.",
       "features": [
         "As many reports as you like, e.g. for each of your bikes or after changing parts",
+        "Video fit checks as often as you like, saved with each bike",
         "Setup numbers on every Find my size and Compare result",
         "Up to 10 bikes under My bikes (instead of 3)",
         "New bikes in the catalogue included"
@@ -31,6 +33,10 @@
     {
       "q": "How accurate is it?",
       "a": "It uses the brands' published geometry and a contact-point method (saddle height from inseam, hand position from your height, flexibility and riding style). It is a strong starting point, not a replacement for a professional bike fit."
+    },
+    {
+      "q": "Do I need to film myself?",
+      "a": "No, the report works from your measurements. Filming yourself on a trainer adds a check of your position while you pedal and measures your saddle height and setback, so you don't have to. The video stays on your device."
     },
     {
       "q": "What if my bike is not in the catalogue?",

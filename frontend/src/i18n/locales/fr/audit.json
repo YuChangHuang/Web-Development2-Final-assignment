@@ -55,5 +55,10 @@
     "saddle": "selle à {mm} mm",
     "setback": "recul de {mm} mm",
     "onePiece": "cockpit intégré"
-  }
+  },
+  "fromVideo": "D'après votre analyse vidéo :",
+  "videoTitle": "Analyse vidéo",
+  "videoWhen": "Votre dernière vidéo avec ce vélo, {date}.",
+  "noVideo": "Filmez-vous sur ce vélo pour mesurer votre hauteur de selle et voir vos angles de genou, de hanche et de dos en pédalant.",
+  "noVideoLink": "Analyse vidéo"
 }

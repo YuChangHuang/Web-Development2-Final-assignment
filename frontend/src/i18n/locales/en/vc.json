@@ -1,0 +1,160 @@
+{
+  "eyebrow": "Premium · video fit check",
+  "title": "Video fit check",
+  "lead": "Film yourself pedalling on a trainer, side on. Your browser measures your knee, hip, back and arm angles over every pedal stroke and turns them into millimetres for your saddle and bar.",
+  "privacy": "Your video never leaves your device: the analysis runs in this browser. We only keep the angles and positions, and only if you are logged in.",
+  "steps": {
+    "bike": "Your bike",
+    "film": "Film",
+    "analyse": "Analyse",
+    "results": "Results"
+  },
+  "bike": {
+    "title": "Which bike are you riding?",
+    "mine": "From My bikes",
+    "none": "You have no bikes in My bikes yet.",
+    "add": "Add your bike",
+    "guest": "Log in to use a bike from My bikes: we then know its frame and parts, and the check is saved with it.",
+    "crank": "Crank length",
+    "crankUnsure": "Not sure",
+    "crankHelp": "The length is printed on the inside of the crank arm. The crank turns the video into millimetres, so the right length makes saddle height and setback exact.",
+    "fromParts": "From your bike's parts: {mm} mm",
+    "fromTypical": "Crank length not in this bike's parts yet, so we use the most common {mm} mm. Add the real length in My bikes for exact millimetres.",
+    "seat": "Seat angle {deg}° from the frame geometry",
+    "noMeasure": "Nothing to measure on the bike: frame and parts come from our catalogue.",
+    "manual": "Enter by hand",
+    "orManual": "or enter your bike by hand",
+    "manualLead": "No need to add the bike to My bikes: type in what you know. Anything left empty uses the most common value.",
+    "name": "Bike name (optional)",
+    "namePh": "e.g. My road bike",
+    "crankOther": "Other length…",
+    "seatManual": "Seat tube angle (°, optional)",
+    "seatHelp": "The seat tube angle is in the geometry chart on the maker's website; leave it empty if you don't know it and we use 73.5°.",
+    "crankRange": "Crank lengths run from 145 to 185 mm. Until this is fixed we use 172.5 mm."
+  },
+  "film": {
+    "title": "How to film",
+    "items": [
+      "Bike on an indoor trainer, level. Rider in the usual kit, shorts or tight trousers.",
+      "Phone on a tripod or a shelf at hip height, about 2.5–3 m away, square to the bike: the lens points straight at the bottom bracket.",
+      "Landscape, the whole bike and rider in the frame, nothing in front. Good light from the camera side, no window behind you.",
+      "Warm up, then pedal at your normal cadence with hands on the hoods. Film 15–20 seconds."
+    ],
+    "square": "Square to the bike: a camera at an angle makes angles wrong by 15° or more.",
+    "markers": "I wear Ride Lab markers",
+    "markersHelp": "Paper markers on 7 bony points make the check more precise. Print them, stick them on, film the side facing the camera.",
+    "print": "Print the marker sheet"
+  },
+  "upload": {
+    "choose": "Choose a video",
+    "drop": "or drop it here. MP4 or MOV, up to 20 seconds are analysed.",
+    "loadingModel": "Loading the pose model…",
+    "analysing": "Analysing your pedal strokes… {pct}%",
+    "cancel": "Cancel",
+    "failed": "This video could not be analysed. Try MP4 (H.264), or film again with the steps above.",
+    "unsupported": "This browser cannot run the analysis. Use a recent Chrome, Edge, Safari or Firefox on a laptop or phone."
+  },
+  "result": {
+    "title": "Your results",
+    "summary": "{strokes} pedal strokes at {rpm} rpm",
+    "mode": {
+      "markers": "Marker mode",
+      "markerless": "Without markers"
+    },
+    "trust": {
+      "high": "Good video, marker mode: these numbers are as precise as this check gets.",
+      "normal": "Good video. Without markers, angles are within about 3–6° of a lab system; markers make them tighter.",
+      "low": "This video has problems, so treat the numbers below with care and film again:"
+    },
+    "issues": {
+      "not_detected": "The rider was not found in enough frames.",
+      "low_visibility": "The side facing the camera was hard to see (light, loose clothes or something in front).",
+      "few_strokes": "Fewer than 6 full pedal strokes: film at least 15 seconds.",
+      "no_crank_circle": "The foot's circle could not be found, so millimetres are missing.",
+      "camera_angle": "The pedal path looks like an oval: the camera is not square to the bike.",
+      "crank_circle_noisy": "The pedal path is noisy: use a tripod and more light."
+    },
+    "again": "Film again",
+    "saved": "Saved with {bike}. Your sizing report now uses the saddle height and setback from this video where you left them empty.",
+    "notSaved": "Log in to save this check with your bike.",
+    "history": "Earlier checks",
+    "delete": "Delete",
+    "savedManual": "Saved to your account. Add this bike to My bikes if you want your sizing report to use the saddle height and setback from this video."
+  },
+  "joint": {
+    "knee": "Knee at the bottom",
+    "hip": "Hip at the top",
+    "trunk": "Back angle",
+    "elbow": "Elbow bend",
+    "shoulder": "Shoulder angle",
+    "ankle": "Ankle at the bottom"
+  },
+  "range": "Aim: {range}",
+  "status": {
+    "ok": "In range",
+    "adjust": "Change",
+    "info": "For reference"
+  },
+  "basis": {
+    "study": "Range from a published study",
+    "rule": "Fitters' rule of thumb",
+    "none": "Not used for advice"
+  },
+  "code": {
+    "knee_ok": "Saddle height is in the range: keep it.",
+    "knee_raise": "Knee bent too much at the bottom: raise the saddle by {mm} mm.",
+    "knee_lower": "Leg too straight at the bottom: lower the saddle by {mm} mm.",
+    "knee_more": "Then film again: it may need a little more.",
+    "trunk_ok": "Your back angle suits how you want to ride.",
+    "trunk_raise": "Lower and longer than your riding style: raise the bar by about {mm} mm (spacers, a flipped stem or a stem with more rise).",
+    "trunk_lower": "More upright than your riding style: you can lower the bar by about {mm} mm, a little at a time.",
+    "hip_ok": "Enough room at the top of the stroke.",
+    "hip_closed": "Your hip closes a lot at the top of the stroke. Raise the bar a little or use a shorter stem; a shorter crank also opens the hip.",
+    "elbow_ok": "In the usual range.",
+    "elbow_low": "Arms nearly straight: the bar is a little far, or you lock your elbows. Try a stem 10 mm shorter, and keep the elbows soft.",
+    "elbow_high": "Elbows bent a lot: the bar may be close. A stem 10 mm longer gives more room.",
+    "shoulder_ok": "In the usual range.",
+    "shoulder_low": "Arms reach only a little forward: the bar is close. A longer stem stretches you out.",
+    "shoulder_high": "Arms reach far forward: the bar is far. A shorter stem or bars with less reach bring it closer.",
+    "ankle_info": "Shown for reference only: a side video cannot measure the ankle reliably, so we do not base advice on it."
+  },
+  "measured": {
+    "title": "Measured on your bike",
+    "lead": "Worked out from the video, with the crank length as the ruler: within about 1 cm with markers and 2–3 cm without, when the camera is square to the bike.",
+    "saddle_height_mm": "Saddle height (BB to saddle top)",
+    "saddle_setback_mm": "Saddle setback (nose behind BB)",
+    "hand_reach_mm": "Hands: reach from BB",
+    "hand_stack_mm": "Hands: stack above BB",
+    "saddle_to_hand_drop_mm": "Saddle to hands drop",
+    "seat_angle_deg": "Effective seat angle"
+  },
+  "curves": {
+    "title": "Angles through the pedal stroke",
+    "lead": "Every frame of your video. The shaded band is the range we aim for."
+  },
+  "figure": {
+    "title": "Your position",
+    "bottom": "Bottom of the stroke",
+    "top": "Top of the stroke"
+  },
+  "frames": {
+    "title": "Key frames",
+    "lead": "Stay on this device only. Faces are blurred.",
+    "bottom": "Pedal at the bottom",
+    "top": "Pedal at the top"
+  },
+  "locked": {
+    "title": "Full analysis with Premium",
+    "text": "Back, hip, elbow and shoulder advice, the curves, your measured saddle height, setback and hand position, saved with your bike and used in your sizing report.",
+    "cta": "See Premium"
+  },
+  "method": "How this check works",
+  "notPro": "This is a self-check, not a replacement for a bike fitter. Pain, numbness or an injury: see a professional fitter or physio.",
+  "plate": {
+    "top": "Seen from above",
+    "camera": "What the camera sees",
+    "square": "Lens square to the bottom bracket",
+    "lens": "lens at hip height",
+    "whole": "Whole bike and rider in frame, nothing in front"
+  }
+}
